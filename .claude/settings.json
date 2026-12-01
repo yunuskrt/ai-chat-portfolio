@@ -8,7 +8,9 @@
       "Bash(git check-ignore *)",
       "Bash(npm test *)",
       "Bash(python3 -)",
-      "Bash(npx prettier *)"
+      "Bash(npx prettier *)",
+      "Read(//private/tmp/**)",
+      "Bash(gh api *)"
     ]
   },
   "hooks": {

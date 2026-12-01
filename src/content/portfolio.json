@@ -1,49 +1,89 @@
 {
-  "_meta": {
-    "source": "Old site github.com/yunuskrt/yunuskerestecioglu.com (utils/constants.ts, messages/en.json) and public/ykerestecioglu_cv.pdf",
-    "language": "en (the old site also has tr and fr translations of everything below)",
-    "todo": "Fields marked TODO are missing from the old site and are needed for the AI-first positioning"
-  },
   "profile": {
     "name": "Yunus Kerestecioglu",
     "fullName": "Yunus Tan Kerestecioglu",
-    "headline": "TODO: AI-first headline, e.g. 'AI Engineer · Full-stack, back-end and mobile'",
-    "oldHeadline": "Software Engineer and Full-stack Developer based in Istanbul, Turkey. I love building applications.",
-    "location": "Istanbul, Turkey",
-    "status": "TODO: availability line, e.g. 'Open to AI engineering roles'",
+    "headline": {
+      "en": "Software Engineer and Full-stack Developer",
+      "tr": "Yazılım Mühendisi ve Full-stack Geliştirici",
+      "fr": "Ingénieur logiciel et développeur full-stack"
+    },
+    "location": {
+      "en": "Istanbul, Turkey",
+      "tr": "İstanbul, Türkiye",
+      "fr": "Istanbul, Turquie"
+    },
+    "status": {
+      "en": "Based in Istanbul",
+      "tr": "İstanbul merkezli",
+      "fr": "Basé à Istanbul"
+    },
+    "pitch": {
+      "en": "I build web, back-end and mobile applications, from Python data pipelines and REST APIs to multi-environment cloud integrations.",
+      "tr": "Python veri pipeline'larından REST API'lere ve çok ortamlı bulut entegrasyonlarına kadar web, arka uç ve mobil uygulamalar geliştiriyorum.",
+      "fr": "Je développe des applications web, backend et mobiles, des pipelines de données Python et des API REST jusqu'aux intégrations cloud multi-environnements."
+    },
+    "bio": {
+      "en": "I graduated in Computer Science and Engineering from Sabanci University, with an Erasmus+ exchange semester at Université Claude Bernard Lyon I. I now work at Improva as an SAP BTP cloud developer, building integrations between cloud and on-premise systems. Before that, I was a part-time full-stack engineer on Siemens' digital transformation team and a software engineer intern at SabanciDX, working on real-time fleet tracking.",
+      "tr": "Sabancı Üniversitesi Bilgisayar Bilimleri ve Mühendisliği bölümünden mezun oldum; bir dönemimi Erasmus+ değişim programıyla Université Claude Bernard Lyon I'de geçirdim. Şu anda Improva'da SAP BTP bulut geliştiricisi olarak bulut ve yerinde (on-premise) sistemler arasında entegrasyonlar geliştiriyorum. Daha önce Siemens'in dijital dönüşüm ekibinde yarı zamanlı full-stack mühendis, SabancıDX'te ise gerçek zamanlı filo takibi üzerinde çalışan yazılım mühendisi stajyeri olarak görev aldım.",
+      "fr": "Je suis diplômé en informatique et ingénierie de l'Université Sabanci, avec un semestre d'échange Erasmus+ à l'Université Claude Bernard Lyon I. Je travaille aujourd'hui chez Improva comme développeur cloud SAP BTP, où je construis des intégrations entre systèmes cloud et sur site. Auparavant, j'ai été ingénieur full-stack à temps partiel dans l'équipe de transformation numérique de Siemens, puis stagiaire ingénieur logiciel chez SabanciDX, sur le suivi de flotte en temps réel."
+    },
     "photo": "/profile-photo.jpeg",
-    "cv": "/cv.pdf",
+    "cv": { "en": "/cv.pdf" },
     "spokenLanguages": [
       {
-        "name": "Turkish",
-        "level": "Native"
+        "name": { "en": "Turkish", "tr": "Türkçe", "fr": "Turc" },
+        "level": { "en": "Native", "tr": "Anadil", "fr": "Langue maternelle" }
       },
       {
-        "name": "English",
-        "level": "Advanced"
+        "name": { "en": "English", "tr": "İngilizce", "fr": "Anglais" },
+        "level": { "en": "Advanced", "tr": "İleri", "fr": "Avancé" }
       },
       {
-        "name": "French",
-        "level": "Advanced"
+        "name": { "en": "French", "tr": "Fransızca", "fr": "Français" },
+        "level": { "en": "Advanced", "tr": "İleri", "fr": "Avancé" }
       }
     ],
     "interests": [
-      "Software Architecture",
-      "System Design",
-      "Data Engineering",
-      "Real-time and event-driven systems",
-      "Cloud computing",
-      "Movies",
-      "Music",
-      "LEGO"
+      {
+        "en": "Software Architecture",
+        "tr": "Yazılım Mimarisi",
+        "fr": "Architecture logicielle"
+      },
+      {
+        "en": "System Design",
+        "tr": "Sistem Tasarımı",
+        "fr": "Conception de systèmes"
+      },
+      {
+        "en": "Data Engineering",
+        "tr": "Veri Mühendisliği",
+        "fr": "Ingénierie des données"
+      },
+      {
+        "en": "Real-time and event-driven systems",
+        "tr": "Gerçek zamanlı ve olay güdümlü sistemler",
+        "fr": "Systèmes temps réel et événementiels"
+      },
+      {
+        "en": "Cloud computing",
+        "tr": "Bulut bilişim",
+        "fr": "Informatique cloud"
+      },
+      { "en": "Movies", "tr": "Filmler", "fr": "Films" },
+      { "en": "Music", "tr": "Müzik", "fr": "Musique" },
+      { "en": "LEGO", "tr": "LEGO", "fr": "LEGO" }
     ]
   },
   "skills": [
     {
-      "area": "AI engineering",
+      "area": {
+        "en": "AI engineering",
+        "tr": "Yapay zeka mühendisliği",
+        "fr": "Ingénierie IA"
+      },
       "primary": true,
       "items": [
-        "TODO: e.g. LLM agents and tool calling",
+        "LLM agents and tool calling",
         "RAG",
         "vector databases",
         "evals",
@@ -51,7 +91,11 @@
       ]
     },
     {
-      "area": "Front-end",
+      "area": {
+        "en": "Front-end",
+        "tr": "Ön yüz geliştirme",
+        "fr": "Développement frontend"
+      },
       "items": [
         "React",
         "Next.js",
@@ -64,7 +108,11 @@
       ]
     },
     {
-      "area": "Back-end",
+      "area": {
+        "en": "Back-end",
+        "tr": "Arka uç geliştirme",
+        "fr": "Développement backend"
+      },
       "items": [
         "Node.js",
         "Express",
@@ -77,15 +125,27 @@
       ]
     },
     {
-      "area": "Databases",
+      "area": {
+        "en": "Databases",
+        "tr": "Veritabanları",
+        "fr": "Bases de données"
+      },
       "items": ["PostgreSQL", "MySQL", "MongoDB", "Firebase"]
     },
     {
-      "area": "Mobile",
+      "area": {
+        "en": "Mobile",
+        "tr": "Mobil geliştirme",
+        "fr": "Développement mobile"
+      },
       "items": ["React Native", "Flutter"]
     },
     {
-      "area": "Cloud and DevOps",
+      "area": {
+        "en": "Cloud and DevOps",
+        "tr": "Bulut ve DevOps",
+        "fr": "Cloud et DevOps"
+      },
       "items": [
         "Google Cloud Platform",
         "Cloud Run",
@@ -95,7 +155,7 @@
       ]
     },
     {
-      "area": "Other",
+      "area": { "en": "Other", "tr": "Diğer", "fr": "Autres" },
       "items": [
         "C++",
         "SQL",
@@ -109,19 +169,55 @@
     {
       "company": "Improva",
       "url": "https://www.improva.com.tr/en/",
-      "role": "SAP BTP Cloud Developer – Technical Consultant",
-      "type": "Full-time",
+      "role": {
+        "en": "SAP BTP Cloud Developer – Technical Consultant",
+        "tr": "SAP BTP Bulut Geliştirici – Teknik Danışman",
+        "fr": "Développeur Cloud SAP BTP – Consultant technique"
+      },
+      "type": { "en": "Full-time", "tr": "Tam zamanlı", "fr": "Temps plein" },
       "start": "2024-12",
       "end": null,
-      "location": "Istanbul, TR",
-      "summary": "Built and managed multi-environment cloud integrations, enabling smooth connectivity, user identity propagation and access management across BTP, on-premise and cloud systems.",
+      "location": {
+        "en": "Istanbul, TR",
+        "tr": "İstanbul, Türkiye",
+        "fr": "Istanbul, Turquie"
+      },
+      "summary": {
+        "en": "Built and managed multi-environment cloud integrations, enabling smooth connectivity, user identity propagation and access management across BTP, on-premise and cloud systems.",
+        "tr": "BTP, yerinde (on-premise) ve bulut sistemleri arasında sorunsuz bağlantı, kullanıcı kimliği aktarımı ve erişim yönetimi sağlayan çok ortamlı bulut entegrasyonları geliştirdim ve yönettim.",
+        "fr": "Construit et géré des intégrations cloud multi-environnements, permettant une connectivité fluide, la propagation de l'identité utilisateur et la gestion des accès entre BTP, les systèmes sur site et le cloud."
+      },
       "highlights": [
-        "Configured multi-environment cloud infrastructure, including service instances, destinations and authentication flow.",
-        "Integrated on-premise and cloud systems via HTTP and RFC protocols.",
-        "Implemented user identity propagation, carrying the logged-in user's email from the BTP/Work Zone front-end on Cloud to on-premise back-end services.",
-        "Troubleshot connectivity issues such as certificate-based trust between environments, CORS errors and auth failures from misassigned roles.",
-        "Managed user roles and access control across BTP subaccounts using role collections and IAS identity services.",
-        "Maintained technical specifications and documentation."
+        {
+          "en": "Configured multi-environment cloud infrastructure, including service instances, destinations and authentication flow.",
+          "tr": "Hizmet örnekleri, hedefler (destinations) ve kimlik doğrulama akışı dahil olmak üzere çok ortamlı bulut altyapısını yapılandırdım.",
+          "fr": "Configuré une infrastructure cloud multi-environnements, y compris des instances de service, des destinations et un flux d'authentification."
+        },
+        {
+          "en": "Integrated on-premise and cloud systems via HTTP and RFC protocols.",
+          "tr": "Yerinde ve bulut sistemlerini HTTP ve RFC protokolleri aracılığıyla entegre ettim.",
+          "fr": "Intégré des systèmes sur site et cloud via les protocoles HTTP et RFC."
+        },
+        {
+          "en": "Implemented user identity propagation, carrying the logged-in user's email from the BTP/Work Zone front-end on Cloud to on-premise back-end services.",
+          "tr": "Oturum açmış kullanıcının e-posta adresini Bulut'taki BTP/Work Zone ön yüzünden yerinde arka uç hizmetlerine taşıyan kullanıcı kimliği aktarımını uyguladım.",
+          "fr": "Mis en place la propagation de l'identité utilisateur, en transmettant l'e-mail de l'utilisateur connecté du front-end BTP/Work Zone dans le Cloud aux services backend sur site."
+        },
+        {
+          "en": "Troubleshot connectivity issues such as certificate-based trust between environments, CORS errors and auth failures from misassigned roles.",
+          "tr": "Ortamlar arası sertifika tabanlı güven, CORS hataları ve yanlış atanmış rollerden kaynaklanan kimlik doğrulama hataları gibi bağlantı sorunlarını giderdim.",
+          "fr": "Résolu des problèmes de connectivité tels que la confiance par certificat entre environnements, les erreurs CORS et les échecs d'authentification dus à des rôles mal attribués."
+        },
+        {
+          "en": "Managed user roles and access control across BTP subaccounts using role collections and IAS identity services.",
+          "tr": "Rol koleksiyonları ve IAS kimlik hizmetlerini kullanarak BTP alt hesapları genelinde kullanıcı rollerini ve erişim kontrolünü yönettim.",
+          "fr": "Géré les rôles utilisateurs et le contrôle d'accès dans les sous-comptes BTP à l'aide de collections de rôles et des services d'identité IAS."
+        },
+        {
+          "en": "Maintained technical specifications and documentation.",
+          "tr": "Teknik spesifikasyonları ve dokümantasyonu güncel tuttum.",
+          "fr": "Maintenu les spécifications techniques et la documentation."
+        }
       ],
       "tags": [
         "SAP BTP",
@@ -135,17 +231,49 @@
     {
       "company": "Siemens",
       "url": "https://www.siemens.com/",
-      "role": "Full-stack Engineer",
-      "type": "Part-time",
+      "role": {
+        "en": "Full-stack Engineer",
+        "tr": "Full-stack Mühendis",
+        "fr": "Ingénieur full-stack"
+      },
+      "type": {
+        "en": "Part-time",
+        "tr": "Yarı zamanlı",
+        "fr": "Temps partiel"
+      },
       "start": "2023-09",
       "end": "2024-05",
-      "location": "Istanbul, TR",
-      "summary": "Delivered digital transformation solutions: modular enterprise web apps, data pipelines and monitoring that optimized factory operations and cut manual work.",
+      "location": {
+        "en": "Istanbul, TR",
+        "tr": "İstanbul, Türkiye",
+        "fr": "Istanbul, Turquie"
+      },
+      "summary": {
+        "en": "Delivered digital transformation solutions: modular enterprise web apps, data pipelines and monitoring that optimized factory operations and cut manual work.",
+        "tr": "Fabrika operasyonlarını optimize eden ve manuel işi azaltan dijital dönüşüm çözümleri sundum: modüler kurumsal web uygulamaları, veri pipeline'ları ve izleme.",
+        "fr": "Livré des solutions de transformation numérique : applications web d'entreprise modulaires, pipelines de données et supervision, qui ont optimisé les opérations d'usine et réduit le travail manuel."
+      },
       "highlights": [
-        "Part of the digital transformation team delivering a modular enterprise system that digitalized factory operations and reduced paperwork by over 80%.",
-        "Built user interfaces with HTML, CSS and jQuery, and the back-end with PHP and MySQL.",
-        "Used Datadog for production monitoring, error tracking and performance logging.",
-        "Built Python data pipelines that automated document read/write tasks, cutting the time electrical engineers spent extracting critical information."
+        {
+          "en": "Part of the digital transformation team delivering a modular enterprise system that digitalized factory operations and reduced paperwork by over 80%.",
+          "tr": "Fabrika operasyonlarını dijitalleştiren ve kağıt işini %80'in üzerinde azaltan modüler bir kurumsal sistemi hayata geçiren dijital dönüşüm ekibinde yer aldım.",
+          "fr": "Membre de l'équipe de transformation numérique ayant livré un système d'entreprise modulaire qui a numérisé les opérations d'usine et réduit la paperasse de plus de 80 %."
+        },
+        {
+          "en": "Built user interfaces with HTML, CSS and jQuery, and the back-end with PHP and MySQL.",
+          "tr": "Kullanıcı arayüzlerini HTML, CSS ve jQuery ile, arka ucu PHP ve MySQL ile geliştirdim.",
+          "fr": "Développé les interfaces utilisateur avec HTML, CSS et jQuery, et le backend avec PHP et MySQL."
+        },
+        {
+          "en": "Used Datadog for production monitoring, error tracking and performance logging.",
+          "tr": "Üretim ortamı izleme, hata takibi ve performans kayıtları için Datadog kullandım.",
+          "fr": "Utilisé Datadog pour la surveillance de la production, le suivi des erreurs et la journalisation des performances."
+        },
+        {
+          "en": "Built Python data pipelines that automated document read/write tasks, cutting the time electrical engineers spent extracting critical information.",
+          "tr": "Belge okuma/yazma görevlerini otomatikleştiren Python veri pipeline'ları geliştirerek elektrik mühendislerinin kritik bilgileri çıkarmak için harcadığı süreyi azalttım.",
+          "fr": "Développé des pipelines de données Python automatisant la lecture et l'écriture de documents, réduisant le temps que les ingénieurs électriciens consacraient à extraire des informations critiques."
+        }
       ],
       "tags": [
         "PHP",
@@ -161,16 +289,40 @@
     {
       "company": "SabanciDX",
       "url": "https://www.sabancidx.com/",
-      "role": "Software Engineer Intern",
-      "type": "Internship",
+      "role": {
+        "en": "Software Engineer Intern",
+        "tr": "Yazılım Mühendisi Stajyeri",
+        "fr": "Stagiaire ingénieur logiciel"
+      },
+      "type": { "en": "Internship", "tr": "Staj", "fr": "Stage" },
       "start": "2022-06",
       "end": "2022-08",
-      "location": "Istanbul, TR",
-      "summary": "Built real-time fleet tracking capabilities with .NET REST APIs and full test coverage, and designed the UI in Figma.",
+      "location": {
+        "en": "Istanbul, TR",
+        "tr": "İstanbul, Türkiye",
+        "fr": "Istanbul, Turquie"
+      },
+      "summary": {
+        "en": "Built real-time fleet tracking capabilities with .NET REST APIs and full test coverage, and designed the UI in Figma.",
+        "tr": "Tam test kapsamına sahip .NET REST API'leriyle gerçek zamanlı filo takibi özellikleri geliştirdim ve kullanıcı arayüzünü Figma'da tasarladım.",
+        "fr": "Développé des fonctionnalités de suivi de flotte en temps réel avec des API REST .NET entièrement testées, et conçu l'interface dans Figma."
+      },
       "highlights": [
-        "Worked on real-time fleet tracking features for a major Turkish energy firm's vehicle operations.",
-        "Built a .NET REST API with full CRUD support and unit test coverage.",
-        "Designed the UI and wireframes in Figma."
+        {
+          "en": "Worked on real-time fleet tracking features for a major Turkish energy firm's vehicle operations.",
+          "tr": "Büyük bir Türk enerji şirketinin araç operasyonları için gerçek zamanlı filo takibi özellikleri üzerinde çalıştım.",
+          "fr": "Travaillé sur des fonctionnalités de suivi de flotte en temps réel pour les opérations de véhicules d'une grande entreprise énergétique turque."
+        },
+        {
+          "en": "Built a .NET REST API with full CRUD support and unit test coverage.",
+          "tr": "Tam CRUD desteği ve birim test kapsamıyla bir .NET REST API geliştirdim.",
+          "fr": "Développé une API REST .NET avec prise en charge complète du CRUD et couverture par tests unitaires."
+        },
+        {
+          "en": "Designed the UI and wireframes in Figma.",
+          "tr": "Kullanıcı arayüzünü ve taslak ekranları (wireframe) Figma'da tasarladım.",
+          "fr": "Conçu l'interface utilisateur et les maquettes dans Figma."
+        }
       ],
       "tags": [
         ".NET Core",
@@ -184,22 +336,26 @@
   ],
   "projects": [
     {
-      "id": "ai-todo",
-      "category": "AI engineering",
-      "featured": true,
-      "title": "TODO: AI projects (none on the old site)",
-      "links": []
-    },
-    {
       "id": "lineup",
-      "category": "Full-stack + mobile",
+      "category": {
+        "en": "Full-stack + mobile",
+        "tr": "Full-stack + mobil",
+        "fr": "Full-stack et mobile"
+      },
       "featured": true,
       "title": "Lineup",
-      "cvTitle": "Soccer Squad Guessing Game",
       "start": "2024-05",
       "end": "2024-10",
-      "summary": "A 3-part system: a Python ETL pipeline, a NestJS REST API and a Flutter mobile game built on soccer data scraped from Transfermarkt.",
-      "overview": "Combines data engineering, back-end and mobile. A Python ETL pipeline scrapes Transfermarkt into MongoDB, a NestJS REST API exposes it with filtering, and a Flutter game lets users guess team lineups.",
+      "summary": {
+        "en": "A 3-part system: a Python ETL pipeline, a NestJS REST API and a Flutter mobile game built on soccer data scraped from Transfermarkt.",
+        "tr": "Üç parçalı bir sistem: Transfermarkt'tan kazınan futbol verileri üzerine kurulu bir Python ETL pipeline'ı, bir NestJS REST API ve bir Flutter mobil oyunu.",
+        "fr": "Un système en trois parties : un pipeline ETL Python, une API REST NestJS et un jeu mobile Flutter, construits sur des données de football extraites de Transfermarkt."
+      },
+      "overview": {
+        "en": "Combines data engineering, back-end and mobile. A Python ETL pipeline scrapes Transfermarkt into MongoDB, a NestJS REST API exposes it with filtering, and a Flutter game lets users guess team lineups.",
+        "tr": "Veri mühendisliği, arka uç ve mobili bir araya getirir. Python ETL pipeline'ı Transfermarkt verilerini MongoDB'ye aktarır, NestJS REST API bu verileri filtreleme ile sunar ve Flutter oyunu kullanıcıların takım kadrolarını tahmin etmesini sağlar.",
+        "fr": "Combine ingénierie des données, backend et mobile. Un pipeline ETL Python extrait les données de Transfermarkt vers MongoDB, une API REST NestJS les expose avec filtrage, et un jeu Flutter permet aux utilisateurs de deviner les compositions d'équipe."
+      },
       "stack": [
         "Python",
         "Web scraping",
@@ -211,28 +367,39 @@
       ],
       "links": [
         {
-          "label": "Mobile repo",
+          "label": {
+            "en": "Mobile repo",
+            "tr": "Mobil uygulama reposu",
+            "fr": "Dépôt mobile"
+          },
           "url": "https://github.com/yunuskrt/LineupApp"
         },
         {
-          "label": "API repo",
+          "label": { "en": "API repo", "tr": "API reposu", "fr": "Dépôt API" },
           "url": "https://github.com/yunuskrt/LineupAPI"
         },
         {
-          "label": "ETL repo",
+          "label": { "en": "ETL repo", "tr": "ETL reposu", "fr": "Dépôt ETL" },
           "url": "https://github.com/yunuskrt/LineupScraper"
         }
       ]
     },
     {
       "id": "watchlist-picker",
-      "category": "Full-stack",
+      "category": {
+        "en": "Full-stack",
+        "tr": "Full-stack",
+        "fr": "Full-stack"
+      },
       "featured": true,
       "title": "Watchlist Picker",
-      "cvTitle": "Where to Watch App",
       "start": "2025-07",
       "end": "2025-07",
-      "summary": "Scrapes a Letterboxd watchlist, enriches it with TMDB data, streams loading progress with server-sent events and filters by rating, year, platform and genre.",
+      "summary": {
+        "en": "Scrapes a Letterboxd watchlist, enriches it with TMDB data, streams loading progress with server-sent events and filters by rating, year, platform and genre.",
+        "tr": "Bir Letterboxd izleme listesini kazır, TMDB verileriyle zenginleştirir, yükleme ilerlemesini sunucu gönderimli olaylarla (SSE) canlı aktarır ve puan, yıl, platform ve türe göre filtreler.",
+        "fr": "Extrait une watchlist Letterboxd, l'enrichit avec les données TMDB, diffuse la progression du chargement via des server-sent events et filtre par note, année, plateforme et genre."
+      },
       "stack": [
         "Next.js",
         "TypeScript",
@@ -243,61 +410,85 @@
       ],
       "links": [
         {
-          "label": "GitHub",
+          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
           "url": "https://github.com/yunuskrt/WatchlistPicker"
         },
         {
-          "label": "Demo",
+          "label": { "en": "Demo", "tr": "Canlı demo", "fr": "Démo" },
           "url": "https://watchlist-picker-lime.vercel.app/"
         }
       ]
     },
     {
       "id": "diplomatic-interactions",
-      "category": "Front-end / data viz",
+      "category": {
+        "en": "Front-end / data viz",
+        "tr": "Ön yüz / veri görselleştirme",
+        "fr": "Frontend / datavisualisation"
+      },
       "featured": true,
       "title": "Diplomatic Interactions",
       "start": "2024-03",
       "end": "2024-06",
-      "summary": "Front-end of a Next.js (TypeScript) app visualizing international relations through maps, tables, heatmaps and analytical reports.",
+      "summary": {
+        "en": "Front-end of a Next.js (TypeScript) app visualizing international relations through maps, tables, heatmaps and analytical reports.",
+        "tr": "Uluslararası ilişkileri haritalar, tablolar, ısı haritaları ve analitik raporlarla görselleştiren bir Next.js (TypeScript) uygulamasının ön yüzü.",
+        "fr": "Front-end d'une application Next.js (TypeScript) qui visualise les relations internationales à travers des cartes, des tableaux, des cartes thermiques et des rapports analytiques."
+      },
       "stack": ["Next.js", "TypeScript", "Semantic UI", "Chart.js"],
       "links": [
         {
-          "label": "GitHub",
+          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
           "url": "https://github.com/yunuskrt/DiplomaticInteractions"
         },
         {
-          "label": "Demo",
+          "label": { "en": "Demo", "tr": "Canlı demo", "fr": "Démo" },
           "url": "https://www.globaldiplomacy.net/"
         }
       ]
     },
     {
       "id": "setting-configurator",
-      "category": "Full-stack",
+      "category": {
+        "en": "Full-stack",
+        "tr": "Full-stack",
+        "fr": "Full-stack"
+      },
       "title": "Setting Configurator",
       "start": "2024-06",
       "end": "2024-06",
-      "summary": "Configuration management app for country-specific parameters with token verification, concurrency control and activity tracking.",
+      "summary": {
+        "en": "Configuration management app for country-specific parameters with token verification, concurrency control and activity tracking.",
+        "tr": "Token doğrulama, eşzamanlılık kontrolü ve etkinlik takibi içeren, ülkeye özgü parametreler için bir konfigürasyon yönetimi uygulaması.",
+        "fr": "Application de gestion de configuration pour des paramètres propres à chaque pays, avec vérification de jeton, contrôle de concurrence et suivi des activités."
+      },
       "stack": ["Vue.js", "Express.js", "Firebase", "REST API"],
       "links": [
         {
-          "label": "GitHub",
+          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
           "url": "https://github.com/yunuskrt/SettingConfigurator"
         },
         {
-          "label": "Demo",
+          "label": { "en": "Demo", "tr": "Canlı demo", "fr": "Démo" },
           "url": "https://setting-configurator.vercel.app"
         }
       ]
     },
     {
       "id": "birthday-tracker",
-      "category": "Full-stack",
+      "category": {
+        "en": "Full-stack",
+        "tr": "Full-stack",
+        "fr": "Full-stack"
+      },
       "title": "Birthday Tracker",
       "start": "2024-06",
       "end": "2024-06",
-      "summary": "Birthday reminder app with JWT auth, a filterable dashboard, full CRUD and unit tests.",
+      "summary": {
+        "en": "Birthday reminder app with JWT auth, a filterable dashboard, full CRUD and unit tests.",
+        "tr": "JWT kimlik doğrulaması, filtrelenebilir bir pano, tam CRUD ve birim testleri içeren bir doğum günü hatırlatma uygulaması.",
+        "fr": "Application de rappels d'anniversaire avec authentification JWT, tableau de bord filtrable, CRUD complet et tests unitaires."
+      },
       "stack": [
         "NestJS",
         "JWT",
@@ -308,33 +499,45 @@
       ],
       "links": [
         {
-          "label": "GitHub",
+          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
           "url": "https://github.com/yunuskrt/BirthdayTracker"
         }
       ]
     },
     {
       "id": "world-cup-api",
-      "category": "Back-end",
+      "category": { "en": "Back-end", "tr": "Arka uç", "fr": "Backend" },
       "title": "World Cup Game API",
       "start": "2024-02",
       "end": "2024-02",
-      "summary": "REST API for a fantasy World Cup game with user management, automated daily tournament simulations, leaderboards and rewards.",
+      "summary": {
+        "en": "REST API for a fantasy World Cup game with user management, automated daily tournament simulations, leaderboards and rewards.",
+        "tr": "Kullanıcı yönetimi, otomatik günlük turnuva simülasyonları, liderlik tabloları ve ödüller içeren bir fantezi Dünya Kupası oyunu için REST API.",
+        "fr": "API REST pour un jeu de Coupe du monde fantasy, avec gestion des utilisateurs, simulations quotidiennes automatisées de tournois, classements et récompenses."
+      },
       "stack": ["Spring Boot", "MySQL", "REST API", "Cron jobs"],
       "links": [
         {
-          "label": "GitHub",
+          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
           "url": "https://github.com/yunuskrt/SpringBootWorldCup"
         }
       ]
     },
     {
       "id": "employee-dashboard",
-      "category": "Full-stack",
+      "category": {
+        "en": "Full-stack",
+        "tr": "Full-stack",
+        "fr": "Full-stack"
+      },
       "title": "Employee Management Dashboard",
       "start": "2023-08",
       "end": "2023-08",
-      "summary": "Corporate project and employee tracking app with dashboards, skill management and project assignment.",
+      "summary": {
+        "en": "Corporate project and employee tracking app with dashboards, skill management and project assignment.",
+        "tr": "Panolar, beceri yönetimi ve proje atama içeren kurumsal proje ve çalışan takip uygulaması.",
+        "fr": "Application de suivi des projets et des employés en entreprise, avec tableaux de bord, gestion des compétences et attribution de projets."
+      },
       "stack": [
         "PHP",
         "MySQL",
@@ -346,18 +549,22 @@
       ],
       "links": [
         {
-          "label": "GitHub",
+          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
           "url": "https://github.com/yunuskrt/UserMgmDashboard"
         }
       ]
     },
     {
       "id": "cloud-computing",
-      "category": "Cloud",
+      "category": { "en": "Cloud", "tr": "Bulut", "fr": "Cloud" },
       "title": "Cloud Computing Project",
       "start": "2023-04",
       "end": "2023-05",
-      "summary": "MERN app on Google Cloud: front-end on a Compute Engine VM, Dockerized back-end on Cloud Run, MongoDB on another VM.",
+      "summary": {
+        "en": "MERN app on Google Cloud: front-end on a Compute Engine VM, Dockerized back-end on Cloud Run, MongoDB on another VM.",
+        "tr": "Google Cloud üzerinde bir MERN uygulaması: ön yüz bir Compute Engine sanal makinesinde, Docker'lı arka uç Cloud Run'da, MongoDB ise ayrı bir sanal makinede.",
+        "fr": "Application MERN sur Google Cloud : front-end sur une VM Compute Engine, backend dockerisé sur Cloud Run, MongoDB sur une autre VM."
+      },
       "stack": [
         "Google Cloud Platform",
         "Cloud Run",
@@ -369,15 +576,19 @@
     },
     {
       "id": "portfolio-v2",
-      "category": "Front-end",
+      "category": { "en": "Front-end", "tr": "Ön yüz", "fr": "Frontend" },
       "title": "yunuskerestecioglu.com (v2)",
       "start": "2025-09",
       "end": "2025-10",
-      "summary": "Previous portfolio: Next.js, TypeScript and Tailwind, in English, Turkish and French.",
+      "summary": {
+        "en": "Previous portfolio: Next.js, TypeScript and Tailwind, in English, Turkish and French.",
+        "tr": "Önceki portföy: Next.js, TypeScript ve Tailwind ile; İngilizce, Türkçe ve Fransızca.",
+        "fr": "Portfolio précédent : Next.js, TypeScript et Tailwind, en anglais, turc et français."
+      },
       "stack": ["Next.js", "TypeScript", "Tailwind CSS", "next-intl"],
       "links": [
         {
-          "label": "GitHub",
+          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
           "url": "https://github.com/yunuskrt/yunuskerestecioglu.com"
         }
       ]
@@ -385,64 +596,83 @@
   ],
   "education": [
     {
-      "school": "Sabanci University",
-      "degree": "BSc in Computer Science and Engineering",
-      "location": "Istanbul, TR",
+      "school": {
+        "en": "Sabanci University",
+        "tr": "Sabancı Üniversitesi",
+        "fr": "Université Sabanci"
+      },
+      "degree": {
+        "en": "BSc in Computer Science and Engineering",
+        "tr": "Bilgisayar Bilimleri ve Mühendisliği Lisans",
+        "fr": "Licence en informatique et ingénierie"
+      },
+      "location": {
+        "en": "Istanbul, TR",
+        "tr": "İstanbul, Türkiye",
+        "fr": "Istanbul, Turquie"
+      },
       "start": "2019-09",
       "end": "2024-06",
       "url": "https://www.sabanciuniv.edu/en"
     },
     {
-      "school": "Université Claude Bernard Lyon I",
-      "degree": "Erasmus+ exchange, Computer Science and Engineering",
-      "location": "Lyon, FR",
+      "school": {
+        "en": "Université Claude Bernard Lyon I",
+        "tr": "Lyon I Claude Bernard Üniversitesi",
+        "fr": "Université Claude Bernard Lyon I"
+      },
+      "degree": {
+        "en": "Erasmus+ exchange, Computer Science and Engineering",
+        "tr": "Erasmus+ değişim programı, Bilgisayar Bilimleri ve Mühendisliği",
+        "fr": "Échange Erasmus+, informatique et ingénierie"
+      },
+      "location": {
+        "en": "Lyon, FR",
+        "tr": "Lyon, Fransa",
+        "fr": "Lyon, France"
+      },
       "start": "2022-09",
       "end": "2022-12",
       "url": "https://www.univ-lyon1.fr/"
     },
     {
-      "school": "Sainte Pulchérie",
-      "degree": "High school diploma",
-      "location": "Istanbul, TR",
+      "school": {
+        "en": "Sainte Pulchérie",
+        "tr": "Sainte Pulchérie",
+        "fr": "Sainte Pulchérie"
+      },
+      "degree": {
+        "en": "High school diploma",
+        "tr": "Lise diploması",
+        "fr": "Diplôme de fin d'études secondaires"
+      },
+      "location": {
+        "en": "Istanbul, TR",
+        "tr": "İstanbul, Türkiye",
+        "fr": "Istanbul, Turquie"
+      },
       "start": "2014-09",
       "end": "2019-06",
       "url": "https://www.sp.k12.tr"
     }
   ],
-  "certificates": [
-    {
-      "name": "TODO: none on the old site or CV",
-      "issuer": "",
-      "date": "",
-      "verifyUrl": ""
-    }
-  ],
-  "posts": [
-    {
-      "title": "TODO: optional, none on the old site",
-      "date": "",
-      "url": "",
-      "excerpt": ""
-    }
-  ],
+  "certificates": [],
+  "posts": [],
   "contact": {
     "email": "yunuskrt@gmail.com",
     "phone": "+90 534 798 06 73",
-    "location": "Istanbul, Turkey",
+    "location": {
+      "en": "Istanbul, Turkey",
+      "tr": "İstanbul, Türkiye",
+      "fr": "Istanbul, Turquie"
+    },
     "links": [
       {
         "label": "LinkedIn",
         "url": "https://www.linkedin.com/in/yunus-kerestecio%C4%9Flu-8b6570249/"
       },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/yunuskrt"
-      },
-      {
-        "label": "LeetCode",
-        "url": "https://leetcode.com/u/ykerestecioglu/"
-      }
-    ],
-    "oldSiteHadContactForm": true
+      { "label": "GitHub", "url": "https://github.com/yunuskrt" },
+      { "label": "LeetCode", "url": "https://leetcode.com/u/ykerestecioglu/" }
+    ]
   }
 }

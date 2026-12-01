@@ -16,7 +16,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 
 - [x] **Phase 01 — Scaffold Setup**: Prettier, template ESLint rules, strict TS, Vitest, boilerplate cleared, `@/` checked.
 - [x] **Phase 02 — Content Schemas**: Zod schemas with localized fields and `z.infer` types for all content and intents.
-- [ ] **Phase 03 — Content Localization**: `portfolio.json` to localized fields; TR and FR drafted from the old site. → needs 02
+- [x] **Phase 03 — Content Localization**: `portfolio.json` to localized fields; TR and FR drafted from the old site. → needs 02
 - [ ] **Phase 04 — Content Loader**: Loader, locale resolver and derived helpers; missing translations fail the build. → needs 03
 - [ ] **Phase 05 — i18n Setup**: next-intl, `[locale]` routes, `/` redirect, browser detection, cookie, `messages/`.
 - [ ] **Phase 06 — Design References (manual)**: Screenshots and notes in `context/screenshots/`; settle D01, D02, D11, D13.
