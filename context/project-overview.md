@@ -191,9 +191,14 @@ UI copy that is not portfolio content (buttons, empty states, step summaries lik
 Message      { kind: 'user', id, text }
            | { kind: 'assistant', id, intentId | null, phase: 'steps' | 'streaming' | 'done',
                stepsDone: number, visibleWords: number }
-Workspace    { messages: Message[], tabs: ArtifactId[], activeTab: ArtifactId | null,
+Workspace    { messages: Message[], tabs: ArtifactId[],
+               activeTab: ArtifactId | 'generating' | null,
+               generating: ArtifactId | null,   // artifact being built; its tab sits last
+               seen: ArtifactId[],              // first-seen order, for the empty canvas
                isBusy: boolean, sheet: ArtifactId | null }
 ```
+
+Tab rules (open, activate, close, generating) are pure functions in `src/lib/chat/tabs.ts`; the reducer calls them.
 
 Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits except the **language cookie**, the **theme preference** and the **view choice** (K).
 

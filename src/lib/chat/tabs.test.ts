@@ -1,0 +1,202 @@
+import { describe, expect, test } from 'vitest'
+import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
+import {
+  GENERATING_TAB,
+  INITIAL_CANVAS,
+  activateTab,
+  closeTab,
+  finishGenerating,
+  openTab,
+  startGenerating,
+  type CanvasState,
+} from '@/lib/chat/tabs'
+import { ARTIFACT_IDS } from '@/lib/content/schemas'
+
+const state = (overrides: Partial<CanvasState> = {}): CanvasState => ({
+  tabs: [],
+  active: null,
+  generating: null,
+  seen: [],
+  ...overrides,
+})
+
+describe('ARTIFACT_FILES', () => {
+  test('gives every artifact a unique file name', () => {
+    const files = ARTIFACT_IDS.map((id) => ARTIFACT_FILES[id])
+    expect(new Set(files).size).toBe(ARTIFACT_IDS.length)
+    expect(ARTIFACT_FILES.writing).toBe('writing.md')
+  })
+})
+
+describe('INITIAL_CANVAS', () => {
+  test('starts with summary open, active and seen', () => {
+    expect(INITIAL_CANVAS).toEqual({
+      tabs: ['summary'],
+      active: 'summary',
+      generating: null,
+      seen: ['summary'],
+    })
+  })
+})
+
+describe('openTab', () => {
+  test('appends a new tab, activates it and marks it seen', () => {
+    const next = openTab(INITIAL_CANVAS, 'projects')
+    expect(next.tabs).toEqual(['summary', 'projects'])
+    expect(next.active).toBe('projects')
+    expect(next.seen).toEqual(['summary', 'projects'])
+  })
+
+  test('activates an open tab without duplicating it', () => {
+    const start = state({
+      tabs: ['summary', 'projects'],
+      active: 'projects',
+      seen: ['summary', 'projects'],
+    })
+    const next = openTab(start, 'summary')
+    expect(next.tabs).toEqual(['summary', 'projects'])
+    expect(next.active).toBe('summary')
+    expect(next.seen).toEqual(['summary', 'projects'])
+  })
+
+  test('keeps seen in first-seen order after a reopen', () => {
+    const start = state({ seen: ['projects', 'summary'] })
+    expect(openTab(start, 'summary').seen).toEqual(['projects', 'summary'])
+  })
+
+  test('does not mutate the previous state', () => {
+    const start = state({ tabs: ['summary'], seen: ['summary'] })
+    openTab(start, 'contact')
+    expect(start.tabs).toEqual(['summary'])
+    expect(start.seen).toEqual(['summary'])
+  })
+})
+
+describe('activateTab', () => {
+  test('activates an open artifact tab', () => {
+    const start = state({ tabs: ['summary', 'projects'], active: 'projects' })
+    expect(activateTab(start, 'summary').active).toBe('summary')
+  })
+
+  test('ignores a tab that is not open', () => {
+    const start = state({ tabs: ['summary'], active: 'summary' })
+    expect(activateTab(start, 'contact')).toBe(start)
+  })
+
+  test('activates the generating tab only while generating', () => {
+    const idle = state({ tabs: ['summary'], active: 'summary' })
+    expect(activateTab(idle, GENERATING_TAB)).toBe(idle)
+    const running = { ...idle, generating: 'projects' as const }
+    expect(activateTab(running, GENERATING_TAB).active).toBe(GENERATING_TAB)
+  })
+})
+
+describe('closeTab', () => {
+  test('activates the last tab when the active one closes', () => {
+    const start = state({
+      tabs: ['summary', 'projects', 'contact'],
+      active: 'summary',
+    })
+    const next = closeTab(start, 'summary')
+    expect(next.tabs).toEqual(['projects', 'contact'])
+    expect(next.active).toBe('contact')
+  })
+
+  test('keeps the active tab when an inactive one closes', () => {
+    const start = state({ tabs: ['summary', 'projects'], active: 'summary' })
+    const next = closeTab(start, 'projects')
+    expect(next.tabs).toEqual(['summary'])
+    expect(next.active).toBe('summary')
+  })
+
+  test('leaves no active tab when the last one closes', () => {
+    const start = state({
+      tabs: ['summary'],
+      active: 'summary',
+      seen: ['summary'],
+    })
+    const next = closeTab(start, 'summary')
+    expect(next.tabs).toEqual([])
+    expect(next.active).toBeNull()
+    expect(next.seen).toEqual(['summary'])
+  })
+
+  test('activates the generating tab when it is last', () => {
+    const start = state({
+      tabs: ['summary', 'contact'],
+      active: 'contact',
+      generating: 'projects',
+    })
+    expect(closeTab(start, 'contact').active).toBe(GENERATING_TAB)
+  })
+
+  test('keeps the generating tab selected when another tab closes', () => {
+    const start = state({
+      tabs: ['summary', 'contact'],
+      active: GENERATING_TAB,
+      generating: 'projects',
+    })
+    const next = closeTab(start, 'summary')
+    expect(next.tabs).toEqual(['contact'])
+    expect(next.active).toBe(GENERATING_TAB)
+  })
+
+  test('ignores a tab that is not open', () => {
+    const start = state({ tabs: ['summary'], active: 'summary' })
+    expect(closeTab(start, 'contact')).toBe(start)
+  })
+})
+
+describe('startGenerating', () => {
+  test('sets the generating artifact and selects the generating tab', () => {
+    const next = startGenerating(INITIAL_CANVAS, 'projects')
+    expect(next.generating).toBe('projects')
+    expect(next.active).toBe(GENERATING_TAB)
+    expect(next.tabs).toEqual(['summary'])
+  })
+
+  test('leaves an already open target tab in place', () => {
+    const start = state({ tabs: ['projects', 'summary'], active: 'summary' })
+    const next = startGenerating(start, 'projects')
+    expect(next.tabs).toEqual(['projects', 'summary'])
+    expect(next.active).toBe(GENERATING_TAB)
+  })
+
+  test('replaces a generation that is still running', () => {
+    const running = startGenerating(INITIAL_CANVAS, 'projects')
+    expect(startGenerating(running, 'contact').generating).toBe('contact')
+  })
+})
+
+describe('finishGenerating', () => {
+  test('opens the artifact at the end when the generating tab is active', () => {
+    const next = finishGenerating(startGenerating(INITIAL_CANVAS, 'projects'))
+    expect(next.generating).toBeNull()
+    expect(next.tabs).toEqual(['summary', 'projects'])
+    expect(next.active).toBe('projects')
+    expect(next.seen).toEqual(['summary', 'projects'])
+  })
+
+  test('keeps the tab the user switched to meanwhile', () => {
+    const running = startGenerating(INITIAL_CANVAS, 'projects')
+    const next = finishGenerating(activateTab(running, 'summary'))
+    expect(next.tabs).toEqual(['summary', 'projects'])
+    expect(next.active).toBe('summary')
+  })
+
+  test('keeps an already open artifact in its place', () => {
+    const start = state({
+      tabs: ['projects', 'summary'],
+      active: 'summary',
+      seen: ['projects', 'summary'],
+    })
+    const next = finishGenerating(startGenerating(start, 'projects'))
+    expect(next.tabs).toEqual(['projects', 'summary'])
+    expect(next.active).toBe('projects')
+    expect(next.seen).toEqual(['projects', 'summary'])
+  })
+
+  test('does nothing when nothing is generating', () => {
+    expect(finishGenerating(INITIAL_CANVAS)).toBe(INITIAL_CANVAS)
+  })
+})
