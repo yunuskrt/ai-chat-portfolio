@@ -1,0 +1,154 @@
+/* ============================================================
+   yunuskerestecioglu.com · Portfolio copilot · design tokens
+   Tailwind CSS v4. Paste into app/globals.css.
+   Theme: <html data-theme="light|dark"> overrides; no attribute = follow OS.
+   ============================================================ */
+@import "tailwindcss";
+
+/* `dark:` follows the toggle when set, the OS otherwise */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- raw palette: light (default) ---------- */
+:root {
+  color-scheme: light;
+  --yk-ground:        #F6F5F2; /* app + canvas background         */
+  --yk-pane:          #FFFFFF; /* header, chat pane, inputs        */
+  --yk-card:          #FFFFFF; /* artifact sections, popovers      */
+  --yk-soft:          #F0EFEA; /* context bar, pills, user bubble  */
+  --yk-line:          #E4E2DC; /* hairlines                        */
+  --yk-line-strong:   #CFCCC4; /* secondary-button border, grabber */
+  --yk-ink:           #1B1A18; /* text, primary button             */
+  --yk-muted:         #6B6862; /* secondary text · 5.1:1 on ground */
+  --yk-accent:        #C2410C; /* agent activity, send, focus      */
+  --yk-accent-text:   #B33B0B; /* accent as text · 5.4:1 on white  */
+  --yk-accent-soft:   #FBEDE6; /* AI tags, cited ring, AI skill row*/
+  --yk-on-accent:     #FFFFFF; /* text/icons on accent · 5.2:1     */
+  --yk-success:       #1A7F4B; /* online, steps done, Now, copied  */
+  --yk-success-soft:  #E6F3EB;
+  --yk-scrim:         rgb(27 26 24 / 0.42);
+  --yk-shadow-1:      0 1px 2px rgb(27 26 24 / 0.05);
+  --yk-shadow-2:      0 6px 20px -8px rgb(27 26 24 / 0.16);
+  --yk-shadow-3:      0 18px 44px -14px rgb(27 26 24 / 0.30);
+}
+
+/* ---------- raw palette: dark ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --yk-ground:#121211; --yk-pane:#1A1A19; --yk-card:#20201E; --yk-soft:#272725;
+    --yk-line:#31312E; --yk-line-strong:#46453F; --yk-ink:#ECEBE6; --yk-muted:#A3A19A;
+    --yk-accent:#F26B3A; --yk-accent-text:#FF8A5C; --yk-accent-soft:#3A2117; --yk-on-accent:#1A0D07;
+    --yk-success:#4CC38A; --yk-success-soft:#173022; --yk-scrim:rgb(0 0 0 / 0.58);
+    --yk-shadow-1:0 1px 2px rgb(0 0 0 / 0.4); --yk-shadow-2:0 8px 24px -10px rgb(0 0 0 / 0.6); --yk-shadow-3:0 22px 52px -16px rgb(0 0 0 / 0.75);
+  }
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --yk-ground:#121211; --yk-pane:#1A1A19; --yk-card:#20201E; --yk-soft:#272725;
+  --yk-line:#31312E; --yk-line-strong:#46453F; --yk-ink:#ECEBE6; --yk-muted:#A3A19A;
+  --yk-accent:#F26B3A; --yk-accent-text:#FF8A5C; --yk-accent-soft:#3A2117; --yk-on-accent:#1A0D07;
+  --yk-success:#4CC38A; --yk-success-soft:#173022; --yk-scrim:rgb(0 0 0 / 0.58);
+  --yk-shadow-1:0 1px 2px rgb(0 0 0 / 0.4); --yk-shadow-2:0 8px 24px -10px rgb(0 0 0 / 0.6); --yk-shadow-3:0 22px 52px -16px rgb(0 0 0 / 0.75);
+}
+
+/* ---------- Tailwind theme ---------- */
+@theme inline {
+  /* colours → bg-ground, text-ink, border-line, bg-accent, text-accent-text … */
+  --color-ground: var(--yk-ground);
+  --color-pane: var(--yk-pane);
+  --color-card: var(--yk-card);
+  --color-soft: var(--yk-soft);
+  --color-line: var(--yk-line);
+  --color-line-strong: var(--yk-line-strong);
+  --color-ink: var(--yk-ink);
+  --color-muted: var(--yk-muted);
+  --color-accent: var(--yk-accent);
+  --color-accent-text: var(--yk-accent-text);
+  --color-accent-soft: var(--yk-accent-soft);
+  --color-on-accent: var(--yk-on-accent);
+  --color-success: var(--yk-success);
+  --color-success-soft: var(--yk-success-soft);
+  --color-scrim: var(--yk-scrim);
+
+  /* shadows → shadow-1 / shadow-2 / shadow-3 */
+  --shadow-1: var(--yk-shadow-1);
+  --shadow-2: var(--yk-shadow-2);
+  --shadow-3: var(--yk-shadow-3);
+}
+
+@theme {
+  /* type · next/font: Geist + Geist Mono (latin-ext covers ğ ş ı İ ç ö ü, é è à ç) */
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-2xs: 0.6875rem;  --text-2xs--line-height: 1.35;  /* 11 · badges            */
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.4;    /* 12 · mono, captions    */
+  --text-sm: 0.8125rem;   --text-sm--line-height: 1.45;   /* 13 · meta, chips, tabs */
+  --text-ui: 0.875rem;    --text-ui--line-height: 1.5;    /* 14 · buttons, rows     */
+  --text-base: 0.9375rem; --text-base--line-height: 1.62; /* 15 · chat + body       */
+  --text-md: 1rem;        --text-md--line-height: 1.4;    /* 16 · role titles       */
+  --text-lg: 1.125rem;    --text-lg--line-height: 1.3;    /* 18 · section titles    */
+  --text-xl: 1.25rem;     --text-xl--line-height: 1.25;   /* 20 · artifact headings */
+  --text-2xl: 1.5rem;     --text-2xl--line-height: 1.2;   /* 24 · contact heading   */
+  --text-display: 2.375rem; --text-display--line-height: 1.06; --text-display--letter-spacing: -0.028em; /* 38 hero · 30 on mobile */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --tracking-tight: -0.012em;
+  --tracking-tighter: -0.02em;
+
+  /* spacing · 4px base; scale in use: 1 1.5 2 2.5 3 3.5 4 5 6 7 8 10 12 16 */
+  --spacing: 0.25rem;
+
+  /* radii */
+  --radius-xs: 0.375rem;   /* 6  · pills, kbd, stack tags      */
+  --radius-sm: 0.5rem;     /* 8  · collapsed steps, small btns */
+  --radius-md: 0.625rem;   /* 10 · buttons, tabs (top), icons  */
+  --radius-lg: 0.75rem;    /* 12 · step block, rows, menus     */
+  --radius-xl: 1rem;       /* 16 · section cards, composer     */
+  --radius-2xl: 1.125rem;  /* 18 · hero, contact, user bubble  */
+  --radius-sheet: 1.375rem;/* 22 · bottom sheet top corners    */
+
+  /* breakpoints */
+  --breakpoint-sm: 30rem;    /* 480  · roomier mobile           */
+  --breakpoint-md: 47.5rem;  /* 760  · split workspace starts   */
+  --breakpoint-lg: 64rem;    /* 1024 · header shows text buttons*/
+  --breakpoint-xl: 80rem;    /* 1280                            */
+  --breakpoint-2xl: 96rem;   /* 1536 · canvas content caps 760  */
+
+  /* motion · the agent at work is the only motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 160ms;      /* check pop, tab appear, hover  */
+  --duration-base: 200ms;      /* steps collapse, scrim, toast  */
+  --duration-sheet: 320ms;     /* bottom sheet slide            */
+  --duration-highlight: 1200ms;/* citation ring fade            */
+  --duration-toast-hold: 2400ms;
+  /* JS timings (not CSS): step dwell 250–500ms each · word interval 28ms (cap a reply at ~1.6s) */
+
+  --animate-step-spin: yk-spin 800ms linear infinite;
+  --animate-caret: yk-blink 1000ms steps(2, start) infinite;
+  --animate-shimmer: yk-shimmer 1400ms linear infinite;
+  --animate-cite: yk-cite 1200ms var(--ease-out) 1;
+
+  @keyframes yk-spin { to { transform: rotate(360deg); } }
+  @keyframes yk-blink { 50% { opacity: 0; } }
+  @keyframes yk-shimmer { to { background-position: -200% 0; } }
+  @keyframes yk-cite {
+    0%   { box-shadow: 0 0 0 3px var(--yk-accent-soft); border-color: var(--yk-accent); }
+    100% { box-shadow: 0 0 0 3px transparent; border-color: var(--yk-line); }
+  }
+}
+
+/* reduced motion: steps + reply appear at once (handle in JS too), no shimmer/caret/slide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* focus: one ring everywhere */
+:where(a, button, input, [role="tab"], [role="option"]):focus-visible {
+  outline: 2px solid var(--yk-accent);
+  outline-offset: 2px;
+  border-radius: inherit;
+}

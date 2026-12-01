@@ -11,6 +11,12 @@
 - Where this file and a screenshot note disagree, ask which wins.
 - **Design references:** `context/docs/mockup-v2-ai-copilot.html` (polished mockup, the visual base) and `context/docs/wireframe-ai-copilot.html` (original wireframe: screen states and sections). Open them in a browser when specifying or building UI. They are a base, not a strict spec. Precedence: `context/screenshots/` and `screenshots/notes.md` > this file > the mockup > the wireframe. Their placeholder content (names, jobs, projects) is never used; content comes from `src/content/`.
 
+Design references, highest priority first:
+1. `context/screenshots/notes.md` (decisions)
+2. This file and `context/project-overview.md` (behaviour, data, routing)
+3. Claude Design: `context/docs/design-handoff.md`, `context/docs/design-tokens.css`, `context/screenshots/claude-design/`
+4. `context/docs/mockup-v2-ai-copilot.html` and `wireframe-ai-copilot.html` (superseded where they differ)
+
 ---
 
 ## 🎨 Look (provisional, mockup v2)
