@@ -38,6 +38,19 @@ describe('messages', () => {
     }).toEqual({ missing: [], extra: [] })
   })
 
+  test.each(LOCALES)('%s keeps the English placeholders', (locale) => {
+    const argsOf = (value: unknown) =>
+      [...String(value).matchAll(/\{(\w+)/g)].map(([, name]) => name).sort()
+    const english = new Map(leaves(en))
+    const mismatched = leaves(MESSAGES[locale])
+      .filter(
+        ([path, value]) =>
+          argsOf(value).join() !== argsOf(english.get(path)).join(),
+      )
+      .map(([path]) => path)
+    expect(mismatched).toEqual([])
+  })
+
   test.each(LOCALES)('%s has no empty or non-text values', (locale) => {
     const empty = leaves(MESSAGES[locale])
       .filter(([, value]) => typeof value !== 'string' || !value.trim())

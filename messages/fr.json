@@ -34,6 +34,26 @@
       "chat": "Discussion",
       "messages": "Messages",
       "canvas": "Artefacts"
+    },
+    "artifacts": {
+      "summary": "Synthèse",
+      "projects": "Projets phares",
+      "experience": "Expérience et compétences",
+      "credentials": "Certificats et formation",
+      "writing": "Articles",
+      "contact": "Contact",
+      "everything": "Tout"
+    },
+    "canvas": {
+      "tabs": "Fichiers ouverts",
+      "close": "Fermer {file}",
+      "generating": "génération…",
+      "building": "Création de {file}",
+      "streaming": "en cours",
+      "empty": {
+        "title": "Aucun artefact ouvert",
+        "body": "Les réponses s'ouvrent ici sous forme de fichiers. Posez une question à gauche ou rouvrez un fichier déjà vu :"
+      }
     }
   }
 }

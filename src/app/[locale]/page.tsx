@@ -1,10 +1,9 @@
 import React from 'react'
 import { getLocale } from 'next-intl/server'
-import CanvasPane from '@/components/workspace/CanvasPane'
 import ChatPane from '@/components/workspace/ChatPane'
 import ContextBar from '@/components/workspace/ContextBar'
 import Header from '@/components/workspace/Header'
-import SplitLayout from '@/components/workspace/SplitLayout'
+import Workspace from '@/components/workspace/Workspace'
 import { getSkillAreas } from '@/lib/content/derived'
 import { getPortfolio } from '@/lib/content/load'
 
@@ -24,11 +23,11 @@ const Home = async ({}: Props) => {
         photo={profile.photo}
         cv={profile.cv}
       />
-      <SplitLayout
+      <Workspace
         chat={
           <ChatPane contextBar={<ContextBar areas={getSkillAreas(skills)} />} />
         }
-        canvas={<CanvasPane />}
+        views={{}}
       />
     </div>
   )

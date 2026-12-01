@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -108,3 +108,24 @@ Not Started
   - Reduced motion: spinner and shimmer stop
   - Real page `/en`, `/tr`, `/fr` at 1280px: `summary.tsx` open with the translated title; Show everything opens `everything.tsx`; closing both shows the empty state in that language; long titles truncate
   - 760px: strip, header and empty state fit the 420px canvas without overflow; 375px: the canvas stays hidden
+
+**Deviations recorded during implementation**
+
+- Sizes, recorded as asked: tab strip `h-11` (44px) with 36px tabs (`h-9`); canvas header `h-14` (56px) so the kit's 40px secondary button fits. d01 measures about 46px and 51px
+- The strip's bottom line is an inset shadow (`shadow-[inset_0_-1px_0_var(--yk-line)]`), not a border: the strip scrolls sideways, so a `-mb-px` overlap would be clipped, and the active tab's pane background covers the inset line instead
+- The strip's scrollbar is hidden (`[scrollbar-width:none]`): on Windows it took 15px and clipped the tabs. The strip still scrolls by wheel and touch, and `Canvas` scrolls the selected tab into view whenever it changes, using `scrollBy` (the React lint rule rejects assigning `scrollLeft`)
+- `CanvasPane` takes `bodyProps` (spread onto the scroll region) besides `top` and `ref`, so `Canvas` can make that region the `tabpanel` (`role`, `id`, `aria-labelledby`, `aria-busy`). The canvas scroll region is now named by its active tab, which settles the Phase 12 note about it being unnamed
+- `CanvasPane` no longer renders on the server: only the client `Canvas` imports it. It keeps no directive (coding-standards § React). `CanvasTabs`, `CanvasHeader`, `CanvasEmpty` and `GeneratingSkeleton` carry no `'use client'` either; only `Workspace`, `Canvas`, `use-canvas-tabs` and the dev preview do
+- `use-canvas-tabs` returns `[state, actions]` with a typed `CanvasActions`, so `Canvas` takes one `actions` prop instead of five callbacks
+- The close `×` keeps an accessible name and `tabIndex={-1}`, beside the tab inside the tablist wrapper, as specced. No axe run was available; Phase 29 should confirm the tablist passes `aria-required-children`
+- Focus after a close runs from a ref flag in `Canvas` and covers mouse closes too: closing an inactive tab with `×` moves focus to the active tab instead of losing it
+- French empty-state text uses a plain apostrophe (matching `Plus d'actions`) and a no-break space before the colon
+- Added a placeholder-parity test to `src/i18n/messages.test.ts` (each locale keeps the English `{arg}` names per key), so a translation that drops `{file}` from `canvas.close` or `canvas.building` fails; checked by breaking the TR close label once: 155 tests
+- The dev route frame is `h-160 w-full max-w-192` (640 × up to 768px) with a live JSON readout of the state
+- Verification: `/dev/canvas` ran on the dev server (production builds `notFound()` it); the real page ran on a production build on port 3002. A leftover `next start -p 3002` from Phase 12 (my own; `TaskStop` had left its node process running) served the old build at first and was stopped
+- Verified:
+  - `/dev/canvas` at 1280px: open, no duplicate, reactivate, close active → last, close inactive keeps active, generating last and selected with "Building projects.tsx", `aria-busy`, skeleton, switch away then finish keeps the chosen tab, finish while selected activates, close all → empty state in seen order, reopen, scroll reset on switch, Show everything opens and hides
+  - keyboard: ← wraps, → wraps, Home, End, Delete and Backspace close, focus lands on the new active tab and then on the first reopen button; accent ring visible
+  - reduced motion: spinner and shimmer `animation-name: none`
+  - light and dark; at 520px all 7 tabs scroll inside the strip, the selected one stays in view, "Certificates and education" truncates with an ellipsis, no horizontal page scroll
+  - real page `/en`, `/tr`, `/fr`: translated title, tablist name, close label and empty state; at 760px FR dark the 420px canvas fits the header and Show everything with no overflow; no console errors or warnings

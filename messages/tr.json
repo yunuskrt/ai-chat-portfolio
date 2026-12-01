@@ -34,6 +34,26 @@
       "chat": "Sohbet",
       "messages": "Mesajlar",
       "canvas": "Artifact'ler"
+    },
+    "artifacts": {
+      "summary": "Yönetici özeti",
+      "projects": "Öne çıkan projeler",
+      "experience": "Deneyim ve yetenekler",
+      "credentials": "Sertifikalar ve eğitim",
+      "writing": "Yazılar",
+      "contact": "İletişim",
+      "everything": "Her şey"
+    },
+    "canvas": {
+      "tabs": "Açık dosyalar",
+      "close": "{file} dosyasını kapat",
+      "generating": "oluşturuluyor…",
+      "building": "{file} hazırlanıyor",
+      "streaming": "yazılıyor",
+      "empty": {
+        "title": "Açık artifact yok",
+        "body": "Yanıtlar burada dosya olarak açılır. Soldan bir şey sor ya da gördüğün bir dosyayı yeniden aç:"
+      }
     }
   }
 }
