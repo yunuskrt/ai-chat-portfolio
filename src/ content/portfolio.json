@@ -1,0 +1,476 @@
+{
+  "_meta": {
+    "source": "Old site github.com/yunuskrt/yunuskerestecioglu.com (utils/constants.ts, messages/en.json) and public/ykerestecioglu_cv.pdf",
+    "language": "en (the old site also has tr and fr translations of everything below)",
+    "todo": "Fields marked TODO are missing from the old site and are needed for the AI-first positioning"
+  },
+  "profile": {
+    "name": "Yunus Kerestecioglu",
+    "fullName": "Yunus Tan Kerestecioglu",
+    "headline": "TODO: AI-first headline, e.g. 'AI Engineer · Full-stack, back-end and mobile'",
+    "oldHeadline": "Software Engineer and Full-stack Developer based in Istanbul, Turkey. I love building applications.",
+    "location": "Istanbul, Turkey",
+    "status": "TODO: availability line, e.g. 'Open to AI engineering roles'",
+    "photo": "/profile-photo.jpeg",
+    "cv": "/cv.pdf",
+    "spokenLanguages": [
+      {
+        "name": "Turkish",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "Advanced"
+      },
+      {
+        "name": "French",
+        "level": "Advanced"
+      }
+    ],
+    "interests": [
+      "Software Architecture",
+      "System Design",
+      "Data Engineering",
+      "Real-time and event-driven systems",
+      "Cloud computing",
+      "Movies",
+      "Music",
+      "LEGO"
+    ]
+  },
+  "skills": [
+    {
+      "area": "AI engineering",
+      "primary": true,
+      "items": [
+        "TODO: e.g. LLM agents and tool calling",
+        "RAG",
+        "vector databases",
+        "evals",
+        "LLM SDKs"
+      ]
+    },
+    {
+      "area": "Front-end",
+      "items": [
+        "React",
+        "Next.js",
+        "Vue.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "area": "Back-end",
+      "items": [
+        "Node.js",
+        "Express",
+        "NestJS",
+        "Spring Boot",
+        "Flask",
+        "PHP",
+        ".NET Core",
+        "Python"
+      ]
+    },
+    {
+      "area": "Databases",
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Firebase"
+      ]
+    },
+    {
+      "area": "Mobile",
+      "items": [
+        "React Native",
+        "Flutter"
+      ]
+    },
+    {
+      "area": "Cloud and DevOps",
+      "items": [
+        "Google Cloud Platform",
+        "Cloud Run",
+        "Docker",
+        "SAP BTP",
+        "Datadog"
+      ]
+    },
+    {
+      "area": "Other",
+      "items": [
+        "C++",
+        "SQL",
+        "Figma",
+        "REST API design",
+        "Web scraping and ETL"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Improva",
+      "url": "https://www.improva.com.tr/en/",
+      "role": "SAP BTP Cloud Developer – Technical Consultant",
+      "type": "Full-time",
+      "start": "2024-12",
+      "end": null,
+      "location": "Istanbul, TR",
+      "summary": "Built and managed multi-environment cloud integrations, enabling smooth connectivity, user identity propagation and access management across BTP, on-premise and cloud systems.",
+      "highlights": [
+        "Configured multi-environment cloud infrastructure, including service instances, destinations and authentication flow.",
+        "Integrated on-premise and cloud systems via HTTP and RFC protocols.",
+        "Implemented user identity propagation, carrying the logged-in user's email from the BTP/Work Zone front-end on Cloud to on-premise back-end services.",
+        "Troubleshot connectivity issues such as certificate-based trust between environments, CORS errors and auth failures from misassigned roles.",
+        "Managed user roles and access control across BTP subaccounts using role collections and IAS identity services.",
+        "Maintained technical specifications and documentation."
+      ],
+      "tags": [
+        "SAP BTP",
+        "JavaScript",
+        "Cloud Integration",
+        "Connectivity",
+        "IAS",
+        "DevOps and environment management"
+      ]
+    },
+    {
+      "company": "Siemens",
+      "url": "https://www.siemens.com/",
+      "role": "Full-stack Engineer",
+      "type": "Part-time",
+      "start": "2023-09",
+      "end": "2024-05",
+      "location": "Istanbul, TR",
+      "summary": "Delivered digital transformation solutions: modular enterprise web apps, data pipelines and monitoring that optimized factory operations and cut manual work.",
+      "highlights": [
+        "Part of the digital transformation team delivering a modular enterprise system that digitalized factory operations and reduced paperwork by over 80%.",
+        "Built user interfaces with HTML, CSS and jQuery, and the back-end with PHP and MySQL.",
+        "Used Datadog for production monitoring, error tracking and performance logging.",
+        "Built Python data pipelines that automated document read/write tasks, cutting the time electrical engineers spent extracting critical information."
+      ],
+      "tags": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "jQuery",
+        "HTML",
+        "CSS",
+        "Python",
+        "Datadog"
+      ]
+    },
+    {
+      "company": "SabanciDX",
+      "url": "https://www.sabancidx.com/",
+      "role": "Software Engineer Intern",
+      "type": "Internship",
+      "start": "2022-06",
+      "end": "2022-08",
+      "location": "Istanbul, TR",
+      "summary": "Built real-time fleet tracking capabilities with .NET REST APIs and full test coverage, and designed the UI in Figma.",
+      "highlights": [
+        "Worked on real-time fleet tracking features for a major Turkish energy firm's vehicle operations.",
+        "Built a .NET REST API with full CRUD support and unit test coverage.",
+        "Designed the UI and wireframes in Figma."
+      ],
+      "tags": [
+        ".NET Core",
+        "Swagger",
+        "REST API",
+        "Unit testing",
+        "Figma",
+        "UI design"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "ai-todo",
+      "category": "AI engineering",
+      "featured": true,
+      "title": "TODO: AI projects (none on the old site)",
+      "links": []
+    },
+    {
+      "id": "lineup",
+      "category": "Full-stack + mobile",
+      "featured": true,
+      "title": "Lineup",
+      "cvTitle": "Soccer Squad Guessing Game",
+      "start": "2024-05",
+      "end": "2024-10",
+      "summary": "A 3-part system: a Python ETL pipeline, a NestJS REST API and a Flutter mobile game built on soccer data scraped from Transfermarkt.",
+      "overview": "Combines data engineering, back-end and mobile. A Python ETL pipeline scrapes Transfermarkt into MongoDB, a NestJS REST API exposes it with filtering, and a Flutter game lets users guess team lineups.",
+      "stack": [
+        "Python",
+        "Web scraping",
+        "ETL",
+        "MongoDB",
+        "NestJS",
+        "REST API",
+        "Flutter"
+      ],
+      "links": [
+        {
+          "label": "Mobile repo",
+          "url": "https://github.com/yunuskrt/LineupApp"
+        },
+        {
+          "label": "API repo",
+          "url": "https://github.com/yunuskrt/LineupAPI"
+        },
+        {
+          "label": "ETL repo",
+          "url": "https://github.com/yunuskrt/LineupScraper"
+        }
+      ]
+    },
+    {
+      "id": "watchlist-picker",
+      "category": "Full-stack",
+      "featured": true,
+      "title": "Watchlist Picker",
+      "cvTitle": "Where to Watch App",
+      "start": "2025-07",
+      "end": "2025-07",
+      "summary": "Scrapes a Letterboxd watchlist, enriches it with TMDB data, streams loading progress with server-sent events and filters by rating, year, platform and genre.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Web scraping",
+        "TMDB API",
+        "SSE",
+        "Theming"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunuskrt/WatchlistPicker"
+        },
+        {
+          "label": "Demo",
+          "url": "https://watchlist-picker-lime.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "diplomatic-interactions",
+      "category": "Front-end / data viz",
+      "featured": true,
+      "title": "Diplomatic Interactions",
+      "start": "2024-03",
+      "end": "2024-06",
+      "summary": "Front-end of a Next.js (TypeScript) app visualizing international relations through maps, tables, heatmaps and analytical reports.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Semantic UI",
+        "Chart.js"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunuskrt/DiplomaticInteractions"
+        },
+        {
+          "label": "Demo",
+          "url": "https://www.globaldiplomacy.net/"
+        }
+      ]
+    },
+    {
+      "id": "setting-configurator",
+      "category": "Full-stack",
+      "title": "Setting Configurator",
+      "start": "2024-06",
+      "end": "2024-06",
+      "summary": "Configuration management app for country-specific parameters with token verification, concurrency control and activity tracking.",
+      "stack": [
+        "Vue.js",
+        "Express.js",
+        "Firebase",
+        "REST API"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunuskrt/SettingConfigurator"
+        },
+        {
+          "label": "Demo",
+          "url": "https://setting-configurator.vercel.app"
+        }
+      ]
+    },
+    {
+      "id": "birthday-tracker",
+      "category": "Full-stack",
+      "title": "Birthday Tracker",
+      "start": "2024-06",
+      "end": "2024-06",
+      "summary": "Birthday reminder app with JWT auth, a filterable dashboard, full CRUD and unit tests.",
+      "stack": [
+        "NestJS",
+        "JWT",
+        "Next.js",
+        "Bootstrap",
+        "MongoDB",
+        "Unit testing"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunuskrt/BirthdayTracker"
+        }
+      ]
+    },
+    {
+      "id": "world-cup-api",
+      "category": "Back-end",
+      "title": "World Cup Game API",
+      "start": "2024-02",
+      "end": "2024-02",
+      "summary": "REST API for a fantasy World Cup game with user management, automated daily tournament simulations, leaderboards and rewards.",
+      "stack": [
+        "Spring Boot",
+        "MySQL",
+        "REST API",
+        "Cron jobs"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunuskrt/SpringBootWorldCup"
+        }
+      ]
+    },
+    {
+      "id": "employee-dashboard",
+      "category": "Full-stack",
+      "title": "Employee Management Dashboard",
+      "start": "2023-08",
+      "end": "2023-08",
+      "summary": "Corporate project and employee tracking app with dashboards, skill management and project assignment.",
+      "stack": [
+        "PHP",
+        "MySQL",
+        "AJAX",
+        "jQuery",
+        "Semantic UI",
+        "DataTables",
+        "Highcharts"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunuskrt/UserMgmDashboard"
+        }
+      ]
+    },
+    {
+      "id": "cloud-computing",
+      "category": "Cloud",
+      "title": "Cloud Computing Project",
+      "start": "2023-04",
+      "end": "2023-05",
+      "summary": "MERN app on Google Cloud: front-end on a Compute Engine VM, Dockerized back-end on Cloud Run, MongoDB on another VM.",
+      "stack": [
+        "Google Cloud Platform",
+        "Cloud Run",
+        "Compute Engine",
+        "Docker",
+        "MongoDB"
+      ],
+      "links": []
+    },
+    {
+      "id": "portfolio-v2",
+      "category": "Front-end",
+      "title": "yunuskerestecioglu.com (v2)",
+      "start": "2025-09",
+      "end": "2025-10",
+      "summary": "Previous portfolio: Next.js, TypeScript and Tailwind, in English, Turkish and French.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "next-intl"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yunuskrt/yunuskerestecioglu.com"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Sabanci University",
+      "degree": "BSc in Computer Science and Engineering",
+      "location": "Istanbul, TR",
+      "start": "2019-09",
+      "end": "2024-06",
+      "url": "https://www.sabanciuniv.edu/en"
+    },
+    {
+      "school": "Université Claude Bernard Lyon I",
+      "degree": "Erasmus+ exchange, Computer Science and Engineering",
+      "location": "Lyon, FR",
+      "start": "2022-09",
+      "end": "2022-12",
+      "url": "https://www.univ-lyon1.fr/"
+    },
+    {
+      "school": "Sainte Pulchérie",
+      "degree": "High school diploma",
+      "location": "Istanbul, TR",
+      "start": "2014-09",
+      "end": "2019-06",
+      "url": "https://www.sp.k12.tr"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "TODO: none on the old site or CV",
+      "issuer": "",
+      "date": "",
+      "verifyUrl": ""
+    }
+  ],
+  "posts": [
+    {
+      "title": "TODO: optional, none on the old site",
+      "date": "",
+      "url": "",
+      "excerpt": ""
+    }
+  ],
+  "contact": {
+    "email": "yunuskrt@gmail.com",
+    "phone": "+90 534 798 06 73",
+    "location": "Istanbul, Turkey",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/yunus-kerestecio%C4%9Flu-8b6570249/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/yunuskrt"
+      },
+      {
+        "label": "LeetCode",
+        "url": "https://leetcode.com/u/ykerestecioglu/"
+      }
+    ],
+    "oldSiteHadContactForm": true
+  }
+}
