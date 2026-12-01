@@ -1,0 +1,233 @@
+import { z } from 'zod'
+import { LOCALES } from '@/i18n/locales'
+
+const text = z.string().trim().min(1)
+
+export const localizedSchema = z.strictObject({ en: text, tr: text, fr: text })
+
+const isoMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, {
+  error: 'Expected an ISO month (YYYY-MM)',
+})
+
+const slug = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, { error: 'Expected a kebab-case id' })
+
+const externalUrl = z.httpUrl()
+
+const publicPath = z
+  .string()
+  .regex(/^\/[^/\s]\S*$/, { error: 'Expected a path starting with /' })
+
+const localeSchema = z.enum(LOCALES)
+
+const isOrdered = (range: { start: string; end: string | null }) =>
+  range.end === null || range.end >= range.start
+
+const ORDER_ERROR = { error: 'end is before start', path: ['end'] }
+
+const uniqueBy =
+  <T>(label: string, pick: (item: T) => string | number | undefined) =>
+  (items: T[], ctx: z.RefinementCtx<T[]>) => {
+    const seen = new Set<string | number>()
+    items.forEach((item, index) => {
+      const value = pick(item)
+      if (value === undefined) return
+      if (seen.has(value)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Duplicate ${label}: ${value}`,
+          path: [index],
+        })
+      }
+      seen.add(value)
+    })
+  }
+
+const labelledLinkSchema = z.strictObject({
+  label: localizedSchema,
+  url: externalUrl,
+})
+
+const brandLinkSchema = z.strictObject({ label: text, url: externalUrl })
+
+export const profileSchema = z.strictObject({
+  name: text,
+  fullName: text,
+  headline: localizedSchema,
+  location: localizedSchema,
+  status: localizedSchema,
+  pitch: localizedSchema,
+  bio: localizedSchema,
+  photo: publicPath,
+  cv: z.strictObject({
+    en: publicPath,
+    tr: publicPath.optional(),
+    fr: publicPath.optional(),
+  }),
+  spokenLanguages: z.array(
+    z.strictObject({ name: localizedSchema, level: localizedSchema }),
+  ),
+  interests: z.array(localizedSchema),
+})
+
+export const skillGroupSchema = z.strictObject({
+  area: localizedSchema,
+  primary: z.boolean().optional(),
+  items: z.array(text).min(1),
+})
+
+export const experienceSchema = z
+  .strictObject({
+    company: text,
+    url: externalUrl,
+    role: localizedSchema,
+    type: localizedSchema,
+    start: isoMonth,
+    end: isoMonth.nullable(),
+    location: localizedSchema,
+    summary: localizedSchema,
+    highlights: z.array(localizedSchema),
+    tags: z.array(text),
+  })
+  .refine(isOrdered, ORDER_ERROR)
+
+export const projectSchema = z
+  .strictObject({
+    id: slug,
+    category: localizedSchema,
+    featured: z.boolean().optional(),
+    title: text,
+    start: isoMonth,
+    end: isoMonth,
+    summary: localizedSchema,
+    overview: localizedSchema.optional(),
+    caseStudy: z
+      .strictObject({
+        problem: localizedSchema,
+        approach: localizedSchema,
+        result: localizedSchema,
+      })
+      .optional(),
+    stack: z.array(text),
+    links: z.array(labelledLinkSchema),
+  })
+  .refine(isOrdered, ORDER_ERROR)
+
+export const educationSchema = z
+  .strictObject({
+    school: localizedSchema,
+    degree: localizedSchema,
+    location: localizedSchema,
+    start: isoMonth,
+    end: isoMonth,
+    url: externalUrl,
+  })
+  .refine(isOrdered, ORDER_ERROR)
+
+export const certificateSchema = z.strictObject({
+  name: text,
+  issuer: text,
+  date: isoMonth,
+  verifyUrl: externalUrl,
+})
+
+export const postSchema = z.strictObject({
+  title: localizedSchema,
+  date: isoMonth,
+  url: externalUrl,
+  excerpt: localizedSchema,
+  lang: localeSchema.optional(),
+})
+
+export const contactSchema = z.strictObject({
+  email: z.email(),
+  phone: text.optional(),
+  location: localizedSchema,
+  links: z.array(brandLinkSchema),
+})
+
+export const portfolioSchema = z.strictObject({
+  profile: profileSchema,
+  skills: z
+    .array(skillGroupSchema)
+    .min(1)
+    .refine((groups) => groups.filter((group) => group.primary).length <= 1, {
+      error: 'At most one skill group can be primary',
+    }),
+  experience: z.array(experienceSchema).min(1),
+  projects: z
+    .array(projectSchema)
+    .min(1)
+    .superRefine(uniqueBy('project id', (project) => project.id)),
+  education: z.array(educationSchema).min(1),
+  certificates: z.array(certificateSchema),
+  posts: z.array(postSchema),
+  contact: contactSchema,
+})
+
+export const ARTIFACT_IDS = [
+  'summary',
+  'projects',
+  'experience',
+  'credentials',
+  'writing',
+  'contact',
+  'everything',
+] as const
+
+export const artifactIdSchema = z.enum(ARTIFACT_IDS)
+
+const keywordList = z.array(text).min(1)
+
+export const intentSchema = z
+  .strictObject({
+    id: slug,
+    artifact: artifactIdSchema,
+    chipLabel: localizedSchema.optional(),
+    chipOrder: z.int().min(0).optional(),
+    slash: z
+      .string()
+      .regex(/^\/[a-z]+$/, { error: 'Expected a slash command like /name' })
+      .optional(),
+    keywords: z.strictObject({
+      en: keywordList,
+      tr: keywordList,
+      fr: keywordList,
+    }),
+    steps: z.array(z.strictObject({ tool: text, arg: text })).min(1),
+    reply: localizedSchema,
+    citations: z.array(
+      z.strictObject({ artifact: artifactIdSchema, anchor: slug }),
+    ),
+  })
+  .refine(
+    (intent) =>
+      intent.chipOrder === undefined || intent.chipLabel !== undefined,
+    { error: 'chipOrder needs a chipLabel', path: ['chipOrder'] },
+  )
+
+export const chatSchema = z.strictObject({
+  intro: localizedSchema,
+  fallback: localizedSchema,
+  intents: z
+    .array(intentSchema)
+    .min(1)
+    .superRefine(uniqueBy('intent id', (intent) => intent.id))
+    .superRefine(uniqueBy('slash command', (intent) => intent.slash))
+    .superRefine(uniqueBy('chip order', (intent) => intent.chipOrder)),
+})
+
+export type Localized = z.infer<typeof localizedSchema>
+export type Profile = z.infer<typeof profileSchema>
+export type SkillGroup = z.infer<typeof skillGroupSchema>
+export type Experience = z.infer<typeof experienceSchema>
+export type Project = z.infer<typeof projectSchema>
+export type Education = z.infer<typeof educationSchema>
+export type Certificate = z.infer<typeof certificateSchema>
+export type Post = z.infer<typeof postSchema>
+export type Contact = z.infer<typeof contactSchema>
+export type Portfolio = z.infer<typeof portfolioSchema>
+export type ArtifactId = z.infer<typeof artifactIdSchema>
+export type Intent = z.infer<typeof intentSchema>
+export type Chat = z.infer<typeof chatSchema>
