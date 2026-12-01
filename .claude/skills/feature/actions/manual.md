@@ -12,9 +12,9 @@ Writes a step-by-step manual-testing guide for a feature, or runs one and report
 
 `context/docs/<id>-manual-testing.md`, where `<id>` is:
 
-- the phase id from the spec's H1, lowercased: `Phase 09` → `phase-09`, `Phase 13a` → `phase-13a`
+- the phase id from the spec's H1, lowercased: `Phase 12` → `phase-12`, `Phase 25a` → `phase-25a`
 - for a fix: `fix-<kebab-name>`
-- for several specs: their ids joined in build order: `phase-21-phase-22`
+- for several specs: their ids joined in build order: `phase-24-phase-25`
 
 If the file exists, show what would change and ask before overwriting.
 
@@ -26,7 +26,7 @@ If the file exists, show what would change and ask before overwriting.
    - `src/content/`: the known answers — which chip or `/command` opens which artifact, the exact reply text, which citations appear, what the fallback says
    - timing constants in `src/lib/chat/` (how long steps and streaming take)
    - dev-only routes or switches the spec defines (for example `/dev/theme`), and whether they exist in a production build
-3. **Choose the methodology** for each goal: browser clicks at set viewport widths, keyboard-only paths, DevTools emulation (dark mode, reduced motion), the production build (`npm run build && npm run start`). Prefer the cheapest path that proves the goal end to end.
+3. **Choose the methodology** for each goal: browser clicks at set viewport widths, keyboard-only paths, the theme toggle and DevTools emulation (dark mode, reduced motion), each locale URL (`/en`, `/tr`, `/fr`), the production build (`npm run build && npm run start`). Prefer the cheapest path that proves the goal end to end.
 4. **Ask before writing** (with `AskUserQuestion`, questions and options in English and Turkish) when a goal has no clean manual path or a costly one. Give a recommended option first. Typical cases:
    - a state that passes too fast to see (a step, the skeleton)
    - a step that needs the production build instead of the dev server
@@ -34,16 +34,18 @@ If the file exists, show what would change and ask before overwriting.
 5. **Never ask the developer to edit code.** Changing a browser or OS setting is fine, as long as the guide restores it in its clean-up part.
 6. **Write it for the developer,** short and concise:
    - **Header:** title `# Manual Testing — <ID> <Title>`, then the line "Follow it top to bottom. Each step says what to do and what you should see. If anything differs, stop and report the step number with what you saw." Then **You need** and a time estimate.
-   - **Part 0 — Setup:** which server (dev or production build), browser window sizes, DevTools rendering panel (color scheme, reduced motion), a clean tab.
+   - **Part 0 — Setup:** which server (dev or production build), browser window sizes, DevTools rendering panel (color scheme, reduced motion), browser language if detection is tested, a clean tab (no language cookie, no stored theme).
    - **Parts** ordered so each builds the state the next one needs. Number steps `N.M`. Each step gives the action, then **Expect:** bullets with the exact copy, the artifact or tab that opens, focus position, and timings.
-   - **Tables** for anything looked up: chip → artifact → citations, slash commands, viewport sizes.
-   - **A clean-up part:** restore every setting the guide changed (emulation, window size, OS reduced motion).
+   - **Tables** for anything looked up: chip → artifact → citations, slash commands, viewport sizes, the expected text per language.
+   - **A clean-up part:** restore every setting the guide changed (emulation, window size, OS reduced motion, browser language), and clear the language cookie and stored theme.
    - **Troubleshooting:** a table from what you see to the likely cause.
 7. **Build in the known traps:**
    - Reduced motion makes steps and streaming instant, so "Working…" may never be visible.
    - The breakpoint is measured on the workspace container, not the window; a docked DevTools panel changes it.
    - Dev server and production build can differ (fonts, dev routes, hydration warnings only in dev).
-   - Workspace state is in memory: a reload resets chat and tabs.
+   - Workspace state is in memory: a reload or a language switch resets chat and tabs.
+   - The language cookie wins over browser-language detection; clear it to test detection.
+   - A stored theme overrides the system setting; set the toggle to system before testing `prefers-color-scheme`.
    - Clipboard copy can be refused outside a secure context or without a user gesture.
 8. **Check it:** `npx prettier --check` on the file. Don't commit; `/feature complete` includes it.
 9. **Report:**

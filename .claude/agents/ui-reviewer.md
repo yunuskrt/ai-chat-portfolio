@@ -25,8 +25,17 @@ You are a UI/UX reviewer for an AI-chat style portfolio: chat on one side, artif
 
 ### Themes and Motion
 
-- Light and dark (`emulate_media` color scheme)
+- Light and dark: via the header toggle and via `emulate_media` color scheme with the toggle on system
+- No flash of the wrong theme on reload; the stored choice survives a reload
 - Reduced motion: steps and reply appear at once, no shimmer or slide
+
+### Languages
+
+- `/en`, `/tr`, `/fr` all render fully translated: no English left in TR or FR (UI copy, content, chat replies, metadata title)
+- `/` redirects to the detected or remembered language
+- The switcher keeps the page and restarts the workspace in the new language
+- Longer Turkish and French labels don't overflow chips, buttons, tabs or the header
+- Turkish characters (ı, İ, ş, ğ) and French accents render in every font weight used
 
 ### Chat Behaviour
 
@@ -53,4 +62,4 @@ You are a UI/UX reviewer for an AI-chat style portfolio: chat on one side, artif
 
 ## Notes
 
-Make the summary concise with numbered issues to fix, each with the viewport and theme where it appears. Attach a screenshot for visual issues. Do not edit files.
+Make the summary concise with numbered issues to fix, each with the viewport, theme and language where it appears. Attach a screenshot for visual issues. Do not edit files.

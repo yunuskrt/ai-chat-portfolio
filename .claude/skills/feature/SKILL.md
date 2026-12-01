@@ -17,7 +17,7 @@ Manages the full lifecycle of a feature from spec to merge.
 
 current-feature.md has these sections:
 
-- `# Current Feature` - H1 heading with feature name when active (e.g. `# Current Feature: Phase 09 — Split Workspace Layout`)
+- `# Current Feature` - H1 heading with feature name when active (e.g. `# Current Feature: Phase 12 — Split Workspace Layout`)
 - `## Status` - Not Started | In Progress | Completed
 - `## Goals` - Bullet points of what success looks like
 - `## Notes` - Additional context, constraints, deviations, or details from spec

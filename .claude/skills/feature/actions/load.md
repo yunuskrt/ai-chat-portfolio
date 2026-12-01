@@ -8,7 +8,7 @@
 2. If current-feature.md already holds a feature that is not Completed, show it and ask before replacing it
 
 3. Update current-feature.md:
-   - Update H1 heading to include feature name (e.g., `# Current Feature: Phase 09 — Split Workspace Layout`)
+   - Update H1 heading to include feature name (e.g., `# Current Feature: Phase 12 — Split Workspace Layout`)
    - Write goals as bullet points under ## Goals
    - Copy any extra spec sections (states, contract, out of scope) between Goals and Notes
    - Write any additional notes/context under ## Notes, including the spec's file path so `complete` can find it

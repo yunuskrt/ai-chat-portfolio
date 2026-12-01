@@ -12,6 +12,8 @@ Instead of a scrolling page, the site is a **copilot workspace**. Visitors ask q
 
 There is **no LLM and no backend**. Every answer is prewritten and matched on the client, so the site is fast, free to host and never says anything untrue.
 
+The site is available in **English (default), Turkish and French**, and in **light and dark** themes.
+
 Two audiences, both served:
 
 - **Curious visitors** who explore by chatting.
@@ -22,6 +24,8 @@ Two audiences, both served:
 ## 🧭 User Flow
 
 ```text
+Visit / ─▶ browser language detected ─▶ /en, /tr or /fr (EN if no match; choice remembered)
+          │
 Load ─▶ intro message + Summary artifact already open
           │
           ├─ tap a suggestion chip / type a question / type a /command
@@ -34,7 +38,8 @@ Load ─▶ intro message + Summary artifact already open
           │   citations under the reply jump to a section of that artifact
           │
           ├─ "Show everything" ─▶ every section on one page
-          └─ CV / Contact ─▶ always in the header
+          ├─ CV / Contact ─▶ always in the header
+          └─ Language switcher (EN · TR · FR) and theme toggle ─▶ in the header
 ```
 
 ---
@@ -87,39 +92,68 @@ Load ─▶ intro message + Summary artifact already open
 | Contact        | `contact.tsx`      | Email (copy), LinkedIn, GitHub, other links, CV download                 |
 | Everything     | `everything.tsx`   | All of the above on one page                                             |
 
-Figures shown on the Summary are **derived from content** (counts of projects, areas, certificates), never typed in.
+Figures shown on the Summary are **derived from content** (counts of projects, areas, certificates), never typed in. Artifact titles are translated; file names are not.
 
 ### G) Header & Shortcuts
 
 - Identity (avatar, name, "Portfolio copilot" + role), availability status.
 - **CV download** (static PDF in `public/`), **Contact**, **Show everything** on desktop.
+- **Language switcher** (EN · TR · FR) and **theme toggle** (see I and J). Mobile placement follows theme.md.
 
 ### H) Search & Sharing
 
-- All content is server-rendered and crawlable (the Everything view or equivalent markup, see D08).
-- Metadata, Open Graph image, sitemap, robots and Person structured data.
+- All content is server-rendered and crawlable in every language (the Everything view or equivalent markup, see D08).
+- Per-language metadata, `<html lang>`, `hreflang` alternates (+ `x-default` → EN), a sitemap listing all three languages, robots, Open Graph image and Person structured data.
+
+### I) Languages
+
+- **Locales:** `en` (default), `tr`, `fr`. Library: **next-intl** (used on the previous site).
+- **URLs:** every page lives under a locale prefix: `/en`, `/tr`, `/fr`. `/` redirects.
+- **First visit:** the browser language (`Accept-Language`) picks `tr` or `fr` when it matches; anything else gets `en`. The chosen language is remembered in a cookie and wins over detection on later visits.
+- **Switcher:** EN · TR · FR in the header. Switching changes the URL prefix and restarts the workspace in that language (intro + Summary); the conversation is not carried over.
+- **Everything visible is translated:** UI copy (`messages/{en,tr,fr}.json`), portfolio content and chat content (localized fields, see Data Models), metadata and dates (formatted with `Intl` for the locale).
+- **Chat per language:** each intent has keywords and a reply per language. Free text is matched against the current language's keywords first, then English keywords (people often type tech terms in English).
+- **Same in every language:** slash command names (`/projects`…), artifact file names (`projects.tsx`), agent step identifiers (`search_knowledge("projects")`), proper nouns and tech names. Their labels and descriptions are translated.
+- A missing translation fails the build (Hard Constraint 11).
+
+### J) Light and Dark
+
+- Both themes are first-class (palette in theme.md).
+- **Default follows the system** (`prefers-color-scheme`). A **header toggle** overrides it; the choice is remembered on the device (`localStorage`) and can be set back to system.
+- The theme is applied before first paint: no flash of the wrong theme.
+- Tailwind's `dark:` variant is driven by the theme attribute on `<html>`, so system and toggle use the same styles.
 
 ---
 
 ## 🗄️ Data Models
 
-All content lives in `src/content/` as JSON and is validated with **Zod** at build time. Types come from `z.infer`. The starting data is `src/content/portfolio.json`, extracted from the previous site and CV; fields marked `TODO` are filled in by the developer (Phase 28).
+All content lives in `src/content/` as JSON and is validated with **Zod** at build time. Types come from `z.infer`. The starting data is `src/content/portfolio.json`, extracted from the previous site and CV (English only); Phase 03 converts it to localized fields, and fields marked `TODO` are filled in by the developer (Phase 31).
+
+Every human-readable text is a **localized field**; facts that don't change by language (URLs, dates, ids, tech names) are stored once:
+
+```ts
+Locale       'en' | 'tr' | 'fr'
+L            { en: string; tr: string; fr: string }   // localized text
+```
+
+Below, fields typed `L` are localized; a helper picks the current locale's value.
 
 ### Portfolio content
 
 ```ts
-Profile      { name, fullName, headline, location, status, photo, cv,
-               spokenLanguages: { name, level }[], interests: string[] }
-SkillGroup   { area, primary?: boolean, items: string[] }
-Experience   { company, url, role, type, start: 'YYYY-MM', end: 'YYYY-MM' | null,
-               location, summary, highlights: string[], tags: string[] }
-Project      { id, category, featured?: boolean, title, start, end, summary,
-               overview?, caseStudy?: { problem, approach, result },
-               stack: string[], links: { label, url }[] }
-Education    { school, degree, location, start, end, url }
-Certificate  { name, issuer, date, verifyUrl }
-Post         { title, date, url, excerpt }
-Contact      { email, phone?, location, links: { label, url }[] }
+Profile      { name, fullName, headline: L, location: L, status: L, pitch: L, bio: L,
+               photo, cv: { en, tr?, fr? },            // CV file per language (D14)
+               spokenLanguages: { name: L, level: L }[], interests: L[] }
+SkillGroup   { area: L, primary?: boolean, items: string[] }   // tech names stay as-is
+Experience   { company, url, role: L, type: L, start: 'YYYY-MM', end: 'YYYY-MM' | null,
+               location: L, summary: L, highlights: L[], tags: string[] }
+Project      { id, category: L, featured?: boolean, title, start, end, summary: L,
+               overview?: L, caseStudy?: { problem: L, approach: L, result: L },
+               stack: string[], links: { label: L, url }[] }
+Education    { school: L, degree: L, location: L, start, end, url }
+Certificate  { name, issuer, date, verifyUrl }        // official names, not translated
+Post         { title: L, date, url, excerpt: L, lang?: Locale }
+Contact      { email, phone?, location: L, links: { label, url }[] }
 ```
 
 `id` values are kebab-case and unique; they double as citation anchors. Dates are ISO months; display formatting happens in one helper.
@@ -129,13 +163,16 @@ Contact      { email, phone?, location, links: { label, url }[] }
 ```ts
 ArtifactId   'summary' | 'projects' | 'experience' | 'credentials'
              | 'writing' | 'contact' | 'everything'
-Intent       { id, artifact: ArtifactId, chipLabel?, chipOrder?, slash?,
-               keywords: string[], steps: { tool, arg }[],
-               reply: string,                 // may contain **bold**
+Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
+               keywords: { en: string[]; tr: string[]; fr: string[] },
+               steps: { tool, arg }[],         // identifiers, not translated
+               reply: L,                       // may contain **bold**
                citations: { artifact: ArtifactId, anchor: string }[] }
 ```
 
-Intents live in `src/content/chat.json`, together with the intro message and the fallback reply. The matcher lowercases the input and returns the first intent whose keywords match, in file order.
+Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.
+
+UI copy that is not portfolio content (buttons, empty states, step summaries like "Used 4 tools") lives in `messages/{en,tr,fr}.json` for next-intl.
 
 ### Session state (client only, not persisted)
 
@@ -147,7 +184,7 @@ Workspace    { messages: Message[], tabs: ArtifactId[], activeTab: ArtifactId | 
                isBusy: boolean, sheet: ArtifactId | null }
 ```
 
-Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits (theme preference aside, if D07 adds a toggle).
+Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits except the **language cookie** and the **theme preference**.
 
 ---
 
@@ -163,6 +200,8 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 | Motion          | Open decision D02 (CSS only, or the `motion` library)                                       |
 | State           | Pure reducer + custom hook. No store library, no server-data library (there is no server data) |
 | Validation      | **Zod** for content files at build                                                          |
+| i18n            | **next-intl**: `[locale]` routing with prefixes, locale detection, `messages/` per locale   |
+| Theme           | Class/attribute on `<html>` set before paint; system default + toggle (implementation picked in the theme phase spec) |
 | Fonts           | `next/font` (families per theme.md)                                                         |
 | Testing         | **Vitest** for the reducer, matcher, content schemas and helpers; **Playwright** for flows; Playwright MCP for UI review |
 | Tooling         | ESLint, Prettier, npm                                                                       |
@@ -173,8 +212,12 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 ## 🧩 Architecture
 
 ```text
+messages/              en.json, tr.json, fr.json (UI copy)
 src/
-  app/                 layout, page (the workspace), not-found, dev/ routes
+  app/[locale]/        layout, page (the workspace), not-found
+  app/dev/             dev-only routes (English only)
+  i18n/                next-intl routing and request config
+  (request proxy)      locale detection + redirect, file named per the bundled Next.js docs
   components/
     workspace/         header, split layout, canvas, tabs, mobile sheet
     chat/              message stream, agent steps, composer, chips, slash menu
@@ -190,7 +233,8 @@ src/
 public/                CV PDF, profile photo, OG image
 ```
 
-- The page is a Server Component that loads content once and passes it down; interactive parts are client components.
+- The page is a Server Component that loads content once, resolves it for the current locale and passes it down; interactive parts are client components.
+- Localized content is resolved on the server; client components receive plain strings for one locale.
 - `lib/chat` is pure TypeScript with no React, so it is unit tested without mocks.
 - A future real-LLM mode (Deferred) would replace only the answer source behind the same intent → reply → artifact shape.
 
@@ -198,10 +242,11 @@ public/                CV PDF, profile photo, OG image
 
 ## 🎯 MVP Scope
 
-- **UI:** header, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, mobile bottom sheet, all seven artifacts, Show everything
+- **UI:** header with language switcher and theme toggle, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, mobile bottom sheet, all seven artifacts, Show everything
+- **Languages:** English, Turkish and French for all UI, content and chat answers; prefixed URLs; browser-language detection
 - **Content:** everything in `portfolio.json`, with the developer's updated AI projects, skills and certificates before launch
-- **Quality:** responsive (375 → 1440+), keyboard and screen-reader usable, reduced motion, light and dark, SEO basics, deployed on the real domain
-- **Postponed:** real LLM answers, analytics (D10), blog content, extra languages if D03 says so
+- **Quality:** responsive (375 → 1440+), keyboard and screen-reader usable, reduced motion, light and dark with a toggle, SEO in all three languages, deployed on the real domain
+- **Postponed:** real LLM answers, analytics (D10), blog content
 
 ---
 
@@ -217,6 +262,9 @@ public/                CV PDF, profile photo, OG image
 8. **Content is validated at build.** Invalid or missing required content fails the build, never the visitor's page.
 9. **User-typed text is treated as text,** never rendered as HTML.
 10. **No secrets in the repo or the client bundle.** The MVP needs no environment variables.
+11. **Every visible text exists in EN, TR and FR.** UI copy, content and chat replies; a missing translation fails the build. English is the default and the fallback for keyword matching only, never for displayed text.
+12. **Every route is locale-prefixed** (`/en`, `/tr`, `/fr`); `/` only redirects.
+13. **Light and dark are equal.** Every screen and state is checked in both; the stored theme is applied before first paint.
 
 ---
 
@@ -228,6 +276,7 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 ## 📌 Status
 
-- **Setup stage.** Design direction agreed from an interactive mockup (AI copilot workspace, v2); it is a base, not a strict spec. Reference screenshots will refine it (Phase 04).
-- Content comes from the previous site and CV; AI projects, AI skills, certificates and the new headline are still `TODO`.
+- **Setup stage.** Design direction agreed from an interactive mockup (AI copilot workspace, v2); it is a base, not a strict spec. Reference screenshots will refine it (Phase 06).
+- Content comes from the previous site and CV; AI projects, AI skills, certificates and the new headline are still `TODO`. The previous site's Turkish and French texts are the starting point for translations.
+- Settled: three languages with prefixed URLs and detection; light and dark with a toggle.
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.

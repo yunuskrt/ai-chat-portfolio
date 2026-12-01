@@ -21,6 +21,7 @@ This is the common workflow that we will use for every single feature/fix:
 4. **Test** - Verify it actually works, then run the build and fix any errors:
    - **logic** (reducer, matcher, content schemas, helpers) — `npm test`
    - **UI** — click it in the browser at 375px and 1280px, in light and dark, and once with reduced motion
+   - **languages** — check it in English and at least one of Turkish or French (all three when the feature adds or changes text)
    - **build** — `npm run lint` and `npm run build` pass
 5. **Iterate** - Iterate and change things if needed
 6. **Commit** - Only after build passes and everything works
@@ -54,7 +55,8 @@ Do not rewrite the original goals to match what happened. The goal stays as writ
 
 ### Content Changes
 
-- Portfolio facts and chat answers change in `src/content/`, never in components.
+- Portfolio facts and chat answers change in `src/content/`, never in components. UI copy changes in `messages/`.
+- **Every text change lands in EN, TR and FR in the same feature.** If you draft a translation, say so in the summary so I can review it; never leave one language behind or copy English into it.
 - A change to a content field's shape is a schema change: update the Zod schema, the content file and every reader in the same feature.
 - When a screen looks wrong because of the data, fix the data, not the component.
 

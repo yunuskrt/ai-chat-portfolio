@@ -6,7 +6,7 @@
 
 ## 📌 Scope and Status
 
-- **§ Look** records the direction agreed from the interactive mockup (AI copilot workspace, v2). It is **provisional**: reference screenshots in `context/screenshots/` (Phase 04) may change it, and the final palette and type are open decision **D13**.
+- **§ Look** records the direction agreed from the interactive mockup (AI copilot workspace, v2). It is **provisional**: reference screenshots in `context/screenshots/` (Phase 06) may change it, and the final palette and type are open decision **D13**.
 - **§ Rules** and **§ States** are a behaviour reference. They hold whatever the final look is.
 - Where this file and a screenshot note disagree, ask which wins.
 
@@ -45,12 +45,13 @@ One dominant (ink/ice), one accent (pink). Accent marks agent activity and AI-pr
 - **Mobile (≤ 760px):** header, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (~88% height).
 - The breakpoint is measured on the workspace container (container query), so a phone-sized preview behaves like a phone.
 - Section cards: rounded (~16px), 1px line border, no heavy shadows. Hero and contact CTA use the dark hero band.
-- Header (desktop): avatar with online dot, name, "Portfolio copilot · role", then Show everything, Contact, CV (primary). Mobile header keeps CV only.
+- Header (desktop): avatar with online dot, name, "Portfolio copilot · role", then Show everything, Contact, language switcher (EN · TR · FR), theme toggle, CV (primary).
+- Header (mobile): CV stays visible. Language and theme controls stay reachable from the header; their exact placement (inline icons or a small menu) comes from the Phase 06 references.
 
 ### Motion
 
 - One purposeful motion: the agent at work (step spinners, streaming caret, skeleton shimmer, sheet slide).
-- Step interval ≈ 260–520ms, word interval ≈ 28ms, sheet slide ≈ 300ms. Exact values are named constants, tuned in Phase 22.
+- Step interval ≈ 260–520ms, word interval ≈ 28ms, sheet slide ≈ 300ms. Exact values are named constants, tuned in Phase 25.
 - Citation jump: scroll to the section, then a short accent ring highlight.
 - Reduced motion: everything appears in its final state, no shimmer, no caret, no slide.
 
@@ -66,6 +67,9 @@ These hold in any final design.
 - **The user always knows where content opened.** Desktop: a canvas tab. Mobile: an artifact card with "Open ↑".
 - **Honest about how it works.** A visible line says answers come from a prewritten knowledge base (wording: D12).
 - **Light and dark read equally well**; accent-as-text uses the contrast-safe shade.
+- **No theme flash.** The stored theme (or the system one) is on the page before it paints.
+- **Text never assumes English length.** Turkish and French labels can be 30–40% longer; chips and buttons wrap or truncate, never overflow.
+- **The current language is always visible** in the switcher, labelled by its code (EN · TR · FR) and announced by its name to screen readers.
 
 ---
 
@@ -110,6 +114,17 @@ These hold in any final design.
 - Copy email: success toast; if the clipboard is refused, show the address so it can be copied by hand.
 - CV: downloads the PDF from `public/`.
 - External links open in a new tab.
+
+### Theme toggle
+
+- Three states: system (default), light, dark. The icon shows the theme in effect; the accessible label names the next action ("Switch to dark theme").
+- Changing it updates the page at once, with no reload, and is remembered on the device. Choosing system again follows the device live (including changes while the page is open).
+
+### Language switch
+
+- First visit to `/`: detected language, or English. Later visits: the remembered language.
+- Picking a language goes to the same page under the new prefix and restarts the workspace there: new intro, Summary open, conversation not carried over.
+- Typed messages are matched against the current language's keywords, then English.
 
 ### Empty content
 

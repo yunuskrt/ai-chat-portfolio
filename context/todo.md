@@ -15,47 +15,50 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 ## Part 1 — Foundation
 
 - [ ] **Phase 01 — Scaffold Setup**: Prettier, template ESLint rules, strict TS, Vitest, boilerplate cleared, `@/` checked.
-- [ ] **Phase 02 — Content Schemas**: Zod schemas and `z.infer` types for every portfolio section and chat intent.
-- [ ] **Phase 03 — Content Loader**: `src/lib/content/` loader and derived helpers; invalid content fails the build. → needs 02
-- [ ] **Phase 04 — Design References (manual)**: Screenshots and notes in `context/screenshots/`; settle D01, D02, D07, D11, D13.
-- [ ] **Phase 05 — Theme Setup**: Tokens, Tailwind v4 `@theme`, fonts and light/dark from `theme.md`. → needs 04
-- [ ] **Phase 06 — Theme Preview Route**: Internal `/dev/theme` with palette, type scale, spacing and states.
-- [ ] **Phase 07 — UI Kit**: Chosen kit parts in `components/ui/`, restyled to the theme. → needs D01
+- [ ] **Phase 02 — Content Schemas**: Zod schemas with localized fields and `z.infer` types for all content and intents.
+- [ ] **Phase 03 — Content Localization**: `portfolio.json` to localized fields; TR and FR drafted from the old site. → needs 02
+- [ ] **Phase 04 — Content Loader**: Loader, locale resolver and derived helpers; missing translations fail the build. → needs 03
+- [ ] **Phase 05 — i18n Setup**: next-intl, `[locale]` routes, `/` redirect, browser detection, cookie, `messages/`.
+- [ ] **Phase 06 — Design References (manual)**: Screenshots and notes in `context/screenshots/`; settle D01, D02, D11, D13.
+- [ ] **Phase 07 — Theme Setup**: Tokens, Tailwind v4 `@theme`, fonts, light and dark palettes from `theme.md`. → needs 06
+- [ ] **Phase 08 — Theme Toggle**: System default, header toggle, remembered choice, applied before first paint.
+- [ ] **Phase 09 — Theme Preview Route**: Internal `/dev/theme` with palette, type, spacing and states in both themes.
+- [ ] **Phase 10 — UI Kit**: Chosen kit parts in `components/ui/`, restyled to the theme. → needs D01
 
 ## Part 2 — Workspace Shell
 
-- [ ] **Phase 08 — App Shell & Header**: Root layout, metadata basics, header with identity, status, CV and Contact.
-- [ ] **Phase 09 — Split Workspace Layout**: 40/60 desktop split, single-column mobile, scroll regions, breakpoint.
-- [ ] **Phase 10 — Artifact Canvas**: Tabs open, switch and close, header, generating skeleton, empty state.
-- [ ] **Phase 11 — Mobile Artifact Sheet**: Bottom sheet, scrim, artifact chips, focus trap, Esc and close.
+- [ ] **Phase 11 — App Shell & Header**: Locale layout, header with identity, status, CV, Contact, language and theme.
+- [ ] **Phase 12 — Split Workspace Layout**: 40/60 desktop split, single-column mobile, scroll regions, breakpoint.
+- [ ] **Phase 13 — Artifact Canvas**: Tabs open, switch and close, header, generating skeleton, empty state.
+- [ ] **Phase 14 — Mobile Artifact Sheet**: Bottom sheet, scrim, artifact chips, focus trap, Esc and close.
 
 ## Part 3 — Artifacts
 
-- [ ] **Phase 12 — Summary Artifact**: Hero, about, derived figures, core stack, Ask next buttons. → needs 03
-- [ ] **Phase 13 — Projects Artifact**: Featured-first cards, stack pills, links, case study expand. → needs D11
-- [ ] **Phase 14 — Experience Artifact**: Skills grouped by area with AI primary, work timeline with highlights.
-- [ ] **Phase 15 — Credentials Artifact**: Certificates with verify links, education list.
-- [ ] **Phase 16 — Contact & Writing Artifacts**: Contact card, copy email, CV download, writing list. → needs D06, D09
-- [ ] **Phase 17 — Show Everything View**: All sections on one page, anchors, server-rendered for search. → needs D08
+- [ ] **Phase 15 — Summary Artifact**: Hero, about, derived figures, core stack, Ask next buttons. → needs 04
+- [ ] **Phase 16 — Projects Artifact**: Featured-first cards, stack pills, links, case study expand. → needs D11
+- [ ] **Phase 17 — Experience Artifact**: Skills grouped by area with AI primary, work timeline with highlights.
+- [ ] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
+- [ ] **Phase 19 — Contact & Writing Artifacts**: Contact card, copy email, CV download, writing list. → needs D06, D09, D14
+- [ ] **Phase 20 — Show Everything View**: All sections on one page, anchors, server-rendered per locale. → needs D08
 
 ## Part 4 — Chat Engine
 
-- [ ] **Phase 18 — Chat Reducer**: Pure workspace reducer and `useCopilot` hook skeleton, unit tested.
-- [ ] **Phase 19 — Intent Matcher**: Keyword matching, slash commands, fallback, intent integrity test.
-- [ ] **Phase 20 — Chat Script (manual)**: Review and rewrite intro, intents, replies, chips in `chat.json`.
-- [ ] **Phase 21 — Message Stream**: User and assistant messages, bold-only replies, artifact card, citations.
-- [ ] **Phase 22 — Agent Steps & Streaming**: Step timeline, word streaming, skeleton handoff, reduced motion.
-- [ ] **Phase 23 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, busy lock.
-- [ ] **Phase 24 — Workspace Wiring**: Intro on load, answers open artifacts, citations jump, mobile cards.
+- [ ] **Phase 21 — Chat Reducer**: Pure workspace reducer and `useCopilot` hook skeleton, unit tested.
+- [ ] **Phase 22 — Intent Matcher**: Per-locale keywords, English fallback, slash commands, fallback reply, tests.
+- [ ] **Phase 23 — Chat Script (manual)**: Review intro, intents, replies and chips in EN, TR and FR in `chat.json`.
+- [ ] **Phase 24 — Message Stream**: User and assistant messages, bold-only replies, artifact card, citations.
+- [ ] **Phase 25 — Agent Steps & Streaming**: Step timeline, word streaming, skeleton handoff, reduced motion.
+- [ ] **Phase 26 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, busy lock.
+- [ ] **Phase 27 — Workspace Wiring**: Intro on load, answers open artifacts, citations jump, language switch restart.
 
 ## Part 5 — Polish & Launch
 
-- [ ] **Phase 25 — SEO & Metadata**: Metadata, OG image, sitemap, robots, Person JSON-LD.
-- [ ] **Phase 26 — Motion & A11y Pass**: Reduced motion everywhere, focus order, live region, contrast checks.
-- [ ] **Phase 27 — System States**: 404 page, error boundary, empty-section rules, no-JS reading path.
-- [ ] **Phase 28 — Real Content (manual)**: Updated CV, photo, AI projects and skills, certificates in content.
-- [ ] **Phase 29 — E2E Suite**: Playwright flows on desktop and mobile viewports, light and dark.
-- [ ] **Phase 30 — Deployment (manual)**: Host, production build, domain switch from the old site. → needs D04
+- [ ] **Phase 28 — SEO & Metadata**: Per-locale metadata, hreflang, sitemap for 3 locales, robots, OG, JSON-LD.
+- [ ] **Phase 29 — Motion & A11y Pass**: Reduced motion, focus order, live region, contrast in light and dark.
+- [ ] **Phase 30 — System States**: Localized 404, error boundary, empty-section rules, no-JS reading path.
+- [ ] **Phase 31 — Real Content (manual)**: Updated CV, photo, AI projects and skills, certificates in EN, TR, FR.
+- [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR.
+- [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch from the old site. → needs D04
 
 ---
 
@@ -65,19 +68,25 @@ Settle each before the phase that needs it. Update the row only when the develop
 
 | ID  | Decision                                  | Options                                                     | Needed by |
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
-| D01 | UI kit                                    | shadcn/ui · Base UI parts as before · bespoke only          | 07        |
-| D02 | Motion                                    | CSS only · `motion` library                                 | 05        |
-| D03 | Languages                                 | English only at launch · English, Turkish and French        | 02        |
-| D04 | Hosting                                   | Vercel · other                                             | 30        |
-| D05 | Contact form                              | Email and links only · form with a send endpoint            | 16        |
-| D06 | Phone number on the site                  | Show · hide                                                 | 16        |
-| D07 | Theme                                     | Follow system only · system plus a toggle                   | 05        |
-| D08 | Artifact URLs and crawlable content       | Hash per artifact · separate routes · single page only      | 17        |
-| D09 | Writing section with no posts             | Hide until posts exist · keep with a "coming soon" state    | 16        |
-| D10 | Analytics                                 | None · privacy-friendly analytics                           | 25        |
-| D11 | Project visuals                           | Generated artwork · real screenshots · none                 | 13        |
-| D12 | How the site says answers are prewritten  | Wording and placement of the disclosure line                | 20        |
-| D13 | Final palette and type                    | Keep mockup v2 · adjust from screenshots                    | 05        |
+| D01 | UI kit                                    | shadcn/ui · Base UI parts as before · bespoke only          | 10        |
+| D02 | Motion                                    | CSS only · `motion` library                                 | 07        |
+| D04 | Hosting                                   | Vercel · other                                             | 33        |
+| D05 | Contact form                              | Email and links only · form with a send endpoint            | 19        |
+| D06 | Phone number on the site                  | Show · hide                                                 | 19        |
+| D08 | Artifact URLs and crawlable content       | Hash per artifact · separate routes · single page only      | 20        |
+| D09 | Writing section with no posts             | Hide until posts exist · keep with a "coming soon" state    | 19        |
+| D10 | Analytics                                 | None · privacy-friendly analytics                           | 28        |
+| D11 | Project visuals                           | Generated artwork · real screenshots · none                 | 16        |
+| D12 | How the site says answers are prewritten  | Wording and placement of the disclosure line                | 23        |
+| D13 | Final palette and type                    | Keep mockup v2 · adjust from screenshots                    | 07        |
+| D14 | CV per language                           | One English CV for all · a CV file per language             | 19        |
+
+### Settled
+
+| ID  | Decision   | Settled as                                                                                     |
+| --- | ---------- | ---------------------------------------------------------------------------------------------- |
+| D03 | Languages  | EN (default), TR, FR. Prefixed URLs `/en` `/tr` `/fr`; browser language detected on first visit, choice remembered |
+| D07 | Theme      | Light and dark; follows the system by default, header toggle overrides and is remembered       |
 
 ---
 
@@ -87,5 +96,4 @@ Not phases yet — promoted into a part above only when scoped.
 
 - Real LLM answers through a small serverless endpoint over the same content
 - Blog posts and a writing pipeline
-- Extra languages, if D03 chooses English only
 - Analytics dashboards, if D10 chooses none

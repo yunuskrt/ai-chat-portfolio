@@ -11,11 +11,14 @@ Review the codebase for cleanup tasks:
 3. Find long comment blocks for a statement (more than 1 line or 75 characters)
 4. Find unnecessary console.log statements in src/
 5. Find unused imports
-6. Check for stale TODO comments in code (content `TODO` fields in `src/content/` are tracked by Phase 28, not here — just list how many remain)
+6. Check for stale TODO comments in code (content `TODO` fields in `src/content/` are tracked by Phase 31, not here — just list how many remain)
 7. Find orphaned/unused files, including unused content fields and images in `public/`
 8. Check that context files match actual project state (structure, stack, commands, open decisions already settled in code)
 9. If `.env*` files exist, check that `.env.production` has the same variables (not always the same value) as `.env`. If something is missing, tell me.
 10. Find `@ts-ignore` comments that might be stale
+11. Compare `messages/en.json`, `tr.json` and `fr.json`: missing keys, extra keys, and keys no code uses
+12. Find localized content fields where `tr` or `fr` is empty or identical to `en` (likely untranslated; proper nouns excepted)
+13. Find visible text hardcoded in components (should be in `messages/`)
 
 **Mode: $ARGUMENTS**
 

@@ -38,8 +38,8 @@ Each spec must be independently implementable in order, and each must end in a s
 
 ## File naming
 
-`context/features/phase-<NN>-<kebab-title>.md` for a single spec, e.g. `phase-09-split-workspace-layout.md`.
-Split specs get a letter suffix in build order: `phase-22a-agent-steps.md`, `phase-22b-reply-streaming.md`.
+`context/features/phase-<NN>-<kebab-title>.md` for a single spec, e.g. `phase-12-split-workspace-layout.md`.
+Split specs get a letter suffix in build order: `phase-25a-agent-steps.md`, `phase-25b-reply-streaming.md`.
 If a target file already exists, show what would change and ask before overwriting.
 
 ## Spec file structure
@@ -76,6 +76,7 @@ Not Started
 
 - Goals bullets are deliverables, not narration; name real paths (`src/lib/chat/matcher.ts`, `src/components/chat/Composer.tsx`)
 - Carry over the relevant hard constraints from `context/project-overview.md`, the states from `context/theme.md` and the rules from `context/coding-standards.md` that apply to this phase; do not restate the whole standard
+- Any phase that adds visible text lists the `messages/` keys or content fields it adds, in EN, TR and FR; any UI phase includes light and dark in its Verification
 - **Referencing project files is optional — decide per spec.** Point to an existing file (a context doc section, a screenshot in `context/screenshots/`, a source file the phase extends or mirrors) when it anchors a decision or saves restating detail; leave references out when the spec reads complete without them. Use repo-relative paths, and never add a reference just to have one
 
 ## Reporting

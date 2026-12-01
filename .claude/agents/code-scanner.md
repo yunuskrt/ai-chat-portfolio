@@ -35,6 +35,12 @@ Scan the codebase and report any issues you find. If no folder is specified, sca
 ### Code Quality
 
 - Portfolio facts or chat replies hardcoded in components instead of `src/content/`
+- Visible UI text or aria-labels hardcoded in components instead of `messages/{en,tr,fr}.json`
+- Missing or extra keys between the three message files; localized content fields missing `tr` or `fr`
+- Components indexing localized fields directly (`field.tr`) instead of the `localize` helper
+- Links that drop the locale prefix (plain `next/link` or hardcoded `/` paths instead of next-intl navigation)
+- Dates, numbers or plurals built by string concatenation instead of `Intl` / ICU messages
+- Raw hex colours or per-component dark overrides instead of theme tokens
 - Components importing `src/content/` directly instead of going through `src/lib/content/`
 - Unused variables or imports
 - Console.log statements left in code

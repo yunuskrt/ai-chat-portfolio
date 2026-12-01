@@ -12,7 +12,8 @@ src/lib/         logic: content loading and validation, the chat reducer and mat
 src/components/  presentation: renders what lib/ and content/ provide
 ```
 
-- **Content is data, not code.** No fact, figure, label of a project, or chat reply is written inside a component. Fixed UI copy (button labels, empty states) may live in components.
+- **Content is data, not code.** No fact, figure, label of a project, or chat reply is written inside a component.
+- **No visible text in components.** Fixed UI copy (button labels, empty states, aria-labels) comes from `messages/{en,tr,fr}.json` through next-intl. Only proper nouns, tech names and identifiers may be literal.
 - **Only `src/lib/content/` reads `src/content/`.** Components receive typed content through props from the page, never by importing JSON.
 - **The chat engine is pure.** `src/lib/chat/` has no React, no DOM, no timers that decide state; hooks drive it. Timing values (step delay, word interval) are named constants there.
 - **No runtime network calls** for content or answers. If a later phase adds one, it goes behind a single module in `src/lib/`, never inside a component.
@@ -20,9 +21,12 @@ src/components/  presentation: renders what lib/ and content/ provide
 ## Structure
 
 ```text
+messages/                       en.json, tr.json, fr.json (UI copy, same keys in all three)
 src/
-  app/[route]/page.tsx          pages (the workspace is app/page.tsx)
-  app/dev/                      dev-only preview routes
+  app/[locale]/page.tsx         the workspace; every public route sits under [locale]
+  app/[locale]/layout.tsx       sets <html lang>, theme script, next-intl provider
+  app/dev/                      dev-only preview routes (English only)
+  i18n/                         routing.ts (locales, default, prefix), request.ts
   components/[feature]/         components (workspace, chat, artifacts)
   components/ui/                kit parts
   components/dev/               dev-only helpers
@@ -130,25 +134,46 @@ Because `type Props = {}` would otherwise be rejected by `@typescript-eslint/no-
 
 - Server components by default.
 - Only use `'use client'` when interactivity, hooks, browser APIs, or another client-only requirement is needed.
-- `app/page.tsx` is a Server Component: it loads content once through `src/lib/content/` and passes it to the client workspace.
+- `app/[locale]/page.tsx` is a Server Component: it loads content once through `src/lib/content/`, resolves it for the locale and passes plain strings to the client workspace.
 - The workspace is **one route**. Artifacts, tabs and the sheet are state inside it, not route changes (artifact URLs: open decision D08).
 - Route Handlers only for genuine web needs (`robots`, `sitemap`, OG image). They are not used for chat answers.
 - Use `next/font` for fonts and `next/image` for images. Static files (CV, photo) live in `public/`.
 - Follow the bundled Next.js docs referenced by `AGENTS.md`; avoid deprecated APIs.
 
+## Internationalization
+
+- Locales: `en` (default), `tr`, `fr`, declared once in `src/i18n/routing.ts`. Every public route is prefixed; `/` redirects using the remembered cookie, then `Accept-Language`, then `en`.
+- Locale detection and redirect run in the request proxy file next-intl documents for this Next.js version (check the bundled docs; the file name changed across versions).
+- **UI copy** uses next-intl (`useTranslations` in client components, `getTranslations` in server components). Keys are namespaced by feature (`chat.composer.placeholder`). All three message files have the same keys; a test fails on a missing or extra key.
+- **Content text** uses localized fields (`{ en, tr, fr }`) resolved by one helper in `src/lib/content/` (`localize(field, locale)`). Components never index `field.tr` themselves.
+- **Formatting**: dates and numbers through `Intl` / next-intl formatters with the current locale; never string concatenation of month names.
+- **Plurals and interpolation** use ICU messages (`{count, plural, one {# project} other {# projects}}`), never `count + ' projects'`.
+- Links between pages use next-intl's navigation helpers so the prefix is kept.
+- Text length varies by language (Turkish and French run longer): no fixed widths on text containers; buttons and chips wrap or truncate gracefully.
+- Dev routes in `src/app/dev/` may stay English only.
+
+## Theming
+
+- Light and dark are both first-class. Tokens for both live in `src/app/globals.css` (`@theme` + theme-scoped variables), values from `theme.md`.
+- The `dark:` variant follows an attribute or class on `<html>` (configured with `@custom-variant` in Tailwind v4), not only the media query, so the toggle can override the system.
+- Preference: `system` (default) | `light` | `dark`, stored in `localStorage`; applied by a tiny inline script in the root layout before first paint. `suppressHydrationWarning` only on `<html>`.
+- Components use semantic tokens (`bg-pane`, `text-ink`), never raw hex values or per-component dark overrides of brand colours.
+- Every new component is checked in both themes before review.
+
 ## Content Layer
 
-- `src/lib/content/schemas.ts` holds one Zod schema per content shape (see project-overview § Data Models).
+- `src/lib/content/schemas.ts` holds one Zod schema per content shape (see project-overview § Data Models). Localized text uses one shared schema: `{ en, tr, fr }`, all required and non-empty.
 - `src/lib/content/load.ts` parses the JSON files with those schemas at build and exports typed content. Invalid content throws, so the build fails, never the page.
 - Derived values (project count, sorted featured projects, date labels) are helpers in `src/lib/content/`, unit tested.
-- Chat intents are validated too: every `artifact` and citation `anchor` must exist in the content. A test checks it.
+- Chat intents are validated too: every `artifact` and citation `anchor` must exist in the content, and every intent has keywords in all three languages. A test checks it.
+- The matcher normalizes text per locale (`toLocaleLowerCase` with the locale, so Turkish `İ/ı` work; accents folded for matching only).
 
 ## State
 
 - **One pure reducer** (`src/lib/chat/reducer.ts`) owns workspace state: messages, tabs, active tab, busy flag, sheet. **`useCopilot`** wraps it with `useReducer` and runs the timed sequence (steps → words → artifact).
 - No store library and no server-data library.
 - Timers live only in the hook and are cleared on unmount and when a new answer starts.
-- Nothing is persisted, except a theme preference if D07 adds a toggle.
+- Nothing is persisted except the language cookie (next-intl) and the theme preference (`localStorage`).
 
 ## Styling
 
@@ -215,9 +240,10 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 ## Testing
 
 - Unit tests cover **utilities, content schemas, the chat reducer and the matcher** — not components or pages.
-- `src/lib/chat/` is **mandatory** coverage: matching order, slash commands, fallback, tab open/close/activate, busy state.
+- `src/lib/chat/` is **mandatory** coverage: matching order, matching in each locale plus the English fallback, Turkish case folding, slash commands, fallback, tab open/close/activate, busy state.
+- i18n integrity tests: message files have identical keys; every localized content field has `en`, `tr` and `fr`.
 - Colocate tests as `*.test.ts` next to the code under test. Vitest, Node environment, no network.
-- Flows (chip → steps → artifact, mobile sheet, Show everything) are Playwright tests in `e2e/` (Phase 29).
+- Flows (chip → steps → artifact, mobile sheet, Show everything, language switch, theme toggle) are Playwright tests in `e2e/` (Phase 32).
 
 ## Code Quality
 
