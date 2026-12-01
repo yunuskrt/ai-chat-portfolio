@@ -23,7 +23,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 07 — Theme Setup**: Tokens, Tailwind v4 `@theme`, Geist fonts, light and dark palettes from `theme.md`. → needs 06
 - [x] **Phase 08 — Theme Toggle**: System default, header toggle, remembered choice, applied before first paint.
 - [x] **Phase 09 — Theme Preview Route**: Internal `/dev/theme` with palette, type, spacing and states in both themes.
-- [ ] **Phase 10 — UI Kit**: Base UI parts in `components/ui/`, restyled to the theme. → needs D01
+- [x] **Phase 10 — UI Kit**: Base UI parts in `components/ui/`, restyled to the theme. → needs D01
 
 ## Part 2 — Workspace Shell
 

@@ -14,6 +14,7 @@
     "prebuild": "vitest run src/lib/content src/i18n"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "lucide-react": "^1.85.0",
     "next": "16.4.6",
     "next-intl": "^4.16.2",

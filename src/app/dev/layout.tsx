@@ -17,7 +17,9 @@ const DevLayout = ({ children }: Props) => {
         <ThemeScript />
       </head>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <div className="isolate">{children}</div>
+        </NextIntlClientProvider>
       </body>
     </html>
   )

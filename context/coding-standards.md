@@ -181,6 +181,7 @@ Because `type Props = {}` would otherwise be rejected by `@typescript-eslint/no-
 - Do not create `tailwind.config.ts` or `tailwind.config.js`.
 - Configure Tailwind v4 through CSS and `@theme` in `src/app/globals.css`, with tokens from `theme.md`.
 - Use the kit in `src/components/ui/` where applicable (Base UI parts, D01), restyled to the theme.
+- Kit parts in `src/components/ui/` hold no copy: every visible or accessible label comes in as a prop, so callers pass translated text.
 - Motion is CSS only (D02): keyframes and transitions from the theme tokens; no motion library.
 - No inline styles. Exception: a value known only at run time, or an animation value, may use `style=`. Anything static goes in classes.
 - Use CSS Modules for component-specific custom CSS when Tailwind and the kit are insufficient.

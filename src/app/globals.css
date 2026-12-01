@@ -65,6 +65,8 @@
 
   body {
     @apply bg-ground font-sans text-base text-ink antialiased;
+    /* iOS 26+ Safari: lets dialog backdrops cover the whole viewport */
+    position: relative;
   }
 
   :where(
