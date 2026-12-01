@@ -2,6 +2,7 @@ import React from 'react'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale } from 'next-intl/server'
 import { geistMono, geistSans } from '@/app/fonts'
+import ThemeScript from '@/components/workspace/ThemeScript'
 import { routing } from '@/i18n/routing'
 import '@/app/globals.css'
 
@@ -17,7 +18,11 @@ const LocaleLayout = async ({ children }: Props) => {
     <html
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

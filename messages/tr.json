@@ -1,5 +1,13 @@
 {
   "common": {
     "present": "Günümüz"
+  },
+  "workspace": {
+    "theme": {
+      "label": "Tema",
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    }
   }
 }

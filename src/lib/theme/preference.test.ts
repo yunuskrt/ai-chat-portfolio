@@ -1,0 +1,61 @@
+import vm from 'node:vm'
+import { describe, expect, it } from 'vitest'
+import {
+  THEME_ATTRIBUTE,
+  THEME_SCRIPT,
+  THEME_STORAGE_KEY,
+  parseThemePreference,
+} from '@/lib/theme/preference'
+
+const runScript = (stored: string | null, storageThrows = false) => {
+  const attributes = new Map<string, string>()
+  const document = {
+    documentElement: {
+      setAttribute: (name: string, value: string) =>
+        attributes.set(name, value),
+    },
+  }
+  const localStorage = {
+    getItem: (key: string) => {
+      if (storageThrows) throw new Error('storage denied')
+      return key === THEME_STORAGE_KEY ? stored : null
+    },
+  }
+  vm.runInNewContext(THEME_SCRIPT, { document, localStorage })
+  return attributes.get(THEME_ATTRIBUTE)
+}
+
+describe('parseThemePreference', () => {
+  it('keeps each known preference', () => {
+    expect(parseThemePreference('system')).toBe('system')
+    expect(parseThemePreference('light')).toBe('light')
+    expect(parseThemePreference('dark')).toBe('dark')
+  })
+
+  it('falls back to system for missing or unknown values', () => {
+    expect(parseThemePreference(null)).toBe('system')
+    expect(parseThemePreference(undefined)).toBe('system')
+    expect(parseThemePreference('')).toBe('system')
+    expect(parseThemePreference('Dark')).toBe('system')
+    expect(parseThemePreference('sepia')).toBe('system')
+  })
+})
+
+describe('THEME_SCRIPT', () => {
+  it('applies a stored light or dark theme', () => {
+    expect(runScript('light')).toBe('light')
+    expect(runScript('dark')).toBe('dark')
+  })
+
+  it('leaves the attribute unset for system, missing or unknown values', () => {
+    expect(runScript('system')).toBeUndefined()
+    expect(runScript(null)).toBeUndefined()
+    expect(runScript('sepia')).toBeUndefined()
+    expect(runScript('"><script>')).toBeUndefined()
+  })
+
+  it('survives storage that throws', () => {
+    expect(() => runScript('dark', true)).not.toThrow()
+    expect(runScript('dark', true)).toBeUndefined()
+  })
+})

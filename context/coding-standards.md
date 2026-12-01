@@ -222,6 +222,7 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 - The message stream is an `aria-live="polite"` region; the full reply is announced once, not word by word.
 - Every control is reachable by keyboard with a visible focus state; the slash menu and the sheet handle ↑ ↓ Enter Esc; `/` outside a text field focuses the composer.
 - The bottom sheet traps focus while open and returns focus to the card that opened it.
+- Focusable controls transition `color` and `background-color` only (`transition-[color,background-color]`). `transition-colors` also animates `outline-color`, so the focus ring would fade in.
 - Colour is never the only cue.
 
 ## Error Handling
@@ -261,5 +262,5 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 - No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. The MVP needs no environment variables.
 - External links open with `rel="noopener noreferrer"`.
-- `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`.
+- `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static theme script (`THEME_SCRIPT`), a constant with no content or user data.
 - Personal data shown (email, phone) is only what the content file explicitly contains (phone: D06).

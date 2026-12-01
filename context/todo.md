@@ -21,7 +21,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 05 — i18n Setup**: next-intl, `[locale]` routes, `/` redirect, browser detection, cookie, `messages/`.
 - [x] **Phase 06 — Design References (manual)**: Screenshots and notes in `context/screenshots/`; settle D01, D02, D11, D13.
 - [x] **Phase 07 — Theme Setup**: Tokens, Tailwind v4 `@theme`, Geist fonts, light and dark palettes from `theme.md`. → needs 06
-- [ ] **Phase 08 — Theme Toggle**: System default, header toggle, remembered choice, applied before first paint.
+- [x] **Phase 08 — Theme Toggle**: System default, header toggle, remembered choice, applied before first paint.
 - [ ] **Phase 09 — Theme Preview Route**: Internal `/dev/theme` with palette, type, spacing and states in both themes.
 - [ ] **Phase 10 — UI Kit**: Base UI parts in `components/ui/`, restyled to the theme. → needs D01
 

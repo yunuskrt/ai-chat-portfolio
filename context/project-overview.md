@@ -214,6 +214,7 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 | i18n            | **next-intl**: `[locale]` routing with prefixes, locale detection, `messages/` per locale   |
 | Theme           | Class/attribute on `<html>` set before paint; system default + toggle (implementation picked in the theme phase spec) |
 | Fonts           | `next/font`: **Geist** and **Geist Mono**, `latin-ext` subset (theme.md)                    |
+| Icons           | **lucide-react**, imported per icon                                                         |
 | Testing         | **Vitest** for the reducer, matcher, content schemas and helpers; **Playwright** for flows; Playwright MCP for UI review |
 | Tooling         | ESLint, Prettier, npm                                                                       |
 | Hosting         | Open decision D04                                                                           |
