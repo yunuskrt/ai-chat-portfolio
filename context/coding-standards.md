@@ -173,14 +173,15 @@ Because `type Props = {}` would otherwise be rejected by `@typescript-eslint/no-
 - **One pure reducer** (`src/lib/chat/reducer.ts`) owns workspace state: messages, tabs, active tab, busy flag, sheet. **`useCopilot`** wraps it with `useReducer` and runs the timed sequence (steps → words → artifact).
 - No store library and no server-data library.
 - Timers live only in the hook and are cleared on unmount and when a new answer starts.
-- Nothing is persisted except the language cookie (next-intl) and the theme preference (`localStorage`).
+- Nothing is persisted except the language cookie (next-intl), the theme preference and the view choice (`localStorage`).
 
 ## Styling
 
 - Tailwind CSS v4 is the primary styling solution.
 - Do not create `tailwind.config.ts` or `tailwind.config.js`.
 - Configure Tailwind v4 through CSS and `@theme` in `src/app/globals.css`, with tokens from `theme.md`.
-- Use the kit in `src/components/ui/` where applicable (kit choice: D01), restyled to the theme.
+- Use the kit in `src/components/ui/` where applicable (Base UI parts, D01), restyled to the theme.
+- Motion is CSS only (D02): keyframes and transitions from the theme tokens; no motion library.
 - No inline styles. Exception: a value known only at run time, or an animation value, may use `style=`. Anything static goes in classes.
 - Use CSS Modules for component-specific custom CSS when Tailwind and the kit are insufficient.
 - CSS Modules must be colocated with the component.
@@ -219,7 +220,7 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 - Every animation has a reduced-motion path: agent steps and streaming show their final state at once; transitions become instant.
 - The message stream is an `aria-live="polite"` region; the full reply is announced once, not word by word.
-- Every control is reachable by keyboard with a visible focus state; the slash menu and the sheet handle ↑ ↓ Enter Esc.
+- Every control is reachable by keyboard with a visible focus state; the slash menu and the sheet handle ↑ ↓ Enter Esc; `/` outside a text field focuses the composer.
 - The bottom sheet traps focus while open and returns focus to the card that opened it.
 - Colour is never the only cue.
 
@@ -235,7 +236,7 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 - Content files are validated with Zod at build.
 - User input is plain text: trimmed, matched, rendered as text. Never `dangerouslySetInnerHTML` for it.
-- Reply formatting (`**bold**`) is parsed into React elements, not HTML strings.
+- Reply formatting (`**bold**` and `` `code` ``) is parsed into React elements, not HTML strings.
 
 ## Testing
 

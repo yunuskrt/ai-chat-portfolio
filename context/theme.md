@@ -6,12 +6,13 @@
 
 ## 📌 Scope and Status
 
-- **§ Look** records the direction agreed from the interactive mockup (AI copilot workspace, v2). It is **provisional**: reference screenshots in `context/screenshots/` (Phase 06) may change it, and the final palette and type are open decision **D13**.
-- **§ Rules** and **§ States** are a behaviour reference. They hold whatever the final look is.
+- **§ Look** records Claude Design v1, settled as **D13** in Phase 06. Its source is `context/docs/design-tokens.css` and `context/docs/design-handoff.md`; Phase 07 builds the tokens from them.
+- **§ Rules** and **§ States** are a behaviour reference.
 - Where this file and a screenshot note disagree, ask which wins.
-- **Design references:** `context/docs/mockup-v2-ai-copilot.html` (polished mockup, the visual base) and `context/docs/wireframe-ai-copilot.html` (original wireframe: screen states and sections). Open them in a browser when specifying or building UI. They are a base, not a strict spec. Precedence: `context/screenshots/` and `screenshots/notes.md` > this file > the mockup > the wireframe. Their placeholder content (names, jobs, projects) is never used; content comes from `src/content/`.
+- Placeholder content in any reference (names, jobs, projects, counts) is never used; content comes from `src/content/`.
 
 Design references, highest priority first:
+
 1. `context/screenshots/notes.md` (decisions)
 2. This file and `context/project-overview.md` (behaviour, data, routing)
 3. Claude Design: `context/docs/design-handoff.md`, `context/docs/design-tokens.css`, `context/screenshots/claude-design/`
@@ -19,48 +20,81 @@ Design references, highest priority first:
 
 ---
 
-## 🎨 Look (provisional, mockup v2)
+## 🎨 Look (Claude Design v1)
 
 ### Colour
 
-| Role            | Light        | Dark         | Use                                              |
-| --------------- | ------------ | ------------ | ------------------------------------------------ |
-| Ground (canvas) | `#e6f2f6` ice | `#071d26`    | Artifact canvas, sheet background                |
-| Pane            | `#ffffff`    | `#0a2733`    | Chat pane, header                                |
-| Card            | `#ffffff`    | `#0d3140`    | Section cards                                    |
-| Ink             | `#06222e`    | `#e2f1f6`    | Text, user bubbles, primary buttons              |
-| Muted text      | `#4b6772`    | `#8fb1bc`    | Secondary text, file names                       |
-| Line            | `#d2e4ea`    | `#184252`    | Borders, dividers                                |
-| Soft            | `#f2f8fa`    | `#0b2c39`    | Chips, step block, pills                         |
-| Accent          | `#ff2e7e`    | `#ff2e7e`    | Agent activity, send button, primary skill group, focus ring |
-| Accent text     | `#c8105a`    | `#ff6fa6`    | Accent used as text (contrast-safe)              |
-| Hero band       | `#06222e`    | `#06222e`    | Summary hero and contact call-to-action          |
-| Online          | `#22c58b`    | `#22c58b`    | Status dot, completed step check                 |
+| Role          | Light     | Dark      | Use                                                        |
+| ------------- | --------- | --------- | ---------------------------------------------------------- |
+| Ground        | `#F6F5F2` | `#121211` | App and canvas background                                  |
+| Pane          | `#FFFFFF` | `#1A1A19` | Header, chat pane, inputs                                  |
+| Card          | `#FFFFFF` | `#20201E` | Artifact sections, popovers                                |
+| Soft          | `#F0EFEA` | `#272725` | Context bar, pills, user bubble                            |
+| Line          | `#E4E2DC` | `#31312E` | Hairlines                                                  |
+| Line strong   | `#CFCCC4` | `#46453F` | Secondary-button border, sheet grabber                     |
+| Ink           | `#1B1A18` | `#ECEBE6` | Text, every primary button                                 |
+| Muted         | `#6B6862` | `#A3A19A` | Secondary text, file names                                 |
+| Accent        | `#C2410C` | `#F26B3A` | Agent activity, send button, focus ring, AI chip marker    |
+| Accent text   | `#B33B0B` | `#FF8A5C` | Accent used as text (contrast-safe)                        |
+| Accent soft   | `#FBEDE6` | `#3A2117` | AI tags, AI skill row tint, citation ring                  |
+| On accent     | `#FFFFFF` | `#1A0D07` | Text and icons on accent                                   |
+| Success       | `#1A7F4B` | `#4CC38A` | Online dot, finished step, "Now", "Copied"                 |
+| Success soft  | `#E6F3EB` | `#173022` | Status pill background                                     |
+| Scrim         | ink 42%   | black 58% | Behind the sheet and popovers                              |
 
-One dominant (ink/ice), one accent (pink). Accent marks agent activity and AI-primary content only.
+Paper and graphite neutrals with one ember accent. The accent means only "the agent is working", "focus" or "AI": ink fills every primary button, and the accent fills only the send button. Shadows have three levels (`shadow-1` to `shadow-3`) and stay light; hairlines do most of the separation.
 
 ### Type
 
-- **Space Grotesk** (500/700): names, titles, figures.
-- **Inter** (400/500/600): body and UI.
-- **JetBrains Mono** (400/500): agent steps, file names, tabs, citations, slash commands.
-- Body 15–16px; nothing below 12px. Titles tight (line-height ≈ 1.05).
+- **Geist** (400/500/600): names, titles, figures, body and UI.
+- **Geist Mono** (400/500): agent steps, file names, tabs, citations, slash commands, stack tags.
+- Both through `next/font` with the `latin-ext` subset (Turkish and French characters).
+- Scale: 12 (captions, mono, badges) · 13 (meta, chips, tabs) · 14 (buttons, rows) · **15 (chat and body)** · 16 (role titles) · 18 (section titles) · 20 (artifact headings) · 24 (contact heading) · 38 hero name (30 on mobile).
+- **Nothing below 12px.** The design's 11px badge size is raised to 12px (C10).
+- Hero line-height 1.06 with −0.028em tracking; other titles tight (−0.012 to −0.02em).
+
+### Shape
+
+- Radii: 6 (pills, kbd, stack tags) · 8 (collapsed steps, small buttons) · 10 (buttons, tabs, icons) · 12 (step block, rows, menus) · 16 (section cards, composer) · 18 (hero, contact, user bubble) · 22 (sheet top corners).
+- Spacing on a 4px base.
 
 ### Layout
 
-- **Desktop (≥ 761px workspace width):** header across the top; chat pane **40%**, artifact canvas **60%**; each scrolls on its own. Canvas content max ≈ 800px, centred.
-- **Mobile (≤ 760px):** header, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (~88% height).
-- The breakpoint is measured on the workspace container (container query), so a phone-sized preview behaves like a phone.
-- Section cards: rounded (~16px), 1px line border, no heavy shadows. Hero and contact CTA use the dark hero band.
-- Header (desktop): avatar with online dot, name, "Portfolio copilot · role", then Show everything, Contact, language switcher (EN · TR · FR), theme toggle, CV (primary).
-- Header (mobile): CV stays visible. Language and theme controls stay reachable from the header; their exact placement (inline icons or a small menu) comes from the Phase 06 references.
+- **Shell:** `100dvh`; the page never scrolls, the message list and the artifact body scroll on their own.
+- **Breakpoints**, measured on the shell with a container query so an embedded preview behaves the same:
+  - below 760: mobile layout, 44px touch targets, chips in one row that scrolls sideways
+  - 760: split workspace starts
+  - 1024: Show everything and Contact appear as header text buttons; from 760 to 1023 they sit in a `…` menu
+  - 1536: nothing new; the canvas stays at 760px and the chat pane stops at 600px
+- **Desktop:** chat pane **40%** (min 340px, max 600px), canvas **60%**. Canvas content is capped at **760px**, centred, with 28/32px padding; sections stack with 16px gaps.
+- **Chat:** messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input → disclosure line.
+- **Context bar** under the header: on desktop "Knowledge base loaded" with the area pills; on mobile it carries the disclosure line.
+- **Disclosure line (D12 placement):** under the composer on desktop, in the context bar on mobile. Wording: D12, Phase 23.
+- **Mobile:** header, context bar, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (88% height). The Summary does not open by itself.
+- Left-aligned everywhere, empty states included. Only the 760px reading columns and the toast are centred.
+- **Cards:** section cards with a 16px radius, a 1px line border and at most `shadow-1`. The Summary hero and the contact block are ordinary light cards (18px radius), not dark bands.
+- **Skills:** labelled rows split by hairlines; the AI row is tinted with accent soft. **Figures:** one row split by hairlines, derived from content.
+- **Project cards:** a visual slot with the project's generated line artwork (D11); a card without artwork shows no slot.
+- **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name, "Portfolio copilot · role", status pill; then the view toggle (Phase 34), Show everything and Contact (or `…`), language switcher (EN · TR · FR), theme toggle (System · Light · Dark), Download CV. CV is the only filled button in the header.
+- **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings button. Its popover holds language, theme, Show everything and Contact (M09).
+- **Avatar:** the profile photo through `next/image` (34px in the header, 26px in the chat, object-fit cover); initials only if the image fails. An illustrated avatar replaces the photo later (Phase 31).
 
 ### Motion
 
-- One purposeful motion: the agent at work (step spinners, streaming caret, skeleton shimmer, sheet slide).
-- Step interval ≈ 260–520ms, word interval ≈ 28ms, sheet slide ≈ 300ms. Exact values are named constants, tuned in Phase 25.
-- Citation jump: scroll to the section, then a short accent ring highlight.
-- Reduced motion: everything appears in its final state, no shimmer, no caret, no slide.
+- One purposeful motion: the agent at work (step spinner, streaming caret, skeleton shimmer, citation ring, sheet slide, toast).
+- Durations: 160ms (check pop, tab appear, hover) · 200ms (steps collapse, scrim, toast) · 320ms (sheet slide) · 1200ms (citation ring fade) · 2400ms (toast hold). Easing `cubic-bezier(0.2, 0.8, 0.2, 1)` for entrances, `cubic-bezier(0.4, 0, 0.2, 1)` otherwise.
+- Loops: spinner 800ms, caret blink 1000ms, shimmer 1400ms.
+- Script timings: step dwell 250–500ms each, word interval 28ms with a reply capped at about 1.6s, fallback after about 300ms. Named constants, tuned in Phase 25.
+- Citation jump: scroll to the section, then the accent ring fades out.
+- View toggle (Phase 34): pane width 240ms ease-out, content fades in after 80ms.
+- Reduced motion: everything appears in its final state, no shimmer, no caret, no slide, instant view swap.
+
+### Accessibility
+
+- AA text contrast in both themes: muted 5.1:1 light and 6.7:1 dark; accent text 5.4:1 and 7.8:1.
+- Focus ring: 2px accent outline with a 2px offset on everything focusable.
+- Touch targets 44px on coarse pointers; 34–40px on desktop pointers.
+- Status is always text and colour ("Now", "Open to…", "Copied").
 
 ---
 
@@ -72,10 +106,11 @@ These hold in any final design.
 - **One answer at a time.** While an answer runs, chips, send and slash commands are disabled and look it.
 - **Reading never waits on motion.** Reduced motion, or a citation click, shows content at once.
 - **The user always knows where content opened.** Desktop: a canvas tab. Mobile: an artifact card with "Open ↑".
-- **Honest about how it works.** A visible line says answers come from a prewritten knowledge base (wording: D12).
+- **Honest about how it works.** The disclosure line is visible on every screen: under the composer on desktop, in the context bar on mobile (wording: D12).
+- **CV and Contact are one tap away.** CV is in the header at every width. Contact is a header button from 1024px, and at every width the Contact suggestion chip and `/contact` reach it in one tap (C9).
 - **Light and dark read equally well**; accent-as-text uses the contrast-safe shade.
 - **No theme flash.** The stored theme (or the system one) is on the page before it paints.
-- **Text never assumes English length.** Turkish and French labels can be 30–40% longer; chips and buttons wrap or truncate, never overflow.
+- **Text never assumes English length.** Turkish and French labels can be 30–40% longer; chips and buttons wrap or truncate with an ellipsis (the full label stays the accessible name), never overflow.
 - **The current language is always visible** in the switcher, labelled by its code (EN · TR · FR) and announced by its name to screen readers.
 
 ---
@@ -90,23 +125,28 @@ These hold in any final design.
 
 ### Answer running
 
-1. User message appears; assistant message starts with the steps block open ("Working…").
+1. User message appears; composer, chips, `/` and send disable; the assistant message starts with the steps block open ("Working… n of N").
 2. Desktop canvas shows a "generating…" tab with skeleton cards.
 3. Steps complete one by one.
-4. Reply streams word by word with a caret.
-5. Done: steps collapse to "Used N tools · X.Xs", artifact card and citation chips appear, canvas shows the artifact.
+4. Reply streams word by word with an accent caret.
+5. Done: steps collapse to "Used N tools · X.Xs", artifact card and citation chips appear, canvas shows the artifact, composer re-enables.
 
 ### Fallback
 
-- Input matched no intent: user message, then a short reply saying the assistant only answers from the portfolio, pointing to chips and `/`. No steps, no artifact.
+- Input matched no intent: user message, then a short reply saying the assistant only answers from the portfolio, pointing to chips and `/`. No steps, no artifact, canvas unchanged.
 
 ### Slash menu
 
 - Opens when input starts with `/`, filters as you type, first item highlighted. ↑ ↓ move, Enter runs, Esc closes. `/cv` downloads the CV without a chat answer.
+- `/` pressed anywhere outside a text field focuses the composer (C7).
 
 ### Canvas tabs
 
-- Opening an artifact already in tabs activates it (no duplicate). Closing the active tab activates the last tab. No tabs: an empty state inviting a question.
+- Opening an artifact already in tabs activates it (no duplicate). Closing the active tab activates the last tab. No tabs: an empty state inviting a question and listing the files already seen, to reopen.
+
+### Citations
+
+- A citation chip scrolls its artifact to the anchored section and shows the accent ring once. It does not expand a case study (C6).
 
 ### Mobile sheet
 
@@ -114,7 +154,7 @@ These hold in any final design.
 
 ### Show everything
 
-- Every section on one page in the canvas (desktop) or sheet (mobile), in the order: summary, about, skills, projects, experience, certificates, education, writing, contact.
+- Every section on one page in the canvas (desktop) or sheet (mobile), in the order: summary, about, skills, projects, experience, certificates, education, writing, contact. Writing appears only when there are posts (D09).
 
 ### Contact actions
 
@@ -124,15 +164,15 @@ These hold in any final design.
 
 ### Theme toggle
 
-- Three states: system (default), light, dark. The icon shows the theme in effect; the accessible label names the next action ("Switch to dark theme").
-- Changing it updates the page at once, with no reload, and is remembered on the device. Choosing system again follows the device live (including changes while the page is open).
+- Three segmented buttons: System (default), Light, Dark, each with `aria-pressed` and an accessible name. On mobile the same control sits in the settings popover (C13).
+- Changing it updates the page at once, with no reload, and is remembered on the device. Choosing System again follows the device live (including changes while the page is open).
 
 ### Language switch
 
 - First visit to `/`: detected language, or English. Later visits: the remembered language.
-- Picking a language goes to the same page under the new prefix and restarts the workspace there: new intro, Summary open, conversation not carried over.
+- Picking a language goes to the same page under the new prefix and restarts the workspace there: new intro, Summary open, conversation not carried over (C12).
 - Typed messages are matched against the current language's keywords, then English.
 
 ### Empty content
 
-- A section whose list is empty follows D09 (writing) or is hidden with its chip and slash command.
+- A section whose list is empty is hidden with its chip, its slash command, its tab and its place in Show everything. For Writing this is D09.

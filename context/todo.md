@@ -19,15 +19,15 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 03 — Content Localization**: `portfolio.json` to localized fields; TR and FR drafted from the old site. → needs 02
 - [x] **Phase 04 — Content Loader**: Loader, locale resolver and derived helpers; missing translations fail the build. → needs 03
 - [x] **Phase 05 — i18n Setup**: next-intl, `[locale]` routes, `/` redirect, browser detection, cookie, `messages/`.
-- [ ] **Phase 06 — Design References (manual)**: Screenshots and notes in `context/screenshots/`; settle D01, D02, D11, D13.
-- [ ] **Phase 07 — Theme Setup**: Tokens, Tailwind v4 `@theme`, fonts, light and dark palettes from `theme.md`. → needs 06
+- [x] **Phase 06 — Design References (manual)**: Screenshots and notes in `context/screenshots/`; settle D01, D02, D11, D13.
+- [ ] **Phase 07 — Theme Setup**: Tokens, Tailwind v4 `@theme`, Geist fonts, light and dark palettes from `theme.md`. → needs 06
 - [ ] **Phase 08 — Theme Toggle**: System default, header toggle, remembered choice, applied before first paint.
 - [ ] **Phase 09 — Theme Preview Route**: Internal `/dev/theme` with palette, type, spacing and states in both themes.
-- [ ] **Phase 10 — UI Kit**: Chosen kit parts in `components/ui/`, restyled to the theme. → needs D01
+- [ ] **Phase 10 — UI Kit**: Base UI parts in `components/ui/`, restyled to the theme. → needs D01
 
 ## Part 2 — Workspace Shell
 
-- [ ] **Phase 11 — App Shell & Header**: Locale layout, header with identity, status, CV, Contact, language and theme.
+- [ ] **Phase 11 — App Shell & Header**: Locale layout, header with identity, status, CV, Contact, language, theme, context bar.
 - [ ] **Phase 12 — Split Workspace Layout**: 40/60 desktop split, single-column mobile, scroll regions, breakpoint.
 - [ ] **Phase 13 — Artifact Canvas**: Tabs open, switch and close, header, generating skeleton, empty state.
 - [ ] **Phase 14 — Mobile Artifact Sheet**: Bottom sheet, scrim, artifact chips, focus trap, Esc and close.
@@ -35,7 +35,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 ## Part 3 — Artifacts
 
 - [ ] **Phase 15 — Summary Artifact**: Hero, about, derived figures, core stack, Ask next buttons. → needs 04
-- [ ] **Phase 16 — Projects Artifact**: Featured-first cards, stack pills, links, case study expand. → needs D11
+- [ ] **Phase 16 — Projects Artifact**: Featured-first cards, generated artwork, stack pills, links, case study expand. → needs D11
 - [ ] **Phase 17 — Experience Artifact**: Skills grouped by area with AI primary, work timeline with highlights.
 - [ ] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
 - [ ] **Phase 19 — Contact & Writing Artifacts**: Contact card, copy email, CV download, writing list. → needs D06, D09, D14
@@ -46,17 +46,18 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [ ] **Phase 21 — Chat Reducer**: Pure workspace reducer and `useCopilot` hook skeleton, unit tested.
 - [ ] **Phase 22 — Intent Matcher**: Per-locale keywords, English fallback, slash commands, fallback reply, tests.
 - [ ] **Phase 23 — Chat Script (manual)**: Review intro, intents, replies and chips in EN, TR and FR in `chat.json`.
-- [ ] **Phase 24 — Message Stream**: User and assistant messages, bold-only replies, artifact card, citations.
+- [ ] **Phase 24 — Message Stream**: User and assistant messages, bold and code replies, artifact card, citations.
 - [ ] **Phase 25 — Agent Steps & Streaming**: Step timeline, word streaming, skeleton handoff, reduced motion.
-- [ ] **Phase 26 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, busy lock.
+- [ ] **Phase 26 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, `/` shortcut, busy lock.
 - [ ] **Phase 27 — Workspace Wiring**: Intro on load, answers open artifacts, citations jump, language switch restart.
+- [ ] **Phase 34 — View Toggle**: Chat-only and artifact-only views, `⌘\` shortcuts, remembered choice, wide canvas. → needs 27
 
 ## Part 5 — Polish & Launch
 
 - [ ] **Phase 28 — SEO & Metadata**: Per-locale metadata, hreflang, sitemap for 3 locales, robots, OG, JSON-LD.
 - [ ] **Phase 29 — Motion & A11y Pass**: Reduced motion, focus order, live region, contrast in light and dark.
 - [ ] **Phase 30 — System States**: Localized 404, error boundary, empty-section rules, no-JS reading path.
-- [ ] **Phase 31 — Real Content (manual)**: Updated CV, photo, AI projects and skills, certificates in EN, TR, FR.
+- [ ] **Phase 31 — Real Content (manual)**: Updated CV, photo and avatar, project artwork, AI projects and skills, certificates in EN, TR, FR.
 - [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR.
 - [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch from the old site. → needs D04
 
@@ -68,17 +69,12 @@ Settle each before the phase that needs it. Update the row only when the develop
 
 | ID  | Decision                                  | Options                                                     | Needed by |
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
-| D01 | UI kit                                    | shadcn/ui · Base UI parts as before · bespoke only          | 10        |
-| D02 | Motion                                    | CSS only · `motion` library                                 | 07        |
 | D04 | Hosting                                   | Vercel · other                                             | 33        |
 | D05 | Contact form                              | Email and links only · form with a send endpoint            | 19        |
 | D06 | Phone number on the site                  | Show · hide                                                 | 19        |
 | D08 | Artifact URLs and crawlable content       | Hash per artifact · separate routes · single page only      | 20        |
-| D09 | Writing section with no posts             | Hide until posts exist · keep with a "coming soon" state    | 19        |
 | D10 | Analytics                                 | None · privacy-friendly analytics                           | 28        |
-| D11 | Project visuals                           | Generated artwork · real screenshots · none                 | 16        |
-| D12 | How the site says answers are prewritten  | Wording and placement of the disclosure line                | 23        |
-| D13 | Final palette and type                    | Keep mockup v2 · adjust from screenshots                    | 07        |
+| D12 | How the site says answers are prewritten  | Wording in EN, TR, FR (placement settled in Phase 06: under the composer on desktop, context bar on mobile) | 23        |
 | D14 | CV per language                           | One English CV for all · a CV file per language             | 19        |
 
 ### Settled
@@ -87,6 +83,11 @@ Settle each before the phase that needs it. Update the row only when the develop
 | --- | ---------- | ---------------------------------------------------------------------------------------------- |
 | D03 | Languages  | EN (default), TR, FR. Prefixed URLs `/en` `/tr` `/fr`; browser language detected on first visit, choice remembered |
 | D07 | Theme      | Light and dark; follows the system by default, header toggle overrides and is remembered       |
+| D01 | UI kit     | Base UI parts, restyled to the tokens; chat stream, agent steps, canvas and sheet stay bespoke |
+| D02 | Motion     | CSS only: keyframes and transitions from the tokens, each with a reduced-motion path           |
+| D09 | Writing with no posts | Hidden until posts exist: no chip, no `/blog`, no tab, no section in Show everything |
+| D11 | Project visuals | Generated artwork: line illustrations in the design's style, one per project, decorative  |
+| D13 | Palette and type | Claude Design v1 (`context/docs/design-tokens.css`): paper/graphite, ember accent, Geist + Geist Mono; 12px text floor |
 
 ---
 

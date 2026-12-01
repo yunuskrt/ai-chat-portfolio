@@ -38,7 +38,7 @@ Load ─▶ intro message + Summary artifact already open
           │   citations under the reply jump to a section of that artifact
           │
           ├─ "Show everything" ─▶ every section on one page
-          ├─ CV / Contact ─▶ always in the header
+          ├─ CV ─▶ always in the header · Contact ─▶ header, Contact chip or /contact
           └─ Language switcher (EN · TR · FR) and theme toggle ─▶ in the header
 ```
 
@@ -50,7 +50,7 @@ Load ─▶ intro message + Summary artifact already open
 
 - Intro message from the assistant on load; the Summary artifact opens with it (desktop) without the user asking.
 - User messages on one side; assistant messages carry: a collapsible **agent steps** block, the **reply**, an **artifact card** and **citation chips**.
-- Replies support bold text only (`**text**`), rendered safely. No other markdown at MVP.
+- Replies support bold and inline code only (`**text**`, `` `code` ``), parsed into React elements. No other markdown at MVP.
 - Unmatched questions get a **fallback** reply that says the assistant only answers from the portfolio and offers the suggestion chips. It never guesses.
 
 ### B) Agent Steps & Streaming (simulated)
@@ -59,36 +59,37 @@ Load ─▶ intro message + Summary artifact already open
 - After the steps, the reply streams word by word, then the artifact opens and the step block collapses to a summary ("Used 4 tools · 1.5s").
 - While an answer runs, input and chips are disabled.
 - With reduced motion, steps and reply appear at once.
-- These steps are presentation. The site states that answers are prewritten from Yunus's own content (wording: open decision D12).
+- These steps are presentation. The site states that answers are prewritten from Yunus's own content: under the composer on desktop, in the context bar on mobile (wording: open decision D12).
 
 ### C) Composer
 
 - Text input, send button, a row of **suggestion chips** (AI projects first).
-- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/blog`, `/contact`, `/cv`, `/all`), filtered as you type, keyboard navigable (↑ ↓ Enter Esc).
+- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/blog`, `/contact`, `/cv`, `/all`), filtered as you type, keyboard navigable (↑ ↓ Enter Esc). Commands for empty sections are hidden (`/blog` while there are no posts).
+- Pressing `/` anywhere outside a text field focuses the composer.
 - Free text is matched to an intent by keywords (see Data Models). Order of intent rules decides ties.
 
 ### D) Artifact Canvas (desktop)
 
-- Opened artifacts stay as **tabs** named like files (`summary.tsx`, `projects.tsx`…). Tabs can be switched and closed. Closing the active tab activates the last one; closing all shows an empty state.
+- Opened artifacts stay as **tabs** named like files (`summary.tsx`, `projects.tsx`…). Tabs can be switched and closed. Closing the active tab activates the last one; closing all shows an empty state that lists the files already seen, to reopen.
 - While an answer runs, a **"generating…"** tab with a skeleton is shown, replaced by the artifact when the reply finishes.
 - Header shows the artifact title and file name, plus "Show everything".
-- Citation chips scroll to a section and briefly highlight it.
+- Citation chips scroll to a section and briefly highlight it. They do not expand a case study.
 
 ### E) Mobile
 
 - Below the breakpoint the chat fills the screen. Each answer's artifact card says **"Open ↑"** and opens a **bottom sheet** (about 88% height) with the artifact, a row of chips for other opened artifacts, a close button, scrim and Esc to close.
 - The Summary does not auto-open on mobile; the intro answer shows its card.
-- Header keeps CV; Contact and Show everything move into chat commands / the sheet (exact placement: theme.md).
+- Header keeps the avatar, name, CV and one settings button; its popover holds the language switcher, theme toggle, Show everything and Contact. Contact is also one tap away through the Contact chip and `/contact`.
 
 ### F) Artifacts (portfolio sections)
 
 | Artifact       | File name          | Contains                                                                 |
 | -------------- | ------------------ | ------------------------------------------------------------------------ |
 | Summary        | `summary.tsx`      | Hero (name, headline, status, pitch, photo, CV + contact buttons), about, a few derived figures, core stack, "Ask next" buttons |
-| Projects       | `projects.tsx`     | Featured projects first (AI first), category, summary, stack pills, links, expandable case study |
+| Projects       | `projects.tsx`     | Featured projects first (AI first), generated line artwork (D11), category, summary, stack pills, links, expandable case study |
 | Experience     | `experience.tsx`   | Skills grouped by area (AI marked primary), work timeline with highlights |
 | Credentials    | `credentials.tsx`  | Certificates (with verify links), education                              |
-| Writing        | `writing.md`       | Blog posts (section behaviour when empty: D09)                           |
+| Writing        | `writing.md`       | Blog posts. Hidden everywhere (chip, `/blog`, tab, Show everything) until posts exist (D09) |
 | Contact        | `contact.tsx`      | Email (copy), LinkedIn, GitHub, other links, CV download                 |
 | Everything     | `everything.tsx`   | All of the above on one page                                             |
 
@@ -96,9 +97,11 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 ### G) Header & Shortcuts
 
-- Identity (avatar, name, "Portfolio copilot" + role), availability status.
-- **CV download** (static PDF in `public/`), **Contact**, **Show everything** on desktop.
-- **Language switcher** (EN · TR · FR) and **theme toggle** (see I and J). Mobile placement follows theme.md.
+- Identity (avatar: the profile photo, later an illustrated avatar; name, "Portfolio copilot" + role), availability status.
+- **CV download** (static PDF in `public/`) at every width. **Show everything** and **Contact** as buttons from 1024px; from 760 to 1023px they sit in a `…` menu; on mobile in the settings popover.
+- **Language switcher** (EN · TR · FR) and **theme toggle** (System · Light · Dark), see I and J. On mobile both sit in the settings popover.
+- **View toggle** on desktop (see K).
+- A **context bar** under the header: "Knowledge base loaded" with the area pills on desktop; the prewritten-answers line on mobile.
 
 ### H) Search & Sharing
 
@@ -119,9 +122,17 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 ### J) Light and Dark
 
 - Both themes are first-class (palette in theme.md).
-- **Default follows the system** (`prefers-color-scheme`). A **header toggle** overrides it; the choice is remembered on the device (`localStorage`) and can be set back to system.
+- **Default follows the system** (`prefers-color-scheme`). A **header control** (System · Light · Dark) overrides it; the choice is remembered on the device (`localStorage`) and can be set back to system.
 - The theme is applied before first paint: no flash of the wrong theme.
 - Tailwind's `dark:` variant is driven by the theme attribute on `<html>`, so system and toggle use the same styles.
+
+### K) View Toggle (desktop)
+
+- Two header buttons: **Chat view** (`⌘\`) and **Artifact view** (`⌘⇧\`). Both on is the default split; at least one stays on. The choice is remembered on the device (`localStorage`).
+- **Chat only:** chat takes the full width in a centred 760px column; the latest artifact shows inline as a short preview with "Show all" and "Open in artifact view".
+- **Artifact only:** the canvas takes the full width, its content widens to 1120px in two columns; a floating composer stays at the bottom, and sending from it reopens the chat.
+- A new answer while chat is hidden still runs; the generating tab appears on the canvas. Below 760px there is no toggle.
+- Reference: screens D14–D16 and `context/docs/design-handoff.md` § View toggles. Built in Phase 34.
 
 ---
 
@@ -166,7 +177,7 @@ ArtifactId   'summary' | 'projects' | 'experience' | 'credentials'
 Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
                keywords: { en: string[]; tr: string[]; fr: string[] },
                steps: { tool, arg }[],         // identifiers, not translated
-               reply: L,                       // may contain **bold**
+               reply: L,                       // may contain **bold** and `code`
                citations: { artifact: ArtifactId, anchor: string }[] }
 ```
 
@@ -184,7 +195,7 @@ Workspace    { messages: Message[], tabs: ArtifactId[], activeTab: ArtifactId | 
                isBusy: boolean, sheet: ArtifactId | null }
 ```
 
-Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits except the **language cookie** and the **theme preference**.
+Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits except the **language cookie**, the **theme preference** and the **view choice** (K).
 
 ---
 
@@ -196,13 +207,13 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 | Framework       | **Next.js (App Router) + React**, created with `create-next-app@latest`                     |
 | Language        | **TypeScript**, strict                                                                      |
 | Styling         | **Tailwind CSS v4**, configured in CSS with `@theme`; CSS Modules only where Tailwind is not enough |
-| UI components   | Kit: open decision D01. Signature pieces (chat stream, agent steps, canvas, sheet) are bespoke |
-| Motion          | Open decision D02 (CSS only, or the `motion` library)                                       |
+| UI components   | **Base UI** parts (D01), restyled to the tokens. Signature pieces (chat stream, agent steps, canvas, sheet) are bespoke |
+| Motion          | **CSS only** (D02): keyframes and transitions with a reduced-motion path; no motion library |
 | State           | Pure reducer + custom hook. No store library, no server-data library (there is no server data) |
 | Validation      | **Zod** for content files at build                                                          |
 | i18n            | **next-intl**: `[locale]` routing with prefixes, locale detection, `messages/` per locale   |
 | Theme           | Class/attribute on `<html>` set before paint; system default + toggle (implementation picked in the theme phase spec) |
-| Fonts           | `next/font` (families per theme.md)                                                         |
+| Fonts           | `next/font`: **Geist** and **Geist Mono**, `latin-ext` subset (theme.md)                    |
 | Testing         | **Vitest** for the reducer, matcher, content schemas and helpers; **Playwright** for flows; Playwright MCP for UI review |
 | Tooling         | ESLint, Prettier, npm                                                                       |
 | Hosting         | Open decision D04                                                                           |
@@ -230,7 +241,7 @@ src/
     content/           schemas, loader, derived figures — the only reader of src/content
     chat/              reducer, matcher, timing helpers (pure, unit tested)
   types/               non-content types
-public/                CV PDF, profile photo, OG image
+public/                CV PDF, profile photo, project artwork, OG image
 ```
 
 - The page is a Server Component that loads content once, resolves it for the current locale and passes it down; interactive parts are client components.
@@ -242,7 +253,7 @@ public/                CV PDF, profile photo, OG image
 
 ## 🎯 MVP Scope
 
-- **UI:** header with language switcher and theme toggle, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, mobile bottom sheet, all seven artifacts, Show everything
+- **UI:** header with language switcher and theme toggle, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, chat-only / artifact-only view toggle, mobile bottom sheet, all seven artifacts, Show everything
 - **Languages:** English, Turkish and French for all UI, content and chat answers; prefixed URLs; browser-language detection
 - **Content:** everything in `portfolio.json`, with the developer's updated AI projects, skills and certificates before launch
 - **Quality:** responsive (375 → 1440+), keyboard and screen-reader usable, reduced motion, light and dark with a toggle, SEO in all three languages, deployed on the real domain
@@ -256,7 +267,7 @@ public/                CV PDF, profile photo, OG image
 2. **Every fact comes from `src/content/`.** No name, date, project, figure or answer is typed into a component.
 3. **The chat never invents.** Unmatched input gets the fallback reply; nothing is generated.
 4. **Everything is reachable without chatting.** Show everything and the header shortcuts cover every section; content is in the server HTML.
-5. **CV and contact are always one tap away** on every screen size.
+5. **CV and contact are always one tap away** on every screen size. CV is in the header at every width; Contact is a header button from 1024px and, at every width, one tap away through the Contact chip and `/contact`.
 6. **Desktop and mobile are both first-class**: split workspace above the breakpoint, full-screen chat + bottom sheet below. No horizontal page scroll at 360px.
 7. **Agent steps and streaming are presentation only.** They never block reading: reduced motion shows the result at once.
 8. **Content is validated at build.** Invalid or missing required content fails the build, never the visitor's page.
@@ -276,7 +287,7 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 ## 📌 Status
 
-- **Setup stage.** Design direction agreed from an interactive mockup (AI copilot workspace, v2); it is a base, not a strict spec. Reference screenshots will refine it (Phase 06).
+- **Setup stage.** The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
 - Content comes from the previous site and CV; AI projects, AI skills, certificates and the new headline are still `TODO`. The previous site's Turkish and French texts are the starting point for translations.
-- Settled: three languages with prefixed URLs and detection; light and dark with a toggle.
+- Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals and the empty Writing section (Phase 06).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.

@@ -1,6 +1,6 @@
 # Screenshot Notes
 
-Developer's notes on the design references. Draft prepared from the Claude Design handoff; edit freely.
+Developer's notes on the design references. Drafted from the Claude Design handoff; decisions confirmed by the developer in Phase 06.
 
 ## What's here
 
@@ -19,32 +19,45 @@ Tokens: `context/docs/design-tokens.css`. Handoff rules: `context/docs/design-ha
 3. Claude Design: `design-handoff.md`, `design-tokens.css`, these screenshots (the look)
 4. Mockup v2 and the wireframe in `context/docs/` (superseded where they differ)
 
-Placeholder content in the screens (counts, "[photo]", placeholder AI projects) is never copied; content comes from `src/content/`.
+Placeholder content in the screens (counts, "[photo]", "[screenshot]", placeholder AI projects) is never copied; content comes from `src/content/`.
 
 ## Keep from the design
 
-- Palette, Geist + Geist Mono, type scale, radii, shadows, motion durations: as in `design-tokens.css` (settles D13)
+- Palette, Geist + Geist Mono, type scale, radii, shadows, motion durations: as in `design-tokens.css`, with the 12px text floor (C10)
 - Theme via `data-theme` on `<html>`, `dark:` custom variant, system default (matches D07)
 - Answer sequence, timings and reduced-motion behaviour from the handoff
 - Accessibility rules (contrast, focus ring, keyboard map, live region)
-- Header: Show everything and Contact collapse into a `…` menu below 1024px; on mobile one 44px popover holds language and theme
-- "Prewritten answers" line visible on every screen
-- Writing chip hidden while there are no posts; `/blog` opens an empty state (settles D09)
-- Empty canvas lists recent files to reopen
+- Header: Show everything and Contact collapse into a `…` menu from 760 to 1023px; on mobile one 44px settings button opens a popover with language, theme, Show everything and Contact (M09)
+- Context bar under the header and the "prewritten answers" line visible on every screen (C11, D12)
+- Empty canvas lists recent files to reopen (screen `d11-all-tabs-closed`)
 
-## Conflicts and new ideas — decide in Phase 06
+## Decisions
 
-| # | Topic | Design says | Project spec says | Proposed |
+Settled in Phase 06; the same outcomes are recorded in `context/todo.md` § Settled.
+
+| ID | Decision | Outcome |
+| --- | --- | --- |
+| D13 | Palette and type | Claude Design: `design-tokens.css` (paper/graphite neutrals, ember accent, Geist + Geist Mono), written into theme.md § Look |
+| D02 | Motion | CSS only: the design's keyframes and transitions, each with a reduced-motion path |
+| D01 | UI kit | Base UI parts, restyled to the tokens; chat stream, agent steps, canvas and sheet stay bespoke |
+| D11 | Project visuals | Generated artwork: line illustrations in the style of the Lineup card (D04), one per project, decorative |
+| D09 | Writing with no posts | Hidden until posts exist: no chip, no `/blog`, no tab, no section in Show everything. Screen D10 (writing empty state) is not used |
+| D12 | Disclosure line (placement only) | Under the composer on desktop, in the context bar on mobile. Wording stays open for Phase 23 |
+
+## Conflicts — decided in Phase 06
+
+| # | Topic | Design says | Project spec says | Decided |
 | --- | --- | --- | --- | --- |
-| C1 | Locale URLs | EN at `/`, `/tr`, `/fr` | `/en` `/tr` `/fr`, `/` redirects (D03) | Keep the spec |
-| C2 | Chat content files | `content/{locale}/answers.json` | One `chat.json` with localized fields | Keep the spec |
-| C3 | Reply formatting | `**bold**` and `` `code` `` | Bold only | Adopt `code` too |
-| C4 | Chat-only / Artifact-only view toggle (D14–D16, `⌘\`, `⌘⇧\`) | New feature | Not in spec | Decide; if adopted, add it to the spec and a todo phase |
-| C5 | Assistant avatar | Build map: profile photo; differences table: initials in chrome | Initials | Decide |
-| C6 | Citation click | Also opens the cited project's case study, labelled "cited" | Scroll + highlight | Adopt |
-| C7 | `/` shortcut | Focuses the composer from anywhere | Not in spec | Adopt |
-| C8 | Featured projects | 5 incl. 2 placeholder AI projects | From content | Content decides; placeholders only until Phase 31 |
-
-## Still open after the design
-
-- D01 UI kit, D02 motion (the design only needs CSS keyframes), D11 project visuals
+| C1 | Locale URLs | EN at `/`, `/tr`, `/fr` | `/en` `/tr` `/fr`, `/` redirects (D03) | **Spec.** The design's switcher links point to `/en` `/tr` `/fr` |
+| C2 | Chat content files | `content/{locale}/answers.json` | One `chat.json` with localized fields | **Spec** |
+| C3 | Reply formatting | `**bold**` and `` `code` `` | Bold only | **Design.** Replies support `**bold**` and `` `code` `` |
+| C4 | Chat-only / Artifact-only view toggle (D14–D16, `⌘\`, `⌘⇧\`) | New feature | Not in spec | **Adopted** as its own phase (Phase 34), built after Workspace Wiring (Phase 27) |
+| C5 | Assistant avatar | Build map: profile photo; differences table: initials in chrome | Initials | **Profile photo** in the header and chat, initials only if the image fails. The developer will later replace it with an illustrated avatar of the photo (Phase 31) |
+| C6 | Citation click | Also opens the cited project's case study, labelled "cited" | Scroll + highlight | **Spec.** Scroll + accent ring highlight only; no case-study expand, no "cited" label |
+| C7 | `/` shortcut | Focuses the composer from anywhere | Not in spec | **Design.** `/` focuses the composer, except while typing in a field |
+| C8 | Featured projects | 5 incl. 2 placeholder AI projects | From content | **Content decides.** No placeholder card is ever shown |
+| C9 | Contact reach | `…` menu below 1024px; settings popover on mobile | Hard Constraint 5: one tap on every screen | **Design header kept.** The Contact suggestion chip and `/contact` are the one-tap path; Hard Constraint 5 reworded |
+| C10 | Smallest text | `--text-2xs` 11px for badges | Nothing below 12px | **Spec.** 12px floor; Phase 07 raises `--text-2xs` to 12px or drops it |
+| C11 | Context bar | "Knowledge base loaded" + area pills (desktop); the prewritten line (mobile) | Not in spec | **Adopted** |
+| C12 | Language switch | Keeps the chat and the open artifact | Restarts the workspace in the new language | **Spec** |
+| C13 | Theme toggle | Three segmented buttons: System · Light · Dark | One button cycling three states | **Design.** Segmented, `aria-pressed`; in the mobile popover on small screens |
