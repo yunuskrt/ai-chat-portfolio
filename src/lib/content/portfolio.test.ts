@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import portfolio from '@/content/portfolio.json'
+import { isLocalized } from '@/lib/content/localize'
 import { portfolioSchema } from '@/lib/content/schemas'
 
 const IDENTICAL_ACROSS_LOCALES = [
@@ -28,15 +29,6 @@ const collect = (value: unknown, path = ''): Entry[] => {
   }
   return [{ path, value }]
 }
-
-const isLocalized = (
-  value: unknown,
-): value is { en: string; tr: string; fr: string } =>
-  !!value &&
-  typeof value === 'object' &&
-  ['en', 'tr', 'fr'].every(
-    (locale) => typeof (value as Record<string, unknown>)[locale] === 'string',
-  )
 
 const entries = collect(portfolio)
 
