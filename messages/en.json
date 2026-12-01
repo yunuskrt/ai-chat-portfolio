@@ -3,11 +3,32 @@
     "present": "Present"
   },
   "workspace": {
+    "header": {
+      "copilot": "Portfolio copilot",
+      "downloadCv": "Download CV",
+      "cv": "CV",
+      "showEverything": "Show everything",
+      "contact": "Contact",
+      "more": "More actions",
+      "settings": "Language and theme"
+    },
+    "language": {
+      "label": "Language",
+      "names": {
+        "en": "English",
+        "tr": "Türkçe",
+        "fr": "Français"
+      }
+    },
     "theme": {
       "label": "Theme",
       "system": "System",
       "light": "Light",
       "dark": "Dark"
+    },
+    "contextBar": {
+      "loaded": "Knowledge base loaded",
+      "disclosure": "Prewritten answers · no live model"
     }
   }
 }

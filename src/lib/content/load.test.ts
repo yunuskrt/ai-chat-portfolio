@@ -47,6 +47,7 @@ describe('getPortfolio', () => {
   test.each(LOCALES)('resolves every localized field for %s', (locale) => {
     const portfolio = getPortfolio(locale)
     expect(portfolio.profile.headline).toBe(raw.profile.headline[locale])
+    expect(portfolio.profile.role).toBe(raw.profile.role[locale])
     expect(portfolio.projects[0].summary).toBe(raw.projects[0].summary[locale])
     expect(hasLocalized(portfolio)).toBe(false)
   })

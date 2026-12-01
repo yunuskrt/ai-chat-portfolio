@@ -7,6 +7,11 @@
       "tr": "Yazılım Mühendisi ve Full-stack Geliştirici",
       "fr": "Ingénieur logiciel et développeur full-stack"
     },
+    "role": {
+      "en": "Software engineer",
+      "tr": "Yazılım mühendisi",
+      "fr": "Ingénieur logiciel"
+    },
     "location": {
       "en": "Istanbul, Turkey",
       "tr": "İstanbul, Türkiye",

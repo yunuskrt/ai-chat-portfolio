@@ -3,11 +3,32 @@
     "present": "Günümüz"
   },
   "workspace": {
+    "header": {
+      "copilot": "Portföy asistanı",
+      "downloadCv": "CV'yi indir",
+      "cv": "CV",
+      "showEverything": "Her şeyi göster",
+      "contact": "İletişim",
+      "more": "Diğer işlemler",
+      "settings": "Dil ve tema"
+    },
+    "language": {
+      "label": "Dil",
+      "names": {
+        "en": "English",
+        "tr": "Türkçe",
+        "fr": "Français"
+      }
+    },
     "theme": {
       "label": "Tema",
       "system": "Sistem",
       "light": "Açık",
       "dark": "Koyu"
+    },
+    "contextBar": {
+      "loaded": "Bilgi tabanı yüklendi",
+      "disclosure": "Önceden yazılmış yanıtlar · canlı model yok"
     }
   }
 }

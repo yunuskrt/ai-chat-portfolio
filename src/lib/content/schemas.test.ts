@@ -17,6 +17,7 @@ const validPortfolio = () => ({
     name: 'Sample Person',
     fullName: 'Sample Middle Person',
     headline: l('headline'),
+    role: l('role'),
     location: l('location'),
     status: l('status'),
     pitch: l('pitch'),
@@ -188,6 +189,16 @@ describe('portfolioSchema', () => {
       0,
       'summary',
       'tr',
+    ])
+  })
+
+  test('rejects a profile without a role', () => {
+    const data = validPortfolio()
+    const profile: Partial<typeof data.profile> = { ...data.profile }
+    delete profile.role
+    expectInvalid(portfolioSchema.safeParse({ ...data, profile }), [
+      'profile',
+      'role',
     ])
   })
 

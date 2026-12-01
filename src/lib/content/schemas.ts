@@ -55,6 +55,7 @@ export const profileSchema = z.strictObject({
   name: text,
   fullName: text,
   headline: localizedSchema,
+  role: localizedSchema,
   location: localizedSchema,
   status: localizedSchema,
   pitch: localizedSchema,

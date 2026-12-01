@@ -4,6 +4,8 @@ import {
   formatMonth,
   formatMonthRange,
   getFigures,
+  getInitials,
+  getSkillAreas,
   sortProjects,
 } from '@/lib/content/derived'
 
@@ -15,6 +17,36 @@ describe('getFigures', () => {
       certificates: [],
     })
     expect(figures).toEqual({ projects: 3, skillAreas: 2, certificates: 0 })
+  })
+})
+
+describe('getSkillAreas', () => {
+  test('lists the primary area first, then file order', () => {
+    const skills = [
+      { area: 'Front-end' },
+      { area: 'AI', primary: true },
+      { area: 'Mobile', primary: false },
+    ]
+    expect(getSkillAreas(skills)).toEqual(['AI', 'Front-end', 'Mobile'])
+  })
+
+  test('keeps file order when no area is primary', () => {
+    const skills = [{ area: 'Mobile' }, { area: 'Back-end' }]
+    expect(getSkillAreas(skills)).toEqual(['Mobile', 'Back-end'])
+  })
+})
+
+describe('getInitials', () => {
+  test.each([
+    ['Yunus Kerestecioglu', 'YK'],
+    ['Yunus Tan Kerestecioglu', 'YK'],
+    ['  ada   lovelace ', 'AL'],
+    ['Plato', 'P'],
+    ['İlkay Şahin', 'İŞ'],
+    ['çağla öz', 'ÇÖ'],
+    ['', ''],
+  ])('%s → %s', (name, initials) => {
+    expect(getInitials(name)).toBe(initials)
   })
 })
 

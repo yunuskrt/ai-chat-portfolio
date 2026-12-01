@@ -23,6 +23,20 @@ export const sortProjects = <T extends { featured?: boolean }>(
   ...projects.filter((project) => !project.featured),
 ]
 
+export const getSkillAreas = (
+  skills: readonly { area: string; primary?: boolean }[],
+): string[] =>
+  [
+    ...skills.filter((group) => group.primary),
+    ...skills.filter((group) => !group.primary),
+  ].map((group) => group.area)
+
+export const getInitials = (name: string): string => {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  const picked = words.length > 1 ? [words[0], words.at(-1)] : words
+  return picked.map((word) => word?.charAt(0).toUpperCase() ?? '').join('')
+}
+
 const toUtcDate = (month: string) => {
   const [year, monthNumber] = month.split('-').map(Number)
   return new Date(Date.UTC(year, monthNumber - 1, 1))
