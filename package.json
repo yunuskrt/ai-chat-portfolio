@@ -11,10 +11,11 @@
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "prebuild": "vitest run src/lib/content"
+    "prebuild": "vitest run src/lib/content src/i18n"
   },
   "dependencies": {
     "next": "16.4.6",
+    "next-intl": "^4.16.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7"

@@ -10,7 +10,13 @@
       "Bash(python3 -)",
       "Bash(npx prettier *)",
       "Read(//private/tmp/**)",
-      "Bash(gh api *)"
+      "Bash(gh api *)",
+      "mcp__claude_ai_Context7__resolve-library-id",
+      "mcp__claude_ai_Context7__query-docs",
+      "Bash(npx next *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "mcp__playwright__browser_evaluate"
     ]
   },
   "hooks": {

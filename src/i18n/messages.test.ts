@@ -1,0 +1,80 @@
+import {
+  type AbstractIntlMessages,
+  createTranslator,
+  IntlErrorCode,
+} from 'next-intl'
+import { describe, expect, test } from 'vitest'
+import en from '@messages/en.json'
+import fr from '@messages/fr.json'
+import tr from '@messages/tr.json'
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/i18n/locales'
+import { routing } from '@/i18n/routing'
+
+const MESSAGES: Record<Locale, unknown> = { en, tr, fr }
+
+type Leaf = [path: string, value: unknown]
+
+const leaves = (value: unknown, path = ''): Leaf[] =>
+  value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.entries(value).flatMap(([key, child]) =>
+        leaves(child, path ? `${path}.${key}` : key),
+      )
+    : [[path, value]]
+
+const pathsOf = (locale: Locale) => leaves(MESSAGES[locale]).map(([p]) => p)
+
+describe('messages', () => {
+  const reference = pathsOf(DEFAULT_LOCALE)
+
+  test('has a message file for every locale', () => {
+    expect(Object.keys(MESSAGES).sort()).toEqual([...LOCALES].sort())
+  })
+
+  test.each(LOCALES)('%s has exactly the same keys as English', (locale) => {
+    const paths = pathsOf(locale)
+    expect({
+      missing: reference.filter((path) => !paths.includes(path)),
+      extra: paths.filter((path) => !reference.includes(path)),
+    }).toEqual({ missing: [], extra: [] })
+  })
+
+  test.each(LOCALES)('%s has no empty or non-text values', (locale) => {
+    const empty = leaves(MESSAGES[locale])
+      .filter(([, value]) => typeof value !== 'string' || !value.trim())
+      .map(([path]) => path)
+    expect(empty).toEqual([])
+  })
+})
+
+describe('message syntax', () => {
+  const SYNTAX_ERRORS: string[] = [
+    IntlErrorCode.INVALID_MESSAGE,
+    IntlErrorCode.INVALID_KEY,
+  ]
+
+  test.each(LOCALES)('%s messages are valid ICU', (locale) => {
+    const invalid: string[] = []
+    const t = createTranslator({
+      locale,
+      messages: MESSAGES[locale] as AbstractIntlMessages,
+      onError: (error) => {
+        if (SYNTAX_ERRORS.includes(error.code)) invalid.push(error.message)
+      },
+    }) as (key: string) => string
+    pathsOf(locale).forEach((path) => t(path))
+    expect(invalid).toEqual([])
+  })
+})
+
+describe('routing', () => {
+  test('uses the single locale list and default', () => {
+    expect(routing.locales).toEqual(LOCALES)
+    expect(routing.defaultLocale).toBe(DEFAULT_LOCALE)
+  })
+
+  test('keeps the language cookie for a year', () => {
+    const cookie = routing.localeCookie
+    const maxAge = typeof cookie === 'object' ? cookie.maxAge : undefined
+    expect(maxAge).toBe(60 * 60 * 24 * 365)
+  })
+})
