@@ -78,19 +78,11 @@
     },
     {
       "area": "Databases",
-      "items": [
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB",
-        "Firebase"
-      ]
+      "items": ["PostgreSQL", "MySQL", "MongoDB", "Firebase"]
     },
     {
       "area": "Mobile",
-      "items": [
-        "React Native",
-        "Flutter"
-      ]
+      "items": ["React Native", "Flutter"]
     },
     {
       "area": "Cloud and DevOps",
@@ -268,12 +260,7 @@
       "start": "2024-03",
       "end": "2024-06",
       "summary": "Front-end of a Next.js (TypeScript) app visualizing international relations through maps, tables, heatmaps and analytical reports.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Semantic UI",
-        "Chart.js"
-      ],
+      "stack": ["Next.js", "TypeScript", "Semantic UI", "Chart.js"],
       "links": [
         {
           "label": "GitHub",
@@ -292,12 +279,7 @@
       "start": "2024-06",
       "end": "2024-06",
       "summary": "Configuration management app for country-specific parameters with token verification, concurrency control and activity tracking.",
-      "stack": [
-        "Vue.js",
-        "Express.js",
-        "Firebase",
-        "REST API"
-      ],
+      "stack": ["Vue.js", "Express.js", "Firebase", "REST API"],
       "links": [
         {
           "label": "GitHub",
@@ -338,12 +320,7 @@
       "start": "2024-02",
       "end": "2024-02",
       "summary": "REST API for a fantasy World Cup game with user management, automated daily tournament simulations, leaderboards and rewards.",
-      "stack": [
-        "Spring Boot",
-        "MySQL",
-        "REST API",
-        "Cron jobs"
-      ],
+      "stack": ["Spring Boot", "MySQL", "REST API", "Cron jobs"],
       "links": [
         {
           "label": "GitHub",
@@ -397,12 +374,7 @@
       "start": "2025-09",
       "end": "2025-10",
       "summary": "Previous portfolio: Next.js, TypeScript and Tailwind, in English, Turkish and French.",
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "next-intl"
-      ],
+      "stack": ["Next.js", "TypeScript", "Tailwind CSS", "next-intl"],
       "links": [
         {
           "label": "GitHub",

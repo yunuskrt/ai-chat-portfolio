@@ -6,11 +6,11 @@ Ask my portfolio anything. In English, Turkish and French, in light and dark.
 
 One repository, one Next.js app, no backend:
 
-| Part         | Stack                          | Role                                                         | Deploys to       |
-| ------------ | ------------------------------ | ------------------------------------------------------------ | ---------------- |
-| Web app      | Next.js (App Router), Tailwind | Copilot-style workspace: chat on one side, artifacts on the other | Open decision D04 |
-| Content      | JSON in `src/content/`         | Every portfolio fact and every prewritten chat answer, in EN, TR and FR | Bundled with the app |
-| UI copy      | `messages/{en,tr,fr}.json`     | Buttons, labels, empty states (next-intl)                    | Bundled with the app |
+| Part    | Stack                          | Role                                                                    | Deploys to           |
+| ------- | ------------------------------ | ----------------------------------------------------------------------- | -------------------- |
+| Web app | Next.js (App Router), Tailwind | Copilot-style workspace: chat on one side, artifacts on the other       | Open decision D04    |
+| Content | JSON in `src/content/`         | Every portfolio fact and every prewritten chat answer, in EN, TR and FR | Bundled with the app |
+| UI copy | `messages/{en,tr,fr}.json`     | Buttons, labels, empty states (next-intl)                               | Bundled with the app |
 
 There is **no server, database or LLM call at runtime**. Answers are prewritten and matched on the client. All content lives in `src/content/` so it can be updated without touching components.
 
