@@ -29,6 +29,11 @@
     "contextBar": {
       "loaded": "Bilgi tabanı yüklendi",
       "disclosure": "Önceden yazılmış yanıtlar · canlı model yok"
+    },
+    "panes": {
+      "chat": "Sohbet",
+      "messages": "Mesajlar",
+      "canvas": "Artifact'ler"
     }
   }
 }

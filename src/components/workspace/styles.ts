@@ -11,3 +11,7 @@ export const SEGMENTED_ITEM_FULL = 'flex-1 px-2'
 export const SEGMENTED_ITEM_ON = 'bg-card text-ink shadow-1'
 
 export const SEGMENTED_ITEM_OFF = 'text-muted hover:text-ink'
+
+// Ring drawn inside: the shell clips anything outside the pane
+export const SCROLL_REGION =
+  'min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:-outline-offset-2'

@@ -180,6 +180,8 @@
 
   --container-split: 47.5rem;
   --container-reading: 47.5rem;
+  --container-chat-min: 21.25rem;
+  --container-chat: 37.5rem;
   --container-header: 64rem;
   --container-wide: 70rem;
   --container-status: 70rem;
