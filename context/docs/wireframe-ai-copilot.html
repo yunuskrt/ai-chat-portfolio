@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Copilot Portfolio — Interactive Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .blueprint-bg {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.2s ease-out forwards;
+    }
+    @keyframes pulseDot {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+    .dot-1 { animation: pulseDot 1.2s infinite ease-in-out 0s; }
+    .dot-2 { animation: pulseDot 1.2s infinite ease-in-out 0.2s; }
+    .dot-3 { animation: pulseDot 1.2s infinite ease-in-out 0.4s; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- TOP WIREFRAME CONTROL BAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-[1520px] mx-auto px-3 sm:px-6 py-3 flex flex-col gap-2.5">
+      <!-- Row 1: Title + Viewport Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-mono text-xs font-bold tracking-tight shadow-xs">
+            AI/UI
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight">AI Copilot Portfolio — Interactive Wireframe</h1>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                SPLIT WORKSPACE BLUEPRINT
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">Inspect all 5 UI states and all 9 portfolio sections across Desktop &amp; Mobile</p>
+          </div>
+        </div>
+
+        <!-- Viewport Switcher -->
+        <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Viewport Toggle">
+          <button onclick="setViewport('desktop')" id="vp-desktop" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>Desktop <span class="hidden sm:inline text-[11px] opacity-75">(Split Workspace)</span></span>
+          </button>
+          <button onclick="setViewport('mobile')" id="vp-mobile" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <span>Mobile <span class="text-[11px] opacity-80">(375px)</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: 5 Interactive UI State Switcher Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-slate-100">
+        <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-slate-400 shrink-0 mr-1">UI States:</span>
+        <button onclick="setUIState('initial')" id="st-initial" class="state-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all"></button>
+        <button onclick="setUIState('streaming')" id="st-streaming" class="state-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all"></button>
+        <button onclick="setUIState('projects')" id="st-projects" class="state-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all"></button>
+        <button onclick="setUIState('skills_exp')" id="st-skills_exp" class="state-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all"></button>
+        <button onclick="setUIState('creds_contact')" id="st-creds_contact" class="state-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN BLUEPRINT STAGE -->
+  <main class="flex-1 blueprint-bg p-3 sm:p-6 flex flex-col items-center justify-start overflow-x-hidden">
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 animate-fade-slide">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Action triggered</span>
+    </div>
+
+    <!-- Responsive Preview Wrapper -->
+    <div id="preview-wrapper" class="w-full max-w-[1400px] transition-all duration-300 flex flex-col items-center">
+      <!-- Layout Spec Ruler Bar -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 mb-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 shadow-2xs">
+        <div class="flex items-center gap-2">
+          <span id="ruler-state-title" class="font-mono font-bold text-slate-900">STATE 1 // INITIAL LOAD</span>
+          <span class="text-slate-300">|</span>
+          <span id="ruler-state-desc" class="text-slate-600">Executive Summary Artifact open by default + Intro Chat</span>
+        </div>
+        <div class="font-mono text-[11px] text-slate-500">
+          <span id="ruler-layout-spec">Desktop Split: 40% Chat Stream / 60% Artifact Canvas</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MOCKUP FRAME -->
+      <div id="preview-stage" class="w-full bg-white rounded-2xl shadow-xl border border-slate-300/90 overflow-hidden transition-all duration-300">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. PORTFOLIO CONTENT DATA (ALL 9 REQUIRED SECTIONS)
+    // =========================================================================
+    const DATA = {
+      hero: {
+        name: "Alex Mercer",
+        title: "Senior AI & Full-Stack Software Engineer",
+        pitch: "Building production LLM agents, RAG retrieval pipelines, and crisp web & mobile products from architecture to deployment.",
+        location: "San Francisco, CA • Open to Staff / Senior AI & Full-Stack Roles",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&q=80",
+        status: "Available for Q2 Opportunities"
+      },
+      about: {
+        bio: "Software engineer with 8+ years across full-stack web, mobile, and applied AI systems. I specialize in turning experimental LLM workflows into reliable, low-latency products backed by clean TypeScript front-ends, resilient Go/Python APIs, and cross-platform mobile apps.",
+        metrics: [
+          { label: "Production Systems", value: "12+ Shipped" },
+          { label: "RAG Latency Reduction", value: "-64% p95" },
+          { label: "Active Users Served", value: "4.2M MAU" }
+        ]
+      },
+      skills: [
+        {
+          area: "AI Engineering",
+          badge: "PRIMARY HOOK",
+          color: "indigo",
+          items: ["LLM Agents & Tool Calling", "RAG & Hybrid Search", "LangGraph / LlamaIndex", "pgvector & Qdrant", "Eval Harnesses", "OpenAI / Anthropic SDKs"]
+        },
+        {
+          area: "Front-End Development",
+          badge: "WEB UI",
+          color: "sky",
+          items: ["TypeScript", "React 19", "Next.js (App Router)", "Tailwind CSS", "Streaming UI / SSE", "State Machines"]
+        },
+        {
+          area: "Back-End Development",
+          badge: "SYSTEMS",
+          color: "emerald",
+          items: ["Python (FastAPI)", "Node.js", "Go", "PostgreSQL", "Redis", "Apache Kafka", "Docker & Kubernetes"]
+        },
+        {
+          area: "Mobile Development",
+          badge: "iOS / ANDROID",
+          color: "amber",
+          items: ["React Native", "Expo", "SwiftUI", "Offline SQLite Sync", "Push Notifications"]
+        }
+      ],
+      experience: [
+        {
+          role: "Staff AI & Full-Stack Engineer",
+          company: "Vanguard Cloud Systems",
+          period: "2023 — Present",
+          highlights: [
+            "Architected an enterprise RAG incident-response copilot serving 1,200+ engineers with citation verification.",
+            "Built real-time streaming React/TypeScript workspace and FastAPI/Go microservices handling 18k events/sec."
+          ]
+        },
+        {
+          role: "Senior Full-Stack Software Engineer",
+          company: "FinLedger Enterprise",
+          period: "2020 — 2023",
+          highlights: [
+            "Led end-to-end development of a multi-tenant financial reconciliation platform ($1.4B+ annual throughput).",
+            "Designed automated CI/CD evaluation pipelines and mentored 6 full-stack engineers."
+          ]
+        },
+        {
+          role: "Full-Stack & Mobile Engineer",
+          company: "PulseGrid Labs",
+          period: "2018 — 2020",
+          highlights: [
+            "Shipped offline-first React Native mobile application (4.9★ rating) with delta sync over GraphQL.",
+            "Cut API p95 response times from 480ms to 95ms using Redis caching and PostgreSQL indexing."
+          ]
+        }
+      ],
+      projects: [
+        {
+          category: "AI Engineering",
+          name: "NexusFlow Agent Studio",
+          tagline: "Multi-agent workflow orchestrator & automated RAG evaluation suite",
+          summary: "Visual DAG builder for deterministic LLM agent pipelines with structured tool calling, token telemetry, and hallucination scoring.",
+          stack: ["Next.js", "TypeScript", "FastAPI", "LangGraph", "pgvector"],
+          image: "https://placehold.co/640x300/0f172a/818cf8?text=NexusFlow+AI+Agent+Workspace",
+          demoUrl: "https://nexusflow-ai.example.dev",
+          githubUrl: "https://github.com/alexmercer/nexusflow-agent-studio"
+        },
+        {
+          category: "Full-Stack Web",
+          name: "ChronoLedger Cloud",
+          tagline: "Distributed double-entry ledger & real-time webhook engine",
+          summary: "High-throughput financial event processor with idempotent API keys, live React audit dashboard, and role-based access control.",
+          stack: ["React", "Go", "PostgreSQL", "Kafka", "Redis"],
+          image: "https://placehold.co/640x300/1e293b/38bdf8?text=ChronoLedger+Full-Stack+Dashboard",
+          demoUrl: "https://chronoledger.example.dev",
+          githubUrl: "https://github.com/alexmercer/chronoledger-core"
+        },
+        {
+          category: "Mobile Development",
+          name: "FieldPulse AI Mobile",
+          tagline: "Offline-first field inspection app with on-device voice triage",
+          summary: "Cross-platform mobile client enabling technicians to capture voice notes, run local speech-to-structured-JSON extraction, and sync offline.",
+          stack: ["React Native", "Expo", "TypeScript", "SQLite", "Whisper API"],
+          image: "https://placehold.co/640x300/064e3b/34d399?text=FieldPulse+iOS+%26+Android+App",
+          demoUrl: "https://fieldpulse.example.dev",
+          githubUrl: "https://github.com/alexmercer/fieldpulse-mobile"
+        }
+      ],
+      certificates: [
+        {
+          name: "AWS Certified Solutions Architect – Professional",
+          issuer: "Amazon Web Services",
+          date: "2025",
+          verifyUrl: "https://aws.amazon.com/verification/SAP-994821"
+        },
+        {
+          name: "Generative AI & LLM Engineering Specialization",
+          issuer: "DeepLearning.AI",
+          date: "2024",
+          verifyUrl: "https://coursera.org/verify/DL-GENAI-5520"
+        },
+        {
+          name: "Certified Kubernetes Application Developer (CKAD)",
+          issuer: "Cloud Native Computing Foundation",
+          date: "2024",
+          verifyUrl: "https://training.linuxfoundation.org/verify/LF-CKAD-7741"
+        }
+      ],
+      education: [
+        {
+          degree: "M.S. in Computer Science (AI & Distributed Systems)",
+          school: "Georgia Institute of Technology",
+          period: "2016 — 2018",
+          notes: "GPA 3.9/4.0 • Graduate Research Assistant in Machine Learning Systems"
+        },
+        {
+          degree: "B.S. in Software Engineering",
+          school: "University of Washington",
+          period: "2012 — 2016",
+          notes: "Dean's List • ACM Collegiate Programming Finalist"
+        }
+      ],
+      blog: [
+        {
+          title: "Evaluating Production RAG Pipelines Beyond Cosine Similarity",
+          date: "Oct 2025",
+          readTime: "6 min read",
+          excerpt: "How hybrid BM25 + dense vector retrieval with cross-encoder reranking cut our false-positive citations by 48%."
+        },
+        {
+          title: "Streaming Structured UI Artifacts from FastAPI to React",
+          date: "Aug 2025",
+          readTime: "5 min read",
+          excerpt: "Designing typed Server-Sent Events (SSE) contracts so LLM responses render interactive components smoothly."
+        }
+      ],
+      contact: {
+        email: "alex.mercer@engineering.dev",
+        github: "github.com/alexmercer",
+        linkedin: "linkedin.com/in/alexmercer-ai",
+        cvFile: "Alex_Mercer_AI_FullStack_CV_2026.pdf"
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE DEFINITIONS & CONFIG
+    // =========================================================================
+    const STATE_META = {
+      initial: {
+        pillLabel: "State 1: Initial Load",
+        rulerTitle: "STATE 1 // INITIAL LOAD (DEFAULT)",
+        rulerDesc: "Executive Summary Artifact open on load (Hero, Bio, Core Stack, CV) + Intro Chat",
+        artifactTab: "executive_summary.tsx",
+        artifactTitle: "Executive Summary & Overview",
+        userPrompt: null,
+        assistantReply:
+          "Welcome! I'm **Alex Mercer**, a Senior AI & Full-Stack Engineer. I've loaded my **Executive Summary** on the right so you can immediately scan my background, core stack, and CV—or click any prompt chip below to inspect specific areas."
+      },
+      streaming: {
+        pillLabel: "State 2: Streaming / Thinking",
+        rulerTitle: "STATE 2 // STREAMING & ARTIFACT LOADING",
+        rulerDesc: "Simulated token streaming in Chat Pane + Skeleton shimmer in Artifact Canvas",
+        artifactTab: "generating_artifact...",
+        artifactTitle: "Synthesizing Architecture View...",
+        userPrompt: "Walk me through your AI, Full-Stack & Mobile projects.",
+        assistantReply:
+          "Retrieving project architectures from static knowledge base (`projects.json`)... Compiling live demo links, system stacks, and GitHub repositories into the Artifact Canvas"
+      },
+      projects: {
+        pillLabel: "State 3: Projects Artifact",
+        rulerTitle: "STATE 3 // PROJECTS ARTIFACT VIEW",
+        rulerDesc: "AI, Full-Stack & Mobile project cards with screenshots, stack badges, Demo & GitHub links",
+        artifactTab: "projects_showcase.tsx",
+        artifactTitle: "Featured Engineering Projects (3)",
+        userPrompt: "Show me your AI, Full-Stack, and Mobile projects.",
+        assistantReply:
+          "Here are three production systems spanning **AI Agent orchestration**, **high-throughput Full-Stack web**, and **offline-first Mobile engineering**. Each card includes live demo and repository links."
+      },
+      skills_exp: {
+        pillLabel: "State 4: Skills & Experience",
+        rulerTitle: "STATE 4 // SKILLS & WORK EXPERIENCE",
+        rulerDesc: "Grouped stack (AI, Front-End, Back-End, Mobile) + Chronological Work Experience timeline",
+        artifactTab: "skills_and_experience.tsx",
+        artifactTitle: "Technical Stack & Work Experience",
+        userPrompt: "What is your tech stack and work experience?",
+        assistantReply:
+          "My technical foundation bridges **AI Engineering** with **Front-End, Back-End, and Mobile development**. Below is my categorized stack alongside 8+ years of engineering leadership."
+      },
+      creds_contact: {
+        pillLabel: "State 5: Credentials & Contact",
+        rulerTitle: "STATE 5 // CREDENTIALS, BLOG & CONTACT",
+        rulerDesc: "Verified Certificates, Education, Technical Writing, Contact links & Downloadable CV",
+        artifactTab: "credentials_contact.tsx",
+        artifactTitle: "Certificates, Education, Writing & Contact",
+        userPrompt: "Show your certifications, education, articles, and contact info.",
+        assistantReply:
+          "Here are my verified cloud & AI certifications, computer science degrees, recent engineering articles, and direct contact links with a downloadable PDF resume."
+      }
+    };
+
+    const QUICK_CHIPS = [
+      { label: "Executive Summary", targetState: "initial" },
+      { label: "Simulate Streaming State", targetState: "streaming" },
+      { label: "AI, Full-Stack & Mobile Projects", targetState: "projects" },
+      { label: "Tech Stack & Experience", targetState: "skills_exp" },
+      { label: "Certs, Education, Blog & CV", targetState: "creds_contact" }
+    ];
+
+    let appState = {
+      viewport: "desktop", // 'desktop' | 'mobile'
+      uiState: "initial",  // 'initial' | 'streaming' | 'projects' | 'skills_exp' | 'creds_contact'
+      mobileSheetOpen: false
+    };
+
+    // =========================================================================
+    // 3. INTERACTION HANDLERS
+    // =========================================================================
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      const text = document.getElementById("toast-message");
+      text.textContent = msg;
+      banner.classList.remove("hidden");
+      banner.classList.add("flex");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }, 2800);
+    }
+
+    function copyEmail() {
+      const el = document.createElement("textarea");
+      el.value = DATA.contact.email;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+      showToast(`Copied email: ${DATA.contact.email}`);
+    }
+
+    function downloadCV() {
+      showToast(`Downloading ${DATA.contact.cvFile}...`);
+    }
+
+    function setViewport(vp) {
+      appState.viewport = vp;
+      appState.mobileSheetOpen = false;
+      renderAll();
+    }
+
+    function setUIState(nextState) {
+      appState.uiState = nextState;
+      renderAll();
+    }
+
+    function openMobileArtifactSheet() {
+      appState.mobileSheetOpen = true;
+      renderStage();
+    }
+
+    function closeMobileArtifactSheet() {
+      appState.mobileSheetOpen = false;
+      renderStage();
+    }
+
+    // =========================================================================
+    // 4. ARTIFACT CONTENT RENDERERS (ALL 9 SECTIONS)
+    // =========================================================================
+    function renderArtifactContent(stateKey) {
+      // STATE 1: EXECUTIVE SUMMARY (Hero + About + Photo + Core Stack + Contact/CV)
+      if (stateKey === "initial") {
+        return `
+          <div class="space-y-5 animate-fade-slide">
+            <!-- Section 1: Hero Card -->
+            <div class="rounded-2xl bg-slate-900 text-white p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <img src="${DATA.hero.avatar}" alt="${DATA.hero.name}" class="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-400/50 shrink-0" />
+                  <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-medium mb-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${DATA.hero.status}
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white">${DATA.hero.name}</h2>
+                    <p class="text-xs sm:text-sm font-medium text-indigo-300">${DATA.hero.title}</p>
+                  </div>
+                </div>
+                <button onclick="downloadCV()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shrink-0 self-start sm:self-center shadow-xs">
+                  ↓ Download CV (PDF)
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-4 leading-relaxed border-t border-slate-800 pt-3.5">
+                ${DATA.hero.pitch}
+              </p>
+            </div>
+
+            <!-- Section 2: About + Key Metrics -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">02 // About &amp; Engineering Focus</span>
+                <span class="text-[11px] text-slate-500">${DATA.hero.location}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${DATA.about.bio}</p>
+              <div class="grid grid-cols-3 gap-2.5 pt-1">
+                ${DATA.about.metrics
+                  .map(
+                    (m) => `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="text-sm sm:text-base font-bold text-slate-900">${m.value}</div>
+                    <div class="text-[11px] text-slate-500">${m.label}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Section 3 Preview: Core Disciplines Snapshot -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Core Capabilities Snapshot</span>
+                <button onclick="setUIState('skills_exp')" class="text-xs font-semibold text-indigo-600 hover:underline">Full Stack &amp; Timeline →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${DATA.skills
+                  .map(
+                    (grp) => `
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-800">${grp.area}</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">${grp.items[0]} +${grp.items.length - 1}</span>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Quick Navigation Footer inside Artifact -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-xs text-slate-500">Explore deep-dive artifacts:</span>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="setUIState('projects')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-400 text-xs font-semibold text-slate-800">View Projects →</button>
+                <button onclick="setUIState('creds_contact')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-400 text-xs font-semibold text-slate-800">Certs &amp; Contact →</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // STATE 2: STREAMING / THINKING SKELETON STATE
+      if (stateKey === "streaming") {
+        return `
+          <div class="space-y-4 animate-fade-slide">
+            <!-- Status Banner -->
+            <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="flex gap-1">
+                  <span class="w-2 h-2 rounded-full bg-indigo-600 dot-1"></span>
+                  <span class="w-2 h-2 rounded-full bg-indigo-600 dot-2"></span>
+                  <span class="w-2 h-2 rounded-full bg-indigo-600 dot-3"></span>
+                </span>
+                <span class="text-xs font-semibold text-indigo-900">Streaming structured UI blocks into Artifact Canvas...</span>
+              </div>
+              <button onclick="setUIState('projects')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-semibold hover:bg-indigo-500">
+                Complete Now →
+              </button>
+            </div>
+
+            <!-- Wireframe Skeleton Cards -->
+            <div class="space-y-3">
+              ${[1, 2, 3]
+                .map(
+                  (n) => `
+                <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="h-4 w-44 bg-slate-200 rounded-md animate-pulse"></div>
+                    <div class="h-5 w-20 bg-indigo-100 rounded-full animate-pulse"></div>
+                  </div>
+                  <div class="h-24 w-full bg-slate-100 rounded-xl border border-dashed border-slate-300 flex items-center justify-center text-xs font-mono text-slate-400">
+                    [Hydrating Artifact Card #0${n} — Architecture Preview &amp; Links]
+                  </div>
+                  <div class="flex gap-2">
+                    <div class="h-5 w-16 bg-slate-100 rounded animate-pulse"></div>
+                    <div class="h-5 w-20 bg-slate-100 rounded animate-pulse"></div>
+                    <div class="h-5 w-14 bg-slate-100 rounded animate-pulse"></div>
+                  </div>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      // STATE 3: PROJECTS ARTIFACT VIEW (AI, Full-Stack & Mobile)
+      if (stateKey === "projects") {
+        return `
+          <div class="space-y-4 animate-fade-slide">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">05 // Selected Engineering Projects</span>
+              <span class="text-xs text-slate-500">AI • Full-Stack • Mobile</span>
+            </div>
+
+            <div class="space-y-4">
+              ${DATA.projects
+                .map(
+                  (p) => `
+                <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:border-slate-300 transition-colors">
+                  <div class="grid grid-cols-1 md:grid-cols-12">
+                    <div class="md:col-span-5 bg-slate-900">
+                      <img src="${p.image}" alt="${p.name}" class="w-full h-40 md:h-full object-cover" />
+                    </div>
+                    <div class="md:col-span-7 p-4 flex flex-col justify-between space-y-3">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                          <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-mono font-semibold">${p.category}</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">${p.name}</h3>
+                        <p class="text-xs font-medium text-slate-500">${p.tagline}</p>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${p.summary}</p>
+                      </div>
+
+                      <div class="space-y-2.5 pt-2 border-t border-slate-100">
+                        <div class="flex flex-wrap gap-1.5">
+                          ${p.stack.map((s) => `<span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-mono text-slate-700">${s}</span>`).join("")}
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <button onclick="showToast('Opening Live Demo: ${p.demoUrl}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">
+                            Live Demo ↗
+                          </button>
+                          <button onclick="showToast('Opening GitHub Repo: ${p.githubUrl}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+                            GitHub Source
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      // STATE 4: SKILLS (GROUPED) & WORK EXPERIENCE TIMELINE
+      if (stateKey === "skills_exp") {
+        return `
+          <div class="space-y-6 animate-fade-slide">
+            <!-- Section 3: Grouped Skills -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">03 // Skills &amp; Tech Stack (Grouped by Area)</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${DATA.skills
+                  .map(
+                    (grp) => `
+                  <div class="p-3.5 rounded-2xl border ${
+                    grp.color === "indigo" ? "bg-indigo-50/40 border-indigo-200" : "bg-white border-slate-200"
+                  }">
+                    <div class="flex items-center justify-between mb-2">
+                      <h3 class="text-xs font-bold text-slate-900">${grp.area}</h3>
+                      <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                        grp.color === "indigo" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600"
+                      }">${grp.badge}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${grp.items
+                        .map((item) => `<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-medium text-slate-700">${item}</span>`)
+                        .join("")}
+                    </div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Section 4: Work Experience Timeline -->
+            <div class="space-y-3">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">04 // Work Experience Timeline</span>
+              <div class="space-y-3">
+                ${DATA.experience
+                  .map(
+                    (exp) => `
+                  <div class="p-4 rounded-2xl bg-white border border-slate-200 border-l-4 border-l-indigo-600 space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
+                      <h4 class="text-xs sm:text-sm font-bold text-slate-900">${exp.role}</h4>
+                      <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">${exp.period}</span>
+                    </div>
+                    <div class="text-xs font-semibold text-indigo-600">${exp.company}</div>
+                    <ul class="space-y-1 pt-1">
+                      ${exp.highlights.map((h) => `<li class="text-xs text-slate-600 leading-relaxed">• ${h}</li>`).join("")}
+                    </ul>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // STATE 5: CERTIFICATES, EDUCATION, BLOG & CONTACT / CV
+      if (stateKey === "creds_contact") {
+        return `
+          <div class="space-y-5 animate-fade-slide">
+            <!-- Section 6: Certificates -->
+            <div class="space-y-2.5">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">06 // Verified Certifications</span>
+              <div class="space-y-2">
+                ${DATA.certificates
+                  .map(
+                    (c) => `
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs sm:text-sm font-bold text-slate-900">${c.name}</div>
+                      <div class="text-xs text-slate-500">${c.issuer} • Issued ${c.date}</div>
+                    </div>
+                    <button onclick="showToast('Opening Verification URL: ${c.verifyUrl}')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 shrink-0">
+                      Verify ↗
+                    </button>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Section 7: Education -->
+            <div class="space-y-2.5">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">07 // Education</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${DATA.education
+                  .map(
+                    (ed) => `
+                  <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-[11px] font-mono text-slate-500">${ed.period}</div>
+                    <div class="text-xs font-bold text-slate-900 mt-0.5">${ed.degree}</div>
+                    <div class="text-xs font-medium text-indigo-600">${ed.school}</div>
+                    <div class="text-[11px] text-slate-600 mt-1">${ed.notes}</div>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Section 9: Optional Engineering Blog -->
+            <div class="space-y-2.5">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">09 // Technical Writing &amp; Blog</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${DATA.blog
+                  .map(
+                    (post) => `
+                  <div class="p-3.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 transition-colors">
+                    <div class="text-[11px] font-mono text-slate-400">${post.date} • ${post.readTime}</div>
+                    <div class="text-xs font-bold text-slate-900 mt-1">${post.title}</div>
+                    <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${post.excerpt}</p>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Section 8: Contact & Downloadable CV -->
+            <div class="rounded-2xl bg-slate-900 text-white p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-300">08 // Contact &amp; Resume</span>
+                  <h3 class="text-sm font-bold text-white">Let's build intelligent systems together</h3>
+                </div>
+                <button onclick="downloadCV()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">
+                  ↓ Download CV (PDF)
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+                <button onclick="copyEmail()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-left border border-slate-700">
+                  <div class="text-[10px] text-slate-400">Email (Click to copy)</div>
+                  <div class="font-mono text-[11px] text-white truncate">${DATA.contact.email}</div>
+                </button>
+                <button onclick="showToast('Opening ${DATA.contact.linkedin}')" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-left border border-slate-700">
+                  <div class="text-[10px] text-slate-400">LinkedIn</div>
+                  <div class="font-mono text-[11px] text-sky-300 truncate">${DATA.contact.linkedin} ↗</div>
+                </button>
+                <button onclick="showToast('Opening ${DATA.contact.github}')" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-left border border-slate-700">
+                  <div class="text-[10px] text-slate-400">GitHub</div>
+                  <div class="font-mono text-[11px] text-emerald-300 truncate">${DATA.contact.github} ↗</div>
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      return "";
+    }
+
+    // =========================================================================
+    // 5. CHAT STREAM PANE RENDERER (SHARED BY DESKTOP & MOBILE)
+    // =========================================================================
+    function renderChatStream(isMobile) {
+      const meta = STATE_META[appState.uiState];
+      const formattedReply = meta.assistantReply.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-semibold">$1</strong>');
+
+      return `
+        <div class="flex flex-col h-full bg-slate-50/70">
+          <!-- Top Status Bar -->
+          <div class="px-4 py-3 bg-white border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-2.5">
+              <div class="relative">
+                <img src="${DATA.hero.avatar}" alt="Copilot" class="w-8 h-8 rounded-full object-cover border border-slate-300" />
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white absolute -bottom-0.5 -right-0.5"></span>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900 leading-tight">${DATA.hero.name}</div>
+                <div class="text-[10px] font-mono text-indigo-600 font-medium">Portfolio Copilot • Static Knowledge Base</div>
+              </div>
+            </div>
+            ${
+              isMobile
+                ? `<button onclick="downloadCV()" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-semibold">CV ↓</button>`
+                : `<span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-mono text-slate-600">0ms Latency</span>`
+            }
+          </div>
+
+          <!-- Conversation Messages Area -->
+          <div class="flex-1 overflow-y-auto p-4 space-y-3.5 thin-scroll">
+            <!-- System Context Pill -->
+            <div class="flex justify-center">
+              <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-mono text-slate-500">
+                Context Loaded: AI • Full-Stack • Mobile
+              </span>
+            </div>
+
+            <!-- Optional User Prompt Bubble (States 2–5) -->
+            ${
+              meta.userPrompt
+                ? `
+              <div class="flex justify-end animate-fade-slide">
+                <div class="bg-slate-900 text-white text-xs px-3.5 py-2.5 rounded-2xl rounded-br-sm max-w-[85%] shadow-2xs leading-relaxed">
+                  ${meta.userPrompt}
+                </div>
+              </div>`
+                : ""
+            }
+
+            <!-- Assistant Message Bubble -->
+            <div class="flex items-start gap-2.5 animate-fade-slide">
+              <img src="${DATA.hero.avatar}" alt="AI" class="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0 mt-0.5" />
+              <div class="flex-1 bg-white border border-slate-200 rounded-2xl rounded-tl-sm p-3.5 shadow-2xs space-y-2.5">
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  ${formattedReply}
+                  ${
+                    appState.uiState === "streaming"
+                      ? `<span class="inline-block w-1.5 h-3.5 bg-indigo-600 ml-1 align-middle animate-pulse"></span>`
+                      : ""
+                  }
+                </p>
+
+                <!-- MOBILE ONLY: Compact Inline Artifact Preview Card + Slide-up Sheet Trigger -->
+                ${
+                  isMobile
+                    ? `
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-mono font-bold text-indigo-700 uppercase">Artifact Ready</span>
+                      <span class="text-[10px] font-mono text-slate-400">${meta.artifactTab}</span>
+                    </div>
+                    <div class="text-xs font-bold text-slate-900">${meta.artifactTitle}</div>
+                    <button onclick="openMobileArtifactSheet()" class="w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-2xs">
+                      Open Full Artifact Sheet ↑
+                    </button>
+                  </div>`
+                    : `
+                  <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                    <span>Synced → ${meta.artifactTab}</span>
+                    <span class="text-emerald-600 font-semibold">● Active</span>
+                  </div>`
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Quick-Reply Prompt Chips + Guided Prompt Bar -->
+          <div class="p-3 bg-white border-t border-slate-200 space-y-2.5 shrink-0">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              ${QUICK_CHIPS.map(
+                (chip) => `
+                <button onclick="setUIState('${chip.targetState}')" class="px-2.5 py-1.5 rounded-full text-[11px] font-medium whitespace-nowrap border transition-colors ${
+                  appState.uiState === chip.targetState
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                    : "bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border-slate-200"
+                }">
+                  ${chip.label}
+                </button>`
+              ).join("")}
+            </div>
+
+            <!-- Clean Read-Only / Guided Prompt Bar -->
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-500">
+              <span class="truncate">Select a prompt chip above to switch workspace artifact...</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600 shrink-0">Guided</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 6. MASTER STAGE RENDERER (DESKTOP SPLIT VS MOBILE 375PX FRAME)
+    // =========================================================================
+    function renderStage() {
+      const stage = document.getElementById("preview-stage");
+      const meta = STATE_META[appState.uiState];
+
+      // MOBILE VIEWPORT (375px Phone Frame)
+      if (appState.viewport === "mobile") {
+        stage.innerHTML = `
+          <div class="flex flex-col h-full relative bg-white overflow-hidden">
+            <!-- Phone Status Bar -->
+            <div class="px-5 pt-2.5 pb-1.5 bg-white flex items-center justify-between text-[10px] font-semibold text-slate-800 shrink-0 border-b border-slate-100">
+              <span>9:41</span>
+              <div class="w-20 h-4 bg-slate-900 rounded-full"></div>
+              <span>5G • 100%</span>
+            </div>
+
+            <!-- Main Chat Stream -->
+            <div class="flex-1 overflow-hidden flex flex-col">
+              ${renderChatStream(true)}
+            </div>
+
+            <!-- Slide-Up Full Artifact Sheet (Mobile Drawer) -->
+            ${
+              appState.mobileSheetOpen
+                ? `
+              <div class="absolute inset-0 z-30 bg-slate-900/40 backdrop-blur-2xs flex flex-col justify-end animate-fade-slide">
+                <div class="bg-white rounded-t-3xl h-[88%] flex flex-col shadow-2xl border-t border-slate-200 overflow-hidden">
+                  <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+                    <div>
+                      <div class="text-[10px] font-mono text-indigo-600 font-semibold">${meta.artifactTab}</div>
+                      <div class="text-xs font-bold text-slate-900">${meta.artifactTitle}</div>
+                    </div>
+                    <button onclick="closeMobileArtifactSheet()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">
+                      Close ✕
+                    </button>
+                  </div>
+                  <div class="flex-1 overflow-y-auto p-3.5 thin-scroll">
+                    ${renderArtifactContent(appState.uiState)}
+                  </div>
+                </div>
+              </div>`
+                : ""
+            }
+          </div>`;
+        return;
+      }
+
+      // DESKTOP VIEWPORT (40% Chat Stream / 60% Interactive Artifact Canvas)
+      stage.innerHTML = `
+        <div class="grid grid-cols-12 min-h-[670px] max-h-[760px]">
+          <!-- LEFT PANE (40% -> 5 of 12 cols): AI Chat Stream -->
+          <div class="col-span-5 border-r border-slate-200 flex flex-col h-[690px]">
+            ${renderChatStream(false)}
+          </div>
+
+          <!-- RIGHT PANE (60% -> 7 of 12 cols): Live Artifact Canvas -->
+          <div class="col-span-7 bg-slate-50/40 flex flex-col h-[690px]">
+            <!-- Artifact Canvas Top Bar (Breadcrumb + Quick Actions) -->
+            <div class="px-5 py-3 bg-white border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono text-[11px] font-semibold shrink-0">
+                  ARTIFACT
+                </span>
+                <span class="font-mono text-xs text-slate-500 truncate">${meta.artifactTab}</span>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="setUIState('creds_contact')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                  Contact
+                </button>
+                <button onclick="downloadCV()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+                  Download CV
+                </button>
+              </div>
+            </div>
+
+            <!-- Artifact Canvas Scrollable Body -->
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6 thin-scroll">
+              ${renderArtifactContent(appState.uiState)}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 7. CHROME & RULER UPDATER
+    // =========================================================================
+    function renderAll() {
+      // Update Viewport Toggle Buttons
+      const vpDesk = document.getElementById("vp-desktop");
+      const vpMob = document.getElementById("vp-mobile");
+      if (appState.viewport === "desktop") {
+        vpDesk.className = "px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-white text-slate-900 shadow-xs";
+        vpMob.className = "px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
+      } else {
+        vpMob.className = "px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs";
+        vpDesk.className = "px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-600 hover:text-slate-900";
+      }
+
+      // Update State Switcher Pills
+      Object.entries(STATE_META).forEach(([key, meta]) => {
+        const btn = document.getElementById(`st-${key}`);
+        if (!btn) return;
+        btn.textContent = meta.pillLabel;
+        const active = appState.uiState === key;
+        btn.className = active
+          ? "state-pill px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-2xs"
+          : "state-pill px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900";
+      });
+
+      // Update Ruler & Frame Sizing
+      const meta = STATE_META[appState.uiState];
+      document.getElementById("ruler-state-title").textContent = meta.rulerTitle;
+      document.getElementById("ruler-state-desc").textContent = meta.rulerDesc;
+
+      const wrapper = document.getElementById("preview-wrapper");
+      const stage = document.getElementById("preview-stage");
+      const spec = document.getElementById("ruler-layout-spec");
+
+      if (appState.viewport === "mobile") {
+        wrapper.className = "w-full max-w-[395px] transition-all duration-300 flex flex-col items-center";
+        stage.className = "w-[375px] h-[710px] bg-white rounded-[38px] shadow-2xl border-[6px] border-slate-900 overflow-hidden transition-all duration-300";
+        spec.textContent = "Mobile (375px): Single-Column Chat + Slide-Up Artifact Sheet";
+      } else {
+        wrapper.className = "w-full max-w-[1400px] transition-all duration-300 flex flex-col items-center";
+        stage.className = "w-full bg-white rounded-2xl shadow-xl border border-slate-300/90 overflow-hidden transition-all duration-300";
+        spec.textContent = "Desktop Split: 40% Chat Stream / 60% Artifact Canvas";
+      }
+
+      renderStage();
+    }
+
+    window.addEventListener("DOMContentLoaded", renderAll);
+  </script>
+</body>
+</html>

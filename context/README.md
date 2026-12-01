@@ -13,7 +13,7 @@ Loaded on startup:
 Read on demand:
 
 - `todo.md` - Ordered roadmap of build phases, completed work and open decisions, used with the `/todo` command
-- `docs/` - Reference documentation and manual-testing guides (`/feature manual` writes here)
+- `docs/` - Reference documentation and manual-testing guides (`/feature manual` writes here). Design references: `mockup-v2-ai-copilot.html` and `wireframe-ai-copilot.html` (see `theme.md` § Scope for how to use them)
 - `features/` - Feature spec files used with the `/feature` command, written by `/todo spec`. A spec may reference other project files (context docs, screenshots, existing source) where that helps; references are optional and decided per spec when it is written
 - `fixes/` - Fix spec files used with `/feature load`, shaped like `features/`. They reshape or correct screens already built, outside the `todo.md` phases
 - `screenshots/` - Reference screenshots for the UI, one folder per section, with your notes in `screenshots/notes.md`

@@ -1,4 +1,14 @@
 {
+  "permissions": {
+    "allow": [
+      "mcp__playwright__browser_emulate_media",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_close",
+      "Bash(git check-ignore *)",
+      "Bash(npm test *)"
+    ]
+  },
   "hooks": {
     "Notification": [
       {

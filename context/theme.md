@@ -9,6 +9,7 @@
 - **§ Look** records the direction agreed from the interactive mockup (AI copilot workspace, v2). It is **provisional**: reference screenshots in `context/screenshots/` (Phase 06) may change it, and the final palette and type are open decision **D13**.
 - **§ Rules** and **§ States** are a behaviour reference. They hold whatever the final look is.
 - Where this file and a screenshot note disagree, ask which wins.
+- **Design references:** `context/docs/mockup-v2-ai-copilot.html` (polished mockup, the visual base) and `context/docs/wireframe-ai-copilot.html` (original wireframe: screen states and sections). Open them in a browser when specifying or building UI. They are a base, not a strict spec. Precedence: `context/screenshots/` and `screenshots/notes.md` > this file > the mockup > the wireframe. Their placeholder content (names, jobs, projects) is never used; content comes from `src/content/`.
 
 ---
 
