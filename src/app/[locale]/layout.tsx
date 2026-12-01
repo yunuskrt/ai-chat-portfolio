@@ -1,6 +1,7 @@
 import React from 'react'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale } from 'next-intl/server'
+import { geistMono, geistSans } from '@/app/fonts'
 import { routing } from '@/i18n/routing'
 import '@/app/globals.css'
 
@@ -13,7 +14,10 @@ const LocaleLayout = async ({ children }: Props) => {
   const locale = await getLocale()
 
   return (
-    <html lang={locale}>
+    <html
+      lang={locale}
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
