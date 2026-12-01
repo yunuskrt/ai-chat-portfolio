@@ -10,7 +10,9 @@ import { routing } from '@/i18n/routing'
 const MESSAGES = { en, tr, fr }
 
 export default getRequestConfig(async ({ locale: requested }) => {
-  const locale = requested ?? (await rootParams.locale())
+  // dev routes have no locale root param and are English only
+  const locale =
+    requested ?? (await rootParams.locale()) ?? routing.defaultLocale
   if (!hasLocale(routing.locales, locale)) notFound()
   return { locale, messages: MESSAGES[locale] }
 })
