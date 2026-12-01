@@ -54,6 +54,9 @@
         "title": "Aucun artefact ouvert",
         "body": "Les réponses s'ouvrent ici sous forme de fichiers. Posez une question à gauche ou rouvrez un fichier déjà vu :"
       }
+    },
+    "sheet": {
+      "close": "Fermer"
     }
   }
 }

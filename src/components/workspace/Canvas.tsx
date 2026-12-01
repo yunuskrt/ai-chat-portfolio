@@ -6,6 +6,7 @@ import CanvasHeader from '@/components/workspace/canvas/CanvasHeader'
 import CanvasTabs from '@/components/workspace/canvas/CanvasTabs'
 import GeneratingSkeleton from '@/components/workspace/canvas/GeneratingSkeleton'
 import CanvasPane from '@/components/workspace/CanvasPane'
+import { revealInStrip } from '@/components/workspace/shared'
 import type { CanvasActions } from '@/hooks/use-canvas-tabs'
 import {
   GENERATING_TAB,
@@ -39,12 +40,8 @@ const Canvas = ({ state, views, actions }: Props) => {
   useEffect(() => {
     const tab = active && document.getElementById(`${baseId}-tab-${active}`)
     const strip = tab && tab.closest('[role="tablist"]')
-    if (!tab || !strip || !tab.parentElement) return
-    const box = tab.parentElement.getBoundingClientRect()
-    const view = strip.getBoundingClientRect()
-    if (box.left < view.left) strip.scrollBy({ left: box.left - view.left })
-    else if (box.right > view.right)
-      strip.scrollBy({ left: box.right - view.right })
+    if (tab && strip && tab.parentElement)
+      revealInStrip(tab.parentElement, strip)
   }, [active, baseId])
 
   useEffect(() => {

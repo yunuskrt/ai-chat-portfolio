@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { Button } from '@/components/ui/button'
+import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
 import { useCanvasTabs } from '@/hooks/use-canvas-tabs'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
@@ -53,6 +54,18 @@ export const CanvasPreview = ({}: CanvasPreviewProps) => {
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
+        {ARTIFACT_IDS.map((id) => (
+          <Button
+            key={id}
+            variant="ghost"
+            className="font-mono font-normal"
+            onClick={() => actions.openSheet(id)}
+          >
+            sheet {ARTIFACT_FILES[id]}
+          </Button>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-2">
         <Button
           variant="secondary"
           onClick={() => actions.startGenerating('projects')}
@@ -76,6 +89,13 @@ export const CanvasPreview = ({}: CanvasPreviewProps) => {
       <div className="flex h-160 w-full max-w-192 overflow-hidden rounded-xl border border-line">
         <Canvas state={state} views={FILLER_VIEWS} actions={actions} />
       </div>
+      <ArtifactSheet
+        sheet={state.sheet}
+        tabs={state.tabs}
+        views={FILLER_VIEWS}
+        onSwitch={actions.openSheet}
+        onClose={actions.closeSheet}
+      />
     </div>
   )
 }

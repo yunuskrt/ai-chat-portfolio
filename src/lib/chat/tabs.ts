@@ -9,6 +9,7 @@ export type CanvasState = {
   active: ActiveTab | null
   generating: ArtifactId | null
   seen: ArtifactId[]
+  sheet: ArtifactId | null
 }
 
 export const INITIAL_CANVAS: CanvasState = {
@@ -16,6 +17,7 @@ export const INITIAL_CANVAS: CanvasState = {
   active: 'summary',
   generating: null,
   seen: ['summary'],
+  sheet: null,
 }
 
 const withItem = (list: ArtifactId[], id: ArtifactId) =>
@@ -69,3 +71,11 @@ export const finishGenerating = (state: CanvasState): CanvasState => {
     seen: withItem(state.seen, generating),
   }
 }
+
+export const openSheet = (state: CanvasState, id: ArtifactId): CanvasState => ({
+  ...openTab(state, id),
+  sheet: id,
+})
+
+export const closeSheet = (state: CanvasState): CanvasState =>
+  state.sheet === null ? state : { ...state, sheet: null }

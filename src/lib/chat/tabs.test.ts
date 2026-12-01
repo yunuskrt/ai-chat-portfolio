@@ -4,8 +4,10 @@ import {
   GENERATING_TAB,
   INITIAL_CANVAS,
   activateTab,
+  closeSheet,
   closeTab,
   finishGenerating,
+  openSheet,
   openTab,
   startGenerating,
   type CanvasState,
@@ -17,6 +19,7 @@ const state = (overrides: Partial<CanvasState> = {}): CanvasState => ({
   active: null,
   generating: null,
   seen: [],
+  sheet: null,
   ...overrides,
 })
 
@@ -35,6 +38,7 @@ describe('INITIAL_CANVAS', () => {
       active: 'summary',
       generating: null,
       seen: ['summary'],
+      sheet: null,
     })
   })
 })
@@ -198,5 +202,61 @@ describe('finishGenerating', () => {
 
   test('does nothing when nothing is generating', () => {
     expect(finishGenerating(INITIAL_CANVAS)).toBe(INITIAL_CANVAS)
+  })
+})
+
+describe('openSheet', () => {
+  test('opens a new artifact as the active tab and shows it in the sheet', () => {
+    const next = openSheet(INITIAL_CANVAS, 'projects')
+    expect(next.sheet).toBe('projects')
+    expect(next.tabs).toEqual(['summary', 'projects'])
+    expect(next.active).toBe('projects')
+    expect(next.seen).toEqual(['summary', 'projects'])
+  })
+
+  test('shows an open artifact without duplicating its tab', () => {
+    const start = state({
+      tabs: ['summary', 'projects'],
+      active: 'projects',
+      seen: ['summary', 'projects'],
+    })
+    const next = openSheet(start, 'summary')
+    expect(next.tabs).toEqual(['summary', 'projects'])
+    expect(next.active).toBe('summary')
+    expect(next.sheet).toBe('summary')
+  })
+
+  test('switches the sheet to another open artifact', () => {
+    const open = openSheet(openSheet(INITIAL_CANVAS, 'projects'), 'summary')
+    expect(open.sheet).toBe('summary')
+    expect(open.active).toBe('summary')
+    expect(open.tabs).toEqual(['summary', 'projects'])
+  })
+})
+
+describe('closeSheet', () => {
+  test('closes the sheet and keeps tabs, active tab and seen', () => {
+    const open = openSheet(INITIAL_CANVAS, 'projects')
+    const next = closeSheet(open)
+    expect(next.sheet).toBeNull()
+    expect(next.tabs).toEqual(open.tabs)
+    expect(next.active).toBe('projects')
+    expect(next.seen).toEqual(open.seen)
+  })
+
+  test('does nothing when the sheet is already closed', () => {
+    expect(closeSheet(INITIAL_CANVAS)).toBe(INITIAL_CANVAS)
+  })
+})
+
+describe('tab rules and the sheet', () => {
+  test('leave the sheet as it is', () => {
+    const open = openSheet(INITIAL_CANVAS, 'projects')
+    expect(openTab(open, 'contact').sheet).toBe('projects')
+    expect(activateTab(open, 'summary').sheet).toBe('projects')
+    expect(closeTab(open, 'summary').sheet).toBe('projects')
+    expect(finishGenerating(startGenerating(open, 'contact')).sheet).toBe(
+      'projects',
+    )
   })
 })

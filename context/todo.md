@@ -30,7 +30,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 11 — App Shell & Header**: Locale layout, header with identity, status, CV, Contact, language, theme, context bar.
 - [x] **Phase 12 — Split Workspace Layout**: 40/60 desktop split, single-column mobile, scroll regions, breakpoint.
 - [x] **Phase 13 — Artifact Canvas**: Tabs open, switch and close, header, generating skeleton, empty state.
-- [ ] **Phase 14 — Mobile Artifact Sheet**: Bottom sheet, scrim, artifact chips, focus trap, Esc and close.
+- [x] **Phase 14 — Mobile Artifact Sheet**: Bottom sheet, scrim, artifact chips, focus trap, Esc and close.
 
 ## Part 3 — Artifacts
 

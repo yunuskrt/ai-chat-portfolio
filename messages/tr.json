@@ -54,6 +54,9 @@
         "title": "Açık artifact yok",
         "body": "Yanıtlar burada dosya olarak açılır. Soldan bir şey sor ya da gördüğün bir dosyayı yeniden aç:"
       }
+    },
+    "sheet": {
+      "close": "Kapat"
     }
   }
 }
