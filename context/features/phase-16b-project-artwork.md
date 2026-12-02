@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -29,3 +29,10 @@ Not Started
   - `/dev/canvas`, `projects.tsx` at 1280px, an 800px window and 375px in the sheet: each featured card shows its art filling the slot without distortion; the non-featured cards have no slot
   - Light, dark and the header toggle switched while open: lines, dots and the accent highlight change with the theme and read on `bg-soft`
   - The art is skipped by the screen reader and by Tab
+
+- **Deviations recorded during implementation**
+  - Added `artwork/ArtFrame.tsx`, a shared `<svg>` wrapper (viewBox, slice, stroke width, `aria-hidden`, `focusable="false"`), so the three pieces repeat none of it
+  - Safe area measured on the real slots (up to about 230×335 on wide cards, 512×176 on narrow ones): key marks stay inside x 80–240, y 45–195 of the 320×240 viewBox, noted in `shared.ts`. The Watchlist grid was shrunk to fit after its side posters were cropped
+  - Two colour classes beyond the listed three: `stroke-muted` (dashed) for the Diplomatic links that don't touch the highlighted node, and `fill-on-accent` for the star on the picked poster, both theme tokens, kept in `shared.ts` as `ART_SOFT_LINE` and `ART_ON_HIGHLIGHT`
+  - Two non-featured projects also got drawings at the developer's request: `SettingConfiguratorArt` (a settings panel, the active toggle in accent) and `EmployeeDashboardArt` (a bar chart with one accent bar over table rows). Out of Scope's "six non-featured projects keep no slot" now covers four: Birthday Tracker, World Cup Game API, Cloud Computing Project and portfolio v2
+  - Added `artwork/registry.test.ts`: every registry key is a real project id and every featured project has a drawing, so a misspelled id fails the build instead of silently dropping a drawing

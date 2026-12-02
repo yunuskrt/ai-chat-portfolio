@@ -1,5 +1,6 @@
 import React from 'react'
 import { useTranslations } from 'next-intl'
+import { PROJECT_ARTWORK } from '@/components/artifacts/projects/artwork/registry'
 import ProjectCard from '@/components/artifacts/projects/ProjectCard'
 import { sortProjects } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
@@ -17,6 +18,17 @@ const Projects = ({ projects }: Props) => {
   const hasAi = projects.some((project) => project.ai)
   const meta = t('count', { count: projects.length })
 
+  const renderCard = (project: (typeof projects)[number]) => {
+    const Art = PROJECT_ARTWORK[project.id]
+    return (
+      <ProjectCard
+        key={project.id}
+        project={project}
+        artwork={Art && <Art />}
+      />
+    )
+  }
+
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -27,17 +39,13 @@ const Projects = ({ projects }: Props) => {
           {hasAi ? `${meta} · ${t('aiFirst')}` : meta}
         </p>
       </div>
-      {featured.map((project) => (
-        <ProjectCard key={project.id} project={project} />
-      ))}
+      {featured.map(renderCard)}
       {featured.length > 0 && others.length > 0 && (
         <h3 className="pt-3 text-lg font-semibold tracking-tight">
           {t('more')}
         </h3>
       )}
-      {others.map((project) => (
-        <ProjectCard key={project.id} project={project} />
-      ))}
+      {others.map(renderCard)}
     </>
   )
 }
