@@ -11,3 +11,6 @@ export const ARTIFACT_FILES: Record<ArtifactId, string> = {
 
 // Downloads the CV without a chat answer, so no intent may claim it
 export const CV_COMMAND = '/cv'
+
+// The intro answer's card, and the tab open on load
+export const INTRO_ARTIFACT: ArtifactId = 'summary'

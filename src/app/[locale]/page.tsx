@@ -6,12 +6,11 @@ import Everything from '@/components/artifacts/Everything'
 import Experience from '@/components/artifacts/Experience'
 import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
-import ChatPane from '@/components/workspace/ChatPane'
 import ContextBar from '@/components/workspace/ContextBar'
 import Header from '@/components/workspace/Header'
 import Workspace from '@/components/workspace/Workspace'
 import { getSkillAreas } from '@/lib/content/derived'
-import { getPortfolio } from '@/lib/content/load'
+import { getChat, getPortfolio } from '@/lib/content/load'
 
 type Props = {}
 
@@ -38,9 +37,9 @@ const Home = async ({}: Props) => {
         cv={profile.cv}
       />
       <Workspace
-        chat={
-          <ChatPane contextBar={<ContextBar areas={getSkillAreas(skills)} />} />
-        }
+        contextBar={<ContextBar areas={getSkillAreas(skills)} />}
+        chat={getChat(locale)}
+        assistant={{ name: profile.name, photo: profile.photo }}
         views={{
           summary: (
             <Summary

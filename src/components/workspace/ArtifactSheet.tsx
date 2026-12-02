@@ -101,4 +101,4 @@ const ArtifactSheet = ({ sheet, tabs, views, onSwitch, onClose }: Props) => {
   )
 }
 
-export default ArtifactSheet
+export default React.memo(ArtifactSheet)

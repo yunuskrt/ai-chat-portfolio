@@ -1,3 +1,4 @@
+import { INTRO_ARTIFACT } from '@/lib/chat/artifacts'
 import type { ArtifactId } from '@/lib/content/schemas'
 
 export const GENERATING_TAB = 'generating'
@@ -13,10 +14,10 @@ export type CanvasState = {
 }
 
 export const INITIAL_CANVAS: CanvasState = {
-  tabs: ['summary'],
-  active: 'summary',
+  tabs: [INTRO_ARTIFACT],
+  active: INTRO_ARTIFACT,
   generating: null,
-  seen: ['summary'],
+  seen: [INTRO_ARTIFACT],
   sheet: null,
 }
 

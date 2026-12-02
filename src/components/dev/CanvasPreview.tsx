@@ -1,11 +1,17 @@
 'use client'
 
 import React from 'react'
+import MessageStream, {
+  type AssistantIdentity,
+} from '@/components/chat/MessageStream'
 import { Button } from '@/components/ui/button'
 import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
 import { useCopilot, type AskRequest } from '@/hooks/use-copilot'
+import { useOpenArtifact } from '@/hooks/use-open-artifact'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
+import { countWords } from '@/lib/chat/timing'
+import type { ResolvedChat } from '@/lib/content/load'
 import { ARTIFACT_IDS } from '@/lib/content/schemas'
 
 const FILLER_BLOCKS: Record<(typeof ARTIFACT_IDS)[number], number> = {
@@ -31,48 +37,51 @@ const FILLER_VIEWS: CanvasViews = Object.fromEntries(
   ]),
 )
 
-const PROJECTS_SOURCE = {
-  kind: 'intent',
-  intentId: 'projects',
-  artifact: 'projects',
-} as const
+const FALLBACK_ASK = 'What is the weather?'
 
-const SAMPLE_ASKS: { label: string; request: AskRequest }[] = [
-  {
-    label: 'ask projects',
+const toAsks = (
+  chat: ResolvedChat,
+): { label: string; request: AskRequest }[] => [
+  ...chat.intents.map((intent) => ({
+    label: `ask ${intent.id}`,
     request: {
-      text: 'Show me your projects',
-      source: PROJECTS_SOURCE,
-      stepCount: 3,
-      wordCount: 40,
+      text: intent.slash ?? intent.chipLabel ?? intent.id,
+      source: {
+        kind: 'intent' as const,
+        intentId: intent.id,
+        artifact: intent.artifact,
+      },
+      stepCount: intent.steps.length,
+      wordCount: countWords(intent.reply),
     },
-  },
-  {
-    label: 'ask long',
-    request: {
-      text: 'Tell me everything about your projects',
-      source: PROJECTS_SOURCE,
-      stepCount: 3,
-      wordCount: 150,
-    },
-  },
+  })),
   {
     label: 'ask fallback',
     request: {
-      text: 'What is the weather?',
+      text: FALLBACK_ASK,
       source: { kind: 'fallback' },
       stepCount: 0,
-      wordCount: 24,
+      wordCount: countWords(chat.fallback),
     },
   },
 ]
 
-type CanvasPreviewProps = { views?: CanvasViews }
+type CanvasPreviewProps = {
+  views?: CanvasViews
+  chat: ResolvedChat
+  assistant: AssistantIdentity
+}
 
-export const CanvasPreview = ({ views: realViews }: CanvasPreviewProps) => {
+export const CanvasPreview = ({
+  views: realViews,
+  chat,
+  assistant,
+}: CanvasPreviewProps) => {
   const [state, actions] = useCopilot()
   const { canvas } = state
   const views = { ...FILLER_VIEWS, ...realViews }
+  const asks = toAsks(chat)
+  const onOpen = useOpenArtifact(actions)
 
   const closeAll = () => canvas.tabs.forEach((id) => actions.close(id))
 
@@ -103,7 +112,7 @@ export const CanvasPreview = ({ views: realViews }: CanvasPreviewProps) => {
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
-        {SAMPLE_ASKS.map(({ label, request }) => (
+        {asks.map(({ label, request }) => (
           <Button
             key={label}
             variant="secondary"
@@ -121,7 +130,16 @@ export const CanvasPreview = ({ views: realViews }: CanvasPreviewProps) => {
       <pre className="overflow-x-auto rounded-md bg-soft p-3 font-mono text-xs text-muted">
         {JSON.stringify(state)}
       </pre>
-      <div className="flex h-160 w-full max-w-192 overflow-hidden rounded-xl border border-line">
+      <div className="@container flex h-160 w-full overflow-hidden rounded-xl border border-line">
+        <div className="w-96 shrink-0 overflow-y-auto overscroll-contain border-r border-line bg-pane">
+          <MessageStream
+            messages={state.messages}
+            chat={chat}
+            assistant={assistant}
+            activeTab={canvas.active}
+            onOpen={onOpen}
+          />
+        </div>
         <Canvas state={canvas} views={views} actions={actions} />
       </div>
       <ArtifactSheet

@@ -152,5 +152,16 @@
         "contact": "Contact"
       }
     }
+  },
+  "chat": {
+    "message": {
+      "you": "Vous",
+      "sources": "Sources"
+    },
+    "card": {
+      "view": "Voir",
+      "showing": "Affiché",
+      "open": "Ouvrir"
+    }
   }
 }

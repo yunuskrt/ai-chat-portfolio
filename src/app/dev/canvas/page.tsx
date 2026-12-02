@@ -9,7 +9,7 @@ import Summary from '@/components/artifacts/Summary'
 import { CanvasPreview } from '@/components/dev/CanvasPreview'
 import { ToastProvider } from '@/components/ui/toast'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
-import { getPortfolio } from '@/lib/content/load'
+import { getChat, getPortfolio } from '@/lib/content/load'
 
 type Props = {}
 
@@ -47,14 +47,16 @@ const DevCanvasPage = ({}: Props) => {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Canvas</h1>
           <p className="text-sm text-muted">
-            Tabs, skeleton, empty state, real artifacts (sample certificates in
-            Credentials and Everything) · dev only
+            Messages, tabs, skeleton, empty state, real artifacts (sample
+            certificates in Credentials and Everything) · dev only
           </p>
         </div>
         <ThemeToggle />
       </header>
       <ToastProvider>
         <CanvasPreview
+          chat={getChat('en')}
+          assistant={{ name: profile.name, photo: profile.photo }}
           views={{
             summary: (
               <Summary

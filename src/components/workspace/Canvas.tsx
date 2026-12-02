@@ -99,4 +99,4 @@ const Canvas = ({ state, views, actions }: Props) => {
   )
 }
 
-export default Canvas
+export default React.memo(Canvas)

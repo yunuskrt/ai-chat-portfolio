@@ -152,5 +152,16 @@
         "contact": "İletişim"
       }
     }
+  },
+  "chat": {
+    "message": {
+      "you": "Sen",
+      "sources": "Kaynaklar"
+    },
+    "card": {
+      "view": "Görüntüle",
+      "showing": "Gösteriliyor",
+      "open": "Aç"
+    }
   }
 }
