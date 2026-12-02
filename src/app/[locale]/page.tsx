@@ -1,5 +1,6 @@
 import React from 'react'
 import { getLocale } from 'next-intl/server'
+import Experience from '@/components/artifacts/Experience'
 import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
 import ChatPane from '@/components/workspace/ChatPane'
@@ -13,7 +14,8 @@ type Props = {}
 
 const Home = async ({}: Props) => {
   const locale = await getLocale()
-  const { profile, skills, projects, certificates } = getPortfolio(locale)
+  const { profile, skills, experience, projects, certificates } =
+    getPortfolio(locale)
 
   return (
     <div className="@container flex h-dvh flex-col overflow-hidden bg-ground">
@@ -39,6 +41,7 @@ const Home = async ({}: Props) => {
             />
           ),
           projects: <Projects projects={projects} />,
+          experience: <Experience skills={skills} experience={experience} />,
         }}
       />
     </div>

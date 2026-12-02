@@ -59,6 +59,19 @@ export const getCoreStack = (
     return { area, isPrimary, shown, hidden: items.length - shown.length }
   })
 
+export const getSkillRows = (
+  skills: readonly { area: string; primary?: boolean; items: string[] }[],
+): StackRow[] => getCoreStack(skills, Infinity)
+
+export const sortExperience = <T extends { start: string; end: string | null }>(
+  roles: readonly T[],
+): T[] =>
+  [...roles].sort(
+    (a, b) =>
+      Number(a.end !== null) - Number(b.end !== null) ||
+      b.start.localeCompare(a.start),
+  )
+
 const aiFirst = <T extends { ai?: boolean }>(projects: readonly T[]): T[] => [
   ...projects.filter((project) => project.ai),
   ...projects.filter((project) => !project.ai),

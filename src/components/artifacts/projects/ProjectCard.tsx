@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react'
 import { useLocale } from 'next-intl'
 import CaseStudy from '@/components/artifacts/projects/project-card/CaseStudy'
 import ProjectLinks from '@/components/artifacts/projects/project-card/ProjectLinks'
+import StackPills from '@/components/artifacts/StackPills'
 import { formatYearRange } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 
@@ -48,15 +49,7 @@ const ProjectCard = ({ project, artwork }: Props) => {
           </div>
           <h4 className="text-xl font-semibold tracking-tight">{title}</h4>
           <p className="text-base text-muted">{summary}</p>
-          {stack.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5">
-              {stack.map((item) => (
-                <li key={item} className={`${PILL} bg-soft text-ink`}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
+          <StackPills items={stack} />
           {links.length > 0 && <ProjectLinks links={links} />}
           {hasCaseStudy && (
             <CaseStudy

@@ -33,6 +33,7 @@ const validPortfolio = () => ({
   ],
   experience: [
     {
+      id: 'company',
       company: 'Company',
       url: 'https://company.example',
       role: l('role'),
@@ -232,6 +233,31 @@ describe('portfolioSchema', () => {
     const data = validPortfolio()
     data.experience[0].end = null
     expectValid(portfolioSchema.safeParse(data))
+  })
+
+  test('rejects a role without an id', () => {
+    const data = validPortfolio()
+    const role: Partial<(typeof data.experience)[number]> = {
+      ...data.experience[0],
+    }
+    delete role.id
+    expectInvalid(portfolioSchema.safeParse({ ...data, experience: [role] }), [
+      'experience',
+      0,
+      'id',
+    ])
+  })
+
+  test('rejects a role id that is not kebab-case', () => {
+    const data = validPortfolio()
+    data.experience[0].id = 'Company One'
+    expectInvalid(portfolioSchema.safeParse(data), ['experience', 0, 'id'])
+  })
+
+  test('rejects a duplicate role id', () => {
+    const data = validPortfolio()
+    data.experience.push({ ...data.experience[0] })
+    expectInvalid(portfolioSchema.safeParse(data), ['experience', 1])
   })
 
   test('rejects a duplicate project id', () => {

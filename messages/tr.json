@@ -62,7 +62,8 @@
   "artifacts": {
     "skills": {
       "primary": "Ana odak",
-      "more": "{count} tane daha"
+      "more": "{count} tane daha",
+      "primaryFirst": "Önce {area}"
     },
     "summary": {
       "hero": {
@@ -79,8 +80,7 @@
         "certificates": "{count, plural, other {sertifika}}"
       },
       "stack": {
-        "title": "Temel teknolojiler",
-        "primaryFirst": "Önce {area}"
+        "title": "Temel teknolojiler"
       },
       "askNext": {
         "label": "Şunu da sor",
@@ -101,6 +101,17 @@
         "problem": "Problem",
         "approach": "Yaklaşım",
         "result": "Sonuç"
+      }
+    },
+    "experience": {
+      "skills": {
+        "title": "Alana göre yetenekler"
+      },
+      "work": {
+        "title": "İş deneyimi",
+        "order": "En yeniden eskiye",
+        "ongoing": "{start} – günümüz",
+        "now": "Şu an"
       }
     }
   }

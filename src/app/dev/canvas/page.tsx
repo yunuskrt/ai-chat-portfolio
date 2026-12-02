@@ -1,5 +1,6 @@
 import React from 'react'
 import { notFound } from 'next/navigation'
+import Experience from '@/components/artifacts/Experience'
 import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
 import { CanvasPreview } from '@/components/dev/CanvasPreview'
@@ -10,7 +11,8 @@ type Props = {}
 
 const DevCanvasPage = ({}: Props) => {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { profile, skills, projects, certificates } = getPortfolio('en')
+  const { profile, skills, experience, projects, certificates } =
+    getPortfolio('en')
 
   return (
     <main className="mx-auto flex max-w-wide flex-col gap-6 p-5 md:p-8">
@@ -18,7 +20,8 @@ const DevCanvasPage = ({}: Props) => {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Canvas</h1>
           <p className="text-sm text-muted">
-            Tabs, skeleton, empty state, real Summary and Projects · dev only
+            Tabs, skeleton, empty state, real Summary, Projects and Experience ·
+            dev only
           </p>
         </div>
         <ThemeToggle />
@@ -34,6 +37,7 @@ const DevCanvasPage = ({}: Props) => {
             />
           ),
           projects: <Projects projects={projects} />,
+          experience: <Experience skills={skills} experience={experience} />,
         }}
       />
     </main>

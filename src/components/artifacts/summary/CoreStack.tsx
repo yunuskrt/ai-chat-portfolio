@@ -10,12 +10,13 @@ type Props = {
 
 const CoreStack = ({ rows }: Props) => {
   const t = useTranslations('artifacts.summary.stack')
+  const skillCopy = useTranslations('artifacts.skills')
   const primary = rows.find((row) => row.isPrimary)
 
   return (
     <SectionCard
       title={t('title')}
-      meta={primary && t('primaryFirst', { area: primary.area })}
+      meta={primary && skillCopy('primaryFirst', { area: primary.area })}
       anchor="stack"
     >
       <SkillRows rows={rows} />

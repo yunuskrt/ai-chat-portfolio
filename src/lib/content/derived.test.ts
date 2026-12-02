@@ -10,7 +10,9 @@ import {
   getInitials,
   getLinkKind,
   getSkillAreas,
+  getSkillRows,
   getSummaryFigures,
+  sortExperience,
   sortProjects,
 } from '@/lib/content/derived'
 
@@ -107,6 +109,72 @@ describe('getCoreStack', () => {
       ['Mobile', false],
       ['Back-end', false],
     ])
+  })
+})
+
+describe('getSkillRows', () => {
+  const skills = [
+    { area: 'Front-end', items: ['React', 'Next.js', 'Vue.js', 'CSS', 'HTML'] },
+    { area: 'AI', primary: true, items: ['RAG', 'Evals'] },
+  ]
+
+  test('puts the primary group first and hides nothing', () => {
+    expect(getSkillRows(skills)).toEqual([
+      { area: 'AI', isPrimary: true, shown: ['RAG', 'Evals'], hidden: 0 },
+      {
+        area: 'Front-end',
+        isPrimary: false,
+        shown: ['React', 'Next.js', 'Vue.js', 'CSS', 'HTML'],
+        hidden: 0,
+      },
+    ])
+  })
+})
+
+describe('sortExperience', () => {
+  const roles = [
+    { id: 'old', start: '2020-01', end: '2021-01' },
+    { id: 'recent', start: '2023-09', end: '2024-05' },
+    { id: 'current', start: '2022-06', end: null },
+    { id: 'same-a', start: '2021-03', end: '2021-06' },
+    { id: 'same-b', start: '2021-03', end: '2021-09' },
+  ]
+
+  test('puts current roles first, then the newest start', () => {
+    expect(sortExperience(roles).map((role) => role.id)).toEqual([
+      'current',
+      'recent',
+      'same-a',
+      'same-b',
+      'old',
+    ])
+  })
+
+  test('orders several current roles by the newest start', () => {
+    const current = [
+      { id: 'earlier', start: '2022-01', end: null },
+      { id: 'past', start: '2025-01', end: '2025-06' },
+      { id: 'later', start: '2024-03', end: null },
+    ]
+    expect(sortExperience(current).map((role) => role.id)).toEqual([
+      'later',
+      'earlier',
+      'past',
+    ])
+  })
+
+  test('keeps file order for roles that start in the same month', () => {
+    const swapped = [roles[4], roles[3]]
+    expect(sortExperience(swapped).map((role) => role.id)).toEqual([
+      'same-b',
+      'same-a',
+    ])
+  })
+
+  test('does not mutate its input', () => {
+    const before = structuredClone(roles)
+    sortExperience(roles)
+    expect(roles).toEqual(before)
   })
 })
 

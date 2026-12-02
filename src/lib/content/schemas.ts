@@ -80,6 +80,7 @@ export const skillGroupSchema = z.strictObject({
 
 export const experienceSchema = z
   .strictObject({
+    id: slug,
     company: text,
     url: externalUrl,
     role: localizedSchema,
@@ -157,7 +158,10 @@ export const portfolioSchema = z.strictObject({
     .refine((groups) => groups.filter((group) => group.primary).length <= 1, {
       error: 'At most one skill group can be primary',
     }),
-  experience: z.array(experienceSchema).min(1),
+  experience: z
+    .array(experienceSchema)
+    .min(1)
+    .superRefine(uniqueBy('experience id', (role) => role.id)),
   projects: z
     .array(projectSchema)
     .min(1)

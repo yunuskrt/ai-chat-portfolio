@@ -172,6 +172,7 @@
   ],
   "experience": [
     {
+      "id": "improva",
       "company": "Improva",
       "url": "https://www.improva.com.tr/en/",
       "role": {
@@ -234,6 +235,7 @@
       ]
     },
     {
+      "id": "siemens",
       "company": "Siemens",
       "url": "https://www.siemens.com/",
       "role": {
@@ -292,6 +294,7 @@
       ]
     },
     {
+      "id": "sabancidx",
       "company": "SabanciDX",
       "url": "https://www.sabancidx.com/",
       "role": {

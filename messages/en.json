@@ -62,7 +62,8 @@
   "artifacts": {
     "skills": {
       "primary": "Primary focus",
-      "more": "{count} more"
+      "more": "{count} more",
+      "primaryFirst": "{area} first"
     },
     "summary": {
       "hero": {
@@ -79,8 +80,7 @@
         "certificates": "{count, plural, one {certificate} other {certificates}}"
       },
       "stack": {
-        "title": "Core stack",
-        "primaryFirst": "{area} first"
+        "title": "Core stack"
       },
       "askNext": {
         "label": "Ask next",
@@ -101,6 +101,17 @@
         "problem": "Problem",
         "approach": "Approach",
         "result": "Result"
+      }
+    },
+    "experience": {
+      "skills": {
+        "title": "Skills by area"
+      },
+      "work": {
+        "title": "Work experience",
+        "order": "Most recent first",
+        "ongoing": "{start} – present",
+        "now": "Now"
       }
     }
   }
