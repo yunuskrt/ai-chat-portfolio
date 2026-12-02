@@ -1,12 +1,20 @@
 'use client'
 
-import React, { useEffect, useId, useRef, type ReactNode } from 'react'
+import React, {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import CanvasEmpty from '@/components/workspace/canvas/CanvasEmpty'
 import CanvasHeader from '@/components/workspace/canvas/CanvasHeader'
 import CanvasTabs from '@/components/workspace/canvas/CanvasTabs'
 import GeneratingSkeleton from '@/components/workspace/canvas/GeneratingSkeleton'
 import CanvasPane from '@/components/workspace/CanvasPane'
 import { revealInStrip } from '@/components/workspace/shared'
+import { useAnchorJump, type AnchorJump } from '@/hooks/use-anchor-jump'
 import type { CanvasActions } from '@/hooks/use-copilot'
 import {
   GENERATING_TAB,
@@ -21,11 +29,13 @@ type Props = {
   state: CanvasState
   views: CanvasViews
   actions: CanvasActions
+  jump?: AnchorJump | null
 }
 
-const Canvas = ({ state, views, actions }: Props) => {
+const Canvas = ({ state, views, actions, jump = null }: Props) => {
   const baseId = useId()
   const scrollRef = useRef<HTMLDivElement>(null)
+  const [scrollRoot, setScrollRoot] = useState<HTMLDivElement | null>(null)
   const shouldRefocus = useRef(false)
   const { tabs, active, generating, seen } = state
 
@@ -36,6 +46,14 @@ const Canvas = ({ state, views, actions }: Props) => {
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 })
   }, [active])
+
+  // After the scroll-to-top effect, so a citation lands on its anchor
+  useAnchorJump(scrollRoot, active, jump)
+
+  const attachScroll = useCallback((node: HTMLDivElement | null) => {
+    scrollRef.current = node
+    setScrollRoot(node)
+  }, [])
 
   useEffect(() => {
     const tab = active && document.getElementById(`${baseId}-tab-${active}`)
@@ -58,7 +76,7 @@ const Canvas = ({ state, views, actions }: Props) => {
 
   if (active === null) {
     return (
-      <CanvasPane ref={scrollRef}>
+      <CanvasPane ref={attachScroll}>
         <CanvasEmpty seen={seen} firstId={reopenId} onReopen={actions.open} />
       </CanvasPane>
     )
@@ -68,7 +86,7 @@ const Canvas = ({ state, views, actions }: Props) => {
 
   return (
     <CanvasPane
-      ref={scrollRef}
+      ref={attachScroll}
       top={
         <>
           <CanvasTabs

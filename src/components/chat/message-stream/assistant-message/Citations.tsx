@@ -6,10 +6,10 @@ import type { ArtifactId } from '@/lib/content/schemas'
 
 type Props = {
   citations: Citation[]
-  onOpen: (artifact: ArtifactId) => void
+  onCite: (artifact: ArtifactId, anchor: string) => void
 }
 
-const Citations = ({ citations, onOpen }: Props) => {
+const Citations = ({ citations, onCite }: Props) => {
   const t = useTranslations('chat.message')
 
   if (citations.length === 0) return null
@@ -24,7 +24,7 @@ const Citations = ({ citations, onOpen }: Props) => {
           <li key={`${artifact}#${anchor}`}>
             <button
               type="button"
-              onClick={() => onOpen(artifact)}
+              onClick={() => onCite(artifact, anchor)}
               className="h-8 rounded-xs border border-line bg-pane px-2.5 font-mono text-xs text-muted transition-[color,background-color] duration-(--duration-fast) hover:bg-soft hover:text-ink pointer-coarse:h-11"
             >
               {`${ARTIFACT_FILES[artifact]}#${anchor}`}

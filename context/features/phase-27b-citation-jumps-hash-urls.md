@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -105,3 +105,38 @@ Not Started
     - `/en#nope` loads normally.
     - Editing the hash on the page opens the new artifact, and the URL is never rewritten.
   - Reduced motion: citations jump instantly with no ring.
+
+**Deviations recorded during implementation**
+
+- `scrollToAnchor` leaves a 16px gap above the anchor (`ANCHOR_GAP_PX`), so the ring isn't clipped by the scroll edge. `PageNav` now lands 16px lower too.
+- The ring keyframes animate `border-color`, so anchors needed a border, not just a radius:
+  - `EmailRow`: `data-anchor="email"` moved from the outer wrapper onto the bordered row.
+  - `CvBlock`: gained `border border-transparent`.
+  - `TimelineItem`: gained `border border-transparent`, `rounded-lg` and `px-3 py-2`, offset by `-mx-3 -my-2` so the layout is unchanged.
+- `useAnchorJump(root, shown, jump)` takes the scroll element as state through a callback ref, not a `RefObject`. The sheet body is portalled and mounts one render later, so a ref is still null in the first effect. `Canvas` uses the same pattern.
+- Under reduced motion the hook skips setting `data-cited`, rather than relying only on the global `animation: none`. Without an animation, `animationend` would never clear the attribute.
+- The hook also skips a scroll root that isn't rendered. On mobile, `openSheet` makes the artifact the active tab of the canvas, which is still mounted but hidden. Without the check, the hidden copy kept `data-cited` (the animation never ran) and played a stray ring when the window later widened to desktop. Found in review; checked at 375px → 1280px.
+- `jump` (on `Canvas` and `ArtifactSheet`) and `fallbackFocus` (on the sheet) are optional props, so `/dev/canvas` keeps working. There, citations call `onCite={onOpen}`.
+- Sheet focus return. Base UI returned focus to the opener in most cases, but not for a hash-opened sheet, which has no opener. The fix:
+  - The sheet records `document.activeElement` in a layout effect when it opens.
+  - `finalFocus` returns that element if it is still connected. Otherwise it returns the composer input.
+  - `Composer`'s `inputRef` moved up to `Workspace` and is passed in as a prop.
+- Contact from the mobile settings popover returns focus to the composer, not a header button. The popover row that opened the sheet is unmounted by then, so it falls back.
+- The dev server on :3000 kept serving the old `globals.css`. The checks ran on a production build served on :3001.
+- Checked in the browser:
+  - 1280px:
+    - all 12 citation targets, light and dark: tab opens, anchor at 16px, ring
+    - a second click rings again
+  - Hashes:
+    - `#projects` and `#everything` on load open their artifact; `#nope` loads normally
+    - hashchange opens `#contact` and `#CREDENTIALS`
+    - the URL is never rewritten
+  - 375px:
+    - `/fr#contact` opens the sheet
+    - in TR, light and dark, a citation opens the sheet on its anchor with the ring
+  - Focus after closing the sheet:
+    - Esc returns it to the chip
+    - Close and a scrim tap return it to the card's "Open ↑"
+    - a hash-opened sheet returns it to the composer
+  - Reduced motion: an instant jump with no `data-cited`
+  - `PageNav` in Show everything still scrolls to every group

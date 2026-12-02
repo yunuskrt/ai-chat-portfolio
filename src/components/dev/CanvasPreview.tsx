@@ -131,6 +131,7 @@ export const CanvasPreview = ({
             suggestions={suggestions}
             isBusy={state.isBusy}
             onOpen={onOpen}
+            onCite={onOpen}
             onAsk={actions.ask}
           />
         </div>

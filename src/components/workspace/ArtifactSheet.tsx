@@ -1,6 +1,13 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -14,6 +21,7 @@ import SheetChips from '@/components/workspace/artifact-sheet/SheetChips'
 import type { CanvasViews } from '@/components/workspace/Canvas'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import { SCROLL_REGION } from '@/components/workspace/styles'
+import { useAnchorJump, type AnchorJump } from '@/hooks/use-anchor-jump'
 import { useIsSplit } from '@/hooks/use-is-split'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import type { ArtifactId } from '@/lib/content/schemas'
@@ -24,13 +32,25 @@ type Props = {
   views: CanvasViews
   onSwitch: (id: ArtifactId) => void
   onClose: () => void
+  jump?: AnchorJump | null
+  fallbackFocus?: RefObject<HTMLElement | null>
 }
 
 const MIN_TABS_FOR_CHIPS = 2
 
-const ArtifactSheet = ({ sheet, tabs, views, onSwitch, onClose }: Props) => {
+const ArtifactSheet = ({
+  sheet,
+  tabs,
+  views,
+  onSwitch,
+  onClose,
+  jump = null,
+  fallbackFocus,
+}: Props) => {
   const t = useTranslations('workspace')
   const bodyRef = useRef<HTMLDivElement>(null)
+  const [body, setBody] = useState<HTMLDivElement | null>(null)
+  const opener = useRef<Element | null>(null)
   const [shown, setShown] = useState(sheet)
   const isSplit = useIsSplit()
   const isOpen = sheet !== null && !isSplit
@@ -41,6 +61,28 @@ const ArtifactSheet = ({ sheet, tabs, views, onSwitch, onClose }: Props) => {
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: 0 })
   }, [shown])
+
+  useAnchorJump(body, isOpen ? shown : null, jump)
+
+  // Layout effects run before the dialog moves focus inside
+  useLayoutEffect(() => {
+    if (isOpen) opener.current = document.activeElement
+  }, [isOpen])
+
+  // A sheet opened from the URL hash has no opener to return to
+  const finalFocus = () => {
+    const target = opener.current
+    const hasOpener =
+      target instanceof HTMLElement &&
+      target !== document.body &&
+      target.isConnected
+    return hasOpener ? target : (fallbackFocus?.current ?? true)
+  }
+
+  const attachBody = useCallback((node: HTMLDivElement | null) => {
+    bodyRef.current = node
+    setBody(node)
+  }, [])
 
   useEffect(() => {
     if (isSplit && sheet !== null) onClose()
@@ -55,7 +97,10 @@ const ArtifactSheet = ({ sheet, tabs, views, onSwitch, onClose }: Props) => {
     >
       <DialogPortal>
         <DialogBackdrop />
-        <BaseDialog.Popup className="fixed inset-x-0 bottom-0 flex h-(--sheet-height) flex-col rounded-t-sheet bg-pane text-ink shadow-3 outline-hidden transition-transform duration-(--duration-sheet) ease-out data-ending-style:translate-y-full data-starting-style:translate-y-full">
+        <BaseDialog.Popup
+          finalFocus={finalFocus}
+          className="fixed inset-x-0 bottom-0 flex h-(--sheet-height) flex-col rounded-t-sheet bg-pane text-ink shadow-3 outline-hidden transition-transform duration-(--duration-sheet) ease-out data-ending-style:translate-y-full data-starting-style:translate-y-full"
+        >
           {shown && (
             <>
               <span
@@ -85,7 +130,7 @@ const ArtifactSheet = ({ sheet, tabs, views, onSwitch, onClose }: Props) => {
                 />
               )}
               <div
-                ref={bodyRef}
+                ref={attachBody}
                 tabIndex={0}
                 className={`border-t border-line bg-ground ${SCROLL_REGION}`}
               >

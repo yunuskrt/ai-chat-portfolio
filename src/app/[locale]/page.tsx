@@ -10,7 +10,7 @@ import ContextBar from '@/components/workspace/ContextBar'
 import Header from '@/components/workspace/Header'
 import ResetOnNavigate from '@/components/workspace/ResetOnNavigate'
 import Workspace from '@/components/workspace/Workspace'
-import { getSkillAreas } from '@/lib/content/derived'
+import { getAvailableArtifacts, getSkillAreas } from '@/lib/content/derived'
 import { getChat, getPortfolio } from '@/lib/content/load'
 
 type Props = {}
@@ -42,6 +42,14 @@ const Home = async ({}: Props) => {
             />
           }
           contextBar={<ContextBar areas={getSkillAreas(skills)} />}
+          available={getAvailableArtifacts({
+            profile,
+            skills,
+            experience,
+            projects,
+            education,
+            certificates,
+          })}
           chat={getChat(locale)}
           assistant={{ name: profile.name, photo: profile.photo }}
           cv={profile.cv}

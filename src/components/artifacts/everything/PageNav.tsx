@@ -3,18 +3,10 @@
 import React, { type MouseEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import type { EverythingGroup } from '@/components/artifacts/everything/shared'
-import { scrollBehavior } from '@/lib/motion'
+import { scrollToAnchor } from '@/lib/scroll'
 
 type Props = {
   groups: EverythingGroup[]
-}
-
-const getScrollParent = (element: Element): Element | null => {
-  for (let node = element.parentElement; node; node = node.parentElement) {
-    const { overflowY } = getComputedStyle(node)
-    if (overflowY === 'auto' || overflowY === 'scroll') return node
-  }
-  return null
 }
 
 const PageNav = ({ groups }: Props) => {
@@ -23,15 +15,7 @@ const PageNav = ({ groups }: Props) => {
   const scrollTo = (event: MouseEvent<HTMLAnchorElement>, group: string) => {
     event.preventDefault()
     const root = event.currentTarget.closest('nav')?.parentElement
-    const target = root?.querySelector(`[data-anchor="${group}"]`)
-    const container = target && getScrollParent(target)
-    if (!target || !container) return
-    const offset =
-      target.getBoundingClientRect().top - container.getBoundingClientRect().top
-    container.scrollTo({
-      top: container.scrollTop + offset,
-      behavior: scrollBehavior(),
-    })
+    if (root) scrollToAnchor(root, group)
   }
 
   return (

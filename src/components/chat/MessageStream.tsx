@@ -24,6 +24,7 @@ type Props = {
   suggestions: SuggestionChip[]
   isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
+  onCite: (artifact: ArtifactId, anchor: string) => void
   onAsk: (request: AskRequest) => void
 }
 
@@ -63,6 +64,7 @@ const MessageStream = ({
   suggestions,
   isBusy,
   onOpen,
+  onCite,
   onAsk,
 }: Props) => {
   const listRef = useRef<HTMLDivElement>(null)
@@ -123,6 +125,7 @@ const MessageStream = ({
             suggestions={suggestions}
             isBusy={isBusy}
             onOpen={onOpen}
+            onCite={onCite}
             onAsk={onAsk}
           />
         ),

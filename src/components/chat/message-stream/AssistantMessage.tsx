@@ -24,6 +24,7 @@ type Props = {
   suggestions: SuggestionChip[]
   isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
+  onCite: (artifact: ArtifactId, anchor: string) => void
   onAsk: (request: AskRequest) => void
 }
 
@@ -37,6 +38,7 @@ const AssistantMessage = ({
   suggestions,
   isBusy,
   onOpen,
+  onCite,
   onAsk,
 }: Props) => {
   const { source, phase, stepsDone, visibleWords } = message
@@ -72,7 +74,7 @@ const AssistantMessage = ({
             onOpen={onOpen}
           />
         )}
-        {isDone && <Citations citations={answer.citations} onOpen={onOpen} />}
+        {isDone && <Citations citations={answer.citations} onCite={onCite} />}
       </div>
     </div>
   )

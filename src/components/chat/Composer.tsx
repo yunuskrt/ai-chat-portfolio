@@ -3,10 +3,10 @@
 import React, {
   useId,
   useMemo,
-  useRef,
   useState,
   type FormEvent,
   type KeyboardEvent,
+  type RefObject,
 } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -36,6 +36,7 @@ type Props = {
   cv: string
   isBusy: boolean
   isShortcutOn: boolean
+  inputRef: RefObject<HTMLInputElement | null>
   onAsk: (request: AskRequest) => void
 }
 
@@ -54,11 +55,18 @@ const downloadFile = (href: string) => {
   link.click()
 }
 
-const Composer = ({ chat, chips, cv, isBusy, isShortcutOn, onAsk }: Props) => {
+const Composer = ({
+  chat,
+  chips,
+  cv,
+  isBusy,
+  isShortcutOn,
+  inputRef,
+  onAsk,
+}: Props) => {
   const t = useTranslations('chat.composer')
   const locale = useLocale()
   const listId = useId()
-  const inputRef = useRef<HTMLInputElement>(null)
   const [text, setText] = useState('')
   const [highlight, setHighlight] = useState(0)
   const [isDismissed, setDismissed] = useState(false)

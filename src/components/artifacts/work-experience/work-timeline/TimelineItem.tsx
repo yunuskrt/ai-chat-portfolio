@@ -24,7 +24,8 @@ const TimelineItem = ({ role, isLast }: Props) => {
   return (
     <li
       data-anchor={id}
-      className="grid grid-cols-[auto_1fr] gap-x-4 @card:grid-cols-[10rem_auto_1fr]"
+      // Padded so a citation ring clears the text; the margin keeps the layout
+      className="-mx-3 -my-2 grid grid-cols-[auto_1fr] gap-x-4 rounded-lg border border-transparent px-3 py-2 @card:grid-cols-[10rem_auto_1fr]"
     >
       <p className="col-start-2 row-start-1 pb-1.5 font-mono text-sm text-muted @card:col-start-1 @card:pb-0">
         {dates}

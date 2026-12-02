@@ -1,6 +1,12 @@
 'use client'
 
-import React, { useMemo, type ReactNode } from 'react'
+import React, {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import Composer from '@/components/chat/Composer'
 import MessageStream, {
   type AssistantIdentity,
@@ -9,7 +15,9 @@ import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
 import ChatPane from '@/components/workspace/ChatPane'
 import SplitLayout from '@/components/workspace/SplitLayout'
+import type { AnchorJump } from '@/hooks/use-anchor-jump'
 import { useCopilot } from '@/hooks/use-copilot'
+import { useHashArtifact } from '@/hooks/use-hash-artifact'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
 import {
   WorkspaceActionsContext,
@@ -18,6 +26,7 @@ import {
 import type { AskRequest } from '@/lib/chat/ask'
 import { fallbackChips, listAskNext, listChips } from '@/lib/chat/suggestions'
 import type { ResolvedChat } from '@/lib/content/load'
+import type { ArtifactId } from '@/lib/content/schemas'
 
 type Props = {
   header: ReactNode
@@ -26,6 +35,7 @@ type Props = {
   assistant: AssistantIdentity
   cv: string
   views: CanvasViews
+  available: ArtifactId[]
 }
 
 const Workspace = ({
@@ -35,12 +45,25 @@ const Workspace = ({
   assistant,
   cv,
   views,
+  available,
 }: Props) => {
   const [{ messages, canvas, isBusy }, actions] = useCopilot()
   const onOpen = useOpenArtifact(actions)
   const chips = useMemo(() => listChips(chat.intents), [chat])
   const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
   const askNext = useMemo(() => listAskNext(chat.intents), [chat])
+  const [jump, setJump] = useState<AnchorJump | null>(null)
+  const composerInput = useRef<HTMLInputElement>(null)
+
+  useHashArtifact(available, onOpen)
+
+  const onCite = useCallback(
+    (artifact: ArtifactId, anchor: string) => {
+      onOpen(artifact)
+      setJump((last) => ({ artifact, anchor, seq: (last?.seq ?? 0) + 1 }))
+    },
+    [onOpen],
+  )
 
   const shortcuts = useMemo<WorkspaceActions>(
     () => ({
@@ -70,6 +93,7 @@ const Workspace = ({
                 cv={cv}
                 isBusy={isBusy}
                 isShortcutOn={canvas.sheet === null}
+                inputRef={composerInput}
                 onAsk={actions.ask}
               />
             }
@@ -82,11 +106,14 @@ const Workspace = ({
               suggestions={suggestions}
               isBusy={isBusy}
               onOpen={onOpen}
+              onCite={onCite}
               onAsk={actions.ask}
             />
           </ChatPane>
         }
-        canvas={<Canvas state={canvas} views={views} actions={actions} />}
+        canvas={
+          <Canvas state={canvas} views={views} actions={actions} jump={jump} />
+        }
       />
       <ArtifactSheet
         sheet={canvas.sheet}
@@ -94,6 +121,8 @@ const Workspace = ({
         views={views}
         onSwitch={actions.openSheet}
         onClose={actions.closeSheet}
+        jump={jump}
+        fallbackFocus={composerInput}
       />
     </WorkspaceActionsContext>
   )

@@ -44,8 +44,8 @@ const EmailRow = ({ email }: Props) => {
   const StateIcon = isCopied ? Check : Copy
 
   return (
-    <div data-anchor="email" className="flex flex-col gap-1.5">
-      <div className={ROW}>
+    <div className="flex flex-col gap-1.5">
+      <div data-anchor="email" className={ROW}>
         <div className={ROW_TEXT}>
           <span aria-hidden className={`${ICON_BOX} bg-soft`}>
             <AtSign className={ICON} strokeWidth={ICON_STROKE_WIDTH} />

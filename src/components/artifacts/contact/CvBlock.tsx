@@ -21,7 +21,7 @@ const CvBlock = ({ cv }: Props) => {
   return (
     <div
       data-anchor="cv"
-      className="flex flex-col gap-3 rounded-lg bg-soft px-4 py-3.5 @card:flex-row @card:items-center @card:justify-between @card:gap-4"
+      className="flex flex-col gap-3 rounded-lg border border-transparent bg-soft px-4 py-3.5 @card:flex-row @card:items-center @card:justify-between @card:gap-4"
     >
       <div className={ROW_TEXT}>
         <span aria-hidden className={`${ICON_BOX} bg-card`}>

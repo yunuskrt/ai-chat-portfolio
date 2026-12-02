@@ -84,6 +84,11 @@
     outline-offset: 2px;
   }
 
+  /* Set by a citation jump; the attribute restarts the ring each time */
+  [data-cited] {
+    animation: var(--animate-cite);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
