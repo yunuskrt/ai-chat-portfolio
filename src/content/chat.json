@@ -1,0 +1,360 @@
+{
+  "intro": {
+    "en": "Hi, I'm Yunus. Ask me about my **projects**, **experience** or **skills**, pick a suggestion below, or type `/` for commands.",
+    "tr": "Merhaba, ben Yunus. Bana **projelerimi**, **deneyimimi** ya da **yeteneklerimi** sorabilir, aşağıdan bir öneri seçebilir veya komutlar için `/` yazabilirsin.",
+    "fr": "Bonjour, je suis Yunus. Posez-moi des questions sur mes **projets**, mon **expérience** ou mes **compétences**, choisissez une suggestion ci-dessous ou tapez `/` pour les commandes."
+  },
+  "fallback": {
+    "en": "I only answer from my portfolio, so I don't have that one. Try a suggestion below, or type `/` to see what I can show.",
+    "tr": "Yalnızca portfolyomdaki bilgilerle cevap veriyorum, bu sorunun cevabı bende yok. Aşağıdaki önerilerden birini dene ya da neler gösterebileceğimi görmek için `/` yaz.",
+    "fr": "Je ne réponds qu'à partir de mon portfolio, je n'ai donc pas de réponse à cela. Essayez une suggestion ci-dessous ou tapez `/` pour voir ce que je peux montrer."
+  },
+  "intents": [
+    {
+      "id": "projects",
+      "artifact": "projects",
+      "chipLabel": { "en": "Projects", "tr": "Projeler", "fr": "Projets" },
+      "chipOrder": 0,
+      "slash": "/projects",
+      "keywords": {
+        "en": [
+          "project",
+          "built",
+          "app",
+          "apps",
+          "application",
+          "side project",
+          "demo",
+          "showcase"
+        ],
+        "tr": [
+          "proje",
+          "uygulama",
+          "geliştirdiğin",
+          "yaptığın",
+          "örnek çalışma"
+        ],
+        "fr": ["projet", "application", "réalisation", "réalisé", "développé"]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "projects" },
+        { "tool": "read", "arg": "projects.json" },
+        { "tool": "rank", "arg": "featured" },
+        { "tool": "render", "arg": "projects.tsx" }
+      ],
+      "reply": {
+        "en": "Here are my projects, **featured ones first**. Open a card for its stack and links.",
+        "tr": "İşte projelerim, **öne çıkanlar önce**. Teknolojileri ve bağlantıları için bir karta göz at.",
+        "fr": "Voici mes projets, **les projets phares d'abord**. Ouvrez une carte pour voir sa stack et ses liens."
+      },
+      "citations": [
+        { "artifact": "projects", "anchor": "lineup" },
+        { "artifact": "projects", "anchor": "watchlist-picker" },
+        { "artifact": "projects", "anchor": "diplomatic-interactions" }
+      ]
+    },
+    {
+      "id": "experience",
+      "artifact": "experience",
+      "chipLabel": {
+        "en": "Work experience",
+        "tr": "İş deneyimi",
+        "fr": "Expérience"
+      },
+      "chipOrder": 1,
+      "slash": "/experience",
+      "keywords": {
+        "en": [
+          "experience",
+          "work",
+          "job",
+          "career",
+          "company",
+          "companies",
+          "employer",
+          "role",
+          "intern",
+          "improva",
+          "siemens",
+          "sabancidx",
+          "sap"
+        ],
+        "tr": [
+          "deneyim",
+          "tecrübe",
+          "işler",
+          "iş geçmiş",
+          "çalıştığın",
+          "şirket",
+          "kariyer",
+          "staj",
+          "pozisyon",
+          "görev"
+        ],
+        "fr": [
+          "expérience",
+          "parcours",
+          "emploi",
+          "poste",
+          "carrière",
+          "entreprise",
+          "travaillé",
+          "stage"
+        ]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "experience" },
+        { "tool": "read", "arg": "experience.json" },
+        { "tool": "sort", "arg": "timeline" },
+        { "tool": "render", "arg": "experience.tsx" }
+      ],
+      "reply": {
+        "en": "Here's my work timeline, **current role first**, with highlights from each position.",
+        "tr": "İşte iş geçmişim; **güncel pozisyonum en üstte**, her rolün öne çıkanlarıyla birlikte.",
+        "fr": "Voici mon parcours professionnel, **le poste actuel en premier**, avec les points forts de chaque poste."
+      },
+      "citations": [
+        { "artifact": "experience", "anchor": "experience" },
+        { "artifact": "experience", "anchor": "improva" }
+      ]
+    },
+    {
+      "id": "skills",
+      "artifact": "experience",
+      "chipLabel": { "en": "Skills", "tr": "Yetenekler", "fr": "Compétences" },
+      "chipOrder": 2,
+      "keywords": {
+        "en": [
+          "skill",
+          "stack",
+          "tech",
+          "technology",
+          "technologies",
+          "tools",
+          "framework",
+          "programming",
+          "python",
+          "react",
+          "typescript",
+          "javascript",
+          "node",
+          "flutter",
+          "docker",
+          "sql"
+        ],
+        "tr": [
+          "yetenek",
+          "beceri",
+          "teknoloji",
+          "araç",
+          "programlama",
+          "yazılım dili"
+        ],
+        "fr": ["compétence", "technologie", "outil", "langage", "programmation"]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "skills" },
+        { "tool": "read", "arg": "skills.json" },
+        { "tool": "group", "arg": "by_area" },
+        { "tool": "render", "arg": "experience.tsx" }
+      ],
+      "reply": {
+        "en": "Here are my skills grouped by area, with **AI engineering** first.",
+        "tr": "Yeteneklerimi alana göre grupladım, **yapay zeka mühendisliği** en başta.",
+        "fr": "Voici mes compétences regroupées par domaine, avec l'**ingénierie IA** en premier."
+      },
+      "citations": [{ "artifact": "experience", "anchor": "skills" }]
+    },
+    {
+      "id": "credentials",
+      "artifact": "credentials",
+      "chipLabel": { "en": "Education", "tr": "Eğitim", "fr": "Formation" },
+      "chipOrder": 3,
+      "slash": "/certs",
+      "keywords": {
+        "en": [
+          "education",
+          "certificate",
+          "certification",
+          "credential",
+          "degree",
+          "university",
+          "school",
+          "studied",
+          "diploma",
+          "erasmus",
+          "languages",
+          "speak"
+        ],
+        "tr": [
+          "eğitim",
+          "sertifika",
+          "diploma",
+          "üniversite",
+          "okul",
+          "mezun",
+          "lisans",
+          "okudun",
+          "erasmus",
+          "dil",
+          "diller",
+          "konuştuğun"
+        ],
+        "fr": [
+          "formation",
+          "diplôme",
+          "certificat",
+          "certification",
+          "université",
+          "école",
+          "études",
+          "étudié",
+          "erasmus",
+          "langues",
+          "parlez"
+        ]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "credentials" },
+        { "tool": "read", "arg": "education.json" },
+        { "tool": "read", "arg": "certificates.json" },
+        { "tool": "render", "arg": "credentials.tsx" }
+      ],
+      "reply": {
+        "en": "Here's my education, along with the languages I speak.",
+        "tr": "İşte eğitim geçmişim ve konuştuğum diller.",
+        "fr": "Voici ma formation, ainsi que les langues que je parle."
+      },
+      "citations": [
+        { "artifact": "credentials", "anchor": "education" },
+        { "artifact": "credentials", "anchor": "languages" }
+      ]
+    },
+    {
+      "id": "contact",
+      "artifact": "contact",
+      "chipLabel": { "en": "Contact", "tr": "İletişim", "fr": "Contact" },
+      "chipOrder": 4,
+      "slash": "/contact",
+      "keywords": {
+        "en": [
+          "contact",
+          "email",
+          "e-mail",
+          "mail",
+          "reach",
+          "hire",
+          "get in touch",
+          "linkedin",
+          "github",
+          "leetcode",
+          "cv",
+          "resume",
+          "available"
+        ],
+        "tr": [
+          "iletişim",
+          "ulaş",
+          "e-posta",
+          "eposta",
+          "mail",
+          "işe al",
+          "özgeçmiş",
+          "cv",
+          "linkedin",
+          "github",
+          "müsait"
+        ],
+        "fr": [
+          "contact",
+          "joindre",
+          "e-mail",
+          "courriel",
+          "mail",
+          "embaucher",
+          "recruter",
+          "cv",
+          "linkedin",
+          "github",
+          "disponible"
+        ]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "contact" },
+        { "tool": "read", "arg": "contact.json" },
+        { "tool": "render", "arg": "contact.tsx" }
+      ],
+      "reply": {
+        "en": "Here's how to reach me: copy my **email**, open my profiles or download my **CV**.",
+        "tr": "Bana şöyle ulaşabilirsin: **e-posta** adresimi kopyala, profillerime göz at ya da **CV**'mi indir.",
+        "fr": "Voici comment me joindre : copiez mon **e-mail**, ouvrez mes profils ou téléchargez mon **CV**."
+      },
+      "citations": [
+        { "artifact": "contact", "anchor": "email" },
+        { "artifact": "contact", "anchor": "cv" }
+      ]
+    },
+    {
+      "id": "summary",
+      "artifact": "summary",
+      "slash": "/summary",
+      "keywords": {
+        "en": [
+          "about",
+          "who",
+          "yourself",
+          "summary",
+          "introduce",
+          "background",
+          "bio",
+          "overview"
+        ],
+        "tr": ["hakkında", "kimsin", "kendin", "özet", "tanıt", "biyografi"],
+        "fr": [
+          "à propos",
+          "qui êtes",
+          "qui es",
+          "présentez",
+          "présentation",
+          "résumé",
+          "biographie"
+        ]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "profile" },
+        { "tool": "read", "arg": "profile.json" },
+        { "tool": "render", "arg": "summary.tsx" }
+      ],
+      "reply": {
+        "en": "Here's a quick summary of who I am and what I do.",
+        "tr": "Kim olduğumu ve neler yaptığımı kısaca özetledim.",
+        "fr": "Voici un bref résumé de qui je suis et de ce que je fais."
+      },
+      "citations": [
+        { "artifact": "summary", "anchor": "hero" },
+        { "artifact": "summary", "anchor": "about" }
+      ]
+    },
+    {
+      "id": "everything",
+      "artifact": "everything",
+      "slash": "/all",
+      "keywords": {
+        "en": ["everything", "all", "full", "whole", "complete", "entire"],
+        "tr": ["her şey", "hepsi", "hepsini", "tümü", "tamamı", "tüm"],
+        "fr": ["tout", "tous", "ensemble", "complet", "intégralité"]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "all" },
+        { "tool": "read", "arg": "portfolio.json" },
+        { "tool": "render", "arg": "everything.tsx" }
+      ],
+      "reply": {
+        "en": "Here's everything on one page, with links to jump to each section.",
+        "tr": "Her şey tek sayfada; her bölüme atlamak için bağlantılar da var.",
+        "fr": "Voici tout sur une seule page, avec des liens pour aller à chaque section."
+      },
+      "citations": []
+    }
+  ]
+}

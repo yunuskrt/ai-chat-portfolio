@@ -6,6 +6,7 @@ import {
   formatMonthRange,
   formatUrlLabel,
   formatYearRange,
+  getAvailableArtifacts,
   getCoreStack,
   getFigures,
   getInitials,
@@ -359,5 +360,80 @@ describe('formatMonthRange', () => {
     expect(formatMonthRange('2025-07', '2025-07', locale)).toBe(
       formatMonth('2025-07', locale),
     )
+  })
+})
+
+describe('getAvailableArtifacts', () => {
+  const full = {
+    profile: { spokenLanguages: [{}] },
+    skills: [{}],
+    experience: [{ id: 'acme' }],
+    projects: [{ id: 'alpha' }],
+    education: [{}],
+    certificates: [{}],
+  }
+  const empty = {
+    profile: { spokenLanguages: [] },
+    skills: [],
+    experience: [],
+    projects: [],
+    education: [],
+    certificates: [],
+  }
+
+  test('lists every artifact for the real content, in order', () => {
+    expect(getAvailableArtifacts(getPortfolio('en'))).toEqual([
+      'summary',
+      'projects',
+      'experience',
+      'credentials',
+      'contact',
+      'everything',
+    ])
+  })
+
+  test('keeps summary, contact and everything with no content at all', () => {
+    expect(getAvailableArtifacts(empty)).toEqual([
+      'summary',
+      'contact',
+      'everything',
+    ])
+  })
+
+  test('hides projects without projects', () => {
+    expect(getAvailableArtifacts({ ...full, projects: [] })).not.toContain(
+      'projects',
+    )
+  })
+
+  test('keeps experience while skills or roles remain', () => {
+    expect(getAvailableArtifacts({ ...full, skills: [] })).toContain(
+      'experience',
+    )
+    expect(getAvailableArtifacts({ ...full, experience: [] })).toContain(
+      'experience',
+    )
+    expect(
+      getAvailableArtifacts({ ...full, skills: [], experience: [] }),
+    ).not.toContain('experience')
+  })
+
+  test('keeps credentials while any of its lists remains', () => {
+    const noCredentials = {
+      ...full,
+      certificates: [],
+      education: [],
+      profile: { spokenLanguages: [] },
+    }
+    expect(getAvailableArtifacts(noCredentials)).not.toContain('credentials')
+    expect(
+      getAvailableArtifacts({ ...noCredentials, certificates: [{}] }),
+    ).toContain('credentials')
+    expect(
+      getAvailableArtifacts({
+        ...noCredentials,
+        profile: { spokenLanguages: [{}] },
+      }),
+    ).toContain('credentials')
   })
 })

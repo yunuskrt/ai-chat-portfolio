@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/locales'
+import { ARTIFACT_IDS, type ArtifactId } from '@/lib/content/schemas'
 
 type FigureSource = {
   projects: readonly unknown[]
@@ -147,3 +148,36 @@ export const formatMonthRange = (
   locale: Locale,
 ): string =>
   monthFormatter(locale).formatRange(toUtcDate(start), toUtcDate(end))
+
+export type ContentLists = {
+  profile: { spokenLanguages: readonly unknown[] }
+  skills: readonly unknown[]
+  experience: readonly { id: string }[]
+  projects: readonly { id: string }[]
+  education: readonly unknown[]
+  certificates: readonly unknown[]
+}
+
+export const hasCredentials = (content: ContentLists) =>
+  content.certificates.length +
+    content.education.length +
+    content.profile.spokenLanguages.length >
+  0
+
+const isAvailable = (id: ArtifactId, content: ContentLists): boolean => {
+  switch (id) {
+    case 'summary':
+    case 'contact':
+    case 'everything':
+      return true
+    case 'projects':
+      return content.projects.length > 0
+    case 'experience':
+      return content.skills.length + content.experience.length > 0
+    case 'credentials':
+      return hasCredentials(content)
+  }
+}
+
+export const getAvailableArtifacts = (content: ContentLists): ArtifactId[] =>
+  ARTIFACT_IDS.filter((id) => isAvailable(id, content))

@@ -8,3 +8,6 @@ export const ARTIFACT_FILES: Record<ArtifactId, string> = {
   contact: 'contact.tsx',
   everything: 'everything.tsx',
 }
+
+// Downloads the CV without a chat answer, so no intent may claim it
+export const CV_COMMAND = '/cv'

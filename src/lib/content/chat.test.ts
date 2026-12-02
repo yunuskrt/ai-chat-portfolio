@@ -1,0 +1,117 @@
+import { describe, expect, test } from 'vitest'
+import { z } from 'zod'
+import chat from '@/content/chat.json'
+import portfolio from '@/content/portfolio.json'
+import { LOCALES } from '@/i18n/locales'
+import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
+import { checkChat, getChat } from '@/lib/content/load'
+import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
+
+const parsed = chatSchema.parse(chat)
+
+const SLASH_COMMANDS = [
+  '/summary',
+  '/projects',
+  '/experience',
+  '/certs',
+  '/contact',
+  '/all',
+]
+
+describe('chat.json', () => {
+  test('matches the chat schema', () => {
+    const result = chatSchema.safeParse(chat)
+    const issues = result.success ? '' : z.prettifyError(result.error)
+    expect(issues).toBe('')
+  })
+
+  test('cites only anchors the portfolio renders', () => {
+    expect(() =>
+      checkChat(parsed, portfolioSchema.parse(portfolio)),
+    ).not.toThrow()
+  })
+
+  test('has exactly the slash commands of the spec, without /cv', () => {
+    const slashes = parsed.intents.flatMap((intent) =>
+      intent.slash ? [intent.slash] : [],
+    )
+    expect([...slashes].sort()).toEqual([...SLASH_COMMANDS].sort())
+  })
+
+  test('keeps Contact one tap away as a chip and /contact', () => {
+    const contact = parsed.intents.find((intent) => intent.id === 'contact')
+    expect(contact?.artifact).toBe('contact')
+    expect(contact?.slash).toBe('/contact')
+    expect(contact?.chipLabel).toBeDefined()
+  })
+
+  test('gives every chip a label and a unique order', () => {
+    const chips = parsed.intents.filter(
+      (intent) => intent.chipOrder !== undefined,
+    )
+    expect(chips.every((intent) => intent.chipLabel)).toBe(true)
+    const orders = chips.map((intent) => intent.chipOrder)
+    expect(new Set(orders).size).toBe(orders.length)
+  })
+
+  test.each(LOCALES)('has keywords and a reply in %s', (locale) => {
+    parsed.intents.forEach((intent) => {
+      expect(intent.keywords[locale].length).toBeGreaterThan(0)
+      expect(intent.reply[locale].trim()).not.toBe('')
+    })
+    expect(parsed.intro[locale].trim()).not.toBe('')
+    expect(parsed.fallback[locale].trim()).not.toBe('')
+  })
+
+  test('keeps every intent while the portfolio has all its sections', () => {
+    expect(getChat('en').intents.map((intent) => intent.id)).toEqual(
+      parsed.intents.map((intent) => intent.id),
+    )
+  })
+
+  test('ends every intent by rendering its own artifact file', () => {
+    parsed.intents.forEach(({ id, artifact, steps }) => {
+      expect(steps.at(-1), id).toEqual({
+        tool: 'render',
+        arg: ARTIFACT_FILES[artifact],
+      })
+    })
+  })
+
+  test.each(LOCALES)('gives no keyword to two intents in %s', (locale) => {
+    const owners = new Map<string, string>()
+    parsed.intents.forEach(({ id, keywords }) => {
+      keywords[locale].forEach((keyword) => {
+        const key = keyword.toLocaleLowerCase(locale)
+        expect(owners.get(key), `${key} in ${id}`).toBeUndefined()
+        owners.set(key, id)
+      })
+    })
+  })
+
+  test('translates every reply instead of copying English', () => {
+    const texts = [
+      parsed.intro,
+      parsed.fallback,
+      ...parsed.intents.map((intent) => intent.reply),
+    ]
+    texts.forEach((text) => {
+      expect(text.tr).not.toBe(text.en)
+      expect(text.fr).not.toBe(text.en)
+    })
+  })
+
+  test('states no counts in replies, since figures are derived', () => {
+    parsed.intents.forEach(({ id, reply }) => {
+      LOCALES.forEach((locale) =>
+        expect(reply[locale], `${id} ${locale}`).not.toMatch(/\d/),
+      )
+    })
+  })
+
+  test('has no AI intent until AI projects exist', () => {
+    const keywords = parsed.intents.flatMap((intent) => intent.keywords.en)
+    expect(parsed.intents.map((intent) => intent.id)).not.toContain('ai')
+    expect(keywords).not.toContain('ai')
+  })
+})

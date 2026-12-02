@@ -1,8 +1,18 @@
 import { z } from 'zod'
+import chatData from '@/content/chat.json'
 import portfolioData from '@/content/portfolio.json'
 import type { Locale } from '@/i18n/locales'
+import { CV_COMMAND } from '@/lib/chat/artifacts'
+import { getArtifactAnchors } from '@/lib/content/anchors'
+import { getAvailableArtifacts, type ContentLists } from '@/lib/content/derived'
 import { type Resolved, resolveLocalized } from '@/lib/content/localize'
-import { type Portfolio, portfolioSchema } from '@/lib/content/schemas'
+import {
+  chatSchema,
+  portfolioSchema,
+  type Chat,
+  type Intent,
+  type Portfolio,
+} from '@/lib/content/schemas'
 
 type ResolvedProfile = Omit<Resolved<Portfolio['profile']>, 'cv'> & {
   cv: string
@@ -53,5 +63,78 @@ export const getPortfolio = (locale: Locale): ResolvedPortfolio => {
   if (cached) return cached
   const resolved = resolvePortfolio(PORTFOLIO, locale)
   RESOLVED_BY_LOCALE.set(locale, resolved)
+  return resolved
+}
+
+export type ResolvedIntent = Omit<Resolved<Intent>, 'keywords'> & {
+  keywords: { local: string[]; en: string[] }
+}
+
+export type ResolvedChat = Omit<Resolved<Chat>, 'intents'> & {
+  intents: ResolvedIntent[]
+}
+
+const CHAT_FILE = 'src/content/chat.json'
+
+const chatProblems = (chat: Chat, content: ContentLists): string[] => {
+  const available = getAvailableArtifacts(content)
+  const anchors = getArtifactAnchors(content)
+  return chat.intents.flatMap(({ id, slash, artifact, citations }) => [
+    ...(slash === CV_COMMAND
+      ? [`${id}: ${CV_COMMAND} is reserved for the CV download`]
+      : []),
+    ...(available.includes(artifact)
+      ? citations
+          .filter(
+            (citation) => !anchors[citation.artifact].includes(citation.anchor),
+          )
+          .map(
+            (citation) =>
+              `${id}: ${citation.artifact} has no anchor "${citation.anchor}"`,
+          )
+      : []),
+  ])
+}
+
+export const checkChat = (chat: Chat, content: ContentLists): void => {
+  const problems = chatProblems(chat, content)
+  if (problems.length === 0) return
+  const list = problems.map((problem) => `✖ ${problem}`).join('\n')
+  throw new Error(`Invalid content in ${CHAT_FILE}\n${list}`)
+}
+
+const resolveIntent = (
+  { keywords, ...intent }: Intent,
+  locale: Locale,
+): ResolvedIntent => ({
+  ...resolveLocalized(intent, locale),
+  keywords: { local: keywords[locale], en: keywords.en },
+})
+
+export const resolveChat = (
+  chat: Chat,
+  content: ContentLists,
+  locale: Locale,
+): ResolvedChat => {
+  const available = getAvailableArtifacts(content)
+  return {
+    intro: chat.intro[locale],
+    fallback: chat.fallback[locale],
+    intents: chat.intents
+      .filter((intent) => available.includes(intent.artifact))
+      .map((intent) => resolveIntent(intent, locale)),
+  }
+}
+
+const CHAT = parseContent(chatSchema, chatData, CHAT_FILE)
+checkChat(CHAT, PORTFOLIO)
+
+const CHAT_BY_LOCALE = new Map<Locale, ResolvedChat>()
+
+export const getChat = (locale: Locale): ResolvedChat => {
+  const cached = CHAT_BY_LOCALE.get(locale)
+  if (cached) return cached
+  const resolved = resolveChat(CHAT, PORTFOLIO, locale)
+  CHAT_BY_LOCALE.set(locale, resolved)
   return resolved
 }

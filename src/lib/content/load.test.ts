@@ -5,11 +5,19 @@ import { LOCALES } from '@/i18n/locales'
 import { sortProjects } from '@/lib/content/derived'
 import { isLocalized } from '@/lib/content/localize'
 import {
+  checkChat,
+  getChat,
   getPortfolio,
   parseContent,
+  resolveChat,
   resolvePortfolio,
 } from '@/lib/content/load'
-import { localizedSchema, portfolioSchema } from '@/lib/content/schemas'
+import {
+  localizedSchema,
+  portfolioSchema,
+  type Chat,
+  type Intent,
+} from '@/lib/content/schemas'
 
 const raw = portfolioSchema.parse(portfolioData)
 
@@ -110,5 +118,132 @@ describe('resolvePortfolio cv', () => {
     for (const locale of LOCALES) {
       expect(resolvePortfolio(portfolio, locale).profile.cv).toBe(cv[locale])
     }
+  })
+})
+
+const L = (text: string) => ({
+  en: `${text} en`,
+  tr: `${text} tr`,
+  fr: `${text} fr`,
+})
+
+const intent = (overrides: Partial<Intent> & Pick<Intent, 'id'>): Intent => ({
+  artifact: 'contact',
+  keywords: { en: ['mail'], tr: ['eposta'], fr: ['courriel'] },
+  steps: [{ tool: 'read', arg: 'contact.json' }],
+  reply: L(overrides.id),
+  citations: [],
+  ...overrides,
+})
+
+const sampleChat = (intents: Intent[]): Chat => ({
+  intro: L('intro'),
+  fallback: L('fallback'),
+  intents,
+})
+
+const CONTENT = {
+  profile: { spokenLanguages: [] },
+  skills: [{}],
+  experience: [{ id: 'acme' }],
+  projects: [],
+  education: [{}],
+  certificates: [],
+}
+
+describe('checkChat', () => {
+  test('accepts citations of rendered anchors', () => {
+    const chat = sampleChat([
+      intent({
+        id: 'contact',
+        citations: [{ artifact: 'contact', anchor: 'email' }],
+      }),
+      intent({
+        id: 'experience',
+        artifact: 'experience',
+        citations: [{ artifact: 'experience', anchor: 'acme' }],
+      }),
+    ])
+    expect(() => checkChat(chat, CONTENT)).not.toThrow()
+  })
+
+  test('lists every unknown anchor and the reserved /cv in one error', () => {
+    const chat = sampleChat([
+      intent({
+        id: 'contact',
+        slash: '/cv',
+        citations: [{ artifact: 'contact', anchor: 'phone' }],
+      }),
+      intent({
+        id: 'credentials',
+        artifact: 'credentials',
+        citations: [{ artifact: 'credentials', anchor: 'certificates' }],
+      }),
+    ])
+    const run = () => checkChat(chat, CONTENT)
+    expect(run).toThrow(/Invalid content in src\/content\/chat\.json/)
+    expect(run).toThrow(/contact: \/cv is reserved/)
+    expect(run).toThrow(/contact: contact has no anchor "phone"/)
+    expect(run).toThrow(/credentials: credentials has no anchor "certificates"/)
+  })
+
+  test('skips the citations of intents for unavailable artifacts', () => {
+    const chat = sampleChat([
+      intent({
+        id: 'projects',
+        artifact: 'projects',
+        citations: [{ artifact: 'projects', anchor: 'gone' }],
+      }),
+    ])
+    expect(() => checkChat(chat, CONTENT)).not.toThrow()
+  })
+})
+
+describe('resolveChat', () => {
+  const chat = sampleChat([
+    intent({ id: 'contact', chipLabel: L('chip'), chipOrder: 0 }),
+    intent({ id: 'projects', artifact: 'projects' }),
+    intent({ id: 'summary', artifact: 'summary', slash: '/summary' }),
+  ])
+
+  test('resolves one locale and keeps English keywords', () => {
+    const resolved = resolveChat(chat, CONTENT, 'tr')
+    expect(resolved.intro).toBe('intro tr')
+    expect(resolved.fallback).toBe('fallback tr')
+    expect(resolved.intents[0]).toMatchObject({
+      id: 'contact',
+      chipLabel: 'chip tr',
+      chipOrder: 0,
+      reply: 'contact tr',
+      keywords: { local: ['eposta'], en: ['mail'] },
+    })
+  })
+
+  test('drops intents for unavailable artifacts and keeps file order', () => {
+    const ids = resolveChat(chat, CONTENT, 'fr').intents.map((i) => i.id)
+    expect(ids).toEqual(['contact', 'summary'])
+  })
+
+  test('uses the English list twice in English', () => {
+    const { keywords } = resolveChat(chat, CONTENT, 'en').intents[0]
+    expect(keywords).toEqual({ local: ['mail'], en: ['mail'] })
+  })
+})
+
+describe('getChat', () => {
+  test.each(LOCALES)('resolves the real chat for %s', (locale) => {
+    const resolved = getChat(locale)
+    expect(typeof resolved.intro).toBe('string')
+    expect(hasLocalized(resolved)).toBe(false)
+    resolved.intents.forEach((item) => {
+      expect(typeof item.reply).toBe('string')
+      expect(item.keywords.en.length).toBeGreaterThan(0)
+      expect(item.keywords.local.length).toBeGreaterThan(0)
+    })
+  })
+
+  test('caches per locale', () => {
+    expect(getChat('tr')).toBe(getChat('tr'))
+    expect(getChat('tr')).not.toBe(getChat('fr'))
   })
 })
