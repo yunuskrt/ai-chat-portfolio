@@ -3,12 +3,11 @@
 import React, { type MouseEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import type { EverythingGroup } from '@/components/artifacts/everything/shared'
+import { scrollBehavior } from '@/lib/motion'
 
 type Props = {
   groups: EverythingGroup[]
 }
-
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 const getScrollParent = (element: Element): Element | null => {
   for (let node = element.parentElement; node; node = node.parentElement) {
@@ -31,7 +30,7 @@ const PageNav = ({ groups }: Props) => {
       target.getBoundingClientRect().top - container.getBoundingClientRect().top
     container.scrollTo({
       top: container.scrollTop + offset,
-      behavior: window.matchMedia(REDUCED_MOTION).matches ? 'auto' : 'smooth',
+      behavior: scrollBehavior(),
     })
   }
 

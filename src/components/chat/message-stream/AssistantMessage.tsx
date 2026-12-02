@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import ArtifactCard from '@/components/chat/message-stream/assistant-message/ArtifactCard'
 import Citations from '@/components/chat/message-stream/assistant-message/Citations'
 import ReplyText from '@/components/chat/message-stream/assistant-message/ReplyText'
+import StepsBlock from '@/components/chat/message-stream/assistant-message/StepsBlock'
 import Avatar from '@/components/workspace/Avatar'
 import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
 import type { AssistantMessage as AssistantMessageState } from '@/lib/chat/reducer'
@@ -28,7 +29,7 @@ const AssistantMessage = ({
   activeTab,
   onOpen,
 }: Props) => {
-  const { source, phase, visibleWords } = message
+  const { source, phase, stepsDone, visibleWords } = message
   const answer = useMemo(() => resolveAnswer(source, chat), [source, chat])
   const segments = useMemo(() => parseReply(answer.reply), [answer.reply])
   const isDone = phase === 'done'
@@ -41,7 +42,16 @@ const AssistantMessage = ({
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <span className="sr-only">{`${name}: `}</span>
-        {shown.length > 0 && <ReplyText segments={shown} />}
+        {answer.steps.length > 0 && (
+          <StepsBlock
+            steps={answer.steps}
+            phase={phase}
+            stepsDone={stepsDone}
+          />
+        )}
+        {shown.length > 0 && (
+          <ReplyText segments={shown} isStreaming={phase === 'streaming'} />
+        )}
         {isDone && answer.artifact && (
           <ArtifactCard
             artifact={answer.artifact}

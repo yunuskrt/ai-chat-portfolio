@@ -7,8 +7,9 @@ import {
   type AskSource,
 } from '@/lib/chat/reducer'
 import type { ActiveTab } from '@/lib/chat/tabs'
-import { buildSchedule } from '@/lib/chat/timing'
+import { buildSchedule, finalActions } from '@/lib/chat/timing'
 import type { ArtifactId } from '@/lib/content/schemas'
+import { prefersReducedMotion } from '@/lib/motion'
 
 export type AskRequest = {
   text: string
@@ -56,6 +57,12 @@ export const useCopilot = () => {
         wordCount,
         isFallback: source.kind === 'fallback',
       })
+      if (prefersReducedMotion()) {
+        finalActions(schedule).forEach(dispatch)
+        // the batch ends idle, so the busy effect never sees a change
+        isBusy.current = false
+        return
+      }
       timers.current = schedule.map(({ at, action }) =>
         setTimeout(() => dispatch(action), at),
       )

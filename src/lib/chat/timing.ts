@@ -39,13 +39,23 @@ const wordTicks = (start: number, wordCount: number): ScheduledAction[] => {
   }))
 }
 
+export const stepDurations = (stepCount: number): number[] =>
+  Array.from({ length: stepCount }, (_, i) => stepDwell(i))
+
+export const stepsTotalMs = (stepCount: number) =>
+  stepDurations(stepCount).reduce((sum, ms) => sum + ms, 0)
+
 const stepTicks = (stepCount: number): ScheduledAction[] => {
   let at = 0
-  return Array.from({ length: stepCount }, (_, i) => {
-    at += stepDwell(i)
+  return stepDurations(stepCount).map((dwell) => {
+    at += dwell
     return { at, action: { type: 'stepDone' } }
   })
 }
+
+// Runs a whole schedule at once, for reduced motion
+export const finalActions = (schedule: ScheduledAction[]) =>
+  schedule.map(({ action }) => action)
 
 export const buildSchedule = ({
   stepCount,

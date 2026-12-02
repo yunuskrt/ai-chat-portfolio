@@ -10,6 +10,7 @@ import { parseReply, toPlainText } from '@/lib/chat/reply'
 import type { ActiveTab } from '@/lib/chat/tabs'
 import { getInitials } from '@/lib/content/derived'
 import type { ArtifactId } from '@/lib/content/schemas'
+import { scrollBehavior } from '@/lib/motion'
 
 export type AssistantIdentity = { name: string; photo: string }
 
@@ -20,8 +21,6 @@ type Props = {
   activeTab: ActiveTab | null
   onOpen: (artifact: ArtifactId) => void
 }
-
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
 // Space kept above a message scrolled to the top of the list
 const SCROLL_GAP_PX = 16
@@ -44,7 +43,7 @@ const scrollToStart = (element: HTMLElement) => {
   if (offset < 1) return
   region.scrollTo({
     top: region.scrollTop + offset,
-    behavior: window.matchMedia(REDUCED_MOTION).matches ? 'auto' : 'smooth',
+    behavior: scrollBehavior(),
   })
 }
 

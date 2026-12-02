@@ -4,6 +4,11 @@ import { INTRO_ARTIFACT } from '@/lib/chat/artifacts'
 import { INITIAL_CANVAS } from '@/lib/chat/tabs'
 import { getChat } from '@/lib/content/load'
 
+const PROJECT_STEPS = [
+  { tool: 'search_knowledge', arg: 'projects' },
+  { tool: 'render', arg: 'projects.tsx' },
+]
+
 const CHAT: AnswerScript = {
   intro: 'Hi, I am the intro.',
   fallback: 'I only answer from my portfolio.',
@@ -13,22 +18,25 @@ const CHAT: AnswerScript = {
       reply: 'Here are my **projects**.',
       artifact: 'projects',
       citations: [{ artifact: 'projects', anchor: 'lineup' }],
+      steps: PROJECT_STEPS,
     },
     {
       id: 'contact',
       reply: 'Reach me here.',
       artifact: 'contact',
       citations: [],
+      steps: [{ tool: 'render', arg: 'contact.tsx' }],
     },
   ],
 }
 
 describe('resolveAnswer', () => {
-  test('the intro carries the Summary card and no citations', () => {
+  test('the intro carries the Summary card, no citations and no steps', () => {
     expect(resolveAnswer({ kind: 'intro' }, CHAT)).toEqual({
       reply: CHAT.intro,
       artifact: 'summary',
       citations: [],
+      steps: [],
     })
   })
 
@@ -36,11 +44,12 @@ describe('resolveAnswer', () => {
     expect(INITIAL_CANVAS.active).toBe(INTRO_ARTIFACT)
   })
 
-  test('the fallback carries no artifact and no citations', () => {
+  test('the fallback carries no artifact, citations or steps', () => {
     expect(resolveAnswer({ kind: 'fallback' }, CHAT)).toEqual({
       reply: CHAT.fallback,
       artifact: null,
       citations: [],
+      steps: [],
     })
   })
 
@@ -54,6 +63,7 @@ describe('resolveAnswer', () => {
       reply: 'Here are my **projects**.',
       artifact: 'projects',
       citations: [{ artifact: 'projects', anchor: 'lineup' }],
+      steps: PROJECT_STEPS,
     })
     expect(
       resolveAnswer(
@@ -69,7 +79,12 @@ describe('resolveAnswer', () => {
         { kind: 'intent', intentId: 'missing', artifact: 'projects' },
         CHAT,
       ),
-    ).toEqual({ reply: CHAT.fallback, artifact: null, citations: [] })
+    ).toEqual({
+      reply: CHAT.fallback,
+      artifact: null,
+      citations: [],
+      steps: [],
+    })
   })
 
   test('every real intent resolves to itself in each locale', () => {
@@ -82,6 +97,7 @@ describe('resolveAnswer', () => {
         )
         expect(answer.reply).toBe(intent.reply)
         expect(answer.artifact).toBe(intent.artifact)
+        expect(answer.steps).toBe(intent.steps)
       })
     })
   })

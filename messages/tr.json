@@ -162,6 +162,14 @@
       "view": "Görüntüle",
       "showing": "Gösteriliyor",
       "open": "Aç"
+    },
+    "steps": {
+      "working": "Çalışıyor…",
+      "progress": "{done} / {total}",
+      "used": "{count} araç kullanıldı · {seconds} sn",
+      "done": "tamamlandı",
+      "running": "çalışıyor",
+      "waiting": "bekliyor"
     }
   }
 }

@@ -94,7 +94,11 @@ const Canvas = ({ state, views, actions }: Props) => {
         'aria-busy': isGenerating || undefined,
       }}
     >
-      {isGenerating ? <GeneratingSkeleton /> : views[active]}
+      {isGenerating ? (
+        <GeneratingSkeleton artifact={generating} />
+      ) : (
+        views[active]
+      )}
     </CanvasPane>
   )
 }

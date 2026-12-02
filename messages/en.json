@@ -162,6 +162,14 @@
       "view": "View",
       "showing": "Showing",
       "open": "Open"
+    },
+    "steps": {
+      "working": "Working…",
+      "progress": "{done} of {total}",
+      "used": "Used {count, plural, one {# tool} other {# tools}} · {seconds}s",
+      "done": "done",
+      "running": "running",
+      "waiting": "waiting"
     }
   }
 }

@@ -1,0 +1,102 @@
+import React, { useId, useState, type TransitionEvent } from 'react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
+import { useFormatter, useTranslations } from 'next-intl'
+import StepRow from '@/components/chat/message-stream/assistant-message/steps-block/StepRow'
+import { SPINNER } from '@/components/chat/message-stream/assistant-message/steps-block/styles'
+import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
+import type { AnswerPhase } from '@/lib/chat/reducer'
+import { stepStatus, type Step } from '@/lib/chat/steps'
+import { stepDurations, stepsTotalMs } from '@/lib/chat/timing'
+import { prefersReducedMotion } from '@/lib/motion'
+
+type Props = {
+  steps: Step[]
+  phase: AnswerPhase
+  stepsDone: number
+}
+
+const CHEVRON_SIZE = 14
+const MS_PER_SECOND = 1000
+
+const StepsBlock = ({ steps, phase, stepsDone }: Props) => {
+  const t = useTranslations('chat.steps')
+  const format = useFormatter()
+  const rowsId = useId()
+  const [toggled, setToggled] = useState<boolean | null>(null)
+  const durations = stepDurations(steps.length)
+  const isWorking = phase === 'steps'
+  const isOpen = isWorking || (toggled ?? phase !== 'done')
+  // Shrinks to the compact button only once the rows finish collapsing
+  const [isSettled, setSettled] = useState(phase === 'done')
+  const isCompact = !isOpen && isSettled
+  const used = t('used', {
+    count: steps.length,
+    seconds: format.number(stepsTotalMs(steps.length) / MS_PER_SECOND, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }),
+  })
+  const Chevron = isOpen ? ChevronDown : ChevronRight
+
+  const toggle = () => {
+    setToggled(!isOpen)
+    setSettled(isOpen && prefersReducedMotion())
+  }
+
+  const onRowsTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget && !isOpen) setSettled(true)
+  }
+
+  return (
+    <div
+      className={`border border-line font-mono text-xs ${isCompact ? 'w-fit rounded-sm bg-pane' : 'w-full rounded-lg bg-soft'}`}
+    >
+      {isWorking ? (
+        <div className="flex h-9 items-center gap-2 px-3">
+          <span aria-hidden className={SPINNER} />
+          <span className="text-ink">{t('working')}</span>
+          <span className="ml-auto text-muted">
+            {t('progress', { done: stepsDone, total: steps.length })}
+          </span>
+        </div>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={rowsId}
+          onClick={toggle}
+          className={`flex w-full items-center gap-1.5 text-left text-muted transition-[color,background-color] duration-(--duration-fast) hover:text-ink ${isCompact ? 'h-7 px-2.5' : 'h-9 px-3'}`}
+        >
+          <Chevron
+            aria-hidden
+            size={CHEVRON_SIZE}
+            strokeWidth={ICON_STROKE_WIDTH}
+          />
+          {used}
+        </button>
+      )}
+      <div
+        id={rowsId}
+        inert={!isOpen}
+        onTransitionEnd={onRowsTransitionEnd}
+        onTransitionCancel={onRowsTransitionEnd}
+        className={`grid transition-[grid-template-rows] duration-(--duration-base) ease-(--ease-standard) [contain:inline-size] ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+      >
+        <div className="overflow-hidden">
+          <ol className="border-t border-line py-1">
+            {steps.map((step, index) => (
+              <StepRow
+                key={`${step.tool}-${index}`}
+                step={step}
+                status={stepStatus(index, { phase, stepsDone })}
+                durationMs={durations[index]}
+              />
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default StepsBlock

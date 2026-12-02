@@ -12,6 +12,9 @@ import {
   WORD_INTERVAL_MS,
   buildSchedule,
   countWords,
+  finalActions,
+  stepDurations,
+  stepsTotalMs,
   type ScheduledAction,
   type ScheduleInput,
 } from '@/lib/chat/timing'
@@ -159,6 +162,73 @@ describe('playback through the reducer', () => {
     })
     expect(state.isBusy).toBe(false)
     expect(state.canvas).toBe(INITIAL_WORKSPACE.canvas)
+  })
+})
+
+describe('step durations', () => {
+  test('one dwell per step, each within the range', () => {
+    ;[0, 1, 4, 9].forEach((count) => {
+      const durations = stepDurations(count)
+      expect(durations).toHaveLength(count)
+      durations.forEach((ms) => {
+        expect(ms).toBeGreaterThanOrEqual(STEP_DWELL_MIN_MS)
+        expect(ms).toBeLessThanOrEqual(STEP_DWELL_MAX_MS)
+      })
+    })
+  })
+
+  test('the schedule waits exactly the shown durations', () => {
+    const durations = stepDurations(LONG.stepCount)
+    const times = ofType(buildSchedule(LONG), 'stepDone').map(({ at }) => at)
+    let sum = 0
+    expect(times).toEqual(durations.map((ms) => (sum += ms)))
+  })
+
+  test('the total is the time of the last step', () => {
+    ;[1, 4, 7].forEach((stepCount) => {
+      const steps = ofType(
+        buildSchedule({ stepCount, wordCount: 10, isFallback: false }),
+        'stepDone',
+      )
+      expect(stepsTotalMs(stepCount)).toBe(steps.at(-1)!.at)
+    })
+    expect(stepsTotalMs(0)).toBe(0)
+  })
+
+  test('four steps take the 1.4s the design shows', () => {
+    expect(stepsTotalMs(4)).toBe(1430)
+  })
+})
+
+describe('finalActions', () => {
+  test('keeps every action in schedule order', () => {
+    const schedule = buildSchedule(LONG)
+    expect(finalActions(schedule)).toEqual(schedule.map(({ action }) => action))
+  })
+
+  test('dispatched at once, it reaches the same end as the timed run', () => {
+    const source: AskSource = {
+      kind: 'intent',
+      intentId: 'projects',
+      artifact: 'projects',
+    }
+    const asked = workspaceReducer(INITIAL_WORKSPACE, {
+      type: 'ask',
+      text: 'hi',
+      source,
+    })
+    const end = finalActions(buildSchedule(LONG)).reduce(
+      workspaceReducer,
+      asked,
+    )
+    expect(end.messages.at(-1)).toMatchObject({
+      phase: 'done',
+      stepsDone: LONG.stepCount,
+      visibleWords: LONG.wordCount,
+    })
+    expect(end.isBusy).toBe(false)
+    expect(end.canvas.active).toBe('projects')
+    expect(end.canvas.generating).toBeNull()
   })
 })
 
