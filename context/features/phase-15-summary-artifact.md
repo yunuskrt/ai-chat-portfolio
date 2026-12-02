@@ -108,3 +108,4 @@ Today's data gives 9 projects, 7 skill areas and 0 certificates, so the certific
   - Added `--text-display-sm` (30px, line-height 1.06, −0.028em) in `globals.css` for the narrow hero name, so no arbitrary size is needed
   - `src/i18n/messages.test.ts`: the placeholder check now reads only real ICU arguments (even brace depth); it took plural branch words (`{project}`, `{proje}`) as placeholders and failed on TR and FR
   - `CoreStack` takes the `getCoreStack` rows from `Summary` instead of the raw skills, so `Summary` computes both helpers in one place
+  - Fixed after completion: `SummaryPhoto` lives in `summary/summary-hero/` and `SummaryFigures` in `summary/summary-about/`, the subfolders of the one parent each serves (coding standards)

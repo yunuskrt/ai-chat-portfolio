@@ -1,7 +1,7 @@
 import React from 'react'
 import { Download } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import SummaryPhoto from '@/components/artifacts/summary/SummaryPhoto'
+import SummaryPhoto from '@/components/artifacts/summary/summary-hero/SummaryPhoto'
 import { Button, ButtonLabel, buttonClasses } from '@/components/ui/button'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import StatusPill from '@/components/workspace/StatusPill'
