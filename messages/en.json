@@ -58,5 +58,37 @@
     "sheet": {
       "close": "Close"
     }
+  },
+  "artifacts": {
+    "skills": {
+      "primary": "Primary focus",
+      "more": "{count} more"
+    },
+    "summary": {
+      "hero": {
+        "downloadCv": "Download CV",
+        "seeAiProjects": "See AI projects",
+        "contact": "Contact"
+      },
+      "about": {
+        "title": "About"
+      },
+      "figures": {
+        "projects": "{count, plural, one {project} other {projects}}",
+        "skillAreas": "{count, plural, one {area of work} other {areas of work}}",
+        "certificates": "{count, plural, one {certificate} other {certificates}}"
+      },
+      "stack": {
+        "title": "Core stack",
+        "primaryFirst": "{area} first"
+      },
+      "askNext": {
+        "label": "Ask next",
+        "projects": "AI projects",
+        "experience": "Work experience",
+        "credentials": "Certificates and education",
+        "contact": "Contact details"
+      }
+    }
   }
 }

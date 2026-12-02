@@ -58,5 +58,37 @@
     "sheet": {
       "close": "Fermer"
     }
+  },
+  "artifacts": {
+    "skills": {
+      "primary": "Priorité principale",
+      "more": "{count} de plus"
+    },
+    "summary": {
+      "hero": {
+        "downloadCv": "Télécharger le CV",
+        "seeAiProjects": "Voir les projets IA",
+        "contact": "Contact"
+      },
+      "about": {
+        "title": "À propos"
+      },
+      "figures": {
+        "projects": "{count, plural, one {projet} other {projets}}",
+        "skillAreas": "{count, plural, one {domaine technique} other {domaines techniques}}",
+        "certificates": "{count, plural, one {certificat} other {certificats}}"
+      },
+      "stack": {
+        "title": "Stack principal",
+        "primaryFirst": "{area} en priorité"
+      },
+      "askNext": {
+        "label": "À demander ensuite",
+        "projects": "Projets IA",
+        "experience": "Expérience professionnelle",
+        "credentials": "Certificats et formation",
+        "contact": "Coordonnées"
+      }
+    }
   }
 }

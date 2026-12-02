@@ -39,8 +39,19 @@ describe('messages', () => {
   })
 
   test.each(LOCALES)('%s keeps the English placeholders', (locale) => {
-    const argsOf = (value: unknown) =>
-      [...String(value).matchAll(/\{(\w+)/g)].map(([, name]) => name).sort()
+    // plural branch text sits at odd brace depths; arguments open at even
+    const argsOf = (value: unknown) => {
+      const names = new Set<string>()
+      let depth = 0
+      ;[...String(value)].forEach((char, index, chars) => {
+        if (char === '}') depth--
+        if (char !== '{') return
+        const name = /^\w+/.exec(chars.slice(index + 1).join(''))?.[0]
+        if (depth % 2 === 0 && name) names.add(name)
+        depth++
+      })
+      return [...names].sort()
+    }
     const english = new Map(leaves(en))
     const mismatched = leaves(MESSAGES[locale])
       .filter(

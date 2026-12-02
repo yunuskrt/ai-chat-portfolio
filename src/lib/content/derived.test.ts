@@ -1,11 +1,14 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { LOCALES } from '@/i18n/locales'
 import {
+  CORE_STACK_LIMIT,
   formatMonth,
   formatMonthRange,
+  getCoreStack,
   getFigures,
   getInitials,
   getSkillAreas,
+  getSummaryFigures,
   sortProjects,
 } from '@/lib/content/derived'
 
@@ -17,6 +20,91 @@ describe('getFigures', () => {
       certificates: [],
     })
     expect(figures).toEqual({ projects: 3, skillAreas: 2, certificates: 0 })
+  })
+})
+
+describe('getSummaryFigures', () => {
+  test('lists projects, skill areas and certificates in order', () => {
+    const figures = getSummaryFigures({
+      projects: [{}, {}, {}],
+      skills: [{}, {}],
+      certificates: [{}],
+    })
+    expect(figures).toEqual([
+      { id: 'projects', count: 3 },
+      { id: 'skillAreas', count: 2 },
+      { id: 'certificates', count: 1 },
+    ])
+  })
+
+  test('drops a figure whose count is zero', () => {
+    const figures = getSummaryFigures({
+      projects: [{}],
+      skills: [{}, {}],
+      certificates: [],
+    })
+    expect(figures.map((figure) => figure.id)).toEqual([
+      'projects',
+      'skillAreas',
+    ])
+  })
+
+  test('returns nothing when every count is zero', () => {
+    expect(
+      getSummaryFigures({ projects: [], skills: [], certificates: [] }),
+    ).toEqual([])
+  })
+})
+
+describe('getCoreStack', () => {
+  const skills = [
+    { area: 'Front-end', items: ['React', 'Next.js', 'Vue.js', 'CSS', 'HTML'] },
+    { area: 'AI', primary: true, items: ['RAG', 'Evals', 'Agents', 'SDKs'] },
+    { area: 'Mobile', items: ['Flutter', 'React Native'] },
+  ]
+
+  test('puts the primary group first and shows all of its items', () => {
+    const [first] = getCoreStack(skills)
+    expect(first).toEqual({
+      area: 'AI',
+      isPrimary: true,
+      shown: ['RAG', 'Evals', 'Agents', 'SDKs'],
+      hidden: 0,
+    })
+  })
+
+  test('caps other groups at the limit and counts the rest', () => {
+    const frontEnd = getCoreStack(skills)[1]
+    expect(frontEnd).toEqual({
+      area: 'Front-end',
+      isPrimary: false,
+      shown: ['React', 'Next.js', 'Vue.js'],
+      hidden: 2,
+    })
+    expect(CORE_STACK_LIMIT).toBe(3)
+  })
+
+  test('shows every item of a group shorter than the limit', () => {
+    const mobile = getCoreStack(skills)[2]
+    expect(mobile.shown).toEqual(['Flutter', 'React Native'])
+    expect(mobile.hidden).toBe(0)
+  })
+
+  test('takes a custom limit', () => {
+    const frontEnd = getCoreStack(skills, 1)[1]
+    expect(frontEnd.shown).toEqual(['React'])
+    expect(frontEnd.hidden).toBe(4)
+  })
+
+  test('keeps file order when no group is primary', () => {
+    const rows = getCoreStack([
+      { area: 'Mobile', items: ['Flutter'] },
+      { area: 'Back-end', items: ['Node.js'] },
+    ])
+    expect(rows.map((row) => [row.area, row.isPrimary])).toEqual([
+      ['Mobile', false],
+      ['Back-end', false],
+    ])
   })
 })
 

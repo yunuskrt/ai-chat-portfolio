@@ -32,10 +32,11 @@ const FILLER_VIEWS: CanvasViews = Object.fromEntries(
   ]),
 )
 
-type CanvasPreviewProps = {}
+type CanvasPreviewProps = { views?: CanvasViews }
 
-export const CanvasPreview = ({}: CanvasPreviewProps) => {
+export const CanvasPreview = ({ views: realViews }: CanvasPreviewProps) => {
   const [state, actions] = useCanvasTabs()
+  const views = { ...FILLER_VIEWS, ...realViews }
 
   const closeAll = () => state.tabs.forEach((id) => actions.close(id))
 
@@ -87,12 +88,12 @@ export const CanvasPreview = ({}: CanvasPreviewProps) => {
         {JSON.stringify(state)}
       </pre>
       <div className="flex h-160 w-full max-w-192 overflow-hidden rounded-xl border border-line">
-        <Canvas state={state} views={FILLER_VIEWS} actions={actions} />
+        <Canvas state={state} views={views} actions={actions} />
       </div>
       <ArtifactSheet
         sheet={state.sheet}
         tabs={state.tabs}
-        views={FILLER_VIEWS}
+        views={views}
         onSwitch={actions.openSheet}
         onClose={actions.closeSheet}
       />

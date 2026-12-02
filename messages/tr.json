@@ -58,5 +58,37 @@
     "sheet": {
       "close": "Kapat"
     }
+  },
+  "artifacts": {
+    "skills": {
+      "primary": "Ana odak",
+      "more": "{count} tane daha"
+    },
+    "summary": {
+      "hero": {
+        "downloadCv": "CV'yi indir",
+        "seeAiProjects": "Yapay zeka projelerini gör",
+        "contact": "İletişim"
+      },
+      "about": {
+        "title": "Hakkımda"
+      },
+      "figures": {
+        "projects": "{count, plural, other {proje}}",
+        "skillAreas": "{count, plural, other {çalışma alanı}}",
+        "certificates": "{count, plural, other {sertifika}}"
+      },
+      "stack": {
+        "title": "Temel teknolojiler",
+        "primaryFirst": "Önce {area}"
+      },
+      "askNext": {
+        "label": "Şunu da sor",
+        "projects": "Yapay zeka projeleri",
+        "experience": "İş deneyimi",
+        "credentials": "Sertifikalar ve eğitim",
+        "contact": "İletişim bilgileri"
+      }
+    }
   }
 }

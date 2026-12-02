@@ -7,6 +7,7 @@ import LanguageSwitcher from '@/components/workspace/header/LanguageSwitcher'
 import MoreMenu from '@/components/workspace/header/MoreMenu'
 import SettingsPopover from '@/components/workspace/header/SettingsPopover'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
+import StatusPill from '@/components/workspace/StatusPill'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
 import { getInitials } from '@/lib/content/derived'
 
@@ -54,13 +55,7 @@ const Header = ({
         </div>
       </div>
 
-      <p className="hidden min-w-0 items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-sm font-medium text-success @status:flex">
-        <span
-          aria-hidden
-          className="size-1.5 shrink-0 rounded-full bg-success"
-        />
-        <span className="truncate">{status}</span>
-      </p>
+      <StatusPill text={status} className="hidden @status:flex" />
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
         <div className="hidden items-center gap-1 @header:flex">

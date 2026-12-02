@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import Image from 'next/image'
+import { useImageFailed } from '@/hooks/use-image-failed'
 
 type Props = {
   photo: string
@@ -11,12 +12,7 @@ type Props = {
 const AVATAR_SIZE = 34
 
 const Avatar = ({ photo, initials }: Props) => {
-  const [hasFailed, setHasFailed] = useState(false)
-
-  // an image that failed before hydration never fires onError
-  const checkLoaded = (image: HTMLImageElement | null) => {
-    if (image?.complete && image.naturalWidth === 0) setHasFailed(true)
-  }
+  const [hasFailed, imageEvents] = useImageFailed()
 
   return (
     <span aria-hidden className="relative inline-flex size-8.5 shrink-0">
@@ -26,13 +22,12 @@ const Avatar = ({ photo, initials }: Props) => {
         </span>
       ) : (
         <Image
-          ref={checkLoaded}
+          {...imageEvents}
           src={photo}
           alt=""
           width={AVATAR_SIZE}
           height={AVATAR_SIZE}
           loading="eager"
-          onError={() => setHasFailed(true)}
           className="size-full rounded-md object-cover"
         />
       )}

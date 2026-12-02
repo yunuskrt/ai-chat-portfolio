@@ -16,6 +16,49 @@ export const getFigures = ({
   certificates: certificates.length,
 })
 
+export type FigureId = 'projects' | 'skillAreas' | 'certificates'
+
+export type Figure = { id: FigureId; count: number }
+
+const FIGURE_ORDER: readonly FigureId[] = [
+  'projects',
+  'skillAreas',
+  'certificates',
+]
+
+export const getSummaryFigures = (source: FigureSource): Figure[] => {
+  const figures = getFigures(source)
+  return FIGURE_ORDER.map((id) => ({ id, count: figures[id] })).filter(
+    (figure) => figure.count > 0,
+  )
+}
+
+export const CORE_STACK_LIMIT = 3
+
+export type StackRow = {
+  area: string
+  isPrimary: boolean
+  shown: string[]
+  hidden: number
+}
+
+const primaryFirst = <T extends { primary?: boolean }>(
+  groups: readonly T[],
+): T[] => [
+  ...groups.filter((group) => group.primary),
+  ...groups.filter((group) => !group.primary),
+]
+
+export const getCoreStack = (
+  skills: readonly { area: string; primary?: boolean; items: string[] }[],
+  limit: number = CORE_STACK_LIMIT,
+): StackRow[] =>
+  primaryFirst(skills).map(({ area, primary, items }) => {
+    const isPrimary = primary === true
+    const shown = isPrimary ? items : items.slice(0, limit)
+    return { area, isPrimary, shown, hidden: items.length - shown.length }
+  })
+
 export const sortProjects = <T extends { featured?: boolean }>(
   projects: readonly T[],
 ): T[] => [
@@ -25,11 +68,7 @@ export const sortProjects = <T extends { featured?: boolean }>(
 
 export const getSkillAreas = (
   skills: readonly { area: string; primary?: boolean }[],
-): string[] =>
-  [
-    ...skills.filter((group) => group.primary),
-    ...skills.filter((group) => !group.primary),
-  ].map((group) => group.area)
+): string[] => primaryFirst(skills).map((group) => group.area)
 
 export const getInitials = (name: string): string => {
   const words = name.trim().split(/\s+/).filter(Boolean)

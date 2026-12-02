@@ -152,6 +152,9 @@
   --text-xl--line-height: 1.25;
   --text-2xl: 1.5rem;
   --text-2xl--line-height: 1.2;
+  --text-display-sm: 1.875rem;
+  --text-display-sm--line-height: 1.06;
+  --text-display-sm--letter-spacing: -0.028em;
   --text-display: 2.375rem;
   --text-display--line-height: 1.06;
   --text-display--letter-spacing: -0.028em;
@@ -185,6 +188,7 @@
   --container-header: 64rem;
   --container-wide: 70rem;
   --container-status: 70rem;
+  --container-card: 32rem;
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);

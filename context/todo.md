@@ -34,7 +34,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 
 ## Part 3 — Artifacts
 
-- [ ] **Phase 15 — Summary Artifact**: Hero, about, derived figures, core stack, Ask next buttons. → needs 04
+- [x] **Phase 15 — Summary Artifact**: Hero, about, derived figures, core stack, Ask next buttons. → needs 04
 - [ ] **Phase 16 — Projects Artifact**: Featured-first cards, generated artwork, stack pills, links, case study expand. → needs D11
 - [ ] **Phase 17 — Experience Artifact**: Skills grouped by area with AI primary, work timeline with highlights.
 - [ ] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
