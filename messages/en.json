@@ -27,8 +27,7 @@
       "dark": "Dark"
     },
     "contextBar": {
-      "loaded": "Knowledge base loaded",
-      "disclosure": "Prewritten answers · no live model"
+      "loaded": "Knowledge base loaded"
     },
     "panes": {
       "chat": "Chat",

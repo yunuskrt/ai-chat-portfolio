@@ -67,9 +67,9 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
   - 1024: Show everything and Contact appear as header text buttons; from 760 to 1023 they sit in a `…` menu
   - 1536: nothing new; the canvas stays at 760px and the chat pane stops at 600px
 - **Desktop:** chat pane **40%** (min 340px, max 600px), canvas **60%**. Canvas content is capped at **760px**, centred, with 28/32px padding; sections stack with 16px gaps.
-- **Chat:** messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input → disclosure line.
-- **Context bar** under the header: on desktop "Knowledge base loaded" with the area pills; on mobile it carries the disclosure line.
-- **Disclosure line (D12 placement):** under the composer on desktop, in the context bar on mobile. Wording: D12, Phase 23.
+- **Chat:** messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input.
+- **Context bar** under the header: "Knowledge base loaded", with the area pills on desktop and without them on mobile.
+- **No disclosure line (D12):** settled in Phase 23. Nothing says the answers are prewritten or not a model; the site is a portfolio and the agent steps are cosmetic.
 - **Mobile:** header, context bar, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (88% height). The Summary does not open by itself.
 - Left-aligned everywhere, empty states included. Only the 760px reading columns and the toast are centred.
 - **Cards:** section cards with a 16px radius, a 1px line border and at most `shadow-1`. The Summary hero and the contact block are ordinary light cards (18px radius), not dark bands.
@@ -106,7 +106,7 @@ These hold in any final design.
 - **One answer at a time.** While an answer runs, chips, send and slash commands are disabled and look it.
 - **Reading never waits on motion.** Reduced motion, or a citation click, shows content at once.
 - **The user always knows where content opened.** Desktop: a canvas tab. Mobile: an artifact card with "Open ↑".
-- **Honest about how it works.** The disclosure line is visible on every screen: under the composer on desktop, in the context bar on mobile (wording: D12).
+- **Honest in what it says.** Answers come only from the content and never invent (Hard Constraint 3). There is no disclosure line about how answers are produced (D12, Phase 23).
 - **CV and Contact are one tap away.** CV is in the header at every width. Contact is a header button from 1024px, and at every width the Contact suggestion chip and `/contact` reach it in one tap (C9).
 - **Light and dark read equally well**; accent-as-text uses the contrast-safe shade.
 - **No theme flash.** The stored theme (or the system one) is on the page before it paints.

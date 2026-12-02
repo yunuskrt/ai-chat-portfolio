@@ -14,8 +14,7 @@ const ContextBar = ({ areas }: Props) => {
   return (
     <div className="flex h-10 shrink-0 items-center gap-2 border-b border-line bg-soft px-4 text-sm text-muted @split:px-5">
       <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-success" />
-      <p className="truncate @split:hidden">{t('disclosure')}</p>
-      <p className="hidden shrink-0 @split:block">{t('loaded')}</p>
+      <p className="truncate @split:shrink-0">{t('loaded')}</p>
       <ul
         className={`hidden min-w-0 flex-1 gap-1.5 overflow-hidden @split:flex ${FADE_END}`}
       >

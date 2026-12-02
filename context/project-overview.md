@@ -59,7 +59,7 @@ Load ─▶ intro message + Summary artifact already open
 - After the steps, the reply streams word by word, then the artifact opens and the step block collapses to a summary ("Used 4 tools · 1.5s").
 - While an answer runs, input and chips are disabled.
 - With reduced motion, steps and reply appear at once.
-- These steps are presentation. The site states that answers are prewritten from Yunus's own content: under the composer on desktop, in the context bar on mobile (wording: open decision D12).
+- These steps are presentation. The site shows no line saying answers are prewritten or not a model (D12, settled in Phase 23); answers still come only from Yunus's own content and never invent (Hard Constraint 3).
 
 ### C) Composer
 
@@ -100,7 +100,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 - **CV download** (static PDF in `public/`) at every width. **Show everything** and **Contact** as buttons from 1024px; from 760 to 1023px they sit in a `…` menu; on mobile in the settings popover.
 - **Language switcher** (EN · TR · FR) and **theme toggle** (System · Light · Dark), see I and J. On mobile both sit in the settings popover.
 - **View toggle** on desktop (see K).
-- A **context bar** under the header: "Knowledge base loaded" with the area pills on desktop; the prewritten-answers line on mobile.
+- A **context bar** under the header: "Knowledge base loaded" with the area pills on desktop; the same line without pills on mobile.
 
 ### H) Search & Sharing
 

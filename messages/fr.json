@@ -27,8 +27,7 @@
       "dark": "Sombre"
     },
     "contextBar": {
-      "loaded": "Base de connaissances chargée",
-      "disclosure": "Réponses pré-écrites · aucun modèle en direct"
+      "loaded": "Base de connaissances chargée"
     },
     "panes": {
       "chat": "Discussion",

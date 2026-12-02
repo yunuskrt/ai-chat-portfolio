@@ -47,7 +47,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 
 - [x] **Phase 21 — Chat Reducer**: Pure workspace reducer and `useCopilot` hook skeleton, unit tested.
 - [x] **Phase 22 — Intent Matcher**: Per-locale keywords, English fallback, slash commands, fallback reply, tests.
-- [ ] **Phase 23 — Chat Script (manual)**: Review intro, intents, replies and chips in EN, TR and FR in `chat.json`.
+- [x] **Phase 23 — Chat Script (manual)**: Review intro, intents, replies and chips in EN, TR and FR in `chat.json`.
 - [ ] **Phase 24 — Message Stream**: User and assistant messages, bold and code replies, artifact card, citations.
 - [ ] **Phase 25 — Agent Steps & Streaming**: Step timeline, word streaming, skeleton handoff, reduced motion.
 - [ ] **Phase 26 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, `/` shortcut, busy lock.
@@ -73,7 +73,6 @@ Settle each before the phase that needs it. Update the row only when the develop
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
 | D04 | Hosting                                   | Vercel · other                                             | 33        |
 | D10 | Analytics                                 | None · privacy-friendly analytics                           | 28        |
-| D12 | How the site says answers are prewritten  | Wording in EN, TR, FR (placement settled in Phase 06: under the composer on desktop, context bar on mobile) | 23        |
 
 ### Settled
 
@@ -89,6 +88,7 @@ Settle each before the phase that needs it. Update the row only when the develop
 | D05 | Contact form | Email and links only (copy email, mailto, profile links, CV); no form or send endpoint |
 | D06 | Phone number on the site | Hidden; the number stays in content and is not read |
 | D14 | CV per language | One English CV (`/cv.pdf`) for every language; per-language files can be added later with no code change |
+| D12 | How the site says answers are prewritten | Removed (Phase 23): no disclosure line anywhere, no mention of prewritten answers or models; the mobile context bar shows "Knowledge base loaded" like desktop |
 | D08 | Artifact URLs and crawlable content | Hash per artifact (`/en#projects`, opened in Phase 27); no separate pages and no Everything page. Crawlable server HTML for every section is still to solve in Phase 28 or 30 |
 
 ---
