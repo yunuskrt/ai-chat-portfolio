@@ -8,13 +8,16 @@ type Props = {
   footer?: ReactNode
 }
 
+// A wide chat keeps messages and composer in the 760px reading column
+const COLUMN = 'mx-auto w-full max-w-reading'
+
 const ChatPane = ({ contextBar, children, footer }: Props) => {
   const t = useTranslations('workspace.panes')
 
   return (
     <section
       aria-label={t('chat')}
-      className="flex w-full min-w-0 flex-col bg-pane @split:border-r @split:border-line"
+      className="flex w-full min-w-0 flex-col bg-pane"
     >
       {contextBar}
       <div
@@ -23,9 +26,9 @@ const ChatPane = ({ contextBar, children, footer }: Props) => {
         tabIndex={0}
         className={`flex flex-col ${SCROLL_REGION}`}
       >
-        <div className="mt-auto">{children}</div>
+        <div className={`mt-auto ${COLUMN}`}>{children}</div>
       </div>
-      {footer && <div className="shrink-0">{footer}</div>}
+      {footer && <div className={`shrink-0 ${COLUMN}`}>{footer}</div>}
     </section>
   )
 }

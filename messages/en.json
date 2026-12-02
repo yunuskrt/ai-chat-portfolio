@@ -34,6 +34,12 @@
       "messages": "Messages",
       "canvas": "Artifacts"
     },
+    "split": {
+      "resize": "Resize chat and artifacts",
+      "value": "{percent}% chat",
+      "chatHidden": "Chat hidden",
+      "canvasHidden": "Artifacts hidden"
+    },
     "artifacts": {
       "summary": "Executive summary",
       "projects": "Featured projects",

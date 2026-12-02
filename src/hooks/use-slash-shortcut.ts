@@ -7,9 +7,11 @@ const isTextField = (target: EventTarget | null) =>
   (target.isContentEditable ||
     ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
 
+// onReveal shows the composer first when its pane is hidden
 export const useSlashShortcut = (
   inputRef: RefObject<HTMLInputElement | null>,
   isEnabled: boolean,
+  onReveal?: () => void,
 ) => {
   useEffect(() => {
     if (!isEnabled) return
@@ -19,9 +21,10 @@ export const useSlashShortcut = (
       if (event.metaKey || event.ctrlKey || event.altKey) return
       if (isTextField(event.target)) return
       event.preventDefault()
+      onReveal?.()
       inputRef.current?.focus()
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [inputRef, isEnabled])
+  }, [inputRef, isEnabled, onReveal])
 }

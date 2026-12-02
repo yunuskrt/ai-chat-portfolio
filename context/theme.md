@@ -65,8 +65,9 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
   - below 760: mobile layout, 44px touch targets, chips in one row that scrolls sideways
   - 760: split workspace starts
   - 1024: Show everything and Contact appear as header text buttons; from 760 to 1023 they sit in a `…` menu
-  - 1536: nothing new; the canvas stays at 760px and the chat pane stops at 600px
-- **Desktop:** chat pane **40%** (min 340px, max 600px), canvas **60%**. Canvas content is capped at **760px**, centred, with 28/32px padding; sections stack with 16px gaps.
+  - 1536: nothing new; the canvas content stays at 760px
+- **Desktop:** chat pane **40% by default**, at least 340px; canvas at least 420px; a draggable divider between them (Phase 35, see § States). Canvas content is capped at **760px**, centred, with 28/32px padding; sections stack with 16px gaps. A wide chat keeps its messages and composer in a centred 760px column.
+- **Divider:** a 1px line hairline; 2px line strong on hover and while dragging; the accent focus ring on keyboard focus. Hit area 8px on fine pointers, 44px on coarse pointers.
 - **Chat:** messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input.
 - **Context bar** under the header: "Knowledge base loaded", with the area pills on desktop and without them on mobile.
 - **No disclosure line (D12):** settled in Phase 23. Nothing says the answers are prewritten or not a model; the site is a portfolio and the agent steps are cosmetic.
@@ -87,6 +88,7 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - Script timings: step dwell 250–500ms each, word interval 28ms with a reply capped at about 1.6s, fallback after about 300ms. Named constants, tuned in Phase 25.
 - Citation jump: scroll to the section, then the accent ring fades out.
 - View toggle (Phase 34): pane width 240ms ease-out, content fades in after 80ms.
+- Split divider (Phase 35): no motion; the panes follow the pointer, and snap, collapse and reset are instant.
 - Reduced motion: everything appears in its final state, no shimmer, no caret, no slide, instant view swap.
 
 ### Accessibility
@@ -147,6 +149,13 @@ These hold in any final design.
 ### Citations
 
 - A citation chip scrolls its artifact to the anchored section and shows the accent ring once. It does not expand a case study (C6).
+
+### Resizing the split
+
+- Desktop only. Dragging the divider resizes chat and canvas between their minimums (340px and 420px); past a minimum the divider holds, then that pane collapses and the other takes the full row. Dragging back reopens it at its minimum.
+- Double-click or Enter resets to 40/60. ← → resize, Home and End go to the minimums; the divider announces "40% chat", "Chat hidden" or "Artifacts hidden".
+- A hidden canvas reopens on an explicit open (card, citation, hash, header shortcut), not when an answer finishes; `/` reopens a hidden chat and focuses the composer.
+- Every visit starts at 40/60.
 
 ### Mobile sheet
 

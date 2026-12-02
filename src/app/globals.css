@@ -89,6 +89,13 @@
     animation: var(--animate-cite);
   }
 
+  /* Set on <html> while the split divider is dragged */
+  [data-split-drag],
+  [data-split-drag] * {
+    cursor: col-resize !important;
+    user-select: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -189,7 +196,7 @@
   --container-split: 47.5rem;
   --container-reading: 47.5rem;
   --container-chat-min: 21.25rem;
-  --container-chat: 37.5rem;
+  --container-canvas-min: 26.25rem;
   --container-header: 64rem;
   --container-wide: 70rem;
   --container-status: 70rem;

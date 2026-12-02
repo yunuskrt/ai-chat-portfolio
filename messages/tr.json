@@ -34,6 +34,12 @@
       "messages": "Mesajlar",
       "canvas": "Artifact'ler"
     },
+    "split": {
+      "resize": "Sohbet ve artifact panellerini yeniden boyutlandır",
+      "value": "%{percent} sohbet",
+      "chatHidden": "Sohbet gizli",
+      "canvasHidden": "Artifact'ler gizli"
+    },
     "artifacts": {
       "summary": "Yönetici özeti",
       "projects": "Öne çıkan projeler",

@@ -38,6 +38,7 @@ type Props = {
   isShortcutOn: boolean
   inputRef: RefObject<HTMLInputElement | null>
   onAsk: (request: AskRequest) => void
+  onReveal?: () => void
 }
 
 const ROW =
@@ -63,6 +64,7 @@ const Composer = ({
   isShortcutOn,
   inputRef,
   onAsk,
+  onReveal,
 }: Props) => {
   const t = useTranslations('chat.composer')
   const locale = useLocale()
@@ -72,7 +74,7 @@ const Composer = ({
   const [isDismissed, setDismissed] = useState(false)
   const [hasFocus, setFocus] = useState(false)
 
-  useSlashShortcut(inputRef, isShortcutOn)
+  useSlashShortcut(inputRef, isShortcutOn, onReveal)
 
   const commands = useMemo(() => listCommands(chat.intents), [chat.intents])
   const matches = useMemo(

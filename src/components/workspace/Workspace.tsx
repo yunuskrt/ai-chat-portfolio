@@ -7,6 +7,7 @@ import React, {
   useState,
   type ReactNode,
 } from 'react'
+import { flushSync } from 'react-dom'
 import Composer from '@/components/chat/Composer'
 import MessageStream, {
   type AssistantIdentity,
@@ -19,6 +20,7 @@ import type { AnchorJump } from '@/hooks/use-anchor-jump'
 import { useCopilot } from '@/hooks/use-copilot'
 import { useHashArtifact } from '@/hooks/use-hash-artifact'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
+import { useSplit } from '@/hooks/use-split'
 import {
   WorkspaceActionsContext,
   type WorkspaceActions,
@@ -48,7 +50,21 @@ const Workspace = ({
   available,
 }: Props) => {
   const [{ messages, canvas, isBusy }, actions] = useCopilot()
-  const onOpen = useOpenArtifact(actions)
+  const { split, commit: setSplit, reopenPane } = useSplit()
+  const openArtifact = useOpenArtifact(actions)
+  // An explicit open shows a canvas the visitor collapsed
+  const onOpen = useCallback(
+    (artifact: ArtifactId) => {
+      reopenPane('canvas')
+      openArtifact(artifact)
+    },
+    [reopenPane, openArtifact],
+  )
+  // Committed before focus, as a hidden chat can't take it
+  const revealChat = useCallback(
+    () => flushSync(() => reopenPane('chat')),
+    [reopenPane],
+  )
   const chips = useMemo(() => listChips(chat.intents), [chat])
   const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
   const askNext = useMemo(() => listAskNext(chat.intents), [chat])
@@ -68,15 +84,16 @@ const Workspace = ({
   const shortcuts = useMemo<WorkspaceActions>(
     () => ({
       open: onOpen,
-      // Asked from inside the sheet, the answer must show in the chat
+      // Asked from the sheet or canvas, the answer must show in the chat
       ask: (request: AskRequest) => {
         actions.closeSheet()
+        reopenPane('chat')
         actions.ask(request)
       },
       isBusy,
       askNext,
     }),
-    [onOpen, actions, isBusy, askNext],
+    [onOpen, actions, reopenPane, isBusy, askNext],
   )
 
   return (
@@ -95,6 +112,7 @@ const Workspace = ({
                 isShortcutOn={canvas.sheet === null}
                 inputRef={composerInput}
                 onAsk={actions.ask}
+                onReveal={revealChat}
               />
             }
           >
@@ -102,7 +120,8 @@ const Workspace = ({
               messages={messages}
               chat={chat}
               assistant={assistant}
-              activeTab={canvas.active}
+              // A collapsed canvas shows nothing, so no card says "Showing"
+              activeTab={split.collapsed === 'canvas' ? null : canvas.active}
               suggestions={suggestions}
               isBusy={isBusy}
               onOpen={onOpen}
@@ -114,6 +133,8 @@ const Workspace = ({
         canvas={
           <Canvas state={canvas} views={views} actions={actions} jump={jump} />
         }
+        split={split}
+        onSplit={setSplit}
       />
       <ArtifactSheet
         sheet={canvas.sheet}
