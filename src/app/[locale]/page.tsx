@@ -2,6 +2,7 @@ import React from 'react'
 import { getLocale } from 'next-intl/server'
 import Contact from '@/components/artifacts/Contact'
 import Credentials from '@/components/artifacts/Credentials'
+import Everything from '@/components/artifacts/Everything'
 import Experience from '@/components/artifacts/Experience'
 import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
@@ -63,6 +64,17 @@ const Home = async ({}: Props) => {
               contact={contact}
               status={profile.status}
               cv={profile.cv}
+            />
+          ),
+          everything: (
+            <Everything
+              profile={profile}
+              skills={skills}
+              experience={experience}
+              projects={projects}
+              education={education}
+              certificates={certificates}
+              contact={contact}
             />
           ),
         }}

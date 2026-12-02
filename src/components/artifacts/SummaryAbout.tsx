@@ -1,6 +1,6 @@
 import React from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
-import SummaryFigures from '@/components/artifacts/summary/summary-about/SummaryFigures'
+import SummaryFigures from '@/components/artifacts/summary-about/SummaryFigures'
 import SectionCard from '@/components/artifacts/SectionCard'
 import type { Figure } from '@/lib/content/derived'
 

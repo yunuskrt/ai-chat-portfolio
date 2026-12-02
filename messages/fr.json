@@ -141,6 +141,17 @@
       "cv": {
         "download": "Télécharger le CV"
       }
+    },
+    "everything": {
+      "onThisPage": "Sur cette page",
+      "nav": {
+        "summary": "Résumé",
+        "skills": "Compétences",
+        "projects": "Projets",
+        "experience": "Expérience",
+        "credentials": "Diplômes",
+        "contact": "Contact"
+      }
     }
   }
 }

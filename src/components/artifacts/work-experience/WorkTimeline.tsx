@@ -1,5 +1,5 @@
 import React from 'react'
-import TimelineItem from '@/components/artifacts/experience/work-timeline/TimelineItem'
+import TimelineItem from '@/components/artifacts/work-experience/work-timeline/TimelineItem'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 
 type Props = {

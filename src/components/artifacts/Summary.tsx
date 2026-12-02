@@ -1,8 +1,8 @@
 import React from 'react'
 import AskNext from '@/components/artifacts/summary/AskNext'
 import CoreStack from '@/components/artifacts/summary/CoreStack'
-import SummaryAbout from '@/components/artifacts/summary/SummaryAbout'
-import SummaryHero from '@/components/artifacts/summary/SummaryHero'
+import SummaryAbout from '@/components/artifacts/SummaryAbout'
+import SummaryHero from '@/components/artifacts/SummaryHero'
 import { getCoreStack, getSummaryFigures } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 

@@ -2,6 +2,7 @@ import React from 'react'
 import { notFound } from 'next/navigation'
 import Contact from '@/components/artifacts/Contact'
 import Credentials from '@/components/artifacts/Credentials'
+import Everything from '@/components/artifacts/Everything'
 import Experience from '@/components/artifacts/Experience'
 import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
@@ -46,8 +47,8 @@ const DevCanvasPage = ({}: Props) => {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Canvas</h1>
           <p className="text-sm text-muted">
-            Tabs, skeleton, empty state, real Summary, Projects, Experience,
-            Credentials (sample certificates) and Contact · dev only
+            Tabs, skeleton, empty state, real artifacts (sample certificates in
+            Credentials and Everything) · dev only
           </p>
         </div>
         <ThemeToggle />
@@ -77,6 +78,17 @@ const DevCanvasPage = ({}: Props) => {
                 contact={contact}
                 status={profile.status}
                 cv={profile.cv}
+              />
+            ),
+            everything: (
+              <Everything
+                profile={profile}
+                skills={skills}
+                experience={experience}
+                projects={projects}
+                education={education}
+                certificates={SAMPLE_CERTIFICATES}
+                contact={contact}
               />
             ),
           }}

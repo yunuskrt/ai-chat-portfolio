@@ -141,6 +141,17 @@
       "cv": {
         "download": "Download CV"
       }
+    },
+    "everything": {
+      "onThisPage": "On this page",
+      "nav": {
+        "summary": "Summary",
+        "skills": "Skills",
+        "projects": "Projects",
+        "experience": "Experience",
+        "credentials": "Credentials",
+        "contact": "Contact"
+      }
     }
   }
 }

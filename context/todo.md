@@ -41,7 +41,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
 - [x] **Fix — Remove Writing**: Writing artifact, posts schema and blog removed from code and docs
 - [x] **Phase 19 — Contact Artifact**: Contact card, copy email, CV download. → needs D06, D14
-- [ ] **Phase 20 — Show Everything View**: All sections on one page, anchors, server-rendered per locale. → needs D08
+- [x] **Phase 20 — Show Everything View**: All sections in one workspace view, "On this page" anchors, no separate page. → needs D08
 
 ## Part 4 — Chat Engine
 
@@ -72,7 +72,6 @@ Settle each before the phase that needs it. Update the row only when the develop
 | ID  | Decision                                  | Options                                                     | Needed by |
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
 | D04 | Hosting                                   | Vercel · other                                             | 33        |
-| D08 | Artifact URLs and crawlable content       | Hash per artifact · separate routes · single page only      | 20        |
 | D10 | Analytics                                 | None · privacy-friendly analytics                           | 28        |
 | D12 | How the site says answers are prewritten  | Wording in EN, TR, FR (placement settled in Phase 06: under the composer on desktop, context bar on mobile) | 23        |
 
@@ -90,6 +89,7 @@ Settle each before the phase that needs it. Update the row only when the develop
 | D05 | Contact form | Email and links only (copy email, mailto, profile links, CV); no form or send endpoint |
 | D06 | Phone number on the site | Hidden; the number stays in content and is not read |
 | D14 | CV per language | One English CV (`/cv.pdf`) for every language; per-language files can be added later with no code change |
+| D08 | Artifact URLs and crawlable content | Hash per artifact (`/en#projects`, opened in Phase 27); no separate pages and no Everything page. Crawlable server HTML for every section is still to solve in Phase 28 or 30 |
 
 ---
 

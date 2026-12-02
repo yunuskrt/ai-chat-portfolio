@@ -141,6 +141,17 @@
       "cv": {
         "download": "CV'yi indir"
       }
+    },
+    "everything": {
+      "onThisPage": "Bu sayfada",
+      "nav": {
+        "summary": "Özet",
+        "skills": "Yetenekler",
+        "projects": "Projeler",
+        "experience": "Deneyim",
+        "credentials": "Belgeler",
+        "contact": "İletişim"
+      }
     }
   }
 }
