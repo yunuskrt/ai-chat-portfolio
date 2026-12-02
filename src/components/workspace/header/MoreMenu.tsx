@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { Ellipsis } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -10,14 +12,13 @@ import {
 } from '@/components/ui/menu'
 import { Tooltip } from '@/components/ui/tooltip'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
+import { useWorkspaceActions } from '@/hooks/use-workspace-actions'
 
-type Props = {
-  onShowEverything?: () => void
-  onContact?: () => void
-}
+type Props = {}
 
-const MoreMenu = ({ onShowEverything, onContact }: Props) => {
+const MoreMenu = ({}: Props) => {
   const t = useTranslations('workspace.header')
+  const workspace = useWorkspaceActions()
 
   return (
     <MenuRoot>
@@ -31,8 +32,12 @@ const MoreMenu = ({ onShowEverything, onContact }: Props) => {
         </MenuTrigger>
       </Tooltip>
       <MenuPopup>
-        <MenuItem onClick={onShowEverything}>{t('showEverything')}</MenuItem>
-        <MenuItem onClick={onContact}>{t('contact')}</MenuItem>
+        <MenuItem onClick={() => workspace?.open('everything')}>
+          {t('showEverything')}
+        </MenuItem>
+        <MenuItem onClick={() => workspace?.open('contact')}>
+          {t('contact')}
+        </MenuItem>
       </MenuPopup>
     </MenuRoot>
   )

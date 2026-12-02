@@ -1,6 +1,25 @@
 import type { ResolvedIntent } from '@/lib/content/load'
+import type { ArtifactId } from '@/lib/content/schemas'
 
 export const FALLBACK_CHIP_COUNT = 3
+
+// Intent ids match these artifact ids, as do the askNext message keys
+export const ASK_NEXT = [
+  'projects',
+  'experience',
+  'credentials',
+  'contact',
+] as const satisfies readonly ArtifactId[]
+
+export type AskNextId = (typeof ASK_NEXT)[number]
+
+export const listAskNext = <T extends Pick<ResolvedIntent, 'id'>>(
+  intents: readonly T[],
+): (T & { id: AskNextId })[] =>
+  ASK_NEXT.flatMap((id) => {
+    const intent = intents.find((candidate) => candidate.id === id)
+    return intent ? [{ ...intent, id }] : []
+  })
 
 type ChipIntent = Pick<ResolvedIntent, 'chipLabel' | 'chipOrder'>
 

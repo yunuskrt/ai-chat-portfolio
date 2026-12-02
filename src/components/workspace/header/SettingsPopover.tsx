@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import { SlidersHorizontal } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -10,11 +12,9 @@ import {
 import LanguageSwitcher from '@/components/workspace/header/LanguageSwitcher'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
+import { useWorkspaceActions } from '@/hooks/use-workspace-actions'
 
-type Props = {
-  onShowEverything?: () => void
-  onContact?: () => void
-}
+type Props = {}
 
 const TRIGGER =
   'inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-line-strong bg-pane text-ink transition-[color,background-color] duration-(--duration-fast) hover:bg-soft pointer-coarse:size-11'
@@ -26,8 +26,9 @@ const ACTION_ROW =
 
 const COMMAND_HINT = 'shrink-0 font-mono text-xs text-muted'
 
-const SettingsPopover = ({ onShowEverything, onContact }: Props) => {
+const SettingsPopover = ({}: Props) => {
   const t = useTranslations('workspace')
+  const workspace = useWorkspaceActions()
 
   return (
     <PopoverRoot>
@@ -44,13 +45,19 @@ const SettingsPopover = ({ onShowEverything, onContact }: Props) => {
         <p className={`${GROUP_LABEL} mt-4`}>{t('theme.label')}</p>
         <ThemeToggle showLabels />
         <div className="my-3 h-px bg-line" />
-        <PopoverClose className={ACTION_ROW} onClick={onShowEverything}>
+        <PopoverClose
+          className={ACTION_ROW}
+          onClick={() => workspace?.open('everything')}
+        >
           <span className="truncate">{t('header.showEverything')}</span>
           <span aria-hidden className={COMMAND_HINT}>
             /all
           </span>
         </PopoverClose>
-        <PopoverClose className={ACTION_ROW} onClick={onContact}>
+        <PopoverClose
+          className={ACTION_ROW}
+          onClick={() => workspace?.open('contact')}
+        >
           <span className="truncate">{t('header.contact')}</span>
           <span aria-hidden className={COMMAND_HINT}>
             /contact

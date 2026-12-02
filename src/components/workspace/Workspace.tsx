@@ -11,10 +11,16 @@ import ChatPane from '@/components/workspace/ChatPane'
 import SplitLayout from '@/components/workspace/SplitLayout'
 import { useCopilot } from '@/hooks/use-copilot'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
-import { fallbackChips, listChips } from '@/lib/chat/suggestions'
+import {
+  WorkspaceActionsContext,
+  type WorkspaceActions,
+} from '@/hooks/use-workspace-actions'
+import type { AskRequest } from '@/lib/chat/ask'
+import { fallbackChips, listAskNext, listChips } from '@/lib/chat/suggestions'
 import type { ResolvedChat } from '@/lib/content/load'
 
 type Props = {
+  header: ReactNode
   contextBar: ReactNode
   chat: ResolvedChat
   assistant: AssistantIdentity
@@ -22,14 +28,37 @@ type Props = {
   views: CanvasViews
 }
 
-const Workspace = ({ contextBar, chat, assistant, cv, views }: Props) => {
+const Workspace = ({
+  header,
+  contextBar,
+  chat,
+  assistant,
+  cv,
+  views,
+}: Props) => {
   const [{ messages, canvas, isBusy }, actions] = useCopilot()
   const onOpen = useOpenArtifact(actions)
   const chips = useMemo(() => listChips(chat.intents), [chat])
   const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
+  const askNext = useMemo(() => listAskNext(chat.intents), [chat])
+
+  const shortcuts = useMemo<WorkspaceActions>(
+    () => ({
+      open: onOpen,
+      // Asked from inside the sheet, the answer must show in the chat
+      ask: (request: AskRequest) => {
+        actions.closeSheet()
+        actions.ask(request)
+      },
+      isBusy,
+      askNext,
+    }),
+    [onOpen, actions, isBusy, askNext],
+  )
 
   return (
-    <>
+    <WorkspaceActionsContext value={shortcuts}>
+      {header}
       <SplitLayout
         chat={
           <ChatPane
@@ -66,7 +95,7 @@ const Workspace = ({ contextBar, chat, assistant, cv, views }: Props) => {
         onSwitch={actions.openSheet}
         onClose={actions.closeSheet}
       />
-    </>
+    </WorkspaceActionsContext>
   )
 }
 

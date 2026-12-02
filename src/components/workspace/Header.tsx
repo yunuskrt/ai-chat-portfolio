@@ -1,8 +1,9 @@
 import React from 'react'
 import { Download } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { Button, ButtonLabel, buttonClasses } from '@/components/ui/button'
+import { ButtonLabel, buttonClasses } from '@/components/ui/button'
 import Avatar from '@/components/workspace/Avatar'
+import HeaderShortcuts from '@/components/workspace/header/HeaderShortcuts'
 import LanguageSwitcher from '@/components/workspace/header/LanguageSwitcher'
 import MoreMenu from '@/components/workspace/header/MoreMenu'
 import SettingsPopover from '@/components/workspace/header/SettingsPopover'
@@ -18,22 +19,11 @@ type Props = {
   status: string
   photo: string
   cv: string
-  onShowEverything?: () => void
-  onContact?: () => void
 }
 
 const DIVIDER = 'hidden h-6 w-px shrink-0 bg-line @split:block'
 
-const Header = ({
-  name,
-  role,
-  location,
-  status,
-  photo,
-  cv,
-  onShowEverything,
-  onContact,
-}: Props) => {
+const Header = ({ name, role, location, status, photo, cv }: Props) => {
   const t = useTranslations('workspace.header')
 
   return (
@@ -58,16 +48,9 @@ const Header = ({
       <StatusPill text={status} className="hidden @status:flex" />
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
-        <div className="hidden items-center gap-1 @header:flex">
-          <Button variant="ghost" onClick={onShowEverything}>
-            <ButtonLabel>{t('showEverything')}</ButtonLabel>
-          </Button>
-          <Button variant="ghost" onClick={onContact}>
-            <ButtonLabel>{t('contact')}</ButtonLabel>
-          </Button>
-        </div>
+        <HeaderShortcuts />
         <div className="hidden @split:block @header:hidden">
-          <MoreMenu onShowEverything={onShowEverything} onContact={onContact} />
+          <MoreMenu />
         </div>
         <span aria-hidden className={DIVIDER} />
         <div className="hidden items-center gap-2 @split:flex">
@@ -91,10 +74,7 @@ const Header = ({
           </ButtonLabel>
         </a>
         <div className="@split:hidden">
-          <SettingsPopover
-            onShowEverything={onShowEverything}
-            onContact={onContact}
-          />
+          <SettingsPopover />
         </div>
       </div>
     </header>

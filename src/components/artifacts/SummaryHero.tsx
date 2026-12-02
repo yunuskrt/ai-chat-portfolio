@@ -1,8 +1,9 @@
 import React from 'react'
 import { Download } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import HeroActions from '@/components/artifacts/summary-hero/HeroActions'
 import SummaryPhoto from '@/components/artifacts/summary-hero/SummaryPhoto'
-import { Button, ButtonLabel, buttonClasses } from '@/components/ui/button'
+import { ButtonLabel, buttonClasses } from '@/components/ui/button'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import StatusPill from '@/components/workspace/StatusPill'
 
@@ -41,13 +42,7 @@ const SummaryHero = ({ name, status, headline, pitch, photo, cv }: Props) => {
               />
               <ButtonLabel>{t('downloadCv')}</ButtonLabel>
             </a>
-            <Button variant="secondary">
-              <span aria-hidden className="size-2 bg-accent" />
-              <ButtonLabel>{t('seeAiProjects')}</ButtonLabel>
-            </Button>
-            <Button variant="ghost">
-              <ButtonLabel>{t('contact')}</ButtonLabel>
-            </Button>
+            <HeroActions />
           </div>
         </div>
       </div>
