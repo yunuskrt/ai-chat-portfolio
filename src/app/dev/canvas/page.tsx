@@ -1,5 +1,6 @@
 import React from 'react'
 import { notFound } from 'next/navigation'
+import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
 import { CanvasPreview } from '@/components/dev/CanvasPreview'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
@@ -17,7 +18,7 @@ const DevCanvasPage = ({}: Props) => {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Canvas</h1>
           <p className="text-sm text-muted">
-            Tabs, generating skeleton, empty state and real Summary · dev only
+            Tabs, skeleton, empty state, real Summary and Projects · dev only
           </p>
         </div>
         <ThemeToggle />
@@ -32,6 +33,7 @@ const DevCanvasPage = ({}: Props) => {
               certificates={certificates}
             />
           ),
+          projects: <Projects projects={projects} />,
         }}
       />
     </main>

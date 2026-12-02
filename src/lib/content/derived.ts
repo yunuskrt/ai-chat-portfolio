@@ -59,12 +59,24 @@ export const getCoreStack = (
     return { area, isPrimary, shown, hidden: items.length - shown.length }
   })
 
-export const sortProjects = <T extends { featured?: boolean }>(
+const aiFirst = <T extends { ai?: boolean }>(projects: readonly T[]): T[] => [
+  ...projects.filter((project) => project.ai),
+  ...projects.filter((project) => !project.ai),
+]
+
+export const sortProjects = <T extends { featured?: boolean; ai?: boolean }>(
   projects: readonly T[],
 ): T[] => [
-  ...projects.filter((project) => project.featured),
-  ...projects.filter((project) => !project.featured),
+  ...aiFirst(projects.filter((project) => project.featured)),
+  ...aiFirst(projects.filter((project) => !project.featured)),
 ]
+
+export type LinkKind = 'code' | 'demo'
+
+const CODE_HOSTS = new Set(['github.com', 'www.github.com'])
+
+export const getLinkKind = (url: string): LinkKind =>
+  CODE_HOSTS.has(new URL(url).hostname) ? 'code' : 'demo'
 
 export const getSkillAreas = (
   skills: readonly { area: string; primary?: boolean }[],
@@ -90,6 +102,16 @@ const monthFormatter = (locale: Locale) =>
 
 export const formatMonth = (month: string, locale: Locale): string =>
   monthFormatter(locale).format(toUtcDate(month))
+
+export const formatYearRange = (
+  start: string,
+  end: string,
+  locale: Locale,
+): string =>
+  new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).formatRange(toUtcDate(start), toUtcDate(end))
 
 export const formatMonthRange = (
   start: string,

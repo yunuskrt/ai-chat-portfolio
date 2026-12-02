@@ -89,6 +89,19 @@
         "credentials": "Certificats et formation",
         "contact": "Coordonnées"
       }
+    },
+    "projects": {
+      "count": "{count, plural, one {# projet} other {# projets}}",
+      "aiFirst": "Projets IA en premier",
+      "more": "Autres projets",
+      "newTab": "s'ouvre dans un nouvel onglet",
+      "caseStudy": {
+        "toggle": "Étude de cas",
+        "overview": "Aperçu",
+        "problem": "Problème",
+        "approach": "Approche",
+        "result": "Résultat"
+      }
     }
   }
 }

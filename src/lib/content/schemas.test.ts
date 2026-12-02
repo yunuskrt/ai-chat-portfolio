@@ -240,6 +240,27 @@ describe('portfolioSchema', () => {
     expectInvalid(portfolioSchema.safeParse(data), ['projects', 1])
   })
 
+  test('accepts a project marked as AI', () => {
+    const data = validPortfolio()
+    expectValid(
+      portfolioSchema.safeParse({
+        ...data,
+        projects: [{ ...data.projects[0], ai: true }, data.projects[1]],
+      }),
+    )
+  })
+
+  test('rejects a non-boolean AI flag', () => {
+    const data = validPortfolio()
+    expectInvalid(
+      portfolioSchema.safeParse({
+        ...data,
+        projects: [{ ...data.projects[0], ai: 'yes' }, data.projects[1]],
+      }),
+      ['projects', 0, 'ai'],
+    )
+  })
+
   test.each(['Project-One', 'project_one', 'project--one', '-project'])(
     'rejects the project id %s',
     (id) => {

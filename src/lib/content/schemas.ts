@@ -98,6 +98,7 @@ export const projectSchema = z
     id: slug,
     category: localizedSchema,
     featured: z.boolean().optional(),
+    ai: z.boolean().optional(),
     title: text,
     start: isoMonth,
     end: isoMonth,

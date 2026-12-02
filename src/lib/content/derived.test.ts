@@ -4,9 +4,11 @@ import {
   CORE_STACK_LIMIT,
   formatMonth,
   formatMonthRange,
+  formatYearRange,
   getCoreStack,
   getFigures,
   getInitials,
+  getLinkKind,
   getSkillAreas,
   getSummaryFigures,
   sortProjects,
@@ -159,6 +161,54 @@ describe('sortProjects', () => {
     const before = structuredClone(projects)
     sortProjects(projects)
     expect(projects).toEqual(before)
+  })
+
+  test('puts AI projects first inside each group', () => {
+    const mixed = [
+      { id: 'a' },
+      { id: 'b', featured: true },
+      { id: 'c', ai: true },
+      { id: 'd', featured: true, ai: true },
+      { id: 'e', featured: true },
+      { id: 'f', ai: true },
+    ]
+    expect(sortProjects(mixed).map((project) => project.id)).toEqual([
+      'd',
+      'b',
+      'e',
+      'c',
+      'f',
+      'a',
+    ])
+  })
+})
+
+describe('getLinkKind', () => {
+  test.each([
+    ['https://github.com/yunuskrt/LineupApp', 'code'],
+    ['https://www.github.com/yunuskrt', 'code'],
+    ['https://watchlist-picker-lime.vercel.app', 'demo'],
+    ['https://www.globaldiplomacy.net/', 'demo'],
+    ['https://github.io.example/page', 'demo'],
+  ] as const)('%s → %s', (url, kind) => {
+    expect(getLinkKind(url)).toBe(kind)
+  })
+})
+
+describe('formatYearRange', () => {
+  test.each(LOCALES)('shows one year for a range inside it in %s', (locale) => {
+    expect(formatYearRange('2024-05', '2024-10', locale)).toBe('2024')
+  })
+
+  test.each(LOCALES)('shows both years across years in %s', (locale) => {
+    const range = formatYearRange('2023-04', '2024-05', locale)
+    expect(range).toMatch(/^2023\s*[–-]\s*2024$/)
+  })
+
+  test('keeps the year in a far time zone', () => {
+    vi.stubEnv('TZ', 'Pacific/Honolulu')
+    expect(formatYearRange('2024-01', '2024-01', 'en')).toBe('2024')
+    vi.unstubAllEnvs()
   })
 })
 

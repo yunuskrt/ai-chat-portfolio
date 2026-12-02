@@ -89,6 +89,19 @@
         "credentials": "Sertifikalar ve eğitim",
         "contact": "İletişim bilgileri"
       }
+    },
+    "projects": {
+      "count": "{count, plural, other {# proje}}",
+      "aiFirst": "Önce yapay zeka projeleri",
+      "more": "Diğer projeler",
+      "newTab": "yeni sekmede açılır",
+      "caseStudy": {
+        "toggle": "Vaka çalışması",
+        "overview": "Genel bakış",
+        "problem": "Problem",
+        "approach": "Yaklaşım",
+        "result": "Sonuç"
+      }
     }
   }
 }

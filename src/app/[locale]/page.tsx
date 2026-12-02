@@ -1,5 +1,6 @@
 import React from 'react'
 import { getLocale } from 'next-intl/server'
+import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
 import ChatPane from '@/components/workspace/ChatPane'
 import ContextBar from '@/components/workspace/ContextBar'
@@ -37,6 +38,7 @@ const Home = async ({}: Props) => {
               certificates={certificates}
             />
           ),
+          projects: <Projects projects={projects} />,
         }}
       />
     </div>

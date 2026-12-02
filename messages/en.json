@@ -89,6 +89,19 @@
         "credentials": "Certificates and education",
         "contact": "Contact details"
       }
+    },
+    "projects": {
+      "count": "{count, plural, one {# project} other {# projects}}",
+      "aiFirst": "AI projects first",
+      "more": "More projects",
+      "newTab": "opens in a new tab",
+      "caseStudy": {
+        "toggle": "Case study",
+        "overview": "Overview",
+        "problem": "Problem",
+        "approach": "Approach",
+        "result": "Result"
+      }
     }
   }
 }

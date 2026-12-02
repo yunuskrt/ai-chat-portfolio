@@ -158,7 +158,7 @@ Profile      { name, fullName, headline: L, location: L, status: L, pitch: L, bi
 SkillGroup   { area: L, primary?: boolean, items: string[] }   // tech names stay as-is
 Experience   { company, url, role: L, type: L, start: 'YYYY-MM', end: 'YYYY-MM' | null,
                location: L, summary: L, highlights: L[], tags: string[] }
-Project      { id, category: L, featured?: boolean, title, start, end, summary: L,
+Project      { id, category: L, featured?: boolean, ai?: boolean, title, start, end, summary: L,
                overview?: L, caseStudy?: { problem: L, approach: L, result: L },
                stack: string[], links: { label: L, url }[] }
 Education    { school: L, degree: L, location: L, start, end, url }
