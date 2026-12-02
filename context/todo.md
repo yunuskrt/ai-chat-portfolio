@@ -46,7 +46,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 ## Part 4 — Chat Engine
 
 - [x] **Phase 21 — Chat Reducer**: Pure workspace reducer and `useCopilot` hook skeleton, unit tested.
-- [ ] 🟡 **Phase 22 — Intent Matcher**: Per-locale keywords, English fallback, slash commands, fallback reply, tests. — partially done: 22b intent matcher
+- [x] **Phase 22 — Intent Matcher**: Per-locale keywords, English fallback, slash commands, fallback reply, tests.
 - [ ] **Phase 23 — Chat Script (manual)**: Review intro, intents, replies and chips in EN, TR and FR in `chat.json`.
 - [ ] **Phase 24 — Message Stream**: User and assistant messages, bold and code replies, artifact card, citations.
 - [ ] **Phase 25 — Agent Steps & Streaming**: Step timeline, word streaming, skeleton handoff, reduced motion.

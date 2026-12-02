@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -65,3 +65,16 @@ Not Started
   - Named constants (`MIN_PREFIX_LENGTH` here, `CV_COMMAND` reused); unions over flags, with `MatchResult` switched exhaustively by callers
   - Matching uses the current locale's keywords, then English. English is never used for displayed text (Hard Constraint 11)
 - Verification: `npm test` (new `matcher.test.ts` and `normalize.test.ts`), `npm run lint`, `npm run build` pass
+
+**Deviations recorded during implementation**
+
+- `matchInput` is generic over `MatchableIntent` (`slash` and `keywords` only) and returns the caller's own intent type, by default `ResolvedIntent`. Tests use small fixtures, and Phase 27 still gets the full intent back
+- `normalizeText` also splits the French ligatures `œ` → `oe` and `æ` → `ae`, which NFD leaves whole, so typed `oeuvre` matches `œuvre`
+- Slash commands are lowercased with plain `toLowerCase`: command names are ASCII, so the locale doesn't matter
+- `chat.json` fixes found by the real-content tests:
+  - EN credentials `studied` → `study` and `studied` ("Where did you study?" fell back)
+  - TR experience `çalıştığın` → `çalış` ("Nerelerde çalıştın?" fell back). A keyword has to be the stem, not a longer inflected form
+- The real-content tests also check, in each locale, that every slash command reaches its intent and `/cv` returns `cv`, and that **every keyword typed alone reaches its own intent**, not an earlier one with a word-start prefix. This guards Phase 23 edits. Checked by planting `deney` in projects: the test names `deneyim` as captured
+- Extra fixture tests: the 3-to-4-letter boundary of the whole-word rule (`sql` vs `mysql`, `node` vs `nodejs`), and a keyword that normalizes to nothing never matches
+- Tests: 338 in 19 files (new `matcher.test.ts` and `normalize.test.ts`)
+- Verified: `npm test`, `npm run lint`, `tsc --noEmit` and `npm run build` pass
