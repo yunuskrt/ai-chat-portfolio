@@ -50,7 +50,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 23 — Chat Script (manual)**: Review intro, intents, replies and chips in EN, TR and FR in `chat.json`.
 - [x] **Phase 24 — Message Stream**: User and assistant messages, bold and code replies, artifact card, citations.
 - [x] **Phase 25 — Agent Steps & Streaming**: Step timeline, word streaming, skeleton handoff, reduced motion.
-- [ ] **Phase 26 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, `/` shortcut, busy lock.
+- [x] **Phase 26 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, `/` shortcut, busy lock.
 - [ ] **Phase 27 — Workspace Wiring**: Intro on load, answers open artifacts, citations jump, language switch restart.
 - [ ] **Phase 34 — View Toggle**: Chat-only and artifact-only views, `⌘\` shortcuts, remembered choice, wide canvas. → needs 27
 

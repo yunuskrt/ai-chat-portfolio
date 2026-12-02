@@ -170,6 +170,24 @@
       "done": "tamamlandı",
       "running": "çalışıyor",
       "waiting": "bekliyor"
+    },
+    "composer": {
+      "label": "Bir soru sor",
+      "placeholder": "Projelerimi, deneyimimi, yeteneklerimi sor… ya da / yaz",
+      "busy": "Cevaplıyor — bir saniye…",
+      "send": "Gönder",
+      "commands": "Komutları göster"
+    },
+    "chips": {
+      "label": "Öneriler"
+    },
+    "slash": {
+      "title": "Komutlar",
+      "cv": "CV'yi indir (PDF)",
+      "move": "gez",
+      "run": "çalıştır",
+      "close": "kapat",
+      "noMatch": "<code>{command}</code> bir komut değil. Soru olarak sormak için ↵ tuşuna bas."
     }
   }
 }

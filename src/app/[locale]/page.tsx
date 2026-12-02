@@ -40,6 +40,7 @@ const Home = async ({}: Props) => {
         contextBar={<ContextBar areas={getSkillAreas(skills)} />}
         chat={getChat(locale)}
         assistant={{ name: profile.name, photo: profile.photo }}
+        cv={profile.cv}
         views={{
           summary: (
             <Summary

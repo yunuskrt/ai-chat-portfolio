@@ -1,16 +1,17 @@
 'use client'
 
-import React from 'react'
+import React, { useMemo } from 'react'
 import MessageStream, {
   type AssistantIdentity,
 } from '@/components/chat/MessageStream'
 import { Button } from '@/components/ui/button'
 import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
-import { useCopilot, type AskRequest } from '@/hooks/use-copilot'
+import { useCopilot } from '@/hooks/use-copilot'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
-import { countWords } from '@/lib/chat/timing'
+import { askForFallback, askForIntent, type AskRequest } from '@/lib/chat/ask'
+import { fallbackChips } from '@/lib/chat/suggestions'
 import type { ResolvedChat } from '@/lib/content/load'
 import { ARTIFACT_IDS } from '@/lib/content/schemas'
 
@@ -44,25 +45,14 @@ const toAsks = (
 ): { label: string; request: AskRequest }[] => [
   ...chat.intents.map((intent) => ({
     label: `ask ${intent.id}`,
-    request: {
-      text: intent.slash ?? intent.chipLabel ?? intent.id,
-      source: {
-        kind: 'intent' as const,
-        intentId: intent.id,
-        artifact: intent.artifact,
-      },
-      stepCount: intent.steps.length,
-      wordCount: countWords(intent.reply),
-    },
+    request: askForIntent(
+      intent.slash ?? intent.chipLabel ?? intent.id,
+      intent,
+    ),
   })),
   {
     label: 'ask fallback',
-    request: {
-      text: FALLBACK_ASK,
-      source: { kind: 'fallback' },
-      stepCount: 0,
-      wordCount: countWords(chat.fallback),
-    },
+    request: askForFallback(FALLBACK_ASK, chat.fallback),
   },
 ]
 
@@ -82,6 +72,7 @@ export const CanvasPreview = ({
   const views = { ...FILLER_VIEWS, ...realViews }
   const asks = toAsks(chat)
   const onOpen = useOpenArtifact(actions)
+  const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
 
   const closeAll = () => canvas.tabs.forEach((id) => actions.close(id))
 
@@ -137,7 +128,10 @@ export const CanvasPreview = ({
             chat={chat}
             assistant={assistant}
             activeTab={canvas.active}
+            suggestions={suggestions}
+            isBusy={state.isBusy}
             onOpen={onOpen}
+            onAsk={actions.ask}
           />
         </div>
         <Canvas state={canvas} views={views} actions={actions} />

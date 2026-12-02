@@ -170,6 +170,24 @@
       "done": "done",
       "running": "running",
       "waiting": "waiting"
+    },
+    "composer": {
+      "label": "Ask a question",
+      "placeholder": "Ask about my projects, experience, skills… or type /",
+      "busy": "Answering — one moment…",
+      "send": "Send",
+      "commands": "Show commands"
+    },
+    "chips": {
+      "label": "Suggestions"
+    },
+    "slash": {
+      "title": "Commands",
+      "cv": "Download CV (PDF)",
+      "move": "move",
+      "run": "run",
+      "close": "close",
+      "noMatch": "<code>{command}</code> is not a command. Press ↵ to ask it as a question."
     }
   }
 }

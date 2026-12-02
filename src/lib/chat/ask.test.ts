@@ -1,0 +1,96 @@
+import { describe, expect, test } from 'vitest'
+import { askForFallback, askForIntent, planSubmit } from '@/lib/chat/ask'
+import { countWords } from '@/lib/chat/timing'
+import { getChat } from '@/lib/content/load'
+
+const EN = getChat('en')
+
+const intentOf = (id: string, chat = EN) => {
+  const found = chat.intents.find((intent) => intent.id === id)
+  if (!found) throw new Error(`no intent ${id}`)
+  return found
+}
+
+const askedId = (input: string, locale: 'en' | 'tr' | 'fr' = 'en') => {
+  const plan = planSubmit(input, getChat(locale), locale)
+  if (plan.kind !== 'ask') return plan.kind
+  const { source } = plan.request
+  return source.kind === 'intent' ? source.intentId : source.kind
+}
+
+describe('planSubmit', () => {
+  test('blank input plans nothing', () => {
+    expect(planSubmit('', EN, 'en')).toEqual({ kind: 'none' })
+    expect(planSubmit('   ', EN, 'en')).toEqual({ kind: 'none' })
+  })
+
+  test('/cv downloads instead of asking', () => {
+    expect(planSubmit('/cv', EN, 'en')).toEqual({ kind: 'cv' })
+    expect(planSubmit(' /CV ', EN, 'en')).toEqual({ kind: 'cv' })
+  })
+
+  test('a slash command asks its intent with its steps and words', () => {
+    const projects = intentOf('projects')
+    expect(planSubmit('/projects', EN, 'en')).toEqual({
+      kind: 'ask',
+      request: {
+        text: '/projects',
+        source: { kind: 'intent', intentId: 'projects', artifact: 'projects' },
+        stepCount: projects.steps.length,
+        wordCount: countWords(projects.reply),
+      },
+    })
+  })
+
+  test('keywords match in each language', () => {
+    expect(askedId('What have you built?')).toBe('projects')
+    expect(askedId('Projelerini göster', 'tr')).toBe('projects')
+    expect(askedId('Quelle est votre expérience ?', 'fr')).toBe('experience')
+  })
+
+  test('English keywords are the fallback in Turkish and French', () => {
+    expect(askedId('senin stack nedir', 'tr')).toBe('skills')
+    expect(askedId('Quel est votre stack ?', 'fr')).toBe('skills')
+  })
+
+  test('Turkish dotted and dotless capitals fold before matching', () => {
+    expect(askedId('İLETİŞİM BİLGİLERİN', 'tr')).toBe('contact')
+    expect(askedId('PROJELERİNİ GÖSTER', 'tr')).toBe('projects')
+  })
+
+  test('a slash command ignores case and anything after it', () => {
+    expect(askedId('/PROJECTS')).toBe('projects')
+    expect(askedId('/projects please')).toBe('projects')
+    expect(askedId('/contact', 'fr')).toBe('contact')
+  })
+
+  test('unmatched text and unknown commands get the fallback', () => {
+    const plan = planSubmit('Galatasaray or Fenerbahçe?', EN, 'en')
+    expect(plan).toEqual({
+      kind: 'ask',
+      request: {
+        text: 'Galatasaray or Fenerbahçe?',
+        source: { kind: 'fallback' },
+        stepCount: 0,
+        wordCount: countWords(EN.fallback),
+      },
+    })
+    expect(askedId('/xyz')).toBe('fallback')
+  })
+
+  test('the request keeps the trimmed text', () => {
+    const plan = planSubmit('  contact  ', EN, 'en')
+    expect(plan.kind === 'ask' && plan.request.text).toBe('contact')
+  })
+})
+
+describe('askForIntent and askForFallback', () => {
+  test('keep the given text', () => {
+    const contact = intentOf('contact')
+    expect(askForIntent('Contact', contact)).toMatchObject({
+      text: 'Contact',
+      source: { kind: 'intent', intentId: 'contact', artifact: 'contact' },
+    })
+    expect(askForFallback('hi', EN.fallback).text).toBe('hi')
+  })
+})

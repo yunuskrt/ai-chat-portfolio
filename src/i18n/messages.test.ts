@@ -62,6 +62,16 @@ describe('messages', () => {
     expect(mismatched).toEqual([])
   })
 
+  test.each(LOCALES)('%s keeps the English rich-text tags', (locale) => {
+    const tagsOf = (value: unknown) =>
+      [...String(value).matchAll(/<\/?(\w+)>/g)].map(([tag]) => tag).join()
+    const english = new Map(leaves(en))
+    const mismatched = leaves(MESSAGES[locale])
+      .filter(([path, value]) => tagsOf(value) !== tagsOf(english.get(path)))
+      .map(([path]) => path)
+    expect(mismatched).toEqual([])
+  })
+
   test.each(LOCALES)('%s has no empty or non-text values', (locale) => {
     const empty = leaves(MESSAGES[locale])
       .filter(([, value]) => typeof value !== 'string' || !value.trim())

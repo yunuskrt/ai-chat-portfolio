@@ -1,10 +1,12 @@
 'use client'
 
 import React, { useEffect, useMemo, useRef, useState } from 'react'
+import type { SuggestionChip } from '@/components/chat/SuggestionChips'
 import AssistantMessage from '@/components/chat/message-stream/AssistantMessage'
 import ReplyAnnouncer from '@/components/chat/message-stream/ReplyAnnouncer'
 import UserMessage from '@/components/chat/message-stream/UserMessage'
 import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
+import type { AskRequest } from '@/lib/chat/ask'
 import type { Message } from '@/lib/chat/reducer'
 import { parseReply, toPlainText } from '@/lib/chat/reply'
 import type { ActiveTab } from '@/lib/chat/tabs'
@@ -19,7 +21,10 @@ type Props = {
   chat: AnswerScript
   assistant: AssistantIdentity
   activeTab: ActiveTab | null
+  suggestions: SuggestionChip[]
+  isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
+  onAsk: (request: AskRequest) => void
 }
 
 // Space kept above a message scrolled to the top of the list
@@ -55,7 +60,10 @@ const MessageStream = ({
   chat,
   assistant,
   activeTab,
+  suggestions,
+  isBusy,
   onOpen,
+  onAsk,
 }: Props) => {
   const listRef = useRef<HTMLDivElement>(null)
   const [doneOnMount] = useState(
@@ -112,7 +120,10 @@ const MessageStream = ({
             photo={assistant.photo}
             initials={initials}
             activeTab={activeTab}
+            suggestions={suggestions}
+            isBusy={isBusy}
             onOpen={onOpen}
+            onAsk={onAsk}
           />
         ),
       )}

@@ -1,6 +1,7 @@
 'use client'
 
-import React, { type ReactNode } from 'react'
+import React, { useMemo, type ReactNode } from 'react'
+import Composer from '@/components/chat/Composer'
 import MessageStream, {
   type AssistantIdentity,
 } from '@/components/chat/MessageStream'
@@ -10,30 +11,49 @@ import ChatPane from '@/components/workspace/ChatPane'
 import SplitLayout from '@/components/workspace/SplitLayout'
 import { useCopilot } from '@/hooks/use-copilot'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
-import type { AnswerScript } from '@/lib/chat/answers'
+import { fallbackChips, listChips } from '@/lib/chat/suggestions'
+import type { ResolvedChat } from '@/lib/content/load'
 
 type Props = {
   contextBar: ReactNode
-  chat: AnswerScript
+  chat: ResolvedChat
   assistant: AssistantIdentity
+  cv: string
   views: CanvasViews
 }
 
-const Workspace = ({ contextBar, chat, assistant, views }: Props) => {
-  const [{ messages, canvas }, actions] = useCopilot()
+const Workspace = ({ contextBar, chat, assistant, cv, views }: Props) => {
+  const [{ messages, canvas, isBusy }, actions] = useCopilot()
   const onOpen = useOpenArtifact(actions)
+  const chips = useMemo(() => listChips(chat.intents), [chat])
+  const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
 
   return (
     <>
       <SplitLayout
         chat={
-          <ChatPane contextBar={contextBar}>
+          <ChatPane
+            contextBar={contextBar}
+            footer={
+              <Composer
+                chat={chat}
+                chips={chips}
+                cv={cv}
+                isBusy={isBusy}
+                isShortcutOn={canvas.sheet === null}
+                onAsk={actions.ask}
+              />
+            }
+          >
             <MessageStream
               messages={messages}
               chat={chat}
               assistant={assistant}
               activeTab={canvas.active}
+              suggestions={suggestions}
+              isBusy={isBusy}
               onOpen={onOpen}
+              onAsk={actions.ask}
             />
           </ChatPane>
         }

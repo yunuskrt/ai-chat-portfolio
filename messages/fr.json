@@ -170,6 +170,24 @@
       "done": "terminé",
       "running": "en cours",
       "waiting": "en attente"
+    },
+    "composer": {
+      "label": "Posez une question",
+      "placeholder": "Posez une question sur mes projets, mon expérience… ou tapez /",
+      "busy": "Réponse en cours — un instant…",
+      "send": "Envoyer",
+      "commands": "Afficher les commandes"
+    },
+    "chips": {
+      "label": "Suggestions"
+    },
+    "slash": {
+      "title": "Commandes",
+      "cv": "Télécharger le CV (PDF)",
+      "move": "naviguer",
+      "run": "exécuter",
+      "close": "fermer",
+      "noMatch": "<code>{command}</code> n'est pas une commande. Appuyez sur ↵ pour la poser comme question."
     }
   }
 }

@@ -1,10 +1,14 @@
 import React, { useMemo } from 'react'
+import SuggestionChips, {
+  type SuggestionChip,
+} from '@/components/chat/SuggestionChips'
 import ArtifactCard from '@/components/chat/message-stream/assistant-message/ArtifactCard'
 import Citations from '@/components/chat/message-stream/assistant-message/Citations'
 import ReplyText from '@/components/chat/message-stream/assistant-message/ReplyText'
 import StepsBlock from '@/components/chat/message-stream/assistant-message/StepsBlock'
 import Avatar from '@/components/workspace/Avatar'
 import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
+import type { AskRequest } from '@/lib/chat/ask'
 import type { AssistantMessage as AssistantMessageState } from '@/lib/chat/reducer'
 import { parseReply, takeWords } from '@/lib/chat/reply'
 import type { ActiveTab } from '@/lib/chat/tabs'
@@ -17,7 +21,10 @@ type Props = {
   photo: string
   initials: string
   activeTab: ActiveTab | null
+  suggestions: SuggestionChip[]
+  isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
+  onAsk: (request: AskRequest) => void
 }
 
 const AssistantMessage = ({
@@ -27,7 +34,10 @@ const AssistantMessage = ({
   photo,
   initials,
   activeTab,
+  suggestions,
+  isBusy,
   onOpen,
+  onAsk,
 }: Props) => {
   const { source, phase, stepsDone, visibleWords } = message
   const answer = useMemo(() => resolveAnswer(source, chat), [source, chat])
@@ -51,6 +61,9 @@ const AssistantMessage = ({
         )}
         {shown.length > 0 && (
           <ReplyText segments={shown} isStreaming={phase === 'streaming'} />
+        )}
+        {isDone && source.kind === 'fallback' && (
+          <SuggestionChips chips={suggestions} isBusy={isBusy} onAsk={onAsk} />
         )}
         {isDone && answer.artifact && (
           <ArtifactCard

@@ -1,22 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react'
-import {
-  INITIAL_WORKSPACE,
-  workspaceReducer,
-  type AskSource,
-} from '@/lib/chat/reducer'
+import type { AskRequest } from '@/lib/chat/ask'
+import { INITIAL_WORKSPACE, workspaceReducer } from '@/lib/chat/reducer'
 import type { ActiveTab } from '@/lib/chat/tabs'
 import { buildSchedule, finalActions } from '@/lib/chat/timing'
 import type { ArtifactId } from '@/lib/content/schemas'
 import { prefersReducedMotion } from '@/lib/motion'
-
-export type AskRequest = {
-  text: string
-  source: AskSource
-  stepCount: number
-  wordCount: number
-}
 
 export type CanvasActions = {
   open: (id: ArtifactId) => void
