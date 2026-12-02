@@ -64,7 +64,7 @@ Load ─▶ intro message + Summary artifact already open
 ### C) Composer
 
 - Text input, send button, a row of **suggestion chips** (AI projects first).
-- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/blog`, `/contact`, `/cv`, `/all`), filtered as you type, keyboard navigable (↑ ↓ Enter Esc). Commands for empty sections are hidden (`/blog` while there are no posts).
+- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/contact`, `/cv`, `/all`), filtered as you type, keyboard navigable (↑ ↓ Enter Esc). Commands for empty sections are hidden.
 - Pressing `/` anywhere outside a text field focuses the composer.
 - Free text is matched to an intent by keywords (see Data Models). Order of intent rules decides ties.
 
@@ -89,7 +89,6 @@ Load ─▶ intro message + Summary artifact already open
 | Projects       | `projects.tsx`     | Featured projects first (AI first), generated line artwork (D11), category, summary, stack pills, links, expandable case study |
 | Experience     | `experience.tsx`   | Skills grouped by area (AI marked primary), work timeline with highlights |
 | Credentials    | `credentials.tsx`  | Certificates (with verify links), education                              |
-| Writing        | `writing.md`       | Blog posts. Hidden everywhere (chip, `/blog`, tab, Show everything) until posts exist (D09) |
 | Contact        | `contact.tsx`      | Email (copy), LinkedIn, GitHub, other links, CV download                 |
 | Everything     | `everything.tsx`   | All of the above on one page                                             |
 
@@ -163,7 +162,6 @@ Project      { id, category: L, featured?: boolean, ai?: boolean, title, start, 
                stack: string[], links: { label: L, url }[] }
 Education    { school: L, degree: L, location: L, start, end, url }
 Certificate  { name, issuer, date, verifyUrl }        // official names, not translated
-Post         { title: L, date, url, excerpt: L, lang?: Locale }
 Contact      { email, phone?, location: L, links: { label, url }[] }
 ```
 
@@ -173,7 +171,7 @@ Contact      { email, phone?, location: L, links: { label, url }[] }
 
 ```ts
 ArtifactId   'summary' | 'projects' | 'experience' | 'credentials'
-             | 'writing' | 'contact' | 'everything'
+             | 'contact' | 'everything'
 Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
                keywords: { en: string[]; tr: string[]; fr: string[] },
                steps: { tool, arg }[],         // identifiers, not translated
@@ -259,11 +257,11 @@ public/                CV PDF, profile photo, project artwork, OG image
 
 ## 🎯 MVP Scope
 
-- **UI:** header with language switcher and theme toggle, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, chat-only / artifact-only view toggle, mobile bottom sheet, all seven artifacts, Show everything
+- **UI:** header with language switcher and theme toggle, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, chat-only / artifact-only view toggle, mobile bottom sheet, all six artifacts, Show everything
 - **Languages:** English, Turkish and French for all UI, content and chat answers; prefixed URLs; browser-language detection
 - **Content:** everything in `portfolio.json`, with the developer's updated AI projects, skills and certificates before launch
 - **Quality:** responsive (375 → 1440+), keyboard and screen-reader usable, reduced motion, light and dark with a toggle, SEO in all three languages, deployed on the real domain
-- **Postponed:** real LLM answers, analytics (D10), blog content
+- **Postponed:** real LLM answers, analytics (D10)
 
 ---
 
@@ -295,5 +293,5 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 - **Setup stage.** The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
 - Content comes from the previous site and CV; AI projects, AI skills, certificates and the new headline are still `TODO`. The previous site's Turkish and French texts are the starting point for translations.
-- Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals and the empty Writing section (Phase 06).
+- Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.

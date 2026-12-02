@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { LOCALES } from '@/i18n/locales'
 
 const text = z.string().trim().min(1)
 
@@ -18,8 +17,6 @@ const externalUrl = z.httpUrl()
 const publicPath = z
   .string()
   .regex(/^\/[^/\s]\S*$/, { error: 'Expected a path starting with /' })
-
-const localeSchema = z.enum(LOCALES)
 
 const isOrdered = (range: { start: string; end: string | null }) =>
   range.end === null || range.end >= range.start
@@ -135,14 +132,6 @@ export const certificateSchema = z.strictObject({
   verifyUrl: externalUrl,
 })
 
-export const postSchema = z.strictObject({
-  title: localizedSchema,
-  date: isoMonth,
-  url: externalUrl,
-  excerpt: localizedSchema,
-  lang: localeSchema.optional(),
-})
-
 export const contactSchema = z.strictObject({
   email: z.email(),
   phone: text.optional(),
@@ -168,7 +157,6 @@ export const portfolioSchema = z.strictObject({
     .superRefine(uniqueBy('project id', (project) => project.id)),
   education: z.array(educationSchema).min(1),
   certificates: z.array(certificateSchema),
-  posts: z.array(postSchema),
   contact: contactSchema,
 })
 
@@ -177,7 +165,6 @@ export const ARTIFACT_IDS = [
   'projects',
   'experience',
   'credentials',
-  'writing',
   'contact',
   'everything',
 ] as const
@@ -231,7 +218,6 @@ export type Experience = z.infer<typeof experienceSchema>
 export type Project = z.infer<typeof projectSchema>
 export type Education = z.infer<typeof educationSchema>
 export type Certificate = z.infer<typeof certificateSchema>
-export type Post = z.infer<typeof postSchema>
 export type Contact = z.infer<typeof contactSchema>
 export type Portfolio = z.infer<typeof portfolioSchema>
 export type ArtifactId = z.infer<typeof artifactIdSchema>

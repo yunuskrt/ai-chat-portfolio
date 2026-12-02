@@ -85,7 +85,6 @@ const validPortfolio = () => ({
     },
   ],
   certificates: [],
-  posts: [],
   contact: {
     email: 'person@example.com',
     location: l('location'),
@@ -147,13 +146,6 @@ const sampleCertificate = () => ({
   issuer: 'Issuer',
   date: '2024-02',
   verifyUrl: 'https://issuer.example/verify/1',
-})
-
-const samplePost = () => ({
-  title: l('post'),
-  date: '2024-04',
-  url: 'https://blog.example/post',
-  excerpt: l('excerpt'),
 })
 
 describe('localizedSchema', () => {
@@ -314,21 +306,18 @@ describe('portfolioSchema', () => {
     )
   })
 
-  test('accepts empty certificates and posts', () => {
+  test('accepts empty certificates', () => {
     const data = validPortfolio()
     expect(data.certificates).toEqual([])
-    expect(data.posts).toEqual([])
     expectValid(portfolioSchema.safeParse(data))
   })
 
-  test('accepts filled certificates and posts', () => {
+  test('accepts filled certificates', () => {
     const data = validPortfolio()
-    const posts = [samplePost(), { ...samplePost(), lang: 'tr' }]
     expectValid(
       portfolioSchema.safeParse({
         ...data,
         certificates: [sampleCertificate()],
-        posts,
       }),
     )
   })
@@ -347,14 +336,6 @@ describe('portfolioSchema', () => {
     expectInvalid(result, ['certificates', 0, 'issuer'])
     expectInvalid(result, ['certificates', 0, 'date'])
     expectInvalid(result, ['certificates', 0, 'verifyUrl'])
-  })
-
-  test('rejects a post in an unsupported language', () => {
-    const result = portfolioSchema.safeParse({
-      ...validPortfolio(),
-      posts: [{ ...samplePost(), lang: 'de' }],
-    })
-    expectInvalid(result, ['posts', 0, 'lang'])
   })
 
   test.each(['company.example', 'ftp://company.example', ''])(

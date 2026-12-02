@@ -27,7 +27,7 @@ describe('ARTIFACT_FILES', () => {
   test('gives every artifact a unique file name', () => {
     const files = ARTIFACT_IDS.map((id) => ARTIFACT_FILES[id])
     expect(new Set(files).size).toBe(ARTIFACT_IDS.length)
-    expect(ARTIFACT_FILES.writing).toBe('writing.md')
+    expect(ARTIFACT_FILES.contact).toBe('contact.tsx')
   })
 })
 

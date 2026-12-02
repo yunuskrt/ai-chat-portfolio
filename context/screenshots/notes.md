@@ -41,7 +41,7 @@ Settled in Phase 06; the same outcomes are recorded in `context/todo.md` § Sett
 | D02 | Motion | CSS only: the design's keyframes and transitions, each with a reduced-motion path |
 | D01 | UI kit | Base UI parts, restyled to the tokens; chat stream, agent steps, canvas and sheet stay bespoke |
 | D11 | Project visuals | Generated artwork: line illustrations in the style of the Lineup card (D04), one per project, decorative |
-| D09 | Writing with no posts | Hidden until posts exist: no chip, no `/blog`, no tab, no section in Show everything. Screen D10 (writing empty state) is not used |
+| D09 | Writing with no posts | **Superseded:** the developer removed Writing entirely (no blog, no posts, no `/blog`, no tab). Screen D10 (writing empty state) is not used |
 | D12 | Disclosure line (placement only) | Under the composer on desktop, in the context bar on mobile. Wording stays open for Phase 23 |
 
 ## Conflicts — decided in Phase 06

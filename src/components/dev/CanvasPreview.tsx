@@ -13,7 +13,6 @@ const FILLER_BLOCKS: Record<(typeof ARTIFACT_IDS)[number], number> = {
   projects: 12,
   experience: 8,
   credentials: 4,
-  writing: 2,
   contact: 1,
   everything: 24,
 }

@@ -39,7 +39,8 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 16 — Projects Artifact**: Featured-first cards, generated artwork, stack pills, links, case study expand. → needs D11
 - [x] **Phase 17 — Experience Artifact**: Skills grouped by area with AI primary, work timeline with highlights.
 - [x] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
-- [ ] **Phase 19 — Contact & Writing Artifacts**: Contact card, copy email, CV download, writing list. → needs D06, D09, D14
+- [x] **Fix — Remove Writing**: Writing artifact, posts schema and blog removed from code and docs
+- [ ] **Phase 19 — Contact Artifact**: Contact card, copy email, CV download. → needs D06, D14
 - [ ] **Phase 20 — Show Everything View**: All sections on one page, anchors, server-rendered per locale. → needs D08
 
 ## Part 4 — Chat Engine
@@ -86,7 +87,7 @@ Settle each before the phase that needs it. Update the row only when the develop
 | D07 | Theme      | Light and dark; follows the system by default, header toggle overrides and is remembered       |
 | D01 | UI kit     | Base UI parts, restyled to the tokens; chat stream, agent steps, canvas and sheet stay bespoke |
 | D02 | Motion     | CSS only: keyframes and transitions from the tokens, each with a reduced-motion path           |
-| D09 | Writing with no posts | Hidden until posts exist: no chip, no `/blog`, no tab, no section in Show everything |
+| D09 | Writing and blog | Removed: no blog, no posts, no `/blog`, no Writing tab or section |
 | D11 | Project visuals | Generated artwork: line illustrations in the design's style, one per project, decorative  |
 | D13 | Palette and type | Claude Design v1 (`context/docs/design-tokens.css`): paper/graphite, ember accent, Geist + Geist Mono; 12px text floor |
 
@@ -97,5 +98,4 @@ Settle each before the phase that needs it. Update the row only when the develop
 Not phases yet — promoted into a part above only when scoped.
 
 - Real LLM answers through a small serverless endpoint over the same content
-- Blog posts and a writing pipeline
 - Analytics dashboards, if D10 chooses none

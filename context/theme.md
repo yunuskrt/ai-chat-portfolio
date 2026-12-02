@@ -154,7 +154,7 @@ These hold in any final design.
 
 ### Show everything
 
-- Every section on one page in the canvas (desktop) or sheet (mobile), in the order: summary, about, skills, projects, experience, certificates, education, writing, contact. Writing appears only when there are posts (D09).
+- Every section on one page in the canvas (desktop) or sheet (mobile), in the order: summary, about, skills, projects, experience, certificates, education, contact.
 
 ### Contact actions
 
@@ -175,4 +175,4 @@ These hold in any final design.
 
 ### Empty content
 
-- A section whose list is empty is hidden with its chip, its slash command, its tab and its place in Show everything. For Writing this is D09.
+- A section whose list is empty is hidden with its chip, its slash command, its tab and its place in Show everything.
