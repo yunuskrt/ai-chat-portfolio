@@ -38,7 +38,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Fix — Summary Parts Folders**: SummaryPhoto and SummaryFigures moved into their parents' subfolders
 - [x] **Phase 16 — Projects Artifact**: Featured-first cards, generated artwork, stack pills, links, case study expand. → needs D11
 - [x] **Phase 17 — Experience Artifact**: Skills grouped by area with AI primary, work timeline with highlights.
-- [ ] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
+- [x] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
 - [ ] **Phase 19 — Contact & Writing Artifacts**: Contact card, copy email, CV download, writing list. → needs D06, D09, D14
 - [ ] **Phase 20 — Show Everything View**: All sections on one page, anchors, server-rendered per locale. → needs D08
 

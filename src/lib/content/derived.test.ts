@@ -268,6 +268,10 @@ describe('formatYearRange', () => {
     expect(formatYearRange('2024-05', '2024-10', locale)).toBe('2024')
   })
 
+  test.each(LOCALES)('shows the year of a single month in %s', (locale) => {
+    expect(formatYearRange('2025-03', '2025-03', locale)).toBe('2025')
+  })
+
   test.each(LOCALES)('shows both years across years in %s', (locale) => {
     const range = formatYearRange('2023-04', '2024-05', locale)
     expect(range).toMatch(/^2023\s*[–-]\s*2024$/)

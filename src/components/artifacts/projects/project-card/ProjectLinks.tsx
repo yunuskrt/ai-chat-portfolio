@@ -12,7 +12,7 @@ type Props = {
 const ICON = 'size-4'
 
 const ProjectLinks = ({ links }: Props) => {
-  const t = useTranslations('artifacts.projects')
+  const t = useTranslations('artifacts.links')
 
   return (
     <div className="flex max-w-full flex-wrap gap-2">

@@ -60,6 +60,9 @@
     }
   },
   "artifacts": {
+    "links": {
+      "newTab": "yeni sekmede açılır"
+    },
     "skills": {
       "primary": "Ana odak",
       "more": "{count} tane daha",
@@ -94,7 +97,6 @@
       "count": "{count, plural, other {# proje}}",
       "aiFirst": "Önce yapay zeka projeleri",
       "more": "Diğer projeler",
-      "newTab": "yeni sekmede açılır",
       "caseStudy": {
         "toggle": "Vaka çalışması",
         "overview": "Genel bakış",
@@ -112,6 +114,18 @@
         "order": "En yeniden eskiye",
         "ongoing": "{start} – günümüz",
         "now": "Şu an"
+      }
+    },
+    "credentials": {
+      "certificates": {
+        "title": "Sertifikalar",
+        "verify": "Doğrula"
+      },
+      "education": {
+        "title": "Eğitim"
+      },
+      "languages": {
+        "title": "Konuştuğum diller"
       }
     }
   }

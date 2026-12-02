@@ -60,6 +60,9 @@
     }
   },
   "artifacts": {
+    "links": {
+      "newTab": "opens in a new tab"
+    },
     "skills": {
       "primary": "Primary focus",
       "more": "{count} more",
@@ -94,7 +97,6 @@
       "count": "{count, plural, one {# project} other {# projects}}",
       "aiFirst": "AI projects first",
       "more": "More projects",
-      "newTab": "opens in a new tab",
       "caseStudy": {
         "toggle": "Case study",
         "overview": "Overview",
@@ -112,6 +114,18 @@
         "order": "Most recent first",
         "ongoing": "{start} – present",
         "now": "Now"
+      }
+    },
+    "credentials": {
+      "certificates": {
+        "title": "Certificates",
+        "verify": "Verify"
+      },
+      "education": {
+        "title": "Education"
+      },
+      "languages": {
+        "title": "Languages I speak"
       }
     }
   }
