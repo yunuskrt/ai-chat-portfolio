@@ -4,7 +4,7 @@ import React from 'react'
 import { Button } from '@/components/ui/button'
 import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
-import { useCanvasTabs } from '@/hooks/use-canvas-tabs'
+import { useCopilot, type AskRequest } from '@/hooks/use-copilot'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import { ARTIFACT_IDS } from '@/lib/content/schemas'
 
@@ -31,13 +31,50 @@ const FILLER_VIEWS: CanvasViews = Object.fromEntries(
   ]),
 )
 
+const PROJECTS_SOURCE = {
+  kind: 'intent',
+  intentId: 'projects',
+  artifact: 'projects',
+} as const
+
+const SAMPLE_ASKS: { label: string; request: AskRequest }[] = [
+  {
+    label: 'ask projects',
+    request: {
+      text: 'Show me your projects',
+      source: PROJECTS_SOURCE,
+      stepCount: 3,
+      wordCount: 40,
+    },
+  },
+  {
+    label: 'ask long',
+    request: {
+      text: 'Tell me everything about your projects',
+      source: PROJECTS_SOURCE,
+      stepCount: 3,
+      wordCount: 150,
+    },
+  },
+  {
+    label: 'ask fallback',
+    request: {
+      text: 'What is the weather?',
+      source: { kind: 'fallback' },
+      stepCount: 0,
+      wordCount: 24,
+    },
+  },
+]
+
 type CanvasPreviewProps = { views?: CanvasViews }
 
 export const CanvasPreview = ({ views: realViews }: CanvasPreviewProps) => {
-  const [state, actions] = useCanvasTabs()
+  const [state, actions] = useCopilot()
+  const { canvas } = state
   const views = { ...FILLER_VIEWS, ...realViews }
 
-  const closeAll = () => state.tabs.forEach((id) => actions.close(id))
+  const closeAll = () => canvas.tabs.forEach((id) => actions.close(id))
 
   return (
     <div className="flex flex-col gap-4">
@@ -66,19 +103,17 @@ export const CanvasPreview = ({ views: realViews }: CanvasPreviewProps) => {
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button
-          variant="secondary"
-          onClick={() => actions.startGenerating('projects')}
-        >
-          Start generating projects
-        </Button>
-        <Button
-          variant="secondary"
-          disabled={state.generating === null}
-          onClick={actions.finishGenerating}
-        >
-          Finish generating
-        </Button>
+        {SAMPLE_ASKS.map(({ label, request }) => (
+          <Button
+            key={label}
+            variant="secondary"
+            className="font-mono font-normal"
+            disabled={state.isBusy}
+            onClick={() => actions.ask(request)}
+          >
+            {label}
+          </Button>
+        ))}
         <Button variant="ghost" onClick={closeAll}>
           Close all
         </Button>
@@ -87,11 +122,11 @@ export const CanvasPreview = ({ views: realViews }: CanvasPreviewProps) => {
         {JSON.stringify(state)}
       </pre>
       <div className="flex h-160 w-full max-w-192 overflow-hidden rounded-xl border border-line">
-        <Canvas state={state} views={views} actions={actions} />
+        <Canvas state={canvas} views={views} actions={actions} />
       </div>
       <ArtifactSheet
-        sheet={state.sheet}
-        tabs={state.tabs}
+        sheet={canvas.sheet}
+        tabs={canvas.tabs}
         views={views}
         onSwitch={actions.openSheet}
         onClose={actions.closeSheet}

@@ -186,17 +186,19 @@ UI copy that is not portfolio content (buttons, empty states, step summaries lik
 ### Session state (client only, not persisted)
 
 ```ts
+AnswerSource { kind: 'intro' } | { kind: 'fallback' } | { kind: 'intent', intentId, artifact }
 Message      { kind: 'user', id, text }
-           | { kind: 'assistant', id, intentId | null, phase: 'steps' | 'streaming' | 'done',
+           | { kind: 'assistant', id, source: AnswerSource, phase: 'steps' | 'streaming' | 'done',
                stepsDone: number, visibleWords: number }
-Workspace    { messages: Message[], tabs: ArtifactId[],
-               activeTab: ArtifactId | 'generating' | null,
+CanvasState  { tabs: ArtifactId[],
+               active: ArtifactId | 'generating' | null,
                generating: ArtifactId | null,   // artifact being built; its tab sits last
                seen: ArtifactId[],              // first-seen order, for the empty canvas
-               isBusy: boolean, sheet: ArtifactId | null }
+               sheet: ArtifactId | null }
+Workspace    { messages: Message[], canvas: CanvasState, isBusy: boolean }
 ```
 
-Tab rules (open, activate, close, generating) are pure functions in `src/lib/chat/tabs.ts`; the reducer calls them.
+Tab rules (open, activate, close, generating) are pure functions in `src/lib/chat/tabs.ts`; the reducer (`src/lib/chat/reducer.ts`) calls them. Answer timing is a pure schedule in `src/lib/chat/timing.ts` that `useCopilot` plays back.
 
 Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits except the **language cookie**, the **theme preference** and the **view choice** (K).
 

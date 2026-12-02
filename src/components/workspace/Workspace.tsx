@@ -4,7 +4,7 @@ import React, { type ReactNode } from 'react'
 import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
 import SplitLayout from '@/components/workspace/SplitLayout'
-import { useCanvasTabs } from '@/hooks/use-canvas-tabs'
+import { useCopilot } from '@/hooks/use-copilot'
 
 type Props = {
   chat: ReactNode
@@ -12,7 +12,7 @@ type Props = {
 }
 
 const Workspace = ({ chat, views }: Props) => {
-  const [canvas, actions] = useCanvasTabs()
+  const [{ canvas }, actions] = useCopilot()
 
   return (
     <>

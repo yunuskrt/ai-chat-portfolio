@@ -7,7 +7,7 @@ import CanvasTabs from '@/components/workspace/canvas/CanvasTabs'
 import GeneratingSkeleton from '@/components/workspace/canvas/GeneratingSkeleton'
 import CanvasPane from '@/components/workspace/CanvasPane'
 import { revealInStrip } from '@/components/workspace/shared'
-import type { CanvasActions } from '@/hooks/use-canvas-tabs'
+import type { CanvasActions } from '@/hooks/use-copilot'
 import {
   GENERATING_TAB,
   type ActiveTab,
