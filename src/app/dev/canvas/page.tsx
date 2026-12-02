@@ -1,10 +1,12 @@
 import React from 'react'
 import { notFound } from 'next/navigation'
+import Contact from '@/components/artifacts/Contact'
 import Credentials from '@/components/artifacts/Credentials'
 import Experience from '@/components/artifacts/Experience'
 import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
 import { CanvasPreview } from '@/components/dev/CanvasPreview'
+import { ToastProvider } from '@/components/ui/toast'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
 import { getPortfolio } from '@/lib/content/load'
 
@@ -28,8 +30,15 @@ const SAMPLE_CERTIFICATES = [
 
 const DevCanvasPage = ({}: Props) => {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { profile, skills, experience, projects, education, certificates } =
-    getPortfolio('en')
+  const {
+    profile,
+    skills,
+    experience,
+    projects,
+    education,
+    certificates,
+    contact,
+  } = getPortfolio('en')
 
   return (
     <main className="mx-auto flex max-w-wide flex-col gap-6 p-5 md:p-8">
@@ -37,33 +46,42 @@ const DevCanvasPage = ({}: Props) => {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Canvas</h1>
           <p className="text-sm text-muted">
-            Tabs, skeleton, empty state, real Summary, Projects, Experience and
-            Credentials (sample certificates) · dev only
+            Tabs, skeleton, empty state, real Summary, Projects, Experience,
+            Credentials (sample certificates) and Contact · dev only
           </p>
         </div>
         <ThemeToggle />
       </header>
-      <CanvasPreview
-        views={{
-          summary: (
-            <Summary
-              profile={profile}
-              skills={skills}
-              projects={projects}
-              certificates={certificates}
-            />
-          ),
-          projects: <Projects projects={projects} />,
-          experience: <Experience skills={skills} experience={experience} />,
-          credentials: (
-            <Credentials
-              certificates={SAMPLE_CERTIFICATES}
-              education={education}
-              languages={profile.spokenLanguages}
-            />
-          ),
-        }}
-      />
+      <ToastProvider>
+        <CanvasPreview
+          views={{
+            summary: (
+              <Summary
+                profile={profile}
+                skills={skills}
+                projects={projects}
+                certificates={certificates}
+              />
+            ),
+            projects: <Projects projects={projects} />,
+            experience: <Experience skills={skills} experience={experience} />,
+            credentials: (
+              <Credentials
+                certificates={SAMPLE_CERTIFICATES}
+                education={education}
+                languages={profile.spokenLanguages}
+              />
+            ),
+            contact: (
+              <Contact
+                contact={contact}
+                status={profile.status}
+                cv={profile.cv}
+              />
+            ),
+          }}
+        />
+      </ToastProvider>
     </main>
   )
 }

@@ -2,6 +2,7 @@ import React from 'react'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale } from 'next-intl/server'
 import { geistMono, geistSans } from '@/app/fonts'
+import { ToastProvider } from '@/components/ui/toast'
 import ThemeScript from '@/components/workspace/ThemeScript'
 import { routing } from '@/i18n/routing'
 import '@/app/globals.css'
@@ -25,7 +26,9 @@ const LocaleLayout = async ({ children }: Props) => {
       </head>
       <body>
         <NextIntlClientProvider>
-          <div className="isolate">{children}</div>
+          <ToastProvider>
+            <div className="isolate">{children}</div>
+          </ToastProvider>
         </NextIntlClientProvider>
       </body>
     </html>

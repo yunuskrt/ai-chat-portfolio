@@ -40,7 +40,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 17 — Experience Artifact**: Skills grouped by area with AI primary, work timeline with highlights.
 - [x] **Phase 18 — Credentials Artifact**: Certificates with verify links, education list.
 - [x] **Fix — Remove Writing**: Writing artifact, posts schema and blog removed from code and docs
-- [ ] **Phase 19 — Contact Artifact**: Contact card, copy email, CV download. → needs D06, D14
+- [x] **Phase 19 — Contact Artifact**: Contact card, copy email, CV download. → needs D06, D14
 - [ ] **Phase 20 — Show Everything View**: All sections on one page, anchors, server-rendered per locale. → needs D08
 
 ## Part 4 — Chat Engine
@@ -72,12 +72,9 @@ Settle each before the phase that needs it. Update the row only when the develop
 | ID  | Decision                                  | Options                                                     | Needed by |
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
 | D04 | Hosting                                   | Vercel · other                                             | 33        |
-| D05 | Contact form                              | Email and links only · form with a send endpoint            | 19        |
-| D06 | Phone number on the site                  | Show · hide                                                 | 19        |
 | D08 | Artifact URLs and crawlable content       | Hash per artifact · separate routes · single page only      | 20        |
 | D10 | Analytics                                 | None · privacy-friendly analytics                           | 28        |
 | D12 | How the site says answers are prewritten  | Wording in EN, TR, FR (placement settled in Phase 06: under the composer on desktop, context bar on mobile) | 23        |
-| D14 | CV per language                           | One English CV for all · a CV file per language             | 19        |
 
 ### Settled
 
@@ -90,6 +87,9 @@ Settle each before the phase that needs it. Update the row only when the develop
 | D09 | Writing and blog | Removed: no blog, no posts, no `/blog`, no Writing tab or section |
 | D11 | Project visuals | Generated artwork: line illustrations in the design's style, one per project, decorative  |
 | D13 | Palette and type | Claude Design v1 (`context/docs/design-tokens.css`): paper/graphite, ember accent, Geist + Geist Mono; 12px text floor |
+| D05 | Contact form | Email and links only (copy email, mailto, profile links, CV); no form or send endpoint |
+| D06 | Phone number on the site | Hidden; the number stays in content and is not read |
+| D14 | CV per language | One English CV (`/cv.pdf`) for every language; per-language files can be added later with no code change |
 
 ---
 

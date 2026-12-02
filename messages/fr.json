@@ -126,6 +126,21 @@
       "languages": {
         "title": "Langues parlées"
       }
+    },
+    "contact": {
+      "title": "Parlons-en",
+      "email": {
+        "label": "E-mail",
+        "copy": "Copier",
+        "copyLabel": "Copier l'e-mail",
+        "copied": "Copié",
+        "toast": "E-mail copié",
+        "failed": "Copie impossible. Sélectionnez l'adresse pour la copier."
+      },
+      "open": "Ouvrir",
+      "cv": {
+        "download": "Télécharger le CV"
+      }
     }
   }
 }

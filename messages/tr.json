@@ -126,6 +126,21 @@
       "languages": {
         "title": "Konuştuğum diller"
       }
+    },
+    "contact": {
+      "title": "Konuşalım",
+      "email": {
+        "label": "E-posta",
+        "copy": "Kopyala",
+        "copyLabel": "E-postayı kopyala",
+        "copied": "Kopyalandı",
+        "toast": "E-posta kopyalandı",
+        "failed": "Kopyalanamadı. Adresi seçip kopyalayabilirsin."
+      },
+      "open": "Aç",
+      "cv": {
+        "download": "CV'yi indir"
+      }
     }
   }
 }

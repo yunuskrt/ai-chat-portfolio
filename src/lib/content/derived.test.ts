@@ -4,6 +4,7 @@ import {
   CORE_STACK_LIMIT,
   formatMonth,
   formatMonthRange,
+  formatUrlLabel,
   formatYearRange,
   getCoreStack,
   getFigures,
@@ -15,6 +16,7 @@ import {
   sortExperience,
   sortProjects,
 } from '@/lib/content/derived'
+import { getPortfolio } from '@/lib/content/load'
 
 describe('getFigures', () => {
   test('counts projects, skill areas and certificates', () => {
@@ -175,6 +177,40 @@ describe('sortExperience', () => {
     const before = structuredClone(roles)
     sortExperience(roles)
     expect(roles).toEqual(before)
+  })
+})
+
+describe('formatUrlLabel', () => {
+  test.each([
+    [
+      'https://www.linkedin.com/in/yunus-kerestecio%C4%9Flu-8b6570249/',
+      'linkedin.com/in/yunus-kerestecioğlu-8b6570249',
+    ],
+    ['https://github.com/yunuskrt', 'github.com/yunuskrt'],
+    ['https://leetcode.com/u/ykerestecioglu/', 'leetcode.com/u/ykerestecioglu'],
+    ['https://example.com', 'example.com'],
+    ['https://example.com/', 'example.com'],
+    ['http://www.example.com/a/b//', 'example.com/a/b'],
+  ])('%s → %s', (url, label) => {
+    expect(formatUrlLabel(url)).toBe(label)
+  })
+
+  test('keeps a malformed escape as it is instead of throwing', () => {
+    expect(formatUrlLabel('https://example.com/a%E0%A4b')).toBe(
+      'example.com/a%E0%A4b',
+    )
+  })
+
+  test('formats every contact link in the real content', () => {
+    for (const { url } of getPortfolio('en').contact.links) {
+      expect(formatUrlLabel(url)).not.toMatch(/^https?:|%[0-9A-F]{2}|\/$/i)
+    }
+  })
+
+  test('keeps a www that is not at the start', () => {
+    expect(formatUrlLabel('https://docs.www.example.com/x')).toBe(
+      'docs.www.example.com/x',
+    )
   })
 })
 

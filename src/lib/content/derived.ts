@@ -91,6 +91,21 @@ const CODE_HOSTS = new Set(['github.com', 'www.github.com'])
 export const getLinkKind = (url: string): LinkKind =>
   CODE_HOSTS.has(new URL(url).hostname) ? 'code' : 'demo'
 
+const safeDecode = (value: string): string => {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
+
+export const formatUrlLabel = (url: string): string => {
+  const { hostname, pathname } = new URL(url)
+  const host = hostname.replace(/^www\./, '')
+  const path = safeDecode(pathname).replace(/\/+$/, '')
+  return `${host}${path}`
+}
+
 export const getSkillAreas = (
   skills: readonly { area: string; primary?: boolean }[],
 ): string[] => primaryFirst(skills).map((group) => group.area)

@@ -5,7 +5,7 @@ import { Toast as BaseToast } from '@base-ui/react/toast'
 import { Check } from 'lucide-react'
 
 // matches --duration-toast-hold in globals.css
-const TOAST_HOLD_MS = 2400
+export const TOAST_HOLD_MS = 2400
 
 export const useToastManager = BaseToast.useToastManager
 
@@ -33,7 +33,8 @@ export const ToastProvider = ({ children }: ToastProviderProps) => {
     <BaseToast.Provider timeout={TOAST_HOLD_MS}>
       {children}
       <BaseToast.Portal>
-        <BaseToast.Viewport className="fixed inset-x-0 bottom-6 mx-auto flex w-max max-w-[calc(100vw-2rem)] flex-col items-center gap-2">
+        {/* z-10: overlays stack by DOM order; the toast must top the sheet */}
+        <BaseToast.Viewport className="fixed inset-x-0 bottom-6 z-10 mx-auto flex w-max max-w-[calc(100vw-2rem)] flex-col items-center gap-2">
           <ToastList />
         </BaseToast.Viewport>
       </BaseToast.Portal>

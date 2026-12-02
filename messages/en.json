@@ -126,6 +126,21 @@
       "languages": {
         "title": "Languages I speak"
       }
+    },
+    "contact": {
+      "title": "Let's talk",
+      "email": {
+        "label": "Email",
+        "copy": "Copy",
+        "copyLabel": "Copy email",
+        "copied": "Copied",
+        "toast": "Email copied",
+        "failed": "Couldn't copy. Select the address to copy it."
+      },
+      "open": "Open",
+      "cv": {
+        "download": "Download CV"
+      }
     }
   }
 }
