@@ -1,11 +1,21 @@
 'use client'
 
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import type { SuggestionChip } from '@/components/chat/SuggestionChips'
 import AssistantMessage from '@/components/chat/message-stream/AssistantMessage'
 import ReplyAnnouncer from '@/components/chat/message-stream/ReplyAnnouncer'
 import UserMessage from '@/components/chat/message-stream/UserMessage'
-import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
+import {
+  latestArtifactAnswer,
+  resolveAnswer,
+  type AnswerScript,
+} from '@/lib/chat/answers'
 import type { AskRequest } from '@/lib/chat/ask'
 import type { Message } from '@/lib/chat/reducer'
 import { parseReply, toPlainText } from '@/lib/chat/reply'
@@ -21,6 +31,8 @@ type Props = {
   chat: AnswerScript
   assistant: AssistantIdentity
   activeTab: ActiveTab | null
+  // Artifact views for the chat-only preview; null outside that view
+  previews?: Partial<Record<ArtifactId, ReactNode>> | null
   suggestions: SuggestionChip[]
   isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
@@ -61,6 +73,7 @@ const MessageStream = ({
   chat,
   assistant,
   activeTab,
+  previews,
   suggestions,
   isBusy,
   onOpen,
@@ -78,6 +91,7 @@ const MessageStream = ({
   )
   const initials = useMemo(() => getInitials(assistant.name), [assistant.name])
   const newestUser = lastUserId(messages)
+  const latest = previews ? latestArtifactAnswer(messages, chat) : null
 
   const pinned = useRef<string | null>(null)
 
@@ -122,6 +136,11 @@ const MessageStream = ({
             photo={assistant.photo}
             initials={initials}
             activeTab={activeTab}
+            preview={
+              latest?.id === message.id
+                ? previews?.[latest.artifact]
+                : undefined
+            }
             suggestions={suggestions}
             isBusy={isBusy}
             onOpen={onOpen}

@@ -173,7 +173,11 @@
     "card": {
       "view": "View",
       "showing": "Showing",
-      "open": "Open"
+      "open": "Open",
+      "preview": "preview",
+      "openInArtifactView": "Open in artifact view",
+      "showAll": "Show all of <code>{file}</code>",
+      "showLess": "Show less"
     },
     "steps": {
       "working": "Working…",

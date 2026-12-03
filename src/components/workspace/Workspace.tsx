@@ -189,6 +189,7 @@ const Workspace = ({
               assistant={assistant}
               // A collapsed canvas shows nothing, so no card says "Showing"
               activeTab={split.collapsed === 'canvas' ? null : canvas.active}
+              previews={isSplit && view === 'chat' ? views : null}
               suggestions={suggestions}
               isBusy={isBusy}
               onOpen={onOpen}

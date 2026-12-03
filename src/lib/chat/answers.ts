@@ -1,4 +1,4 @@
-import type { AnswerSource } from '@/lib/chat/reducer'
+import type { AnswerSource, Message } from '@/lib/chat/reducer'
 import { INTRO_ARTIFACT } from '@/lib/chat/artifacts'
 import type { ResolvedChat, ResolvedIntent } from '@/lib/content/load'
 import type { ArtifactId } from '@/lib/content/schemas'
@@ -53,4 +53,20 @@ export const resolveAnswer = (
         : fallbackAnswer(chat)
     }
   }
+}
+
+export type ArtifactAnswer = { id: string; artifact: ArtifactId }
+
+// The newest finished answer with a card; a running one doesn't count yet
+export const latestArtifactAnswer = (
+  messages: readonly Message[],
+  chat: AnswerScript,
+): ArtifactAnswer | null => {
+  for (let index = messages.length - 1; index >= 0; index--) {
+    const message = messages[index]
+    if (message.kind !== 'assistant' || message.phase !== 'done') continue
+    const { artifact } = resolveAnswer(message.source, chat)
+    if (artifact) return { id: message.id, artifact }
+  }
+  return null
 }

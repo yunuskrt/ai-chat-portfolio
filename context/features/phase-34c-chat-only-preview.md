@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -75,3 +75,24 @@ Not Started
     - A fallback answer last: the previous artifact answer keeps its preview
     - Toggle to the split: the preview turns back into the compact card
     - 375: compact "Open ↑" cards only
+
+**Deviations recorded during implementation**
+
+- Duplicate anchors needed no code: anchors are `data-anchor` attributes, not ids, and every lookup (`scrollToAnchor` for citations and "On this page", `useAnchorJump`) is already scoped to its own root; the hash opens by artifact id. A preview repeating the canvas's content creates no duplicate ids and steals no jump
+- Added a pure selector `latestArtifactAnswer(messages, chat)` in `src/lib/chat/answers.ts`. It only counts finished answers, so the previous preview stays until a new answer is done, then moves; a fallback last leaves it in place
+- `MessageStream` takes an optional `previews` prop (the artifact views, or `null`); `Workspace` passes `views` only when `isSplit && view === 'chat'`. It is optional so the dev canvas preview route needs no change. `AssistantMessage` takes `preview` and renders `ArtifactPreview` in place of `ArtifactCard`
+- Token: `--preview-height` (22.5rem, `@theme static`, used as `max-h-(--preview-height)`), following the existing `--sheet-height`, instead of `--size-preview`
+- `chat.card.showAll` wraps the file name in a `<code>` tag (rendered mono through `t.rich`), like `chat.slash.noMatch`: "Show all of `<code>{file}</code>`", TR "`<code>{file}</code>` dosyasının tamamını göster", FR "Tout afficher de `<code>{file}</code>`"
+- "Show less" collapses through `flushSync`, then scrolls the card's head into view, so the scroll aims at the final layout
+- The fade is a gradient from transparent to `card` over the bottom of the `ground` body; checked in both themes
+- Environment: the Playwright browser throttles animation frames until `bringToFront`, so smooth scrolls (this collapse, "On this page") looked broken there; with the page in front both land correctly
+- Review: "Open in artifact view" ends chat-only view, so the preview unmounted with focus on its button and focus fell to `<body>`. `AssistantMessage` now flags an open from the preview and focuses the compact card that replaces it (`ArtifactCard` takes a `ref`). Verified: focus lands on the "Showing" card with the canvas back
+- Review: the file badge, title and file-name classes the preview shared with `ArtifactCard` moved to a sibling `assistant-message/styles.ts` (`FILE_BADGE`, `CARD_TITLE`, `CARD_FILE`)
+- Tests: `latestArtifactAnswer` in `answers.test.ts` (8 tests: intro only, after an intent, several answers, a fallback last, an answer still running, an intent that no longer resolves, none, and every real intent in each locale). Full suite: 478 tests
+- Verified on a production build (`next start -p 3001`):
+  - Chat-only on load: the intro shows the Summary preview, clipped at 360px with the fade, "Open in artifact view" and "Show all of `summary.tsx`". After asking for projects, `projects.tsx` previews and the intro card turns compact
+  - Shift+Tab from "Show all" skips the clipped body (no focus stop inside). Expanded: 2645px, not inert; the case study `<details>` opens inside. "Show less" collapses, the head lands at the top of the list and focus stays on the button
+  - A fallback answer last keeps the projects preview
+  - A citation reopens the canvas and the ring plays on the canvas copy; the preview turns back into the compact card. "Open in artifact view" reopens the split at the last width (512px chat) with `projects.tsx` active. `#everything` opens in the canvas and "On this page" → Projects lands at the top
+  - TR and FR (dark): head button, "· önizleme"/"· aperçu", and "Show all" are translated; nothing overflows. 1920: the card follows the 760px chat column (682px)
+  - 375: no preview; the compact "Open ↑" card shows. No console errors. Screenshots in `.playwright-mcp/p34c-*.png`

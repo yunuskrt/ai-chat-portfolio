@@ -53,7 +53,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 26 — Composer**: Input, suggestion chips, slash menu with keyboard navigation, `/` shortcut, busy lock.
 - [x] **Phase 27 — Workspace Wiring**: Intro on load, answers open artifacts, citations jump, language switch restart.
 - [x] **Phase 35 — Resizable Split**: Draggable chat/canvas divider, keyboard resize, width limits, panes adapt to width. → needs 27
-- [ ] 🟡 **Phase 34 — View Toggle**: Chat-only and artifact-only views, `⌘\` shortcuts, remembered choice, wide canvas. → needs 27, 35 — partially done: 34c left
+- [x] **Phase 34 — View Toggle**: Chat-only and artifact-only views, `⌘\` shortcuts, remembered choice, wide canvas. → needs 27, 35
 
 ## Part 5 — Polish & Launch
 

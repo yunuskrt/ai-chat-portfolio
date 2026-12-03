@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import SuggestionChips, {
   type SuggestionChip,
 } from '@/components/chat/SuggestionChips'
 import ArtifactCard from '@/components/chat/message-stream/assistant-message/ArtifactCard'
+import ArtifactPreview from '@/components/chat/message-stream/assistant-message/ArtifactPreview'
 import Citations from '@/components/chat/message-stream/assistant-message/Citations'
 import ReplyText from '@/components/chat/message-stream/assistant-message/ReplyText'
 import StepsBlock from '@/components/chat/message-stream/assistant-message/StepsBlock'
@@ -21,6 +22,8 @@ type Props = {
   photo: string
   initials: string
   activeTab: ActiveTab | null
+  // Set only on the latest artifact answer in chat-only view
+  preview?: ReactNode
   suggestions: SuggestionChip[]
   isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
@@ -35,6 +38,7 @@ const AssistantMessage = ({
   photo,
   initials,
   activeTab,
+  preview,
   suggestions,
   isBusy,
   onOpen,
@@ -45,6 +49,20 @@ const AssistantMessage = ({
   const answer = useMemo(() => resolveAnswer(source, chat), [source, chat])
   const segments = useMemo(() => parseReply(answer.reply), [answer.reply])
   const isDone = phase === 'done'
+  const card = useRef<HTMLButtonElement>(null)
+  const isOpeningFromPreview = useRef(false)
+
+  // The preview unmounts once the canvas shows, so its card takes focus
+  useEffect(() => {
+    if (preview || !isOpeningFromPreview.current) return
+    isOpeningFromPreview.current = false
+    card.current?.focus()
+  }, [preview])
+
+  const openFromPreview = (artifact: ArtifactId) => {
+    isOpeningFromPreview.current = true
+    onOpen(artifact)
+  }
   const shown = isDone ? segments : takeWords(segments, visibleWords)
 
   return (
@@ -67,13 +85,22 @@ const AssistantMessage = ({
         {isDone && source.kind === 'fallback' && (
           <SuggestionChips chips={suggestions} isBusy={isBusy} onAsk={onAsk} />
         )}
-        {isDone && answer.artifact && (
-          <ArtifactCard
-            artifact={answer.artifact}
-            isShowing={activeTab === answer.artifact}
-            onOpen={onOpen}
-          />
-        )}
+        {isDone &&
+          answer.artifact &&
+          (preview ? (
+            <ArtifactPreview
+              artifact={answer.artifact}
+              view={preview}
+              onOpen={openFromPreview}
+            />
+          ) : (
+            <ArtifactCard
+              ref={card}
+              artifact={answer.artifact}
+              isShowing={activeTab === answer.artifact}
+              onOpen={onOpen}
+            />
+          ))}
         {isDone && <Citations citations={answer.citations} onCite={onCite} />}
       </div>
     </div>

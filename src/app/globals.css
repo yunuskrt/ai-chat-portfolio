@@ -221,6 +221,7 @@
   --duration-highlight: 1200ms;
   --duration-toast-hold: 2400ms;
   --sheet-height: 88dvh;
+  --preview-height: 22.5rem;
 }
 
 @theme {

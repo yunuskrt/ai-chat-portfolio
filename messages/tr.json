@@ -173,7 +173,11 @@
     "card": {
       "view": "Görüntüle",
       "showing": "Gösteriliyor",
-      "open": "Aç"
+      "open": "Aç",
+      "preview": "önizleme",
+      "openInArtifactView": "Artifact görünümünde aç",
+      "showAll": "<code>{file}</code> dosyasının tamamını göster",
+      "showLess": "Daha az göster"
     },
     "steps": {
       "working": "Çalışıyor…",
