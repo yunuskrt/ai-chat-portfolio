@@ -1,36 +1,14 @@
-import vm from 'node:vm'
 import { describe, expect, it } from 'vitest'
 import {
-  VIEW_ATTRIBUTE,
-  VIEW_SCRIPT,
-  VIEW_STORAGE_KEY,
+  DEFAULT_VIEW,
   collapsedOf,
   isPaneOn,
-  parseView,
   toggleView,
   viewMotion,
   viewOf,
   viewShortcut,
   WORKSPACE_VIEWS,
 } from '@/lib/layout/view'
-
-const runScript = (stored: string | null, storageThrows = false) => {
-  const attributes = new Map<string, string>()
-  const document = {
-    documentElement: {
-      setAttribute: (name: string, value: string) =>
-        attributes.set(name, value),
-    },
-  }
-  const localStorage = {
-    getItem: (key: string) => {
-      if (storageThrows) throw new Error('storage denied')
-      return key === VIEW_STORAGE_KEY ? stored : null
-    },
-  }
-  vm.runInNewContext(VIEW_SCRIPT, { document, localStorage })
-  return attributes.get(VIEW_ATTRIBUTE)
-}
 
 const keys = (overrides: Partial<Parameters<typeof viewShortcut>[0]>) => ({
   code: 'Backslash',
@@ -39,6 +17,12 @@ const keys = (overrides: Partial<Parameters<typeof viewShortcut>[0]>) => ({
   altKey: false,
   shiftKey: false,
   ...overrides,
+})
+
+describe('DEFAULT_VIEW', () => {
+  it('starts every visit with the chat alone', () => {
+    expect(DEFAULT_VIEW).toBe('chat')
+  })
 })
 
 describe('viewOf and collapsedOf', () => {
@@ -103,20 +87,6 @@ describe('viewMotion', () => {
   })
 })
 
-describe('parseView', () => {
-  it('keeps each known view', () => {
-    for (const view of WORKSPACE_VIEWS) expect(parseView(view)).toBe(view)
-  })
-
-  it('falls back to both for missing or unknown values', () => {
-    expect(parseView(null)).toBe('both')
-    expect(parseView(undefined)).toBe('both')
-    expect(parseView('')).toBe('both')
-    expect(parseView('Chat')).toBe('both')
-    expect(parseView('canvas')).toBe('both')
-  })
-})
-
 describe('viewShortcut', () => {
   it('maps ⌘\\ and ⌘⇧\\ on Apple platforms', () => {
     expect(viewShortcut(keys({ metaKey: true }), true)).toBe('chat')
@@ -148,24 +118,5 @@ describe('viewShortcut', () => {
     expect(viewShortcut(keys({ code: 'Slash', ctrlKey: true }), false)).toBe(
       null,
     )
-  })
-})
-
-describe('VIEW_SCRIPT', () => {
-  it('applies a stored single view', () => {
-    expect(runScript('chat')).toBe('chat')
-    expect(runScript('artifact')).toBe('artifact')
-  })
-
-  it('leaves the attribute unset for both, missing or unknown values', () => {
-    expect(runScript('both')).toBeUndefined()
-    expect(runScript(null)).toBeUndefined()
-    expect(runScript('canvas')).toBeUndefined()
-    expect(runScript('"><script>')).toBeUndefined()
-  })
-
-  it('survives storage that throws', () => {
-    expect(() => runScript('chat', true)).not.toThrow()
-    expect(runScript('chat', true)).toBeUndefined()
   })
 })

@@ -16,7 +16,13 @@ const PIXELS: Record<AvatarSize, number> = { header: 34, chat: 26 }
 
 const FRAME: Record<AvatarSize, string> = {
   header: 'size-8.5 rounded-md',
-  chat: 'size-6.5 rounded-sm',
+  chat: 'size-6.5 rounded-full',
+}
+
+// The chat avatar is a transparent illustration on the AI tint
+const IMAGE_SURFACE: Record<AvatarSize, string> = {
+  header: '',
+  chat: 'bg-accent-soft ring-1 ring-line',
 }
 
 const Avatar = ({ photo, initials, size = 'header' }: Props) => {
@@ -39,7 +45,7 @@ const Avatar = ({ photo, initials, size = 'header' }: Props) => {
           width={PIXELS[size]}
           height={PIXELS[size]}
           loading="eager"
-          className={`object-cover ${frame}`}
+          className={`object-cover ${frame} ${IMAGE_SURFACE[size]}`}
         />
       )}
       {size === 'header' && (

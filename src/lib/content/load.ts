@@ -118,6 +118,7 @@ export const resolveChat = (
 ): ResolvedChat => {
   const available = getAvailableArtifacts(content)
   return {
+    avatar: chat.avatar,
     intro: chat.intro[locale],
     fallback: chat.fallback[locale],
     intents: chat.intents

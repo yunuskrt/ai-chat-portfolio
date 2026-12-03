@@ -200,6 +200,7 @@ export const intentSchema = z
   )
 
 export const chatSchema = z.strictObject({
+  avatar: publicPath,
   intro: localizedSchema,
   fallback: localizedSchema,
   intents: z

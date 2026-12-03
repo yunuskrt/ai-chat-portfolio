@@ -23,6 +23,12 @@ const state = (overrides: Partial<CanvasState> = {}): CanvasState => ({
   ...overrides,
 })
 
+const SUMMARY_OPEN = state({
+  tabs: ['summary'],
+  active: 'summary',
+  seen: ['summary'],
+})
+
 describe('ARTIFACT_FILES', () => {
   test('gives every artifact a unique file name', () => {
     const files = ARTIFACT_IDS.map((id) => ARTIFACT_FILES[id])
@@ -32,20 +38,14 @@ describe('ARTIFACT_FILES', () => {
 })
 
 describe('INITIAL_CANVAS', () => {
-  test('starts with summary open, active and seen', () => {
-    expect(INITIAL_CANVAS).toEqual({
-      tabs: ['summary'],
-      active: 'summary',
-      generating: null,
-      seen: ['summary'],
-      sheet: null,
-    })
+  test('starts with no tab open, active or seen', () => {
+    expect(INITIAL_CANVAS).toEqual(state())
   })
 })
 
 describe('openTab', () => {
   test('appends a new tab, activates it and marks it seen', () => {
-    const next = openTab(INITIAL_CANVAS, 'projects')
+    const next = openTab(SUMMARY_OPEN, 'projects')
     expect(next.tabs).toEqual(['summary', 'projects'])
     expect(next.active).toBe('projects')
     expect(next.seen).toEqual(['summary', 'projects'])
@@ -153,7 +153,7 @@ describe('closeTab', () => {
 
 describe('startGenerating', () => {
   test('sets the generating artifact and selects the generating tab', () => {
-    const next = startGenerating(INITIAL_CANVAS, 'projects')
+    const next = startGenerating(SUMMARY_OPEN, 'projects')
     expect(next.generating).toBe('projects')
     expect(next.active).toBe(GENERATING_TAB)
     expect(next.tabs).toEqual(['summary'])
@@ -167,14 +167,14 @@ describe('startGenerating', () => {
   })
 
   test('replaces a generation that is still running', () => {
-    const running = startGenerating(INITIAL_CANVAS, 'projects')
+    const running = startGenerating(SUMMARY_OPEN, 'projects')
     expect(startGenerating(running, 'contact').generating).toBe('contact')
   })
 })
 
 describe('finishGenerating', () => {
   test('opens the artifact at the end when the generating tab is active', () => {
-    const next = finishGenerating(startGenerating(INITIAL_CANVAS, 'projects'))
+    const next = finishGenerating(startGenerating(SUMMARY_OPEN, 'projects'))
     expect(next.generating).toBeNull()
     expect(next.tabs).toEqual(['summary', 'projects'])
     expect(next.active).toBe('projects')
@@ -182,7 +182,7 @@ describe('finishGenerating', () => {
   })
 
   test('keeps the tab the user switched to meanwhile', () => {
-    const running = startGenerating(INITIAL_CANVAS, 'projects')
+    const running = startGenerating(SUMMARY_OPEN, 'projects')
     const next = finishGenerating(activateTab(running, 'summary'))
     expect(next.tabs).toEqual(['summary', 'projects'])
     expect(next.active).toBe('summary')
@@ -207,7 +207,7 @@ describe('finishGenerating', () => {
 
 describe('openSheet', () => {
   test('opens a new artifact as the active tab and shows it in the sheet', () => {
-    const next = openSheet(INITIAL_CANVAS, 'projects')
+    const next = openSheet(SUMMARY_OPEN, 'projects')
     expect(next.sheet).toBe('projects')
     expect(next.tabs).toEqual(['summary', 'projects'])
     expect(next.active).toBe('projects')
@@ -227,7 +227,7 @@ describe('openSheet', () => {
   })
 
   test('switches the sheet to another open artifact', () => {
-    const open = openSheet(openSheet(INITIAL_CANVAS, 'projects'), 'summary')
+    const open = openSheet(openSheet(SUMMARY_OPEN, 'projects'), 'summary')
     expect(open.sheet).toBe('summary')
     expect(open.active).toBe('summary')
     expect(open.tabs).toEqual(['summary', 'projects'])
@@ -236,7 +236,7 @@ describe('openSheet', () => {
 
 describe('closeSheet', () => {
   test('closes the sheet and keeps tabs, active tab and seen', () => {
-    const open = openSheet(INITIAL_CANVAS, 'projects')
+    const open = openSheet(SUMMARY_OPEN, 'projects')
     const next = closeSheet(open)
     expect(next.sheet).toBeNull()
     expect(next.tabs).toEqual(open.tabs)
@@ -251,7 +251,7 @@ describe('closeSheet', () => {
 
 describe('tab rules and the sheet', () => {
   test('leave the sheet as it is', () => {
-    const open = openSheet(INITIAL_CANVAS, 'projects')
+    const open = openSheet(SUMMARY_OPEN, 'projects')
     expect(openTab(open, 'contact').sheet).toBe('projects')
     expect(activateTab(open, 'summary').sheet).toBe('projects')
     expect(closeTab(open, 'summary').sheet).toBe('projects')

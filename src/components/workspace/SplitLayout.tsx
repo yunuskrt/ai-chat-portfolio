@@ -21,12 +21,6 @@ const CHAT_WIDTH =
 const CHAT_COLLAPSE =
   '@split:group-data-[collapsed=canvas]/split:w-full @split:group-data-[collapsed=chat]/split:hidden'
 
-// Set on <html> by the pre-paint script until React renders the view
-const CHAT_PRE_PAINT =
-  '@split:in-data-[view=chat]:w-full @split:in-data-[view=artifact]:hidden'
-
-const CANVAS_PRE_PAINT = '@split:in-data-[view=chat]:hidden'
-
 // Only a view toggle eases the width; drags and opens stay instant
 const SLOT_MOTION =
   '@split:group-data-motion/split:overflow-hidden @split:group-data-motion/split:transition-[width] @split:group-data-motion/split:duration-(--duration-view) @split:group-data-motion/split:ease-(--ease-standard)'
@@ -50,14 +44,14 @@ const SplitLayout = ({ chat, canvas, split, motion, onSplit }: Props) => {
     >
       <div
         id={CHAT_SLOT_ID}
-        className={`flex w-full min-w-0 shrink-0 ${CHAT_WIDTH} ${CHAT_COLLAPSE} ${CHAT_PRE_PAINT} ${SLOT_MOTION} ${CHAT_MOTION}`}
+        className={`flex w-full min-w-0 shrink-0 ${CHAT_WIDTH} ${CHAT_COLLAPSE} ${SLOT_MOTION} ${CHAT_MOTION}`}
       >
         {chat}
       </div>
       <SplitDivider split={split} controls={CHAT_SLOT_ID} onCommit={onSplit} />
       <div
         id={CANVAS_SLOT_ID}
-        className={`hidden min-w-0 flex-1 @split:flex @split:group-data-[collapsed=canvas]/split:hidden ${CANVAS_PRE_PAINT} ${SLOT_MOTION} ${CANVAS_MOTION}`}
+        className={`hidden min-w-0 flex-1 @split:flex @split:group-data-[collapsed=canvas]/split:hidden ${SLOT_MOTION} ${CANVAS_MOTION}`}
       >
         {canvas}
       </div>

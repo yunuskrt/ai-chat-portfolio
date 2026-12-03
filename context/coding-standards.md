@@ -173,7 +173,7 @@ Because `type Props = {}` would otherwise be rejected by `@typescript-eslint/no-
 - **One pure reducer** (`src/lib/chat/reducer.ts`) owns workspace state: messages, tabs, active tab, busy flag, sheet. **`useCopilot`** wraps it with `useReducer` and runs the timed sequence (steps → words → artifact).
 - No store library and no server-data library.
 - Timers live only in the hook and are cleared on unmount and when a new answer starts.
-- Nothing is persisted except the language cookie (next-intl), the theme preference and the view choice (`localStorage`).
+- Nothing is persisted except the language cookie (next-intl) and the theme preference (`localStorage`).
 
 ## Styling
 
@@ -263,5 +263,5 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 - No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. The MVP needs no environment variables.
 - External links open with `rel="noopener noreferrer"`.
-- `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static pre-paint scripts (`THEME_SCRIPT`, `VIEW_SCRIPT`), constants with no content or user data.
+- `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static pre-paint `THEME_SCRIPT`, a constant with no content or user data.
 - Personal data shown (email, phone) is only what the content file explicitly contains (phone: D06).

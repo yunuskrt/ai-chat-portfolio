@@ -1,4 +1,5 @@
 {
+  "avatar": "/assistant-avatar.png",
   "intro": {
     "en": "Hi, I'm Yunus. Ask me about my **projects**, **experience** or **skills**, pick a suggestion below, or type `/` for commands.",
     "tr": "Merhaba, ben Yunus. Bana **projelerimi**, **deneyimimi** ya da **yeteneklerimi** sorabilir, aşağıdan bir öneri seçebilir veya komutlar için `/` yazabilirsin.",

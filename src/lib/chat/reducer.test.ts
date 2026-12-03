@@ -129,14 +129,15 @@ describe('answer progress', () => {
     expect(lastAnswer(done).phase).toBe('done')
     expect(done.isBusy).toBe(false)
     expect(done.canvas.generating).toBeNull()
-    expect(done.canvas.tabs).toEqual(['summary', 'projects'])
+    expect(done.canvas.tabs).toEqual(['projects'])
     expect(done.canvas.active).toBe('projects')
-    expect(done.canvas.seen).toEqual(['summary', 'projects'])
+    expect(done.canvas.seen).toEqual(['projects'])
   })
 
   test('keeps a tab the user picked while generating', () => {
     const done = run(
       INITIAL_WORKSPACE,
+      { type: 'openTab', id: 'summary' },
       askAction(),
       { type: 'activateTab', tab: 'summary' },
       { type: 'answerDone' },
@@ -146,7 +147,11 @@ describe('answer progress', () => {
   })
 
   test('an artifact already open keeps its place without a duplicate', () => {
-    const start = run(INITIAL_WORKSPACE, { type: 'openTab', id: 'contact' })
+    const start = run(
+      INITIAL_WORKSPACE,
+      { type: 'openTab', id: 'summary' },
+      { type: 'openTab', id: 'contact' },
+    )
     const done = run(
       start,
       askAction({ kind: 'intent', intentId: 'summary', artifact: 'summary' }),
@@ -201,7 +206,11 @@ describe('answer progress', () => {
 
 describe('canvas actions', () => {
   test('open, close and the sheet go through the tab rules', () => {
-    const opened = run(INITIAL_WORKSPACE, { type: 'openTab', id: 'contact' })
+    const opened = run(
+      INITIAL_WORKSPACE,
+      { type: 'openTab', id: 'summary' },
+      { type: 'openTab', id: 'contact' },
+    )
     expect(opened.canvas.tabs).toEqual(['summary', 'contact'])
     expect(opened.canvas.active).toBe('contact')
 
@@ -222,7 +231,7 @@ describe('canvas actions', () => {
       { type: 'activateTab', tab: GENERATING_TAB },
     )
     expect(next.isBusy).toBe(true)
-    expect(next.canvas.tabs).toEqual(['summary', 'contact'])
+    expect(next.canvas.tabs).toEqual(['contact'])
     expect(next.canvas.active).toBe(GENERATING_TAB)
   })
 

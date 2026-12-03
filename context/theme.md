@@ -78,7 +78,7 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then Show everything and Contact (or `…`) and Download CV. Language and appearance live in the settings popover, not the header. CV is the only filled button in the header.
 - **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings (gear) button. Its popover holds Appearance, Language, Show everything and Contact (M09).
 - **Settings popover:** a gear opens it (tooltip and name "Settings"). Rows in claude.ai style, label left and control right, split by hairlines: Appearance (System · Light · Dark icons) and Language (a dropdown of language names). It sits at the right of the chat top row, at the right end of the canvas tab row while the chat is hidden, and in the header on mobile.
-- **Avatar:** the profile photo through `next/image` (34px in the header, 26px in the chat, object-fit cover); initials only if the image fails. An illustrated avatar replaces the photo later (Phase 31).
+- **Avatar:** the header shows the profile photo through `next/image` (34px, radius 10). Assistant messages show an illustrated avatar (`chat.json` `avatar`, a transparent PNG) in a 26px circle on accent soft with a 1px line ring, which reads in both themes. Initials only if the image fails.
 
 ### Motion
 
@@ -122,7 +122,7 @@ These hold in any final design.
 ### Initial load
 
 - Intro message from the assistant.
-- Desktop: the Summary artifact is open in the canvas as the first tab. Mobile: the intro answer shows its Summary card; no sheet opens.
+- Desktop: chat only, with no tab open; the canvas is empty until the visitor opens something. Mobile: the intro answer shows its Summary card; no sheet opens.
 - Composer ready, chips visible.
 
 ### Answer running
@@ -165,7 +165,7 @@ These hold in any final design.
 - The canvas has no button: `⌘⇧\` hides it and returns it, and it never hides when it is the only pane on.
 - Focus never drops: hiding the chat moves focus from the chat to Show chat, and Show chat hands it to Hide chat. `⌘⇧\` moves focus from a hiding canvas to the composer.
 - The view is the split's collapsed pane: chat only = canvas collapsed, artifact only = chat collapsed. A drag past a minimum changes the view the same way.
-- The view is remembered on the device and on the page before first paint; the width starts at 40/60 on every visit.
+- The view is not remembered: every visit starts chat only, and the width starts at 40/60 whenever both panes show.
 - A toggle eases the panes over 240ms and fades the shown content in after 80ms. Drag, explicit opens and load are instant; reduced motion swaps at once.
 - An answer running when a pane hides keeps running; nothing reopens on its own.
 

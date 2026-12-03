@@ -56,7 +56,8 @@
       "streaming": "yazılıyor",
       "empty": {
         "title": "Açık artifact yok",
-        "body": "Yanıtlar burada dosya olarak açılır. Soldan bir şey sor ya da gördüğün bir dosyayı yeniden aç:"
+        "body": "Yanıtlar burada dosya olarak açılır. Soldan bir şey sor ya da gördüğün bir dosyayı yeniden aç:",
+        "bodyFirst": "Yanıtlar burada dosya olarak açılır. İlkini açmak için sohbette bir şey sor."
       }
     },
     "sheet": {

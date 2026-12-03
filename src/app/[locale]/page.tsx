@@ -25,6 +25,7 @@ const Home = async ({}: Props) => {
     certificates,
     contact,
   } = getPortfolio(locale)
+  const chat = getChat(locale)
 
   return (
     <div className="@container flex h-dvh flex-col overflow-hidden bg-ground">
@@ -46,8 +47,8 @@ const Home = async ({}: Props) => {
             education,
             certificates,
           })}
-          chat={getChat(locale)}
-          assistant={{ name: profile.name, photo: profile.photo }}
+          chat={chat}
+          assistant={{ name: profile.name, photo: chat.avatar }}
           cv={profile.cv}
           views={{
             summary: (

@@ -45,8 +45,8 @@ describe('resolveAnswer', () => {
     })
   })
 
-  test('the intro card is the tab open on load', () => {
-    expect(INITIAL_CANVAS.active).toBe(INTRO_ARTIFACT)
+  test('no tab opens on load, even for the intro card', () => {
+    expect(INITIAL_CANVAS.active).toBeNull()
   })
 
   test('the fallback carries no artifact, citations or steps', () => {

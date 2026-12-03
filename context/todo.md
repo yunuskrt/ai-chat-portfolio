@@ -57,6 +57,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Fix — Header Texts and Badges**: No copilot label, status pill or context bar; role reworded in TR, FR
 - [x] **Fix — Chat View Button**: One claude.ai-style hide/show chat button replaces the header view toggle
 - [x] **Fix — Settings Popover**: Language and theme move from the header to one gear settings popover
+- [x] **Fix — Chat-Only Start and Assistant Avatar**: Chat only on load, no tabs; illustrated chat avatar
 
 ## Part 5 — Polish & Launch
 
@@ -83,7 +84,7 @@ Settle each before the phase that needs it. Update the row only when the develop
 | ID  | Decision   | Settled as                                                                                     |
 | --- | ---------- | ---------------------------------------------------------------------------------------------- |
 | D03 | Languages  | EN (default), TR, FR. Prefixed URLs `/en` `/tr` `/fr`; browser language detected on first visit, choice remembered |
-| D07 | Theme      | Light and dark; follows the system by default, header toggle overrides and is remembered       |
+| D07 | Theme      | Light and dark; follows the system by default, the Appearance control in the settings popover overrides and is remembered (Fix — Settings Popover) |
 | D01 | UI kit     | Base UI parts, restyled to the tokens; chat stream, agent steps, canvas and sheet stay bespoke |
 | D02 | Motion     | CSS only: keyframes and transitions from the tokens, each with a reduced-motion path           |
 | D09 | Writing and blog | Removed: no blog, no posts, no `/blog`, no Writing tab or section |
@@ -92,7 +93,7 @@ Settle each before the phase that needs it. Update the row only when the develop
 | D05 | Contact form | Email and links only (copy email, mailto, profile links, CV); no form or send endpoint |
 | D06 | Phone number on the site | Hidden; the number stays in content and is not read |
 | D14 | CV per language | One English CV (`/cv.pdf`) for every language; per-language files can be added later with no code change |
-| D12 | How the site says answers are prewritten | Removed (Phase 23): no disclosure line anywhere, no mention of prewritten answers or models; the mobile context bar shows "Knowledge base loaded" like desktop |
+| D12 | How the site says answers are prewritten | Removed (Phase 23): no disclosure line anywhere, no mention of prewritten answers or models. The context bar ("Knowledge base loaded") was later removed at every width (Fix — Header Texts and Badges) |
 | D08 | Artifact URLs and crawlable content | Hash per artifact (`/en#projects`, opened in Phase 27); no separate pages and no Everything page. Crawlable server HTML for every section is still to solve in Phase 28 or 30 |
 
 ---

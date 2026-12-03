@@ -56,7 +56,8 @@
       "streaming": "streaming",
       "empty": {
         "title": "No artifact open",
-        "body": "Answers open here as files. Ask something on the left, or reopen one you have seen:"
+        "body": "Answers open here as files. Ask something on the left, or reopen one you have seen:",
+        "bodyFirst": "Answers open here as files. Ask something in the chat to open the first one."
       }
     },
     "sheet": {

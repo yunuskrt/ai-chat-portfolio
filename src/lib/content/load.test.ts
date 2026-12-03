@@ -137,6 +137,7 @@ const intent = (overrides: Partial<Intent> & Pick<Intent, 'id'>): Intent => ({
 })
 
 const sampleChat = (intents: Intent[]): Chat => ({
+  avatar: '/assistant-avatar.png',
   intro: L('intro'),
   fallback: L('fallback'),
   intents,
@@ -222,6 +223,12 @@ describe('resolveChat', () => {
   test('drops intents for unavailable artifacts and keeps file order', () => {
     const ids = resolveChat(chat, CONTENT, 'fr').intents.map((i) => i.id)
     expect(ids).toEqual(['contact', 'summary'])
+  })
+
+  test.each(LOCALES)('keeps the avatar path as is in %s', (locale) => {
+    expect(resolveChat(chat, CONTENT, locale).avatar).toBe(
+      '/assistant-avatar.png',
+    )
   })
 
   test('uses the English list twice in English', () => {

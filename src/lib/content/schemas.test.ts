@@ -104,6 +104,7 @@ const validIntent = () => ({
 })
 
 const validChat = () => ({
+  avatar: '/assistant-avatar.png',
   intro: l('intro'),
   fallback: l('fallback'),
   intents: [
@@ -365,6 +366,20 @@ describe('portfolioSchema', () => {
 describe('chatSchema', () => {
   test('accepts a minimal valid chat file', () => {
     expectValid(chatSchema.safeParse(validChat()))
+  })
+
+  test('rejects a chat file without an assistant avatar', () => {
+    const data: Record<string, unknown> = validChat()
+    delete data.avatar
+    expectInvalid(chatSchema.safeParse(data))
+  })
+
+  test.each([
+    'assistant-avatar.png',
+    '//cdn.example/a.png',
+    'https://x.example/a',
+  ])('rejects the avatar path %s', (avatar) => {
+    expectInvalid(chatSchema.safeParse({ ...validChat(), avatar }))
   })
 
   test('rejects an unknown artifact', () => {

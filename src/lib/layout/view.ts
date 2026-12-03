@@ -2,17 +2,13 @@ import type { SplitPane, SplitState } from '@/lib/layout/split'
 
 export const WORKSPACE_VIEWS = ['both', 'chat', 'artifact'] as const
 export type WorkspaceView = (typeof WORKSPACE_VIEWS)[number]
-export const DEFAULT_VIEW: WorkspaceView = 'both'
+export const DEFAULT_VIEW: WorkspaceView = 'chat'
 
 // The transient state of a toggle while the panes ease to the new view
 export type ViewMotion =
   'hide-chat' | 'hide-canvas' | 'show-chat' | 'show-canvas'
 
-export const VIEW_STORAGE_KEY = 'view'
-export const VIEW_ATTRIBUTE = 'data-view'
 export const VIEW_SHORTCUT_CODE = 'Backslash'
-
-const SINGLE_VIEWS: WorkspaceView[] = ['chat', 'artifact']
 
 export const viewOf = ({ collapsed }: SplitState): WorkspaceView => {
   switch (collapsed) {
@@ -60,12 +56,6 @@ export const viewMotion = (
   return null
 }
 
-const isWorkspaceView = (value: unknown): value is WorkspaceView =>
-  WORKSPACE_VIEWS.some((view) => view === value)
-
-export const parseView = (value: string | null | undefined): WorkspaceView =>
-  isWorkspaceView(value) ? value : DEFAULT_VIEW
-
 type ShortcutKeys = {
   code: string
   metaKey: boolean
@@ -86,5 +76,3 @@ export const viewShortcut = (
   if (!isModifier) return null
   return keys.shiftKey ? 'canvas' : 'chat'
 }
-
-export const VIEW_SCRIPT = `(function(){try{var v=localStorage.getItem(${JSON.stringify(VIEW_STORAGE_KEY)});if(${JSON.stringify(SINGLE_VIEWS)}.indexOf(v)>-1)document.documentElement.setAttribute(${JSON.stringify(VIEW_ATTRIBUTE)},v)}catch(e){}})()`

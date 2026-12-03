@@ -40,6 +40,7 @@ const DevCanvasPage = ({}: Props) => {
     certificates,
     contact,
   } = getPortfolio('en')
+  const chat = getChat('en')
 
   return (
     <main className="mx-auto flex max-w-wide flex-col gap-6 p-5 md:p-8">
@@ -55,8 +56,8 @@ const DevCanvasPage = ({}: Props) => {
       </header>
       <ToastProvider>
         <CanvasPreview
-          chat={getChat('en')}
-          assistant={{ name: profile.name, photo: profile.photo }}
+          chat={chat}
+          assistant={{ name: profile.name, photo: chat.avatar }}
           views={{
             summary: (
               <Summary

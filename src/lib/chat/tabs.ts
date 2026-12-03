@@ -1,4 +1,3 @@
-import { INTRO_ARTIFACT } from '@/lib/chat/artifacts'
 import type { ArtifactId } from '@/lib/content/schemas'
 
 export const GENERATING_TAB = 'generating'
@@ -13,11 +12,12 @@ export type CanvasState = {
   sheet: ArtifactId | null
 }
 
+// Nothing opens on load: artifacts open only when the visitor asks
 export const INITIAL_CANVAS: CanvasState = {
-  tabs: [INTRO_ARTIFACT],
-  active: INTRO_ARTIFACT,
+  tabs: [],
+  active: null,
   generating: null,
-  seen: [INTRO_ARTIFACT],
+  seen: [],
   sheet: null,
 }
 

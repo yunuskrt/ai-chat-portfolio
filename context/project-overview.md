@@ -26,7 +26,7 @@ Two audiences, both served:
 ```text
 Visit / ─▶ browser language detected ─▶ /en, /tr or /fr (EN if no match; choice remembered)
           │
-Load ─▶ intro message + Summary artifact already open
+Load ─▶ intro message in the chat alone (desktop: chat only, no artifact open)
           │
           ├─ tap a suggestion chip / type a question / type a /command
           │        │
@@ -48,7 +48,7 @@ Load ─▶ intro message + Summary artifact already open
 
 ### A) Chat Stream
 
-- Intro message from the assistant on load; the Summary artifact opens with it (desktop) without the user asking.
+- Intro message from the assistant on load, with its Summary card. Nothing opens by itself: on desktop the workspace starts chat only with an empty canvas, and the Summary opens when the visitor asks (card, chip, `/summary`).
 - User messages on one side; assistant messages carry: a collapsible **agent steps** block, the **reply**, an **artifact card** and **citation chips**.
 - Replies support bold and inline code only (`**text**`, `` `code` ``), parsed into React elements. No other markdown at MVP.
 - Unmatched questions get a **fallback** reply that says the assistant only answers from the portfolio and offers the suggestion chips. It never guesses.
@@ -131,7 +131,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
   - While the chat is hidden, **Show chat** sits at the left end of the canvas tab row
   - From chat only, Hide chat swaps straight to artifact only
 - The canvas has no button: `⌘⇧\` and dragging the divider hide it. The canvas never hides when it is the only pane on.
-- Both on is the default split. The choice is remembered on the device (`localStorage`) and applied before first paint.
+- Every visit starts **chat only**, and so does the workspace restart after a language switch. The view is not remembered; an explicit open (card, "Open in artifact view", citation, hash, header shortcut) shows the canvas beside the chat.
 - The view is the split's collapsed pane (L): dragging a pane closed switches to the other pane's view, and dragging it back returns to both. The button, shortcuts and drag share one state; the width still starts at 40/60 on every visit.
 - **Chat only:** chat takes the full width in a centred 760px column; the latest artifact shows inline as a short preview with "Show all" and "Open in artifact view".
 - **Artifact only:** the canvas takes the full width, its content widens to 1120px in two columns; a floating composer stays at the bottom, and sending from it reopens the chat.
@@ -140,7 +140,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 ### L) Resizable Split (desktop)
 
-- A vertical divider between chat and canvas can be dragged to resize both panes. The chat starts at **40%** on every visit; the width is not remembered (the view is, see K).
+- A vertical divider between chat and canvas can be dragged to resize both panes. The chat starts at **40%** whenever both panes show; neither the width nor the view is remembered (see K).
 - Limits: the chat is at least **340px** and the canvas at least **420px**, with no maximum. A wide chat keeps its messages and composer in a centred 760px column; artifact cards adapt to the canvas width on their own.
 - Dragging past a pane's minimum snaps that pane closed; dragging back reopens it. Double-click or Enter on the divider resets to 40/60.
 - Keyboard: the divider is focusable; ← → resize (Shift for larger steps), Home and End go to the minimums, an arrow at a minimum collapses that pane.
@@ -193,7 +193,7 @@ Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
                citations: { artifact: ArtifactId, anchor: string }[] }
 ```
 
-Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.
+Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`) and the assistant `avatar` (a public path, shown on assistant messages). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.
 
 UI copy that is not portfolio content (buttons, empty states, step summaries like "Used 4 tools") lives in `messages/{en,tr,fr}.json` for next-intl.
 
@@ -214,7 +214,7 @@ Workspace    { messages: Message[], canvas: CanvasState, isBusy: boolean }
 
 Tab rules (open, activate, close, generating) are pure functions in `src/lib/chat/tabs.ts`; the reducer (`src/lib/chat/reducer.ts`) calls them. Answer timing is a pure schedule in `src/lib/chat/timing.ts` that `useCopilot` plays back.
 
-Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits except the **language cookie**, the **theme preference** and the **view choice** (K).
+Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between visits except the **language cookie** and the **theme preference**.
 
 ---
 

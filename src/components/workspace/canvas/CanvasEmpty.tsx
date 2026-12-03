@@ -23,20 +23,24 @@ const CanvasEmpty = ({ seen, firstId, onReopen }: Props) => {
       <h2 className="mt-5 text-xl font-semibold tracking-tight">
         {t('title')}
       </h2>
-      <p className="mt-2 text-base text-muted">{t('body')}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {seen.map((id, index) => (
-          <Button
-            key={id}
-            id={index === 0 ? firstId : undefined}
-            variant="secondary"
-            className="font-mono font-normal"
-            onClick={() => onReopen(id)}
-          >
-            {ARTIFACT_FILES[id]}
-          </Button>
-        ))}
-      </div>
+      <p className="mt-2 text-base text-muted">
+        {t(seen.length > 0 ? 'body' : 'bodyFirst')}
+      </p>
+      {seen.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {seen.map((id, index) => (
+            <Button
+              key={id}
+              id={index === 0 ? firstId : undefined}
+              variant="secondary"
+              className="font-mono font-normal"
+              onClick={() => onReopen(id)}
+            >
+              {ARTIFACT_FILES[id]}
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

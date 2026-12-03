@@ -56,7 +56,8 @@
       "streaming": "en cours",
       "empty": {
         "title": "Aucun artefact ouvert",
-        "body": "Les réponses s'ouvrent ici sous forme de fichiers. Posez une question à gauche ou rouvrez un fichier déjà vu :"
+        "body": "Les réponses s'ouvrent ici sous forme de fichiers. Posez une question à gauche ou rouvrez un fichier déjà vu :",
+        "bodyFirst": "Les réponses s'ouvrent ici sous forme de fichiers. Posez une question dans le chat pour ouvrir le premier."
       }
     },
     "sheet": {
