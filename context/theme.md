@@ -157,6 +157,14 @@ These hold in any final design.
 - A hidden canvas reopens on an explicit open (card, citation, hash, header shortcut), not when an answer finishes; `/` reopens a hidden chat and focuses the composer.
 - Every visit starts at 40/60.
 
+### View toggle
+
+- Desktop only. Two header buttons, Chat view (`⌘\`) and Artifact view (`⌘⇧\`), each `aria-pressed`. The last one on is `aria-disabled` and says that at least one view stays on.
+- The view is the split's collapsed pane: chat only = canvas collapsed, artifact only = chat collapsed. A drag past a minimum changes the view the same way.
+- The view is remembered on the device and on the page before first paint; the width starts at 40/60 on every visit.
+- A toggle eases the panes over 240ms and fades the shown content in after 80ms. Drag, explicit opens and load are instant; reduced motion swaps at once.
+- An answer running when a pane hides keeps running; nothing reopens on its own.
+
 ### Mobile sheet
 
 - Opens from an artifact card or a citation. Shows title, file name, Close, chips for other opened artifacts. Scrim tap, Close or Esc closes it; focus returns to the card.

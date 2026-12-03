@@ -40,6 +40,12 @@
       "chatHidden": "Sohbet gizli",
       "canvasHidden": "Artifact'ler gizli"
     },
+    "view": {
+      "label": "Görünümler",
+      "chat": "Sohbet görünümü",
+      "artifact": "Artifact görünümü",
+      "lastOn": "En az bir görünüm açık kalır"
+    },
     "artifacts": {
       "summary": "Yönetici özeti",
       "projects": "Öne çıkan projeler",

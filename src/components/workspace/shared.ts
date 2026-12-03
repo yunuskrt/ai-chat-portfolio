@@ -1,4 +1,10 @@
+import type { SplitPane } from '@/lib/layout/split'
+
 export const ICON_STROKE_WIDTH = 1.75
+
+// Matches ViewToggle's data-view-toggle, for handing focus to a button
+export const viewToggleSelector = (pane: SplitPane) =>
+  `[data-view-toggle="${pane}"]`
 
 export const revealInStrip = (item: Element, strip: Element) => {
   const box = item.getBoundingClientRect()

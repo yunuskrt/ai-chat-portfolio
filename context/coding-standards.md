@@ -263,5 +263,5 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 - No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. The MVP needs no environment variables.
 - External links open with `rel="noopener noreferrer"`.
-- `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static theme script (`THEME_SCRIPT`), a constant with no content or user data.
+- `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static pre-paint scripts (`THEME_SCRIPT`, `VIEW_SCRIPT`), constants with no content or user data.
 - Personal data shown (email, phone) is only what the content file explicitly contains (phone: D06).

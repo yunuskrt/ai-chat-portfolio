@@ -15,12 +15,18 @@ import MessageStream, {
 import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
 import ChatPane from '@/components/workspace/ChatPane'
-import SplitLayout from '@/components/workspace/SplitLayout'
+import { viewToggleSelector } from '@/components/workspace/shared'
+import SplitLayout, {
+  CANVAS_SLOT_ID,
+  CHAT_SLOT_ID,
+} from '@/components/workspace/SplitLayout'
 import type { AnchorJump } from '@/hooks/use-anchor-jump'
 import { useCopilot } from '@/hooks/use-copilot'
 import { useHashArtifact } from '@/hooks/use-hash-artifact'
+import { useIsSplit } from '@/hooks/use-is-split'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
 import { useSplit } from '@/hooks/use-split'
+import { useViewShortcut } from '@/hooks/use-view-shortcut'
 import {
   WorkspaceActionsContext,
   type WorkspaceActions,
@@ -29,6 +35,8 @@ import type { AskRequest } from '@/lib/chat/ask'
 import { fallbackChips, listAskNext, listChips } from '@/lib/chat/suggestions'
 import type { ResolvedChat } from '@/lib/content/load'
 import type { ArtifactId } from '@/lib/content/schemas'
+import type { SplitPane } from '@/lib/layout/split'
+import { isPaneOn, toggleView } from '@/lib/layout/view'
 
 type Props = {
   header: ReactNode
@@ -50,7 +58,15 @@ const Workspace = ({
   available,
 }: Props) => {
   const [{ messages, canvas, isBusy }, actions] = useCopilot()
-  const { split, commit: setSplit, reopenPane } = useSplit()
+  const {
+    split,
+    view,
+    motion,
+    commit: setSplit,
+    reopenPane,
+    setView,
+  } = useSplit()
+  const isSplit = useIsSplit()
   const openArtifact = useOpenArtifact(actions)
   // An explicit open shows a canvas the visitor collapsed
   const onOpen = useCallback(
@@ -65,6 +81,24 @@ const Workspace = ({
     () => flushSync(() => reopenPane('chat')),
     [reopenPane],
   )
+  const onToggleView = useCallback(
+    (pane: SplitPane) => setView(toggleView(view, pane)),
+    [setView, view],
+  )
+  // Focus inside a pane being hidden moves to that pane's toggle button
+  const onViewShortcut = useCallback(
+    (pane: SplitPane) => {
+      const next = toggleView(view, pane)
+      const slot = document.getElementById(
+        pane === 'chat' ? CHAT_SLOT_ID : CANVAS_SLOT_ID,
+      )
+      if (!isPaneOn(next, pane) && slot?.contains(document.activeElement))
+        document.querySelector<HTMLElement>(viewToggleSelector(pane))?.focus()
+      setView(next)
+    },
+    [setView, view],
+  )
+  useViewShortcut(isSplit && canvas.sheet === null, onViewShortcut)
   const chips = useMemo(() => listChips(chat.intents), [chat])
   const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
   const askNext = useMemo(() => listAskNext(chat.intents), [chat])
@@ -92,8 +126,10 @@ const Workspace = ({
       },
       isBusy,
       askNext,
+      view,
+      toggleView: onToggleView,
     }),
-    [onOpen, actions, reopenPane, isBusy, askNext],
+    [onOpen, actions, reopenPane, isBusy, askNext, view, onToggleView],
   )
 
   return (
@@ -134,6 +170,7 @@ const Workspace = ({
           <Canvas state={canvas} views={views} actions={actions} jump={jump} />
         }
         split={split}
+        motion={motion}
         onSplit={setSplit}
       />
       <ArtifactSheet

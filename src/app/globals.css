@@ -210,6 +210,8 @@
   --duration-fast: 160ms;
   --duration-base: 200ms;
   --duration-sheet: 320ms;
+  --duration-view: 240ms;
+  --delay-view-fade: 80ms;
   --duration-highlight: 1200ms;
   --duration-toast-hold: 2400ms;
   --sheet-height: 88dvh;
@@ -220,6 +222,8 @@
   --animate-caret: yk-blink 1000ms steps(2, start) infinite;
   --animate-shimmer: yk-shimmer 1400ms linear infinite;
   --animate-cite: yk-cite var(--duration-highlight) var(--ease-out) 1;
+  --animate-view-fade: yk-fade-in var(--duration-base) var(--ease-out)
+    var(--delay-view-fade) backwards;
 
   @keyframes yk-spin {
     to {
@@ -234,6 +238,11 @@
   @keyframes yk-shimmer {
     to {
       background-position: -200% 0;
+    }
+  }
+  @keyframes yk-fade-in {
+    from {
+      opacity: 0;
     }
   }
   @keyframes yk-cite {

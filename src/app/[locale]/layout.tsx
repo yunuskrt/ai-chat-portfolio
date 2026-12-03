@@ -4,6 +4,7 @@ import { getLocale } from 'next-intl/server'
 import { geistMono, geistSans } from '@/app/fonts'
 import { ToastProvider } from '@/components/ui/toast'
 import ThemeScript from '@/components/workspace/ThemeScript'
+import ViewScript from '@/components/workspace/ViewScript'
 import { routing } from '@/i18n/routing'
 import '@/app/globals.css'
 
@@ -23,6 +24,7 @@ const LocaleLayout = async ({ children }: Props) => {
     >
       <head>
         <ThemeScript />
+        <ViewScript />
       </head>
       <body>
         <NextIntlClientProvider>

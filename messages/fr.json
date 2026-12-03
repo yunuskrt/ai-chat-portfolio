@@ -40,6 +40,12 @@
       "chatHidden": "Discussion masquée",
       "canvasHidden": "Artefacts masqués"
     },
+    "view": {
+      "label": "Vues",
+      "chat": "Vue discussion",
+      "artifact": "Vue artefacts",
+      "lastOn": "Au moins une vue reste affichée"
+    },
     "artifacts": {
       "summary": "Synthèse",
       "projects": "Projets phares",

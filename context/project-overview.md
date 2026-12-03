@@ -127,7 +127,8 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 ### K) View Toggle (desktop)
 
-- Two header buttons: **Chat view** (`⌘\`) and **Artifact view** (`⌘⇧\`). Both on is the default split; at least one stays on. The choice is remembered on the device (`localStorage`).
+- Two header buttons: **Chat view** (`⌘\`) and **Artifact view** (`⌘⇧\`). Both on is the default split; at least one stays on. The choice is remembered on the device (`localStorage`) and applied before first paint.
+- The view is the split's collapsed pane (L): dragging a pane closed switches to the other pane's view, and dragging it back returns to both. Buttons, shortcuts and drag share one state; the width still starts at 40/60 on every visit.
 - **Chat only:** chat takes the full width in a centred 760px column; the latest artifact shows inline as a short preview with "Show all" and "Open in artifact view".
 - **Artifact only:** the canvas takes the full width, its content widens to 1120px in two columns; a floating composer stays at the bottom, and sending from it reopens the chat.
 - A new answer while chat is hidden still runs; the generating tab appears on the canvas. Below 760px there is no toggle.
@@ -135,7 +136,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 ### L) Resizable Split (desktop)
 
-- A vertical divider between chat and canvas can be dragged to resize both panes. The chat starts at **40%** on every visit; the width is not remembered.
+- A vertical divider between chat and canvas can be dragged to resize both panes. The chat starts at **40%** on every visit; the width is not remembered (the view is, see K).
 - Limits: the chat is at least **340px** and the canvas at least **420px**, with no maximum. A wide chat keeps its messages and composer in a centred 760px column; artifact cards adapt to the canvas width on their own.
 - Dragging past a pane's minimum snaps that pane closed; dragging back reopens it. Double-click or Enter on the divider resets to 40/60.
 - Keyboard: the divider is focusable; ← → resize (Shift for larger steps), Home and End go to the minimums, an arrow at a minimum collapses that pane.

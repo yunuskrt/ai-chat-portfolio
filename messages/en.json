@@ -40,6 +40,12 @@
       "chatHidden": "Chat hidden",
       "canvasHidden": "Artifacts hidden"
     },
+    "view": {
+      "label": "Views",
+      "chat": "Chat view",
+      "artifact": "Artifact view",
+      "lastOn": "At least one view stays on"
+    },
     "artifacts": {
       "summary": "Executive summary",
       "projects": "Featured projects",
