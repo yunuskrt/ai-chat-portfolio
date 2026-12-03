@@ -9,18 +9,13 @@
     },
     "role": {
       "en": "Software engineer",
-      "tr": "Yazılım mühendisi",
-      "fr": "Ingénieur logiciel"
+      "tr": "Bilgisayar mühendisi",
+      "fr": "Ingénieur informatique"
     },
     "location": {
       "en": "Istanbul, Turkey",
       "tr": "İstanbul, Türkiye",
       "fr": "Istanbul, Turquie"
-    },
-    "status": {
-      "en": "Based in Istanbul",
-      "tr": "İstanbul merkezli",
-      "fr": "Basé à Istanbul"
     },
     "pitch": {
       "en": "I build web, back-end and mobile applications, from Python data pipelines and REST APIs to multi-environment cloud integrations.",

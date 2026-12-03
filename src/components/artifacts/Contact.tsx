@@ -3,16 +3,14 @@ import { useTranslations } from 'next-intl'
 import CvBlock from '@/components/artifacts/contact/CvBlock'
 import EmailRow from '@/components/artifacts/contact/EmailRow'
 import LinkRow from '@/components/artifacts/contact/LinkRow'
-import StatusPill from '@/components/workspace/StatusPill'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 
 type Props = {
   contact: ResolvedPortfolio['contact']
-  status: string
   cv: string
 }
 
-const Contact = ({ contact, status, cv }: Props) => {
+const Contact = ({ contact, cv }: Props) => {
   const t = useTranslations('artifacts.contact')
   const { email, location, links } = contact
 
@@ -26,10 +24,7 @@ const Contact = ({ contact, status, cv }: Props) => {
           <h3 className="text-2xl font-semibold tracking-tight">
             {t('title')}
           </h3>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <StatusPill text={status} className="flex shrink-0" />
-            <p className="text-ui text-muted">{location}</p>
-          </div>
+          <p className="text-ui text-muted">{location}</p>
         </div>
         <div className="flex flex-col gap-2.5">
           <EmailRow email={email} />

@@ -6,11 +6,10 @@ import Everything from '@/components/artifacts/Everything'
 import Experience from '@/components/artifacts/Experience'
 import Projects from '@/components/artifacts/Projects'
 import Summary from '@/components/artifacts/Summary'
-import ContextBar from '@/components/workspace/ContextBar'
 import Header from '@/components/workspace/Header'
 import ResetOnNavigate from '@/components/workspace/ResetOnNavigate'
 import Workspace from '@/components/workspace/Workspace'
-import { getAvailableArtifacts, getSkillAreas } from '@/lib/content/derived'
+import { getAvailableArtifacts } from '@/lib/content/derived'
 import { getChat, getPortfolio } from '@/lib/content/load'
 
 type Props = {}
@@ -35,13 +34,10 @@ const Home = async ({}: Props) => {
             <Header
               name={profile.name}
               role={profile.role}
-              location={profile.location}
-              status={profile.status}
               photo={profile.photo}
               cv={profile.cv}
             />
           }
-          contextBar={<ContextBar areas={getSkillAreas(skills)} />}
           available={getAvailableArtifacts({
             profile,
             skills,
@@ -71,13 +67,7 @@ const Home = async ({}: Props) => {
                 languages={profile.spokenLanguages}
               />
             ),
-            contact: (
-              <Contact
-                contact={contact}
-                status={profile.status}
-                cv={profile.cv}
-              />
-            ),
+            contact: <Contact contact={contact} cv={profile.cv} />,
             everything: (
               <Everything
                 profile={profile}

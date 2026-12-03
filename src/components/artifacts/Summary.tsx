@@ -17,7 +17,6 @@ const Summary = ({ profile, skills, projects, certificates }: Props) => {
     <>
       <SummaryHero
         name={profile.name}
-        status={profile.status}
         headline={profile.headline}
         pitch={profile.pitch}
         photo={profile.photo}

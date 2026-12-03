@@ -11,7 +11,6 @@ import {
   getFigures,
   getInitials,
   getLinkKind,
-  getSkillAreas,
   getSkillRows,
   getSummaryFigures,
   pairProjects,
@@ -213,22 +212,6 @@ describe('formatUrlLabel', () => {
     expect(formatUrlLabel('https://docs.www.example.com/x')).toBe(
       'docs.www.example.com/x',
     )
-  })
-})
-
-describe('getSkillAreas', () => {
-  test('lists the primary area first, then file order', () => {
-    const skills = [
-      { area: 'Front-end' },
-      { area: 'AI', primary: true },
-      { area: 'Mobile', primary: false },
-    ]
-    expect(getSkillAreas(skills)).toEqual(['AI', 'Front-end', 'Mobile'])
-  })
-
-  test('keeps file order when no area is primary', () => {
-    const skills = [{ area: 'Mobile' }, { area: 'Back-end' }]
-    expect(getSkillAreas(skills)).toEqual(['Mobile', 'Back-end'])
   })
 })
 

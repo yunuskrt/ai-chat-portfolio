@@ -85,7 +85,7 @@ Load ─▶ intro message + Summary artifact already open
 
 | Artifact       | File name          | Contains                                                                 |
 | -------------- | ------------------ | ------------------------------------------------------------------------ |
-| Summary        | `summary.tsx`      | Hero (name, headline, status, pitch, photo, CV + contact buttons), about, a few derived figures, core stack, "Ask next" buttons |
+| Summary        | `summary.tsx`      | Hero (name, headline, pitch, photo, CV + contact buttons), about, a few derived figures, core stack, "Ask next" buttons |
 | Projects       | `projects.tsx`     | Featured projects first (AI first), generated line artwork (D11), category, summary, stack pills, links, expandable case study |
 | Experience     | `experience.tsx`   | Skills grouped by area (AI marked primary), work timeline with highlights |
 | Credentials    | `credentials.tsx`  | Certificates (with verify links), education                              |
@@ -96,12 +96,10 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 ### G) Header & Shortcuts
 
-- Identity (avatar: the profile photo, later an illustrated avatar; name, "Portfolio copilot" + role), availability status.
+- Identity (avatar: the profile photo, later an illustrated avatar; name, role).
 - **CV download** (static PDF in `public/`) at every width. **Show everything** and **Contact** as buttons from 1024px; from 760 to 1023px they sit in a `…` menu; on mobile in the settings popover.
 - **Language switcher** (EN · TR · FR) and **theme toggle** (System · Light · Dark), see I and J. On mobile both sit in the settings popover.
 - **View toggle** on desktop (see K).
-- A **context bar** under the header: "Knowledge base loaded" with the area pills on desktop; the same line without pills on mobile.
-
 ### H) Search & Sharing
 
 - All content is server-rendered and crawlable in every language (the Everything view or equivalent markup, see D08).
@@ -161,7 +159,7 @@ Below, fields typed `L` are localized; a helper picks the current locale's value
 ### Portfolio content
 
 ```ts
-Profile      { name, fullName, headline: L, location: L, status: L, pitch: L, bio: L,
+Profile      { name, fullName, headline: L, location: L, pitch: L, bio: L,
                photo, cv: { en, tr?, fr? },            // CV file per language (D14)
                spokenLanguages: { name: L, level: L }[], interests: L[] }
 SkillGroup   { area: L, primary?: boolean, items: string[] }   // tech names stay as-is

@@ -9,22 +9,19 @@ import MoreMenu from '@/components/workspace/header/MoreMenu'
 import SettingsPopover from '@/components/workspace/header/SettingsPopover'
 import ViewToggle from '@/components/workspace/header/ViewToggle'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
-import StatusPill from '@/components/workspace/StatusPill'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
 import { getInitials } from '@/lib/content/derived'
 
 type Props = {
   name: string
   role: string
-  location: string
-  status: string
   photo: string
   cv: string
 }
 
 const DIVIDER = 'hidden h-6 w-px shrink-0 bg-line @split:block'
 
-const Header = ({ name, role, location, status, photo, cv }: Props) => {
+const Header = ({ name, role, photo, cv }: Props) => {
   const t = useTranslations('workspace.header')
 
   return (
@@ -35,18 +32,9 @@ const Header = ({ name, role, location, status, photo, cv }: Props) => {
           <p className="truncate text-md font-semibold tracking-tight text-ink">
             {name}
           </p>
-          <p className="truncate text-sm text-muted">
-            <span className="@split:hidden">
-              {role} · {location}
-            </span>
-            <span className="hidden @split:inline">
-              {t('copilot')} · {role}
-            </span>
-          </p>
+          <p className="truncate text-sm text-muted">{role}</p>
         </div>
       </div>
-
-      <StatusPill text={status} className="hidden @status:flex" />
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
         <ViewToggle />

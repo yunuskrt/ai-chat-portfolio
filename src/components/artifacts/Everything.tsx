@@ -42,7 +42,6 @@ const Everything = ({
       <>
         <SummaryHero
           name={profile.name}
-          status={profile.status}
           headline={profile.headline}
           pitch={profile.pitch}
           photo={profile.photo}
@@ -68,9 +67,7 @@ const Everything = ({
         languages={profile.spokenLanguages}
       />
     ),
-    contact: (
-      <Contact contact={contact} status={profile.status} cv={profile.cv} />
-    ),
+    contact: <Contact contact={contact} cv={profile.cv} />,
   }
   const shown = EVERYTHING_GROUPS.filter((group) => Boolean(sections[group]))
 

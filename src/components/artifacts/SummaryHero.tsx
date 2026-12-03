@@ -5,18 +5,16 @@ import HeroActions from '@/components/artifacts/summary-hero/HeroActions'
 import SummaryPhoto from '@/components/artifacts/summary-hero/SummaryPhoto'
 import { ButtonLabel, buttonClasses } from '@/components/ui/button'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
-import StatusPill from '@/components/workspace/StatusPill'
 
 type Props = {
   name: string
-  status: string
   headline: string
   pitch: string
   photo: string
   cv: string
 }
 
-const SummaryHero = ({ name, status, headline, pitch, photo, cv }: Props) => {
+const SummaryHero = ({ name, headline, pitch, photo, cv }: Props) => {
   const t = useTranslations('artifacts.summary.hero')
 
   return (
@@ -27,7 +25,6 @@ const SummaryHero = ({ name, status, headline, pitch, photo, cv }: Props) => {
       <div className="flex flex-col gap-5 p-5 @card:flex-row-reverse @card:items-start @card:gap-8 @card:p-7">
         <SummaryPhoto photo={photo} />
         <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
-          <StatusPill text={status} className="flex max-w-full" />
           <h3 className="text-display-sm font-semibold @card:text-display @two-col/column:text-hero-wide">
             {name}
           </h3>

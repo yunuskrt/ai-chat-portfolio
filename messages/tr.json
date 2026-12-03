@@ -4,7 +4,6 @@
   },
   "workspace": {
     "header": {
-      "copilot": "Portföy asistanı",
       "downloadCv": "CV'yi indir",
       "cv": "CV",
       "showEverything": "Her şeyi göster",
@@ -25,9 +24,6 @@
       "system": "Sistem",
       "light": "Açık",
       "dark": "Koyu"
-    },
-    "contextBar": {
-      "loaded": "Bilgi tabanı yüklendi"
     },
     "panes": {
       "chat": "Sohbet",

@@ -41,7 +41,6 @@ import { isPaneOn, toggleView } from '@/lib/layout/view'
 
 type Props = {
   header: ReactNode
-  contextBar: ReactNode
   chat: ResolvedChat
   assistant: AssistantIdentity
   cv: string
@@ -51,7 +50,6 @@ type Props = {
 
 const Workspace = ({
   header,
-  contextBar,
   chat,
   assistant,
   cv,
@@ -169,7 +167,6 @@ const Workspace = ({
       <SplitLayout
         chat={
           <ChatPane
-            contextBar={contextBar}
             footer={
               <Composer
                 chat={chat}

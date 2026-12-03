@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl'
 import { SCROLL_REGION } from '@/components/workspace/styles'
 
 type Props = {
-  contextBar: ReactNode
   children?: ReactNode
   footer?: ReactNode
 }
@@ -11,7 +10,7 @@ type Props = {
 // A wide chat keeps messages and composer in the 760px reading column
 const COLUMN = 'mx-auto w-full max-w-reading'
 
-const ChatPane = ({ contextBar, children, footer }: Props) => {
+const ChatPane = ({ children, footer }: Props) => {
   const t = useTranslations('workspace.panes')
 
   return (
@@ -19,7 +18,6 @@ const ChatPane = ({ contextBar, children, footer }: Props) => {
       aria-label={t('chat')}
       className="flex w-full min-w-0 flex-col bg-pane"
     >
-      {contextBar}
       <div
         role="region"
         aria-label={t('messages')}

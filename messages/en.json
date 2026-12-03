@@ -4,7 +4,6 @@
   },
   "workspace": {
     "header": {
-      "copilot": "Portfolio copilot",
       "downloadCv": "Download CV",
       "cv": "CV",
       "showEverything": "Show everything",
@@ -25,9 +24,6 @@
       "system": "System",
       "light": "Light",
       "dark": "Dark"
-    },
-    "contextBar": {
-      "loaded": "Knowledge base loaded"
     },
     "panes": {
       "chat": "Chat",

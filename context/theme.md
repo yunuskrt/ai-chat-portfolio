@@ -29,7 +29,7 @@ Design references, highest priority first:
 | Ground        | `#F6F5F2` | `#121211` | App and canvas background                                  |
 | Pane          | `#FFFFFF` | `#1A1A19` | Header, chat pane, inputs                                  |
 | Card          | `#FFFFFF` | `#20201E` | Artifact sections, popovers                                |
-| Soft          | `#F0EFEA` | `#272725` | Context bar, pills, user bubble                            |
+| Soft          | `#F0EFEA` | `#272725` | Pills, user bubble                                         |
 | Line          | `#E4E2DC` | `#31312E` | Hairlines                                                  |
 | Line strong   | `#CFCCC4` | `#46453F` | Secondary-button border, sheet grabber                     |
 | Ink           | `#1B1A18` | `#ECEBE6` | Text, every primary button                                 |
@@ -69,14 +69,13 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - **Desktop:** chat pane **40% by default**, at least 340px; canvas at least 420px; a draggable divider between them (Phase 35, see § States). Canvas content is capped at **760px**, centred, with 28/32px padding; sections stack with 16px gaps. A wide chat keeps its messages and composer in a centred 760px column.
 - **Divider:** a 1px line hairline; 2px line strong on hover and while dragging; the accent focus ring on keyboard focus. Hit area 8px on fine pointers, 44px on coarse pointers.
 - **Chat:** messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input.
-- **Context bar** under the header: "Knowledge base loaded", with the area pills on desktop and without them on mobile.
 - **No disclosure line (D12):** settled in Phase 23. Nothing says the answers are prewritten or not a model; the site is a portfolio and the agent steps are cosmetic.
-- **Mobile:** header, context bar, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (88% height). The Summary does not open by itself.
+- **Mobile:** header, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (88% height). The Summary does not open by itself.
 - Left-aligned everywhere, empty states included. Only the 760px reading columns and the toast are centred.
 - **Cards:** section cards with a 16px radius, a 1px line border and at most `shadow-1`. The Summary hero and the contact block are ordinary light cards (18px radius), not dark bands.
 - **Skills:** labelled rows split by hairlines; the AI row is tinted with accent soft. **Figures:** one row split by hairlines, derived from content.
 - **Project cards:** a visual slot with the project's generated line artwork (D11); a card without artwork shows no slot.
-- **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name, "Portfolio copilot · role", status pill; then the view toggle (Phase 34), Show everything and Contact (or `…`), language switcher (EN · TR · FR), theme toggle (System · Light · Dark), Download CV. CV is the only filled button in the header.
+- **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then the view toggle (Phase 34), Show everything and Contact (or `…`), language switcher (EN · TR · FR), theme toggle (System · Light · Dark), Download CV. CV is the only filled button in the header.
 - **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings button. Its popover holds language, theme, Show everything and Contact (M09).
 - **Avatar:** the profile photo through `next/image` (34px in the header, 26px in the chat, object-fit cover); initials only if the image fails. An illustrated avatar replaces the photo later (Phase 31).
 
@@ -96,7 +95,7 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - AA text contrast in both themes: muted 5.1:1 light and 6.7:1 dark; accent text 5.4:1 and 7.8:1.
 - Focus ring: 2px accent outline with a 2px offset on everything focusable.
 - Touch targets 44px on coarse pointers; 34–40px on desktop pointers.
-- Status is always text and colour ("Now", "Open to…", "Copied").
+- Status is always text and colour ("Now", "Copied").
 
 ---
 

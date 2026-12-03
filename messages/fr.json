@@ -4,7 +4,6 @@
   },
   "workspace": {
     "header": {
-      "copilot": "Copilote du portfolio",
       "downloadCv": "Télécharger le CV",
       "cv": "CV",
       "showEverything": "Afficher tout",
@@ -25,9 +24,6 @@
       "system": "Système",
       "light": "Clair",
       "dark": "Sombre"
-    },
-    "contextBar": {
-      "loaded": "Base de connaissances chargée"
     },
     "panes": {
       "chat": "Discussion",

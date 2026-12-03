@@ -28,7 +28,7 @@ Placeholder content in the screens (counts, "[photo]", "[screenshot]", placehold
 - Answer sequence, timings and reduced-motion behaviour from the handoff
 - Accessibility rules (contrast, focus ring, keyboard map, live region)
 - Header: Show everything and Contact collapse into a `…` menu from 760 to 1023px; on mobile one 44px settings button opens a popover with language, theme, Show everything and Contact (M09)
-- Context bar under the header and the "prewritten answers" line visible on every screen (C11, D12). *Phase 23: the line was removed (D12)*
+- Context bar under the header and the "prewritten answers" line visible on every screen (C11, D12). *Phase 23: the line was removed (D12). Fix — Header Texts and Badges: the context bar was removed*
 - Empty canvas lists recent files to reopen (screen `d11-all-tabs-closed`)
 
 ## Decisions
@@ -58,6 +58,6 @@ Settled in Phase 06; the same outcomes are recorded in `context/todo.md` § Sett
 | C8 | Featured projects | 5 incl. 2 placeholder AI projects | From content | **Content decides.** No placeholder card is ever shown |
 | C9 | Contact reach | `…` menu below 1024px; settings popover on mobile | Hard Constraint 5: one tap on every screen | **Design header kept.** The Contact suggestion chip and `/contact` are the one-tap path; Hard Constraint 5 reworded |
 | C10 | Smallest text | `--text-2xs` 11px for badges | Nothing below 12px | **Spec.** 12px floor; Phase 07 raises `--text-2xs` to 12px or drops it |
-| C11 | Context bar | "Knowledge base loaded" + area pills (desktop); the prewritten line (mobile) | Not in spec | **Adopted** (Phase 23: mobile shows "Knowledge base loaded" too) |
+| C11 | Context bar | "Knowledge base loaded" + area pills (desktop); the prewritten line (mobile) | Not in spec | **Adopted** (Phase 23: mobile shows "Knowledge base loaded" too). *Fix — Header Texts and Badges: removed at every width* |
 | C12 | Language switch | Keeps the chat and the open artifact | Restarts the workspace in the new language | **Spec** |
 | C13 | Theme toggle | Three segmented buttons: System · Light · Dark | One button cycling three states | **Design.** Segmented, `aria-pressed`; in the mobile popover on small screens |

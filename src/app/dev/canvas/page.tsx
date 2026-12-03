@@ -75,13 +75,7 @@ const DevCanvasPage = ({}: Props) => {
                 languages={profile.spokenLanguages}
               />
             ),
-            contact: (
-              <Contact
-                contact={contact}
-                status={profile.status}
-                cv={profile.cv}
-              />
-            ),
+            contact: <Contact contact={contact} cv={profile.cv} />,
             everything: (
               <Everything
                 profile={profile}

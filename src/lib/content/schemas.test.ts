@@ -19,7 +19,6 @@ const validPortfolio = () => ({
     headline: l('headline'),
     role: l('role'),
     location: l('location'),
-    status: l('status'),
     pitch: l('pitch'),
     bio: l('bio'),
     photo: '/photo.jpeg',
