@@ -9,6 +9,7 @@ import React, {
 } from 'react'
 import { flushSync } from 'react-dom'
 import Composer from '@/components/chat/Composer'
+import FloatingComposer from '@/components/chat/FloatingComposer'
 import MessageStream, {
   type AssistantIdentity,
 } from '@/components/chat/MessageStream'
@@ -81,6 +82,14 @@ const Workspace = ({
     () => flushSync(() => reopenPane('chat')),
     [reopenPane],
   )
+  const composerInput = useRef<HTMLInputElement>(null)
+  const floatingInput = useRef<HTMLInputElement>(null)
+  const hasFloating = isSplit && view === 'artifact'
+  // The floating composer unmounts with the view, so focus moves to the chat
+  const openChatFromCanvas = useCallback(() => {
+    flushSync(() => setView('both'))
+    composerInput.current?.focus()
+  }, [setView])
   const onToggleView = useCallback(
     (pane: SplitPane) => setView(toggleView(view, pane)),
     [setView, view],
@@ -89,6 +98,8 @@ const Workspace = ({
   const onViewShortcut = useCallback(
     (pane: SplitPane) => {
       const next = toggleView(view, pane)
+      if (next === 'both' && document.activeElement === floatingInput.current)
+        return openChatFromCanvas()
       const slot = document.getElementById(
         pane === 'chat' ? CHAT_SLOT_ID : CANVAS_SLOT_ID,
       )
@@ -96,14 +107,34 @@ const Workspace = ({
         document.querySelector<HTMLElement>(viewToggleSelector(pane))?.focus()
       setView(next)
     },
-    [setView, view],
+    [setView, view, openChatFromCanvas],
   )
   useViewShortcut(isSplit && canvas.sheet === null, onViewShortcut)
   const chips = useMemo(() => listChips(chat.intents), [chat])
   const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
   const askNext = useMemo(() => listAskNext(chat.intents), [chat])
   const [jump, setJump] = useState<AnchorJump | null>(null)
-  const composerInput = useRef<HTMLInputElement>(null)
+  const askFromCanvas = useCallback(
+    (request: AskRequest) => {
+      openChatFromCanvas()
+      actions.ask(request)
+    },
+    [openChatFromCanvas, actions],
+  )
+  const floatingComposer = useMemo(
+    () =>
+      hasFloating && (
+        <FloatingComposer
+          chat={chat}
+          cv={cv}
+          isBusy={isBusy}
+          inputRef={floatingInput}
+          onAsk={askFromCanvas}
+          onOpenChat={openChatFromCanvas}
+        />
+      ),
+    [hasFloating, chat, cv, isBusy, askFromCanvas, openChatFromCanvas],
+  )
 
   useHashArtifact(available, onOpen)
 
@@ -145,7 +176,7 @@ const Workspace = ({
                 chips={chips}
                 cv={cv}
                 isBusy={isBusy}
-                isShortcutOn={canvas.sheet === null}
+                isShortcutOn={canvas.sheet === null && !hasFloating}
                 inputRef={composerInput}
                 onAsk={actions.ask}
                 onReveal={revealChat}
@@ -167,7 +198,14 @@ const Workspace = ({
           </ChatPane>
         }
         canvas={
-          <Canvas state={canvas} views={views} actions={actions} jump={jump} />
+          <Canvas
+            state={canvas}
+            views={views}
+            actions={actions}
+            jump={jump}
+            isWide={view === 'artifact'}
+            footer={floatingComposer}
+          />
         }
         split={split}
         motion={motion}

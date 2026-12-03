@@ -8,7 +8,7 @@ type Props = {
 
 const ROW = 'flex flex-col gap-2 @card:flex-row @card:gap-4'
 const LABEL = 'flex shrink-0 flex-col items-start gap-1.5 @card:w-40'
-const PILLS = 'flex min-w-0 flex-wrap gap-1.5'
+const PILLS = 'flex min-w-0 flex-wrap content-start items-start gap-1.5'
 const PILL = 'rounded-xs px-2 py-0.5 text-sm'
 
 const SkillRows = ({ rows }: Props) => {

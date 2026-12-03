@@ -170,6 +170,9 @@
   --text-display: 2.375rem;
   --text-display--line-height: 1.06;
   --text-display--letter-spacing: -0.028em;
+  --text-hero-wide: 3rem;
+  --text-hero-wide--line-height: 1.06;
+  --text-hero-wide--letter-spacing: -0.028em;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -197,6 +200,9 @@
   --container-reading: 47.5rem;
   --container-chat-min: 21.25rem;
   --container-canvas-min: 26.25rem;
+  --container-canvas-wide: 70rem;
+  --container-two-col: 56rem;
+  --container-floating: 41.25rem;
   --container-header: 64rem;
   --container-wide: 70rem;
   --container-status: 70rem;

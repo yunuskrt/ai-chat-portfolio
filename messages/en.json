@@ -190,6 +190,11 @@
       "send": "Send",
       "commands": "Show commands"
     },
+    "floating": {
+      "label": "Ask a follow-up",
+      "placeholder": "Ask a follow-up — the chat reopens with the answer",
+      "openChat": "Chat"
+    },
     "chips": {
       "label": "Suggestions"
     },

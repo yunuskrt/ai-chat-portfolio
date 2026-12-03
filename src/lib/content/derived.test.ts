@@ -14,6 +14,7 @@ import {
   getSkillAreas,
   getSkillRows,
   getSummaryFigures,
+  pairProjects,
   sortExperience,
   sortProjects,
 } from '@/lib/content/derived'
@@ -435,5 +436,94 @@ describe('getAvailableArtifacts', () => {
         profile: { spokenLanguages: [{}] },
       }),
     ).toContain('credentials')
+  })
+})
+
+describe('pairProjects', () => {
+  type Item = { id: string; ai?: boolean }
+  const ai = (id: string): Item => ({ id, ai: true })
+  const plain = (id: string): Item => ({ id })
+  const wide = (group: Item[], hasFeature: boolean) =>
+    pairProjects(group, hasFeature)
+      .filter((card) => card.isWide)
+      .map((card) => card.project.id)
+
+  test('keeps the order and pairs the AI projects first', () => {
+    const group = [ai('a'), ai('b'), plain('c'), plain('d'), plain('e')]
+    const cards = pairProjects(group, true)
+    expect(cards.map((card) => card.project.id)).toEqual([
+      'a',
+      'b',
+      'c',
+      'd',
+      'e',
+    ])
+    expect(wide(group, true)).toEqual(['c'])
+  })
+
+  test('spans the first non-AI project when there are no AI ones', () => {
+    expect(wide([plain('a'), plain('b'), plain('c')], true)).toEqual(['a'])
+  })
+
+  test('spans an AI project left alone before the feature', () => {
+    expect(wide([ai('a'), plain('b'), plain('c'), plain('d')], true)).toEqual([
+      'a',
+      'b',
+    ])
+  })
+
+  test('spans an odd card left at the end', () => {
+    expect(
+      wide([plain('a'), plain('b'), plain('c'), plain('d')], true),
+    ).toEqual(['a', 'd'])
+    expect(wide([plain('a'), plain('b'), plain('c')], false)).toEqual(['c'])
+  })
+
+  test('only pairs without a feature', () => {
+    expect(wide([plain('a'), plain('b')], false)).toEqual([])
+    expect(wide([ai('a'), ai('b'), ai('c')], true)).toEqual(['c'])
+  })
+
+  // Every run of half cards between wide ones must pair up exactly
+  const leavesNoHole = (cards: { isWide: boolean }[]) => {
+    let halves = 0
+    for (const card of cards) {
+      if (card.isWide && halves % 2 === 1) return false
+      halves = card.isWide ? 0 : halves + 1
+    }
+    return halves % 2 === 0
+  }
+
+  test('never leaves a hole for any mix of up to 7 cards', () => {
+    for (let size = 0; size <= 7; size++) {
+      for (let mask = 0; mask < 2 ** size; mask++) {
+        const group = Array.from({ length: size }, (_, index) =>
+          mask & (1 << index) ? ai(`${index}`) : plain(`${index}`),
+        )
+        for (const hasFeature of [true, false]) {
+          const cards = pairProjects(group, hasFeature)
+          expect(cards.map((card) => card.project)).toEqual(group)
+          expect(leavesNoHole(cards)).toBe(true)
+          const first = group.findIndex((item) => !item.ai)
+          if (hasFeature && first !== -1) expect(cards[first].isWide).toBe(true)
+        }
+      }
+    }
+  })
+
+  test('lays out the real projects in every locale with no hole', () => {
+    for (const locale of LOCALES) {
+      const sorted = sortProjects(getPortfolio(locale).projects)
+      const featured = sorted.filter((project) => project.featured)
+      const others = sorted.filter((project) => !project.featured)
+      expect(leavesNoHole(pairProjects(featured, true))).toBe(true)
+      expect(leavesNoHole(pairProjects(others, false))).toBe(true)
+    }
+  })
+
+  test('handles empty and single groups', () => {
+    expect(pairProjects([], true)).toEqual([])
+    expect(wide([plain('a')], false)).toEqual(['a'])
+    expect(wide([plain('a')], true)).toEqual(['a'])
   })
 })

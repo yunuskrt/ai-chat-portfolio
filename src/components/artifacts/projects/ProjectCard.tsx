@@ -3,17 +3,24 @@ import { useLocale } from 'next-intl'
 import CaseStudy from '@/components/artifacts/projects/project-card/CaseStudy'
 import ProjectLinks from '@/components/artifacts/projects/project-card/ProjectLinks'
 import StackPills from '@/components/artifacts/StackPills'
+import { SPAN_ROW } from '@/components/artifacts/styles'
 import { formatYearRange } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 
 type Props = {
   project: ResolvedPortfolio['projects'][number]
   artwork?: ReactNode
+  isWide?: boolean
 }
 
 const PILL = 'rounded-xs px-2 py-0.5 font-mono text-xs'
 
-const ProjectCard = ({ project, artwork }: Props) => {
+// A paired card in the wide view stacks its artwork on top, as in D15
+const PAIRED_ROW = '@two-col/column:flex-col'
+const PAIRED_ART =
+  '@two-col/column:h-44 @two-col/column:w-auto @two-col/column:border-r-0 @two-col/column:border-b'
+
+const ProjectCard = ({ project, artwork, isWide = false }: Props) => {
   const locale = useLocale()
   const { id, ai, category, title, start, end, summary, stack, links } = project
   const hasCaseStudy = Boolean(project.overview || project.caseStudy)
@@ -21,13 +28,15 @@ const ProjectCard = ({ project, artwork }: Props) => {
   return (
     <article
       data-anchor={id}
-      className="@container overflow-hidden rounded-xl border border-line bg-card shadow-1"
+      className={`@container overflow-hidden rounded-xl border border-line bg-card shadow-1 ${isWide ? SPAN_ROW : ''}`}
     >
-      <div className="flex flex-col @card:flex-row">
+      <div
+        className={`flex flex-col @card:flex-row ${isWide ? '' : PAIRED_ROW}`}
+      >
         {artwork && (
           <div
             aria-hidden
-            className="h-44 shrink-0 border-b border-line bg-soft @card:h-auto @card:w-1/3 @card:border-r @card:border-b-0"
+            className={`h-44 shrink-0 border-b border-line bg-soft @card:h-auto @card:w-1/3 @card:border-r @card:border-b-0 ${isWide ? '' : PAIRED_ART}`}
           >
             {artwork}
           </div>

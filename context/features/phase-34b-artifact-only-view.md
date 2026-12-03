@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -74,3 +74,32 @@ Not Started
     - The last card scrolls clear of the floating bar. The TR and FR placeholders truncate cleanly
     - Reduced motion: the column widens at once
     - 375: no floating composer, no change
+
+**Deviations recorded during implementation**
+
+- `FloatingComposer` lives at `src/components/chat/FloatingComposer.tsx`, not `workspace/canvas/`. `Workspace` owns it and passes it to `Canvas` → `CanvasPane` through a new `footer` slot, so it isn't a Canvas part. It sits with the chat components as a composer
+- `SlashMenu` and its `CommandRow` moved from `chat/composer/` to `chat/SlashMenu.tsx` and `chat/slash-menu/CommandRow.tsx`, as both composers now use them (coding standards: a component other files use stays top-level). The composer row classes are shared through a new `chat/styles.ts`
+- `src/hooks/use-composer.ts` holds the input state, slash menu, submit and `/cv` download, and also calls `useSlashShortcut`. It returns `inputProps`, `menuProps`, `focusProps`, `submit` and `openMenu`; each composer renders its own markup
+- The main composer's `/` shortcut is off only while the floating composer is mounted (`isSplit && view === 'artifact'`). Below 760px with a stored artifact view, the main composer keeps `/`
+- The floating composer has no `/` button: D15 shows only Chat, the input and send. Typing `/` opens its slash menu
+- Sending and the "Chat" button use `setView('both')` (the eased show) inside `flushSync`, then focus the main composer's input, because the floating input unmounts with the view
+- `isWide` follows 34a's pending-aware `view`, so the column widens as a hide starts. Its `max-width` eases with the panes during a toggle only (the row's `data-motion`)
+- Paired project cards stack through an `isWide` prop on `ProjectCard`: a half card adds `@two-col/column:` overrides to its row and artwork, and a wide card spans with `SPAN_ROW`. `TWO_COLUMNS` and `SPAN_ROW` are in a new `components/artifacts/styles.ts`, shared by Summary, Projects, Credentials and `ProjectCard`
+- `pairProjects(group, hasFeature)` in `derived.ts`: only the featured group spans its first non-AI card; "More projects" only pairs. Any card left alone before a wide card, or at the end, spans too, so the grid never leaves a hole (an odd count of AI projects included)
+- Credentials only uses the grid when both certificates and education exist. Today's content has no certificates, so Education shows full width; side by side was not seen with real data
+- `SummaryPhoto`'s intrinsic size went from 128 to 168, so the wide photo stays sharp
+- Fixed in passing: `SkillRows`' pill list got `content-start items-start`. The wide view showed the primary row's pills stretching to the height of its two-line label (also true at any width where the pills fit one line)
+- Everything at 1120px: the hero and About stay stacked (Everything has no Core stack beside About); the project grid reflows inside it. It reads well, with nothing overflowing the column
+- Review: `Ctrl+\` / `⌘\` pressed with focus in the floating input now brings the chat back through the same path as "Chat" and focuses the chat's input. Before, the floating input unmounted and focus fell to `<body>`. Re-verified on a production build, along with `/projects` from the floating slash menu
+- Review: `useComposer`'s `onChange` takes `ChangeEvent<HTMLInputElement>` instead of a loose shape; one comment shortened to 75 characters
+- Tests: `pairProjects` in `derived.test.ts` (8 tests: examples, an exhaustive no-hole check over every AI/non-AI mix up to 7 cards, and the real projects in every locale). Full suite: 470 tests
+- Verified on a production build (`next start -p 3001`):
+  - Artifact-only at 1280: a 1120px column; Summary matches D16 (48px name, 168px photo, About and Core stack 520px each). Projects: Lineup spans with its artwork left, then pairs with the artwork on top
+  - 1024: the column fills the narrower pane (1009px) and still splits; 1920: 1120px. No sideways scroll
+  - The split with the canvas dragged wide: the column stays at 760px
+  - Floating composer: `/` outside a field focuses it; its slash menu filters (`/pro` → `/projects`); `/cv` downloads with the chat still hidden; a sent question brings the chat back with focus in its input and opens `experience.tsx`; "Chat" turns the chat on and moves focus there. Started while busy: read-only, the busy placeholder, send disabled
+  - The last card scrolls clear of the bar (688px vs the bar at 728px)
+  - TR and FR: label, "Sohbet"/"Discussion", placeholders and send names; the placeholders fit the 660px bar
+  - Reduced motion: the column swaps between 760 and 1120px at once
+  - 375: no floating composer; `/` focuses the chat composer
+  - Light and dark screenshots in `.playwright-mcp/p34b-*.png`. No console errors

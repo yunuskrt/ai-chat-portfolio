@@ -28,7 +28,7 @@ const SummaryHero = ({ name, status, headline, pitch, photo, cv }: Props) => {
         <SummaryPhoto photo={photo} />
         <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
           <StatusPill text={status} className="flex max-w-full" />
-          <h3 className="text-display-sm font-semibold @card:text-display">
+          <h3 className="text-display-sm font-semibold @card:text-display @two-col/column:text-hero-wide">
             {name}
           </h3>
           <p className="text-lg font-semibold tracking-tight">{headline}</p>

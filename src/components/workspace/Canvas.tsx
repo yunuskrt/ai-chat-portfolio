@@ -30,9 +30,18 @@ type Props = {
   views: CanvasViews
   actions: CanvasActions
   jump?: AnchorJump | null
+  isWide?: boolean
+  footer?: ReactNode
 }
 
-const Canvas = ({ state, views, actions, jump = null }: Props) => {
+const Canvas = ({
+  state,
+  views,
+  actions,
+  jump = null,
+  isWide = false,
+  footer,
+}: Props) => {
   const baseId = useId()
   const scrollRef = useRef<HTMLDivElement>(null)
   const [scrollRoot, setScrollRoot] = useState<HTMLDivElement | null>(null)
@@ -76,7 +85,7 @@ const Canvas = ({ state, views, actions, jump = null }: Props) => {
 
   if (active === null) {
     return (
-      <CanvasPane ref={attachScroll}>
+      <CanvasPane ref={attachScroll} isWide={isWide} footer={footer}>
         <CanvasEmpty seen={seen} firstId={reopenId} onReopen={actions.open} />
       </CanvasPane>
     )
@@ -87,6 +96,8 @@ const Canvas = ({ state, views, actions, jump = null }: Props) => {
   return (
     <CanvasPane
       ref={attachScroll}
+      isWide={isWide}
+      footer={footer}
       top={
         <>
           <CanvasTabs

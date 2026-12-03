@@ -190,6 +190,11 @@
       "send": "Envoyer",
       "commands": "Afficher les commandes"
     },
+    "floating": {
+      "label": "Poser une autre question",
+      "placeholder": "Posez une autre question : la discussion s'ouvre avec la réponse",
+      "openChat": "Discussion"
+    },
     "chips": {
       "label": "Suggestions"
     },

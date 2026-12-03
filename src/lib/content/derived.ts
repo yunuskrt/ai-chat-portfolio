@@ -85,6 +85,29 @@ export const sortProjects = <T extends { featured?: boolean; ai?: boolean }>(
   ...aiFirst(projects.filter((project) => !project.featured)),
 ]
 
+export type PairedProject<T> = { project: T; isWide: boolean }
+
+// A card left alone before a wide one or at the end spans the row too
+export const pairProjects = <T extends { ai?: boolean }>(
+  group: readonly T[],
+  hasFeature: boolean,
+): PairedProject<T>[] => {
+  const feature = hasFeature ? group.findIndex((project) => !project.ai) : -1
+  const cards = group.map((project, index) => ({
+    project,
+    isWide: index === feature,
+  }))
+  let rowStart = -1
+  cards.forEach((card, index) => {
+    if (card.isWide) {
+      if (rowStart !== -1) cards[rowStart].isWide = true
+      rowStart = -1
+    } else rowStart = rowStart === -1 ? index : -1
+  })
+  if (rowStart !== -1) cards[rowStart].isWide = true
+  return cards
+}
+
 export type LinkKind = 'code' | 'demo'
 
 const CODE_HOSTS = new Set(['github.com', 'www.github.com'])

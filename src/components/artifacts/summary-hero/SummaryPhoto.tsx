@@ -8,7 +8,8 @@ type Props = {
   photo: string
 }
 
-const PHOTO_SIZE = 128
+// Largest rendered size: the wide artifact view
+const PHOTO_SIZE = 168
 
 const SummaryPhoto = ({ photo }: Props) => {
   const [hasFailed, imageEvents] = useImageFailed()
@@ -22,7 +23,7 @@ const SummaryPhoto = ({ photo }: Props) => {
       alt=""
       width={PHOTO_SIZE}
       height={PHOTO_SIZE}
-      className="size-18 shrink-0 rounded-2xl object-cover @card:size-32"
+      className="size-18 shrink-0 rounded-2xl object-cover @card:size-32 @two-col/column:size-42"
     />
   )
 }

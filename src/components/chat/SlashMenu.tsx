@@ -1,6 +1,6 @@
 import React from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
-import CommandRow from '@/components/chat/composer/slash-menu/CommandRow'
+import CommandRow from '@/components/chat/slash-menu/CommandRow'
 import type { SlashCommand } from '@/lib/chat/commands'
 
 type Props = {

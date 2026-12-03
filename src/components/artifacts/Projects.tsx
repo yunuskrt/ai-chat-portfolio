@@ -2,7 +2,12 @@ import React from 'react'
 import { useTranslations } from 'next-intl'
 import { PROJECT_ARTWORK } from '@/components/artifacts/projects/artwork/registry'
 import ProjectCard from '@/components/artifacts/projects/ProjectCard'
-import { sortProjects } from '@/lib/content/derived'
+import { TWO_COLUMNS } from '@/components/artifacts/styles'
+import {
+  pairProjects,
+  sortProjects,
+  type PairedProject,
+} from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 
 type Props = {
@@ -18,16 +23,22 @@ const Projects = ({ projects }: Props) => {
   const hasAi = projects.some((project) => project.ai)
   const meta = t('count', { count: projects.length })
 
-  const renderCard = (project: (typeof projects)[number]) => {
-    const Art = PROJECT_ARTWORK[project.id]
-    return (
-      <ProjectCard
-        key={project.id}
-        project={project}
-        artwork={Art && <Art />}
-      />
+  const renderGroup = (group: PairedProject<(typeof projects)[number]>[]) =>
+    group.length > 0 && (
+      <div className={TWO_COLUMNS}>
+        {group.map(({ project, isWide }) => {
+          const Art = PROJECT_ARTWORK[project.id]
+          return (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              artwork={Art && <Art />}
+              isWide={isWide}
+            />
+          )
+        })}
+      </div>
     )
-  }
 
   return (
     <>
@@ -39,13 +50,13 @@ const Projects = ({ projects }: Props) => {
           {hasAi ? `${meta} · ${t('aiFirst')}` : meta}
         </p>
       </div>
-      {featured.map(renderCard)}
+      {renderGroup(pairProjects(featured, true))}
       {featured.length > 0 && others.length > 0 && (
         <h3 className="pt-3 text-lg font-semibold tracking-tight">
           {t('more')}
         </h3>
       )}
-      {others.map(renderCard)}
+      {renderGroup(pairProjects(others, false))}
     </>
   )
 }

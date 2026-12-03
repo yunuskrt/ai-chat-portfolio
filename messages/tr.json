@@ -190,6 +190,11 @@
       "send": "Gönder",
       "commands": "Komutları göster"
     },
+    "floating": {
+      "label": "Bir soru daha sor",
+      "placeholder": "Bir soru daha sor — sohbet cevapla birlikte açılır",
+      "openChat": "Sohbet"
+    },
     "chips": {
       "label": "Öneriler"
     },
