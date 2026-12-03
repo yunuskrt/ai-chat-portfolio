@@ -68,15 +68,16 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
   - 1536: nothing new; the canvas content stays at 760px
 - **Desktop:** chat pane **40% by default**, at least 340px; canvas at least 420px; a draggable divider between them (Phase 35, see § States). Canvas content is capped at **760px**, centred, with 28/32px padding; sections stack with 16px gaps. A wide chat keeps its messages and composer in a centred 760px column.
 - **Divider:** a 1px line hairline; 2px line strong on hover and while dragging; the accent focus ring on keyboard focus. Hit area 8px on fine pointers, 44px on coarse pointers.
-- **Chat:** on desktop a 44px top row, aligned with the canvas tab row, holds the Hide chat button at its left. Messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input.
+- **Chat:** on desktop a 44px top row, aligned with the canvas tab row, holds the Hide chat button at its left and the settings gear at its right. Messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input.
 - **No disclosure line (D12):** settled in Phase 23. Nothing says the answers are prewritten or not a model; the site is a portfolio and the agent steps are cosmetic.
 - **Mobile:** header, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (88% height). The Summary does not open by itself.
 - Left-aligned everywhere, empty states included. Only the 760px reading columns and the toast are centred.
 - **Cards:** section cards with a 16px radius, a 1px line border and at most `shadow-1`. The Summary hero and the contact block are ordinary light cards (18px radius), not dark bands.
 - **Skills:** labelled rows split by hairlines; the AI row is tinted with accent soft. **Figures:** one row split by hairlines, derived from content.
 - **Project cards:** a visual slot with the project's generated line artwork (D11); a card without artwork shows no slot.
-- **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then Show everything and Contact (or `…`), language switcher (EN · TR · FR), theme toggle (System · Light · Dark), Download CV. CV is the only filled button in the header.
-- **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings button. Its popover holds language, theme, Show everything and Contact (M09).
+- **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then Show everything and Contact (or `…`) and Download CV. Language and appearance live in the settings popover, not the header. CV is the only filled button in the header.
+- **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings (gear) button. Its popover holds Appearance, Language, Show everything and Contact (M09).
+- **Settings popover:** a gear opens it (tooltip and name "Settings"). Rows in claude.ai style, label left and control right, split by hairlines: Appearance (System · Light · Dark icons) and Language (a dropdown of language names). It sits at the right of the chat top row, at the right end of the canvas tab row while the chat is hidden, and in the header on mobile.
 - **Avatar:** the profile photo through `next/image` (34px in the header, 26px in the chat, object-fit cover); initials only if the image fails. An illustrated avatar replaces the photo later (Phase 31).
 
 ### Motion
@@ -112,7 +113,7 @@ These hold in any final design.
 - **Light and dark read equally well**; accent-as-text uses the contrast-safe shade.
 - **No theme flash.** The stored theme (or the system one) is on the page before it paints.
 - **Text never assumes English length.** Turkish and French labels can be 30–40% longer; chips and buttons wrap or truncate with an ellipsis (the full label stays the accessible name), never overflow.
-- **The current language is always visible** in the switcher, labelled by its code (EN · TR · FR) and announced by its name to screen readers.
+- **The current language is shown by its name** (English · Türkçe · Français) in the settings popover's language dropdown, and announced by it.
 
 ---
 
@@ -184,13 +185,13 @@ These hold in any final design.
 
 ### Theme toggle
 
-- Three segmented buttons: System (default), Light, Dark, each with `aria-pressed` and an accessible name. On mobile the same control sits in the settings popover (C13).
+- Three segmented icon buttons: System (default), Light, Dark, each with `aria-pressed` and an accessible name. They are the Appearance row of the settings popover at every width (C13).
 - Changing it updates the page at once, with no reload, and is remembered on the device. Choosing System again follows the device live (including changes while the page is open).
 
 ### Language switch
 
 - First visit to `/`: detected language, or English. Later visits: the remembered language.
-- Picking a language goes to the same page under the new prefix and restarts the workspace there: new intro, Summary open, conversation not carried over (C12).
+- Picking a language in the settings popover's dropdown closes the popover and goes to the same page under the new prefix and restarts the workspace there: new intro, Summary open, conversation not carried over (C12).
 - Typed messages are matched against the current language's keywords, then English.
 
 ### Empty content

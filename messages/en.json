@@ -8,9 +8,9 @@
       "cv": "CV",
       "showEverything": "Show everything",
       "contact": "Contact",
-      "more": "More actions",
-      "settings": "Language and theme"
+      "more": "More actions"
     },
+    "settings": "Settings",
     "language": {
       "label": "Language",
       "names": {
@@ -20,7 +20,7 @@
       }
     },
     "theme": {
-      "label": "Theme",
+      "label": "Appearance",
       "system": "System",
       "light": "Light",
       "dark": "Dark"

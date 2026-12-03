@@ -14,6 +14,7 @@ import CanvasTabs from '@/components/workspace/canvas/CanvasTabs'
 import GeneratingSkeleton from '@/components/workspace/canvas/GeneratingSkeleton'
 import CanvasPane from '@/components/workspace/CanvasPane'
 import ChatViewButton from '@/components/workspace/ChatViewButton'
+import SettingsPopover from '@/components/workspace/SettingsPopover'
 import { revealInStrip } from '@/components/workspace/shared'
 import { useAnchorJump, type AnchorJump } from '@/hooks/use-anchor-jump'
 import type { CanvasActions } from '@/hooks/use-copilot'
@@ -96,6 +97,7 @@ const Canvas = ({
       onActivate={actions.activate}
       onClose={handleClose}
       leading={isChatHidden && <ChatViewButton mode="show" />}
+      trailing={isChatHidden && <SettingsPopover variant="icon" />}
     />
   )
 

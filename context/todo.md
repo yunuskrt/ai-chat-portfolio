@@ -56,6 +56,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Phase 34 — View Toggle**: Chat-only and artifact-only views, `⌘\` shortcuts, remembered choice, wide canvas. → needs 27, 35
 - [x] **Fix — Header Texts and Badges**: No copilot label, status pill or context bar; role reworded in TR, FR
 - [x] **Fix — Chat View Button**: One claude.ai-style hide/show chat button replaces the header view toggle
+- [x] **Fix — Settings Popover**: Language and theme move from the header to one gear settings popover
 
 ## Part 5 — Polish & Launch
 

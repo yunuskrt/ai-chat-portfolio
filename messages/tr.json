@@ -8,9 +8,9 @@
       "cv": "CV",
       "showEverything": "Her şeyi göster",
       "contact": "İletişim",
-      "more": "Diğer işlemler",
-      "settings": "Dil ve tema"
+      "more": "Diğer işlemler"
     },
+    "settings": "Ayarlar",
     "language": {
       "label": "Dil",
       "names": {
@@ -20,7 +20,7 @@
       }
     },
     "theme": {
-      "label": "Tema",
+      "label": "Görünüm",
       "system": "Sistem",
       "light": "Açık",
       "dark": "Koyu"

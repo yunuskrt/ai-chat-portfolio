@@ -4,11 +4,9 @@ import { useTranslations } from 'next-intl'
 import { ButtonLabel, buttonClasses } from '@/components/ui/button'
 import Avatar from '@/components/workspace/Avatar'
 import HeaderShortcuts from '@/components/workspace/header/HeaderShortcuts'
-import LanguageSwitcher from '@/components/workspace/header/LanguageSwitcher'
 import MoreMenu from '@/components/workspace/header/MoreMenu'
-import SettingsPopover from '@/components/workspace/header/SettingsPopover'
+import SettingsPopover from '@/components/workspace/SettingsPopover'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
-import ThemeToggle from '@/components/workspace/ThemeToggle'
 import { getInitials } from '@/lib/content/derived'
 
 type Props = {
@@ -17,8 +15,6 @@ type Props = {
   photo: string
   cv: string
 }
-
-const DIVIDER = 'hidden h-6 w-px shrink-0 bg-line @split:block'
 
 const Header = ({ name, role, photo, cv }: Props) => {
   const t = useTranslations('workspace.header')
@@ -40,11 +36,6 @@ const Header = ({ name, role, photo, cv }: Props) => {
         <div className="hidden @split:block @header:hidden">
           <MoreMenu />
         </div>
-        <span aria-hidden className={DIVIDER} />
-        <div className="hidden items-center gap-2 @split:flex">
-          <LanguageSwitcher />
-          <ThemeToggle />
-        </div>
         <a
           href={cv}
           download
@@ -62,7 +53,7 @@ const Header = ({ name, role, photo, cv }: Props) => {
           </ButtonLabel>
         </a>
         <div className="@split:hidden">
-          <SettingsPopover />
+          <SettingsPopover variant="bordered" hasShortcuts />
         </div>
       </div>
     </header>

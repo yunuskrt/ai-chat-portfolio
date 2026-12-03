@@ -56,6 +56,13 @@ const setThemePreference = (preference: ThemePreference) => {
   listeners.forEach((listener) => listener())
 }
 
+// A remount of <html> (dev, or a locale switch) drops the theme attribute
+export const useAppliedTheme = () => {
+  useLayoutEffect(() => {
+    applyToDocument(getSnapshot())
+  }, [])
+}
+
 export const useThemePreference = () => {
   const preference = useSyncExternalStore(
     subscribe,
@@ -63,10 +70,7 @@ export const useThemePreference = () => {
     getServerSnapshot,
   )
 
-  // the dev remount clears attributes React doesn't manage on <html>
-  useLayoutEffect(() => {
-    applyToDocument(getSnapshot())
-  }, [])
+  useAppliedTheme()
 
   return [preference, setThemePreference] as const
 }

@@ -15,6 +15,7 @@ type Props = {
   onActivate: (tab: ActiveTab) => void
   onClose: (id: ArtifactId) => void
   leading?: ReactNode
+  trailing?: ReactNode
 }
 
 const TAB =
@@ -33,6 +34,7 @@ const CanvasTabs = ({
   onActivate,
   onClose,
   leading,
+  trailing,
 }: Props) => {
   const t = useTranslations('workspace.canvas')
   const order: ActiveTab[] = generating ? [...tabs, GENERATING_TAB] : tabs
@@ -134,6 +136,11 @@ const CanvasTabs = ({
               </div>
             )
           })}
+        </div>
+      )}
+      {trailing && (
+        <div className="ml-auto flex shrink-0 items-center pr-3">
+          {trailing}
         </div>
       )}
     </div>

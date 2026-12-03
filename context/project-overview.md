@@ -39,7 +39,7 @@ Load ─▶ intro message + Summary artifact already open
           │
           ├─ "Show everything" ─▶ every section on one page
           ├─ CV ─▶ always in the header · Contact ─▶ header, Contact chip or /contact
-          └─ Language switcher (EN · TR · FR) and theme toggle ─▶ in the header
+          └─ Settings (gear) ─▶ Appearance (System · Light · Dark) and Language (English · Türkçe · Français)
 ```
 
 ---
@@ -79,7 +79,7 @@ Load ─▶ intro message + Summary artifact already open
 
 - Below the breakpoint the chat fills the screen. Each answer's artifact card says **"Open ↑"** and opens a **bottom sheet** (about 88% height) with the artifact, a row of chips for other opened artifacts, a close button, scrim and Esc to close.
 - The Summary does not auto-open on mobile; the intro answer shows its card.
-- Header keeps the avatar, name, CV and one settings button; its popover holds the language switcher, theme toggle, Show everything and Contact. Contact is also one tap away through the Contact chip and `/contact`.
+- Header keeps the avatar, name, CV and one settings (gear) button; its popover holds Appearance, Language, Show everything and Contact. Contact is also one tap away through the Contact chip and `/contact`.
 
 ### F) Artifacts (portfolio sections)
 
@@ -98,7 +98,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 - Identity (avatar: the profile photo, later an illustrated avatar; name, role).
 - **CV download** (static PDF in `public/`) at every width. **Show everything** and **Contact** as buttons from 1024px; from 760 to 1023px they sit in a `…` menu; on mobile in the settings popover.
-- **Language switcher** (EN · TR · FR) and **theme toggle** (System · Light · Dark), see I and J. On mobile both sit in the settings popover.
+- **Settings** (a gear) opens one popover with **Appearance** (System · Light · Dark) and **Language** (a dropdown of language names), see I and J. It is not in the desktop header: it sits at the right of the chat top row, and at the right end of the canvas tab row while the chat is hidden. On mobile it is the header's one settings button.
 - **Hide chat** button on desktop, in the chat pane rather than the header (see K).
 
 ### H) Search & Sharing
@@ -111,7 +111,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 - **Locales:** `en` (default), `tr`, `fr`. Library: **next-intl** (used on the previous site).
 - **URLs:** every page lives under a locale prefix: `/en`, `/tr`, `/fr`. `/` redirects.
 - **First visit:** the browser language (`Accept-Language`) picks `tr` or `fr` when it matches; anything else gets `en`. The chosen language is remembered in a cookie and wins over detection on later visits.
-- **Switcher:** EN · TR · FR in the header. Switching changes the URL prefix and restarts the workspace in that language (intro + Summary); the conversation is not carried over.
+- **Switcher:** a dropdown (English · Türkçe · Français) in the settings popover. Switching changes the URL prefix and restarts the workspace in that language (intro + Summary); the conversation is not carried over.
 - **Everything visible is translated:** UI copy (`messages/{en,tr,fr}.json`), portfolio content and chat content (localized fields, see Data Models), metadata and dates (formatted with `Intl` for the locale).
 - **Chat per language:** each intent has keywords and a reply per language. Free text is matched against the current language's keywords first, then English keywords (people often type tech terms in English).
 - **Same in every language:** slash command names (`/projects`…), artifact file names (`projects.tsx`), agent step identifiers (`search_knowledge("projects")`), proper nouns and tech names. Their labels and descriptions are translated.
@@ -120,7 +120,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 ### J) Light and Dark
 
 - Both themes are first-class (palette in theme.md).
-- **Default follows the system** (`prefers-color-scheme`). A **header control** (System · Light · Dark) overrides it; the choice is remembered on the device (`localStorage`) and can be set back to system.
+- **Default follows the system** (`prefers-color-scheme`). A **settings control** (System · Light · Dark, in the settings popover) overrides it; the choice is remembered on the device (`localStorage`) and can be set back to system.
 - The theme is applied before first paint: no flash of the wrong theme.
 - Tailwind's `dark:` variant is driven by the theme attribute on `<html>`, so system and toggle use the same styles.
 
@@ -273,7 +273,7 @@ public/                CV PDF, profile photo, project artwork, OG image
 
 ## 🎯 MVP Scope
 
-- **UI:** header with language switcher and theme toggle, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, chat-only / artifact-only view toggle, mobile bottom sheet, all six artifacts, Show everything
+- **UI:** header, settings popover with language and appearance, split workspace, chat stream, agent steps, streaming, composer with chips and slash commands, artifact canvas with tabs, chat-only / artifact-only view toggle, mobile bottom sheet, all six artifacts, Show everything
 - **Languages:** English, Turkish and French for all UI, content and chat answers; prefixed URLs; browser-language detection
 - **Content:** everything in `portfolio.json`, with the developer's updated AI projects, skills and certificates before launch
 - **Quality:** responsive (375 → 1440+), keyboard and screen-reader usable, reduced motion, light and dark with a toggle, SEO in all three languages, deployed on the real domain
