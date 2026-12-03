@@ -1,5 +1,6 @@
 import React, { type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
+import ChatViewButton from '@/components/workspace/ChatViewButton'
 import { SCROLL_REGION } from '@/components/workspace/styles'
 
 type Props = {
@@ -18,6 +19,10 @@ const ChatPane = ({ children, footer }: Props) => {
       aria-label={t('chat')}
       className="flex w-full min-w-0 flex-col bg-pane"
     >
+      {/* Same height as the canvas tab row, so the panes share a top edge */}
+      <div className="hidden min-h-11 shrink-0 items-center border-b border-line px-3 @split:flex">
+        <ChatViewButton mode="hide" />
+      </div>
       <div
         role="region"
         aria-label={t('messages')}

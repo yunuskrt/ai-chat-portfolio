@@ -39,17 +39,14 @@ export const collapsedOf = (view: WorkspaceView): SplitPane | null => {
 export const isPaneOn = (view: WorkspaceView, pane: SplitPane) =>
   collapsedOf(view) !== pane
 
-export const isLastOn = (view: WorkspaceView, pane: SplitPane) =>
-  isPaneOn(view, pane) && view !== 'both'
-
-// At least one pane stays on: the last one left can't be turned off
+// Hiding the chat always lands on artifacts; a lone canvas stays on
 export const toggleView = (
   view: WorkspaceView,
   pane: SplitPane,
 ): WorkspaceView => {
-  if (isLastOn(view, pane)) return view
-  if (!isPaneOn(view, pane)) return 'both'
-  return pane === 'chat' ? 'artifact' : 'chat'
+  if (pane === 'chat') return view === 'artifact' ? 'both' : 'artifact'
+  if (view === 'artifact') return view
+  return view === 'chat' ? 'both' : 'chat'
 }
 
 export const viewMotion = (

@@ -16,7 +16,7 @@ import MessageStream, {
 import ArtifactSheet from '@/components/workspace/ArtifactSheet'
 import Canvas, { type CanvasViews } from '@/components/workspace/Canvas'
 import ChatPane from '@/components/workspace/ChatPane'
-import { viewToggleSelector } from '@/components/workspace/shared'
+import { chatViewSelector } from '@/components/workspace/shared'
 import SplitLayout, {
   CANVAS_SLOT_ID,
   CHAT_SLOT_ID,
@@ -88,26 +88,29 @@ const Workspace = ({
     flushSync(() => setView('both'))
     composerInput.current?.focus()
   }, [setView])
+  // Committed first, as the button that takes focus may mount with the view
   const onToggleView = useCallback(
-    (pane: SplitPane) => setView(toggleView(view, pane)),
-    [setView, view],
-  )
-  // Focus inside a pane being hidden moves to that pane's toggle button
-  const onViewShortcut = useCallback(
     (pane: SplitPane) => {
       const next = toggleView(view, pane)
-      if (next === 'both' && document.activeElement === floatingInput.current)
+      const focused = document.activeElement
+      if (next === 'both' && focused === floatingInput.current)
         return openChatFromCanvas()
-      const slot = document.getElementById(
-        pane === 'chat' ? CHAT_SLOT_ID : CANVAS_SLOT_ID,
-      )
-      if (!isPaneOn(next, pane) && slot?.contains(document.activeElement))
-        document.querySelector<HTMLElement>(viewToggleSelector(pane))?.focus()
-      setView(next)
+      const isIn = (slotId: string) =>
+        document.getElementById(slotId)?.contains(focused) ?? false
+      const wasInChat = isIn(CHAT_SLOT_ID)
+      const wasInCanvas = isIn(CANVAS_SLOT_ID)
+      const wasShowButton = focused?.matches(chatViewSelector('show')) ?? false
+      flushSync(() => setView(next))
+      if (!isPaneOn(next, 'chat') && wasInChat)
+        document.querySelector<HTMLElement>(chatViewSelector('show'))?.focus()
+      else if (!isPaneOn(next, 'canvas') && wasInCanvas)
+        composerInput.current?.focus()
+      else if (wasShowButton)
+        document.querySelector<HTMLElement>(chatViewSelector('hide'))?.focus()
     },
     [setView, view, openChatFromCanvas],
   )
-  useViewShortcut(isSplit && canvas.sheet === null, onViewShortcut)
+  useViewShortcut(isSplit && canvas.sheet === null, onToggleView)
   const chips = useMemo(() => listChips(chat.intents), [chat])
   const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
   const askNext = useMemo(() => listAskNext(chat.intents), [chat])
@@ -155,10 +158,9 @@ const Workspace = ({
       },
       isBusy,
       askNext,
-      view,
       toggleView: onToggleView,
     }),
-    [onOpen, actions, reopenPane, isBusy, askNext, view, onToggleView],
+    [onOpen, actions, reopenPane, isBusy, askNext, onToggleView],
   )
 
   return (
@@ -202,6 +204,7 @@ const Workspace = ({
             actions={actions}
             jump={jump}
             isWide={view === 'artifact'}
+            isChatHidden={isSplit && view === 'artifact'}
             footer={floatingComposer}
           />
         }

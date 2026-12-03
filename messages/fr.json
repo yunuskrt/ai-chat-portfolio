@@ -37,10 +37,8 @@
       "canvasHidden": "Artefacts masqués"
     },
     "view": {
-      "label": "Vues",
-      "chat": "Vue discussion",
-      "artifact": "Vue artefacts",
-      "lastOn": "Au moins une vue reste affichée"
+      "hideChat": "Masquer le chat",
+      "showChat": "Afficher le chat"
     },
     "artifacts": {
       "summary": "Synthèse",

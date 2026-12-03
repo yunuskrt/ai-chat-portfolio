@@ -1,4 +1,4 @@
-import React, { type KeyboardEvent } from 'react'
+import React, { type KeyboardEvent, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
@@ -8,12 +8,13 @@ import type { ArtifactId } from '@/lib/content/schemas'
 
 type Props = {
   tabs: ArtifactId[]
-  active: ActiveTab
+  active: ActiveTab | null
   generating: ArtifactId | null
   panelId: string
   tabId: (tab: ActiveTab) => string
   onActivate: (tab: ActiveTab) => void
   onClose: (id: ArtifactId) => void
+  leading?: ReactNode
 }
 
 const TAB =
@@ -31,6 +32,7 @@ const CanvasTabs = ({
   tabId,
   onActivate,
   onClose,
+  leading,
 }: Props) => {
   const t = useTranslations('workspace.canvas')
   const order: ActiveTab[] = generating ? [...tabs, GENERATING_TAB] : tabs
@@ -68,62 +70,72 @@ const CanvasTabs = ({
   }
 
   return (
-    <div
-      role="tablist"
-      aria-label={t('tabs')}
-      className="flex h-11 shrink-0 [scrollbar-width:none] items-end gap-1 overflow-x-auto bg-soft px-3 shadow-[inset_0_-1px_0_var(--yk-line)] pointer-coarse:h-auto pointer-coarse:pt-1"
-    >
-      {order.map((tab) => {
-        const isSelected = tab === active
-        const isGenerating = tab === GENERATING_TAB
-        return (
-          <div key={tab} className={`${TAB} ${isSelected ? TAB_ON : TAB_OFF}`}>
-            <button
-              type="button"
-              role="tab"
-              id={tabId(tab)}
-              aria-selected={isSelected}
-              aria-controls={panelId}
-              aria-keyshortcuts={isGenerating ? undefined : 'Delete'}
-              tabIndex={isSelected ? 0 : -1}
-              onClick={() => onActivate(tab)}
-              onKeyDown={(event) => handleKeyDown(event, tab)}
-              className={`${TAB_BUTTON} ${isGenerating ? 'text-accent-text' : ''}`}
-            >
-              {isGenerating ? (
-                <>
-                  <span
-                    aria-hidden
-                    className="size-3 animate-step-spin rounded-full border-2 border-line border-t-accent"
-                  />
-                  {t('generating')}
-                </>
-              ) : (
-                <>
-                  {isSelected && (
-                    <span
-                      aria-hidden
-                      className="size-1.5 rounded-full bg-ink"
-                    />
-                  )}
-                  {ARTIFACT_FILES[tab]}
-                </>
-              )}
-            </button>
-            {!isGenerating && (
-              <button
-                type="button"
-                tabIndex={-1}
-                aria-label={t('close', { file: ARTIFACT_FILES[tab] })}
-                onClick={() => onClose(tab)}
-                className="mr-1.5 grid size-6 place-items-center rounded-sm text-muted transition-[color,background-color] duration-(--duration-fast) hover:bg-soft hover:text-ink pointer-coarse:size-11"
+    <div className="flex h-11 shrink-0 bg-soft shadow-[inset_0_-1px_0_var(--yk-line)] pointer-coarse:h-auto">
+      {leading && (
+        <div className="flex shrink-0 items-center pl-3">{leading}</div>
+      )}
+      {order.length > 0 && (
+        <div
+          role="tablist"
+          aria-label={t('tabs')}
+          className="flex min-w-0 flex-1 [scrollbar-width:none] items-end gap-1 overflow-x-auto px-3 pointer-coarse:pt-1"
+        >
+          {order.map((tab) => {
+            const isSelected = tab === active
+            const isGenerating = tab === GENERATING_TAB
+            return (
+              <div
+                key={tab}
+                className={`${TAB} ${isSelected ? TAB_ON : TAB_OFF}`}
               >
-                <X aria-hidden size={14} strokeWidth={ICON_STROKE_WIDTH} />
-              </button>
-            )}
-          </div>
-        )
-      })}
+                <button
+                  type="button"
+                  role="tab"
+                  id={tabId(tab)}
+                  aria-selected={isSelected}
+                  aria-controls={panelId}
+                  aria-keyshortcuts={isGenerating ? undefined : 'Delete'}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => onActivate(tab)}
+                  onKeyDown={(event) => handleKeyDown(event, tab)}
+                  className={`${TAB_BUTTON} ${isGenerating ? 'text-accent-text' : ''}`}
+                >
+                  {isGenerating ? (
+                    <>
+                      <span
+                        aria-hidden
+                        className="size-3 animate-step-spin rounded-full border-2 border-line border-t-accent"
+                      />
+                      {t('generating')}
+                    </>
+                  ) : (
+                    <>
+                      {isSelected && (
+                        <span
+                          aria-hidden
+                          className="size-1.5 rounded-full bg-ink"
+                        />
+                      )}
+                      {ARTIFACT_FILES[tab]}
+                    </>
+                  )}
+                </button>
+                {!isGenerating && (
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label={t('close', { file: ARTIFACT_FILES[tab] })}
+                    onClick={() => onClose(tab)}
+                    className="mr-1.5 grid size-6 place-items-center rounded-sm text-muted transition-[color,background-color] duration-(--duration-fast) hover:bg-soft hover:text-ink pointer-coarse:size-11"
+                  >
+                    <X aria-hidden size={14} strokeWidth={ICON_STROKE_WIDTH} />
+                  </button>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

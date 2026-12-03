@@ -68,14 +68,14 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
   - 1536: nothing new; the canvas content stays at 760px
 - **Desktop:** chat pane **40% by default**, at least 340px; canvas at least 420px; a draggable divider between them (Phase 35, see § States). Canvas content is capped at **760px**, centred, with 28/32px padding; sections stack with 16px gaps. A wide chat keeps its messages and composer in a centred 760px column.
 - **Divider:** a 1px line hairline; 2px line strong on hover and while dragging; the accent focus ring on keyboard focus. Hit area 8px on fine pointers, 44px on coarse pointers.
-- **Chat:** messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input.
+- **Chat:** on desktop a 44px top row, aligned with the canvas tab row, holds the Hide chat button at its left. Messages are bottom-anchored; a new answer scrolls the list to its start, so the steps are seen first. The composer is pinned at the bottom: (slash menu overlay) → chips → input.
 - **No disclosure line (D12):** settled in Phase 23. Nothing says the answers are prewritten or not a model; the site is a portfolio and the agent steps are cosmetic.
 - **Mobile:** header, full-height chat, composer pinned at the bottom; artifacts in a bottom sheet (88% height). The Summary does not open by itself.
 - Left-aligned everywhere, empty states included. Only the 760px reading columns and the toast are centred.
 - **Cards:** section cards with a 16px radius, a 1px line border and at most `shadow-1`. The Summary hero and the contact block are ordinary light cards (18px radius), not dark bands.
 - **Skills:** labelled rows split by hairlines; the AI row is tinted with accent soft. **Figures:** one row split by hairlines, derived from content.
 - **Project cards:** a visual slot with the project's generated line artwork (D11); a card without artwork shows no slot.
-- **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then the view toggle (Phase 34), Show everything and Contact (or `…`), language switcher (EN · TR · FR), theme toggle (System · Light · Dark), Download CV. CV is the only filled button in the header.
+- **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then Show everything and Contact (or `…`), language switcher (EN · TR · FR), theme toggle (System · Light · Dark), Download CV. CV is the only filled button in the header.
 - **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings button. Its popover holds language, theme, Show everything and Contact (M09).
 - **Avatar:** the profile photo through `next/image` (34px in the header, 26px in the chat, object-fit cover); initials only if the image fails. An illustrated avatar replaces the photo later (Phase 31).
 
@@ -158,7 +158,11 @@ These hold in any final design.
 
 ### View toggle
 
-- Desktop only. Two header buttons, Chat view (`⌘\`) and Artifact view (`⌘⇧\`), each `aria-pressed`. The last one on is `aria-disabled` and says that at least one view stays on.
+- Desktop only. There is one chat button (lucide `PanelLeft`, `⌘\`). It is an action button with no `aria-pressed`, and its tooltip and accessible name are "Hide chat" or "Show chat":
+  - Hide chat: at the left of the chat top row. From both views it leaves only the artifacts; from chat only it swaps to artifact only
+  - Show chat: at the left end of the canvas tab row, only while the chat is hidden (also on an empty canvas). It returns to both views
+- The canvas has no button: `⌘⇧\` hides it and returns it, and it never hides when it is the only pane on.
+- Focus never drops: hiding the chat moves focus from the chat to Show chat, and Show chat hands it to Hide chat. `⌘⇧\` moves focus from a hiding canvas to the composer.
 - The view is the split's collapsed pane: chat only = canvas collapsed, artifact only = chat collapsed. A drag past a minimum changes the view the same way.
 - The view is remembered on the device and on the page before first paint; the width starts at 40/60 on every visit.
 - A toggle eases the panes over 240ms and fades the shown content in after 80ms. Drag, explicit opens and load are instant; reduced motion swaps at once.

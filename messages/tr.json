@@ -37,10 +37,8 @@
       "canvasHidden": "Artifact'ler gizli"
     },
     "view": {
-      "label": "Görünümler",
-      "chat": "Sohbet görünümü",
-      "artifact": "Artifact görünümü",
-      "lastOn": "En az bir görünüm açık kalır"
+      "hideChat": "Sohbeti gizle",
+      "showChat": "Sohbeti göster"
     },
     "artifacts": {
       "summary": "Yönetici özeti",

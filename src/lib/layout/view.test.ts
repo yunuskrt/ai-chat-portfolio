@@ -5,7 +5,6 @@ import {
   VIEW_SCRIPT,
   VIEW_STORAGE_KEY,
   collapsedOf,
-  isLastOn,
   isPaneOn,
   parseView,
   toggleView,
@@ -55,20 +54,16 @@ describe('viewOf and collapsedOf', () => {
   })
 })
 
-describe('isPaneOn and isLastOn', () => {
-  it('has both panes on and neither last in the split', () => {
+describe('isPaneOn', () => {
+  it('has both panes on in the split', () => {
     expect(isPaneOn('both', 'chat')).toBe(true)
     expect(isPaneOn('both', 'canvas')).toBe(true)
-    expect(isLastOn('both', 'chat')).toBe(false)
-    expect(isLastOn('both', 'canvas')).toBe(false)
   })
 
-  it('marks the only pane on as last', () => {
-    expect(isLastOn('chat', 'chat')).toBe(true)
-    expect(isLastOn('chat', 'canvas')).toBe(false)
-    expect(isLastOn('artifact', 'canvas')).toBe(true)
-    expect(isLastOn('artifact', 'chat')).toBe(false)
+  it('has only the shown pane on in a single view', () => {
+    expect(isPaneOn('chat', 'chat')).toBe(true)
     expect(isPaneOn('chat', 'canvas')).toBe(false)
+    expect(isPaneOn('artifact', 'canvas')).toBe(true)
     expect(isPaneOn('artifact', 'chat')).toBe(false)
   })
 })
@@ -84,8 +79,11 @@ describe('toggleView', () => {
     expect(toggleView('artifact', 'chat')).toBe('both')
   })
 
-  it('keeps the last pane on', () => {
-    expect(toggleView('chat', 'chat')).toBe('chat')
+  it('swaps chat only to artifact only when the chat hides', () => {
+    expect(toggleView('chat', 'chat')).toBe('artifact')
+  })
+
+  it('keeps the canvas on when it is the last pane', () => {
     expect(toggleView('artifact', 'canvas')).toBe('artifact')
   })
 })

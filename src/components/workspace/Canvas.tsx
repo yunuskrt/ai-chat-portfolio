@@ -13,6 +13,7 @@ import CanvasHeader from '@/components/workspace/canvas/CanvasHeader'
 import CanvasTabs from '@/components/workspace/canvas/CanvasTabs'
 import GeneratingSkeleton from '@/components/workspace/canvas/GeneratingSkeleton'
 import CanvasPane from '@/components/workspace/CanvasPane'
+import ChatViewButton from '@/components/workspace/ChatViewButton'
 import { revealInStrip } from '@/components/workspace/shared'
 import { useAnchorJump, type AnchorJump } from '@/hooks/use-anchor-jump'
 import type { CanvasActions } from '@/hooks/use-copilot'
@@ -31,6 +32,7 @@ type Props = {
   actions: CanvasActions
   jump?: AnchorJump | null
   isWide?: boolean
+  isChatHidden?: boolean
   footer?: ReactNode
 }
 
@@ -40,6 +42,7 @@ const Canvas = ({
   actions,
   jump = null,
   isWide = false,
+  isChatHidden = false,
   footer,
 }: Props) => {
   const baseId = useId()
@@ -83,9 +86,27 @@ const Canvas = ({
     actions.close(id)
   }
 
+  const tabRow = (
+    <CanvasTabs
+      tabs={tabs}
+      active={active}
+      generating={generating}
+      panelId={panelId}
+      tabId={tabId}
+      onActivate={actions.activate}
+      onClose={handleClose}
+      leading={isChatHidden && <ChatViewButton mode="show" />}
+    />
+  )
+
   if (active === null) {
     return (
-      <CanvasPane ref={attachScroll} isWide={isWide} footer={footer}>
+      <CanvasPane
+        ref={attachScroll}
+        isWide={isWide}
+        footer={footer}
+        top={isChatHidden && tabRow}
+      >
         <CanvasEmpty seen={seen} firstId={reopenId} onReopen={actions.open} />
       </CanvasPane>
     )
@@ -100,15 +121,7 @@ const Canvas = ({
       footer={footer}
       top={
         <>
-          <CanvasTabs
-            tabs={tabs}
-            active={active}
-            generating={generating}
-            panelId={panelId}
-            tabId={tabId}
-            onActivate={actions.activate}
-            onClose={handleClose}
-          />
+          {tabRow}
           <CanvasHeader
             active={active}
             generating={generating}

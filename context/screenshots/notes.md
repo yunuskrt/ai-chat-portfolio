@@ -51,7 +51,7 @@ Settled in Phase 06; the same outcomes are recorded in `context/todo.md` § Sett
 | C1 | Locale URLs | EN at `/`, `/tr`, `/fr` | `/en` `/tr` `/fr`, `/` redirects (D03) | **Spec.** The design's switcher links point to `/en` `/tr` `/fr` |
 | C2 | Chat content files | `content/{locale}/answers.json` | One `chat.json` with localized fields | **Spec** |
 | C3 | Reply formatting | `**bold**` and `` `code` `` | Bold only | **Design.** Replies support `**bold**` and `` `code` `` |
-| C4 | Chat-only / Artifact-only view toggle (D14–D16, `⌘\`, `⌘⇧\`) | New feature | Not in spec | **Adopted** as its own phase (Phase 34), built after Workspace Wiring (Phase 27) |
+| C4 | Chat-only / Artifact-only view toggle (D14–D16, `⌘\`, `⌘⇧\`) | New feature | Not in spec | **Adopted** as its own phase (Phase 34), built after Workspace Wiring (Phase 27). *Fix — Chat View Button: the two header buttons became one chat button in the chat pane (claude.ai style)* |
 | C5 | Assistant avatar | Build map: profile photo; differences table: initials in chrome | Initials | **Profile photo** in the header and chat, initials only if the image fails. The developer will later replace it with an illustrated avatar of the photo (Phase 31) |
 | C6 | Citation click | Also opens the cited project's case study, labelled "cited" | Scroll + highlight | **Spec.** Scroll + accent ring highlight only; no case-study expand, no "cited" label |
 | C7 | `/` shortcut | Focuses the composer from anywhere | Not in spec | **Design.** `/` focuses the composer, except while typing in a field |

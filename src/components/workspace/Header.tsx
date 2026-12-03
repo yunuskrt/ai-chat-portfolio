@@ -7,7 +7,6 @@ import HeaderShortcuts from '@/components/workspace/header/HeaderShortcuts'
 import LanguageSwitcher from '@/components/workspace/header/LanguageSwitcher'
 import MoreMenu from '@/components/workspace/header/MoreMenu'
 import SettingsPopover from '@/components/workspace/header/SettingsPopover'
-import ViewToggle from '@/components/workspace/header/ViewToggle'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
 import { getInitials } from '@/lib/content/derived'
@@ -37,8 +36,6 @@ const Header = ({ name, role, photo, cv }: Props) => {
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
-        <ViewToggle />
-        <span aria-hidden className={DIVIDER} />
         <HeaderShortcuts />
         <div className="hidden @split:block @header:hidden">
           <MoreMenu />

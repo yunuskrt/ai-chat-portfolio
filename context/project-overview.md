@@ -99,7 +99,8 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 - Identity (avatar: the profile photo, later an illustrated avatar; name, role).
 - **CV download** (static PDF in `public/`) at every width. **Show everything** and **Contact** as buttons from 1024px; from 760 to 1023px they sit in a `…` menu; on mobile in the settings popover.
 - **Language switcher** (EN · TR · FR) and **theme toggle** (System · Light · Dark), see I and J. On mobile both sit in the settings popover.
-- **View toggle** on desktop (see K).
+- **Hide chat** button on desktop, in the chat pane rather than the header (see K).
+
 ### H) Search & Sharing
 
 - All content is server-rendered and crawlable in every language (the Everything view or equivalent markup, see D08).
@@ -125,12 +126,17 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 ### K) View Toggle (desktop)
 
-- Two header buttons: **Chat view** (`⌘\`) and **Artifact view** (`⌘⇧\`). Both on is the default split; at least one stays on. The choice is remembered on the device (`localStorage`) and applied before first paint.
-- The view is the split's collapsed pane (L): dragging a pane closed switches to the other pane's view, and dragging it back returns to both. Buttons, shortcuts and drag share one state; the width still starts at 40/60 on every visit.
+- One **chat button** (a panel icon, `⌘\`), in the style of claude.ai's panel button:
+  - **Hide chat** sits at the left of a 44px row at the top of the chat pane, aligned with the canvas tab row
+  - While the chat is hidden, **Show chat** sits at the left end of the canvas tab row
+  - From chat only, Hide chat swaps straight to artifact only
+- The canvas has no button: `⌘⇧\` and dragging the divider hide it. The canvas never hides when it is the only pane on.
+- Both on is the default split. The choice is remembered on the device (`localStorage`) and applied before first paint.
+- The view is the split's collapsed pane (L): dragging a pane closed switches to the other pane's view, and dragging it back returns to both. The button, shortcuts and drag share one state; the width still starts at 40/60 on every visit.
 - **Chat only:** chat takes the full width in a centred 760px column; the latest artifact shows inline as a short preview with "Show all" and "Open in artifact view".
 - **Artifact only:** the canvas takes the full width, its content widens to 1120px in two columns; a floating composer stays at the bottom, and sending from it reopens the chat.
-- A new answer while chat is hidden still runs; the generating tab appears on the canvas. Below 760px there is no toggle.
-- Reference: screens D14–D16 and `context/docs/design-handoff.md` § View toggles. Built in Phase 34, on top of the resizable split (L).
+- A new answer while chat is hidden still runs; the generating tab appears on the canvas. Below 760px there is no chat button.
+- Reference: screens D14–D16 and `context/docs/design-handoff.md` § View toggles. Built in Phase 34, on top of the resizable split (L). The header buttons became the single chat button in Fix — Chat View Button.
 
 ### L) Resizable Split (desktop)
 
