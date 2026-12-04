@@ -3,6 +3,7 @@
 import React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Select } from '@/components/ui/select'
+import { requestPageFocus } from '@/hooks/use-page-focus'
 import { LOCALES } from '@/i18n/locales'
 import { useRouter } from '@/i18n/navigation'
 
@@ -29,6 +30,7 @@ const LanguageSelect = ({ labelledBy, onSwitch }: Props) => {
       labelledBy={labelledBy}
       onValueChange={(next) => {
         onSwitch()
+        requestPageFocus()
         // A push, like the old language links
         router.push('/', { locale: next })
       }}

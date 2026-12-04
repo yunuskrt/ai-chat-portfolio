@@ -34,6 +34,7 @@
     --yk-accent-soft: #fbede6;
     --yk-on-accent: #ffffff;
     --yk-success: #1a7f4b;
+    --yk-success-text: #177544;
     --yk-success-soft: #e6f3eb;
     --yk-scrim: rgb(27 26 24 / 0.42);
     --yk-shadow-1: 0 1px 2px rgb(27 26 24 / 0.05);
@@ -55,6 +56,7 @@
       --yk-accent-soft: #3a2117;
       --yk-on-accent: #1a0d07;
       --yk-success: #4cc38a;
+      --yk-success-text: #4cc38a;
       --yk-success-soft: #173022;
       --yk-scrim: rgb(0 0 0 / 0.58);
       --yk-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
@@ -135,6 +137,7 @@
   --color-accent-soft: var(--yk-accent-soft);
   --color-on-accent: var(--yk-on-accent);
   --color-success: var(--yk-success);
+  --color-success-text: var(--yk-success-text);
   --color-success-soft: var(--yk-success-soft);
   --color-scrim: var(--yk-scrim);
 

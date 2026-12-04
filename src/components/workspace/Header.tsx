@@ -24,9 +24,13 @@ const Header = ({ name, role, photo, cv }: Props) => {
       <div className="flex min-w-0 items-center gap-2.5">
         <Avatar photo={photo} initials={getInitials(name)} />
         <div className="min-w-0">
-          <p className="truncate text-md font-semibold tracking-tight text-ink">
+          {/* Focus target after a language switch; not a Tab stop */}
+          <h1
+            tabIndex={-1}
+            className="truncate text-md font-semibold tracking-tight text-ink outline-hidden"
+          >
             {name}
-          </p>
+          </h1>
           <p className="truncate text-sm text-muted">{role}</p>
         </div>
       </div>

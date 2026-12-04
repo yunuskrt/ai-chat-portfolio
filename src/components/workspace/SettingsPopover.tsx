@@ -58,7 +58,10 @@ const SettingsPopover = ({ variant, hasShortcuts = false }: Props) => {
           />
         </PopoverTrigger>
       </Tooltip>
-      <PopoverPopup className="w-[min(20rem,calc(100vw-2rem))]">
+      <PopoverPopup
+        label={t('settings')}
+        className="w-[min(20rem,calc(100vw-2rem))]"
+      >
         <div className={ROW}>
           <p className={ROW_LABEL}>{t('theme.label')}</p>
           <ThemeToggle />

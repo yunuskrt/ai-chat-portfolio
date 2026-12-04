@@ -13,14 +13,13 @@ const StepRow = ({ step, status, durationMs }: Props) => {
   const t = useTranslations('chat.steps')
   const format = useFormatter()
   const { fn, arg } = formatStep(step)
+  const isWaiting = status === 'waiting'
 
   return (
-    <li
-      className={`flex h-7 items-center gap-2.5 px-3 font-mono text-xs ${status === 'waiting' ? 'opacity-55' : ''}`}
-    >
+    <li className="flex h-7 items-center gap-2.5 px-3 font-mono text-xs">
       <StepIcon status={status} />
       <span className="min-w-0 flex-1 truncate">
-        <span className="text-ink">{fn}</span>
+        <span className={isWaiting ? 'text-muted' : 'text-ink'}>{fn}</span>
         <span className="text-muted">({arg})</span>
         <span className="sr-only">{`, ${t(status)}`}</span>
       </span>

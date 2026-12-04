@@ -68,11 +68,11 @@ const EmailRow = ({ email }: Props) => {
         >
           <StateIcon
             aria-hidden
-            className={isCopied ? 'size-4 text-success' : 'size-4'}
+            className={isCopied ? 'size-4 text-success-text' : 'size-4'}
             strokeWidth={ICON_STROKE_WIDTH}
           />
           <ButtonLabel>
-            <span className={isCopied ? 'text-success' : undefined}>
+            <span className={isCopied ? 'text-success-text' : undefined}>
               {isCopied ? t('copied') : t('copy')}
             </span>
           </ButtonLabel>

@@ -26,6 +26,7 @@ import { useCopilot } from '@/hooks/use-copilot'
 import { useHashArtifact } from '@/hooks/use-hash-artifact'
 import { useIsSplit } from '@/hooks/use-is-split'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
+import { usePageFocus } from '@/hooks/use-page-focus'
 import { useSplit } from '@/hooks/use-split'
 import { useViewShortcut } from '@/hooks/use-view-shortcut'
 import {
@@ -138,6 +139,7 @@ const Workspace = ({
   )
 
   useHashArtifact(available, onOpen)
+  usePageFocus()
 
   const onCite = useCallback(
     (artifact: ArtifactId, anchor: string) => {

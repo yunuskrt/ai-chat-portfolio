@@ -31,6 +31,7 @@ type PopoverPopupProps = {
   side?: PositionerProps['side']
   align?: PositionerProps['align']
   className?: string
+  label?: string
 }
 
 export const PopoverPopup = ({
@@ -38,6 +39,7 @@ export const PopoverPopup = ({
   side = 'bottom',
   align = 'end',
   className = '',
+  label,
 }: PopoverPopupProps) => {
   return (
     <BasePopover.Portal>
@@ -47,6 +49,7 @@ export const PopoverPopup = ({
         sideOffset={POPUP_OFFSET}
       >
         <BasePopover.Popup
+          aria-label={label}
           className={`${POPUP_SURFACE} ${POPUP_MOTION} p-3 ${className}`}
         >
           {children}

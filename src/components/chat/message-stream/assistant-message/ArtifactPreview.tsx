@@ -48,14 +48,12 @@ const ArtifactPreview = ({ artifact, view, onOpen }: Props) => {
         <span aria-hidden className={FILE_BADGE}>
           tsx
         </span>
-        <span className="min-w-0 flex-1">
-          <span className={CARD_TITLE}>
-            {t(`workspace.artifacts.${artifact}`)}
-          </span>
+        <div className="min-w-0 flex-1">
+          <h2 className={CARD_TITLE}>{t(`workspace.artifacts.${artifact}`)}</h2>
           <span className={CARD_FILE}>
             {`${file} · ${t('chat.card.preview')}`}
           </span>
-        </span>
+        </div>
         <Button
           variant="secondary"
           onClick={() => onOpen(artifact)}

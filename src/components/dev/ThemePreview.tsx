@@ -15,6 +15,7 @@ const COLOR_TOKENS = [
   { name: 'accent-soft', className: 'bg-accent-soft' },
   { name: 'on-accent', className: 'bg-on-accent' },
   { name: 'success', className: 'bg-success' },
+  { name: 'success-text', className: 'bg-success-text' },
   { name: 'success-soft', className: 'bg-success-soft' },
   { name: 'scrim', className: 'bg-scrim' },
 ]
@@ -258,7 +259,7 @@ export const StatesSection = ({}: StatesSectionProps) => {
         <a href="#palette" className="text-ui text-accent-text underline">
           Link to palette
         </a>
-        <span className="inline-flex items-center gap-2 rounded-full bg-success-soft px-3 py-1 text-sm text-success">
+        <span className="inline-flex items-center gap-2 rounded-full bg-success-soft px-3 py-1 text-sm text-success-text">
           <span aria-hidden className="size-2 rounded-full bg-success" />
           Online
         </span>

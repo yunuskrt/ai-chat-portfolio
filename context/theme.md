@@ -38,7 +38,8 @@ Design references, highest priority first:
 | Accent text   | `#B33B0B` | `#FF8A5C` | Accent used as text (contrast-safe)                        |
 | Accent soft   | `#FBEDE6` | `#3A2117` | AI tags, AI skill row tint, citation ring                  |
 | On accent     | `#FFFFFF` | `#1A0D07` | Text and icons on accent                                   |
-| Success       | `#1A7F4B` | `#4CC38A` | Online dot, finished step, "Now", "Copied"                 |
+| Success       | `#1A7F4B` | `#4CC38A` | Online dot, finished step check                            |
+| Success text  | `#177544` | `#4CC38A` | Success used as text: "Now", "Copied" (contrast-safe)      |
 | Success soft  | `#E6F3EB` | `#173022` | Status pill background                                     |
 | Scrim         | ink 42%   | black 58% | Behind the sheet and popovers                              |
 
