@@ -221,6 +221,8 @@ const Workspace = ({
         jump={jump}
         fallbackFocus={composerInput}
       />
+      {/* Every section in the server HTML for crawlers; inert until opened */}
+      <div hidden>{views.everything}</div>
     </WorkspaceActionsContext>
   )
 }

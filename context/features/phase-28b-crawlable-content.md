@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -32,4 +32,7 @@ Not Started
 
 ### Deviations recorded during implementation
 
-- (none yet)
+- **Placement: inside `Workspace`, not `page.tsx`** (`src/components/workspace/Workspace.tsx`, after `ArtifactSheet`): `HeroActions` and `AskNext` read `WorkspaceActionsContext`, so the copy sits inside the provider and its buttons match the live ones. It is the same `views.everything` element, rendered in a `<div hidden>` in every view and at every width
+- **`use-anchor-jump.ts` needed no change**: `scrollToAnchor` already queries inside its root (canvas body, sheet body, Everything's own nav); the document-wide lookups in the workspace only target tab and chat-button ids, which the copy doesn't contain. Checked: Show everything nav, `/tr#projects`, citation chips on desktop and in the mobile sheet all land in the visible artifact, and the ring never plays in the copy
+- **Hydration cost not profiled**: the copy's client parts (`HeroActions`, `EmailRow`, `PageNav`, `SummaryPhoto`, case study toggle) are already in the bundle, so no new JS; `/en` HTML grows from 228 KB to 293 KB uncompressed. No visible slowdown at 375px or 1280px. The copy's `SummaryPhoto` loads even under `display: none` (lazy loading doesn't skip it): one 11 KB webp on mobile at load, the same file the Summary shows later, so it's cached; desktop already loads it for the chat-only preview (found in `/feature review`, accepted)
+- **Verified:** server HTML of `/en`, `/tr`, `/fr` has a project summary, an experience highlight, the school and the email in its language; the copy has no paint, no tab stops (28 links and buttons inside, all under `display: none`), no duplicate ids, and its text is absent from the accessibility tree. The content has no certificates yet, so the spec's "certificate name" check can't run until Phase 31
