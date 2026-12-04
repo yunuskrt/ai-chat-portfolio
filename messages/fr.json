@@ -205,5 +205,18 @@
       "close": "fermer",
       "noMatch": "<code>{command}</code> n'est pas une commande. Appuyez sur ↵ pour la poser comme question."
     }
+  },
+  "system": {
+    "notFound": {
+      "title": "Page introuvable",
+      "text": "Cette adresse ne fait pas partie du portfolio.",
+      "back": "Retour au portfolio"
+    },
+    "error": {
+      "title": "Un problème est survenu",
+      "text": "La page n'a pas pu se charger. Réessayez, ou recommencez depuis l'accueil du portfolio.",
+      "retry": "Réessayer",
+      "home": "Accueil du portfolio"
+    }
   }
 }

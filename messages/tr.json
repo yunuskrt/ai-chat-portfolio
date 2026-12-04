@@ -205,5 +205,18 @@
       "close": "kapat",
       "noMatch": "<code>{command}</code> bir komut değil. Soru olarak sormak için ↵ tuşuna bas."
     }
+  },
+  "system": {
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "text": "Bu adres portfolyonun bir parçası değil.",
+      "back": "Portfolyoya dön"
+    },
+    "error": {
+      "title": "Bir şeyler ters gitti",
+      "text": "Sayfa yüklenemedi. Tekrar dene ya da portfolyonun ana sayfasından yeniden başla.",
+      "retry": "Tekrar dene",
+      "home": "Portfolyo ana sayfası"
+    }
   }
 }

@@ -205,5 +205,18 @@
       "close": "close",
       "noMatch": "<code>{command}</code> is not a command. Press ↵ to ask it as a question."
     }
+  },
+  "system": {
+    "notFound": {
+      "title": "Page not found",
+      "text": "This address isn't part of the portfolio.",
+      "back": "Back to the portfolio"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "text": "The page couldn't load. Try again, or start over from the portfolio home.",
+      "retry": "Try again",
+      "home": "Portfolio home"
+    }
   }
 }

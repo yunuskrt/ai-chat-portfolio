@@ -12,6 +12,13 @@ import { routing } from '@/i18n/routing'
 
 const MESSAGES: Record<Locale, unknown> = { en, tr, fr }
 
+// Read the same way global-error.tsx reads them
+const ERROR_COPY = {
+  en: en.system.error,
+  tr: tr.system.error,
+  fr: fr.system.error,
+}
+
 type Leaf = [path: string, value: unknown]
 
 const leaves = (value: unknown, path = ''): Leaf[] =>
@@ -97,6 +104,18 @@ describe('message syntax', () => {
     }) as (key: string) => string
     pathsOf(locale).forEach((path) => t(path))
     expect(invalid).toEqual([])
+  })
+
+  // global-error has no next-intl provider and shows these strings raw
+  test.each(LOCALES)('%s system.error reads the same without ICU', (locale) => {
+    const t = createTranslator({
+      locale,
+      messages: MESSAGES[locale] as AbstractIntlMessages,
+    }) as (key: string) => string
+    const changed = Object.entries(ERROR_COPY[locale])
+      .filter(([key, raw]) => t(`system.error.${key}`) !== raw)
+      .map(([key]) => key)
+    expect(changed).toEqual([])
   })
 })
 
