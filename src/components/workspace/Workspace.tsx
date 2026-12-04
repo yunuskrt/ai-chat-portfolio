@@ -8,6 +8,7 @@ import React, {
   type ReactNode,
 } from 'react'
 import { flushSync } from 'react-dom'
+import { useTranslations } from 'next-intl'
 import Composer from '@/components/chat/Composer'
 import FloatingComposer from '@/components/chat/FloatingComposer'
 import MessageStream, {
@@ -57,6 +58,7 @@ const Workspace = ({
   views,
   available,
 }: Props) => {
+  const t = useTranslations('workspace')
   const [{ messages, canvas, isBusy }, actions] = useCopilot()
   const {
     split,
@@ -223,8 +225,11 @@ const Workspace = ({
         jump={jump}
         fallbackFocus={composerInput}
       />
-      {/* Every section in the server HTML for crawlers; inert until opened */}
-      <div hidden>{views.everything}</div>
+      {/* Every section in the server HTML, for crawlers and for JS off */}
+      <main className="@container/column mx-auto hidden w-full max-w-reading flex-col gap-4 px-4 py-6 @split:px-8 @split:py-7 no-js:flex">
+        <p className="text-base text-muted">{t('noScript')}</p>
+        {views.everything}
+      </main>
     </WorkspaceActionsContext>
   )
 }

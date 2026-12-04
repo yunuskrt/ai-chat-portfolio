@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -61,6 +61,14 @@ TR and FR are drafted here for review.
   - Hard Constraint 13: light and dark
   - coding-standards § Security: `dangerouslySetInnerHTML` only for JSON-LD and `THEME_SCRIPT`; no new inline script or style
   - coding-standards § Content Layer: derived rules live in `src/lib/content/` and are unit tested
+- **Deviations recorded during implementation**
+  - The group list moved, approved by the developer: `EVERYTHING_GROUPS` and `EverythingGroup` moved from `src/components/artifacts/everything/shared.ts` into `src/lib/content/derived.ts`, since `src/lib/` never imports from components. Its two tests (order, nav label per locale) moved into `derived.test.ts`, `Everything.tsx`, `PageNav.tsx` and `anchors.test.ts` import from lib, and the emptied `shared.ts` and `shared.test.ts` were deleted
+  - The Everything copy is hidden with the `hidden` utility class instead of the `hidden` attribute. Tailwind v4's preflight sets `[hidden] { display: none !important }` in the `base` layer, and for `!important` declarations the earlier layer wins, so no `no-js:block!` utility could override it. Crawlers and screen readers treat both the same (`display: none`). The wrapper is `hidden … no-js:flex` with `@container/column`, so the artifacts' container queries still apply
+  - Where a `no-js:` rule competes with another display or height rule on the same element (`@header:flex`, `h-dvh`, `flex`), it uses the important modifier (`no-js:hidden!`, `no-js:h-auto!`), so the result doesn't depend on variant order
+  - Empty-card guards in `Experience` and `Summary` are defensive: the schema already requires at least one skill, role, project and education entry, so only `certificates` and spoken languages can be empty today. They stay, matching `anchors.ts` and theme.md § Empty content. The browser check emptied `certificates` (a temporary local edit, restored): Credentials showed education and languages, with no empty card and no certificates figure
+  - Added in review: `useAppliedTheme` (run by `ThemeScript` on every `<html>` mount) also sets `data-js`. The 30a 404 page arrives as an error shell and is drawn by React on the client, where the inline script never runs. Going "Back to the portfolio" from it then rendered the workspace with the no-JS layout (no composer, no header shortcuts) while JavaScript was on. With JavaScript off the effect never runs, so the no-JS page is unchanged. Checked: 404 → back, a language switch, and JS off
+  - Added in `/feature test`: `anchors.test.ts` checks the `everything` anchors equal `getEverythingGroups` for four content shapes; `load.test.ts` empties projects, experience and credentials in turn and checks the intent, its chip, its slash command and its Ask next entry all go
+  - With JavaScript off, buttons fade from the browser's default link style to their real colours once on load (160ms, the buttons' own `transition-[color,background-color]`). Cosmetic and only without JavaScript; left as is rather than changing the shared button transitions
 - Verification:
   - `npm test`: groups, anchors, intent filtering and the script attribute; `npm run lint`; `npm run build`
   - Empty lists, in a local run only (never committed): empty `skills`, then `experience`, then `certificates` and `education`. Each time no empty card, no chip or slash for an artifact that fully disappears, and no Everything entry

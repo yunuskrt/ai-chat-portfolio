@@ -2,7 +2,7 @@
 
 import React, { type MouseEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import type { EverythingGroup } from '@/components/artifacts/everything/shared'
+import type { EverythingGroup } from '@/lib/content/derived'
 import { scrollToAnchor } from '@/lib/scroll'
 
 type Props = {
@@ -21,7 +21,7 @@ const PageNav = ({ groups }: Props) => {
   return (
     <nav
       aria-label={t('onThisPage')}
-      className="flex flex-wrap items-center gap-x-3 gap-y-2"
+      className="flex flex-wrap items-center gap-x-3 gap-y-2 no-js:hidden!"
     >
       <span aria-hidden className="font-mono text-xs text-muted">
         {t('onThisPage')}

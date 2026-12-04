@@ -33,7 +33,7 @@ const Home = async ({}: Props) => {
   )
 
   return (
-    <div className="@container flex h-dvh flex-col overflow-hidden bg-ground">
+    <div className="@container flex h-dvh flex-col overflow-hidden bg-ground no-js:h-auto! no-js:min-h-dvh no-js:overflow-visible!">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}

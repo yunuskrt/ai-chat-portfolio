@@ -62,7 +62,8 @@
     },
     "sheet": {
       "close": "Kapat"
-    }
+    },
+    "noScript": "Sohbet için JavaScript gerekiyor. Portfolyodaki her şey aşağıda."
   },
   "artifacts": {
     "links": {

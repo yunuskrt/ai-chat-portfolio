@@ -1,13 +1,18 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
+import en from '@messages/en.json'
+import fr from '@messages/fr.json'
+import tr from '@messages/tr.json'
 import { LOCALES } from '@/i18n/locales'
 import {
   CORE_STACK_LIMIT,
+  EVERYTHING_GROUPS,
   formatMonth,
   formatMonthRange,
   formatUrlLabel,
   formatYearRange,
   getAvailableArtifacts,
   getCoreStack,
+  getEverythingGroups,
   getFigures,
   getInitials,
   getLinkKind,
@@ -344,6 +349,85 @@ describe('formatMonthRange', () => {
     expect(formatMonthRange('2025-07', '2025-07', locale)).toBe(
       formatMonth('2025-07', locale),
     )
+  })
+})
+
+describe('EVERYTHING_GROUPS', () => {
+  const MESSAGES = { en, tr, fr }
+
+  test('follows the Show everything order from theme.md', () => {
+    expect(EVERYTHING_GROUPS).toEqual([
+      'summary',
+      'skills',
+      'projects',
+      'experience',
+      'credentials',
+      'contact',
+    ])
+  })
+
+  test.each(LOCALES)('gives every group a nav label in %s', (locale) => {
+    const nav: Record<string, string> =
+      MESSAGES[locale].artifacts.everything.nav
+    const missing = EVERYTHING_GROUPS.filter((group) => !nav[group]?.trim())
+    expect(missing).toEqual([])
+  })
+})
+
+describe('getEverythingGroups', () => {
+  const full = {
+    profile: { spokenLanguages: [{}] },
+    skills: [{}],
+    experience: [{ id: 'acme' }],
+    projects: [{ id: 'alpha' }],
+    education: [{}],
+    certificates: [{}],
+  }
+
+  test('shows every group in order when nothing is empty', () => {
+    expect(getEverythingGroups(full)).toEqual([...EVERYTHING_GROUPS])
+  })
+
+  test.each([
+    ['skills', { skills: [] }],
+    ['projects', { projects: [] }],
+    ['experience', { experience: [] }],
+  ] as const)('drops %s when its list is empty', (group, change) => {
+    expect(getEverythingGroups({ ...full, ...change })).toEqual(
+      EVERYTHING_GROUPS.filter((other) => other !== group),
+    )
+  })
+
+  test('keeps credentials while any of its three lists has items', () => {
+    const groups = getEverythingGroups({
+      ...full,
+      certificates: [],
+      education: [],
+    })
+    expect(groups).toContain('credentials')
+  })
+
+  test('drops credentials when certificates, education and languages are empty', () => {
+    const groups = getEverythingGroups({
+      ...full,
+      certificates: [],
+      education: [],
+      profile: { spokenLanguages: [] },
+    })
+    expect(groups).not.toContain('credentials')
+  })
+
+  test('always keeps summary and contact', () => {
+    expect(
+      getEverythingGroups({
+        profile: { spokenLanguages: [] },
+        skills: [],
+        experience: [],
+        projects: [],
+        education: [],
+        certificates: [],
+      }),
+    ).toEqual(['summary', 'contact'])
   })
 })
 

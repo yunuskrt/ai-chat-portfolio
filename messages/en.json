@@ -62,7 +62,8 @@
     },
     "sheet": {
       "close": "Close"
-    }
+    },
+    "noScript": "The chat needs JavaScript. Everything in the portfolio is below."
   },
   "artifacts": {
     "links": {

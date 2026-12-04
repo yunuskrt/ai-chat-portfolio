@@ -2,6 +2,8 @@ import { describe, expect, expectTypeOf, test } from 'vitest'
 import { z } from 'zod'
 import portfolioData from '@/content/portfolio.json'
 import { LOCALES } from '@/i18n/locales'
+import { listCommands } from '@/lib/chat/commands'
+import { listAskNext, listChips } from '@/lib/chat/suggestions'
 import { sortProjects } from '@/lib/content/derived'
 import { isLocalized } from '@/lib/content/localize'
 import {
@@ -223,6 +225,55 @@ describe('resolveChat', () => {
   test('drops intents for unavailable artifacts and keeps file order', () => {
     const ids = resolveChat(chat, CONTENT, 'fr').intents.map((i) => i.id)
     expect(ids).toEqual(['contact', 'summary'])
+  })
+
+  describe('an artifact whose lists are all empty', () => {
+    const full = {
+      profile: { spokenLanguages: [{}] },
+      skills: [{}],
+      experience: [{ id: 'acme' }],
+      projects: [{ id: 'alpha' }],
+      education: [{}],
+      certificates: [{}],
+    }
+    const chatFor = (artifact: 'projects' | 'experience' | 'credentials') =>
+      sampleChat([
+        intent({
+          id: artifact,
+          artifact,
+          chipLabel: L('chip'),
+          chipOrder: 0,
+          slash: `/${artifact}`,
+        }),
+        intent({ id: 'contact', slash: '/contact' }),
+      ])
+
+    test.each([
+      ['projects', { projects: [] }],
+      ['experience', { skills: [], experience: [] }],
+      [
+        'credentials',
+        { certificates: [], education: [], profile: { spokenLanguages: [] } },
+      ],
+    ] as const)(
+      'drops %s with its chip, slash command and Ask next',
+      (artifact, change) => {
+        const kept = resolveChat(chatFor(artifact), full, 'en').intents
+        expect(kept.map((i) => i.id)).toContain(artifact)
+
+        const { intents } = resolveChat(
+          chatFor(artifact),
+          { ...full, ...change },
+          'en',
+        )
+        expect(intents.map((i) => i.id)).toEqual(['contact'])
+        expect(listChips(intents)).toEqual([])
+        expect(
+          listCommands(intents).map(({ command }) => command),
+        ).not.toContain(`/${artifact}`)
+        expect(listAskNext(intents).map((i) => i.id)).toEqual(['contact'])
+      },
+    )
   })
 
   test.each(LOCALES)('keeps the avatar path as is in %s', (locale) => {

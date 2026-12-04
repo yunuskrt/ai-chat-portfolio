@@ -1,13 +1,14 @@
 import vm from 'node:vm'
 import { describe, expect, it } from 'vitest'
 import {
+  JS_ATTRIBUTE,
   THEME_ATTRIBUTE,
   THEME_SCRIPT,
   THEME_STORAGE_KEY,
   parseThemePreference,
 } from '@/lib/theme/preference'
 
-const runScript = (stored: string | null, storageThrows = false) => {
+const runScriptAttributes = (stored: string | null, storageThrows = false) => {
   const attributes = new Map<string, string>()
   const document = {
     documentElement: {
@@ -22,8 +23,11 @@ const runScript = (stored: string | null, storageThrows = false) => {
     },
   }
   vm.runInNewContext(THEME_SCRIPT, { document, localStorage })
-  return attributes.get(THEME_ATTRIBUTE)
+  return attributes
 }
+
+const runScript = (stored: string | null, storageThrows = false) =>
+  runScriptAttributes(stored, storageThrows).get(THEME_ATTRIBUTE)
 
 describe('parseThemePreference', () => {
   it('keeps each known preference', () => {
@@ -57,5 +61,10 @@ describe('THEME_SCRIPT', () => {
   it('survives storage that throws', () => {
     expect(() => runScript('dark', true)).not.toThrow()
     expect(runScript('dark', true)).toBeUndefined()
+  })
+
+  it('marks that JavaScript runs, even when storage throws', () => {
+    expect(runScriptAttributes(null).get(JS_ATTRIBUTE)).toBe('')
+    expect(runScriptAttributes('dark', true).get(JS_ATTRIBUTE)).toBe('')
   })
 })

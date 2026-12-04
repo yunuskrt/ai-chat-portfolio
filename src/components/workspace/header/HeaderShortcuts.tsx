@@ -12,7 +12,7 @@ const HeaderShortcuts = ({}: Props) => {
   const workspace = useWorkspaceActions()
 
   return (
-    <div className="hidden items-center gap-1 @header:flex">
+    <div className="hidden items-center gap-1 @header:flex no-js:hidden!">
       <Button variant="ghost" onClick={() => workspace?.open('everything')}>
         <ButtonLabel>{t('showEverything')}</ButtonLabel>
       </Button>

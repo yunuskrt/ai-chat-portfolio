@@ -13,6 +13,15 @@ type Props = Pick<
 >
 
 const Summary = ({ profile, skills, projects, certificates }: Props) => {
+  const about = (
+    <SummaryAbout
+      bio={profile.bio}
+      location={profile.location}
+      languages={profile.spokenLanguages.map((language) => language.name)}
+      figures={getSummaryFigures({ projects, skills, certificates })}
+    />
+  )
+
   return (
     <>
       <SummaryHero
@@ -22,15 +31,14 @@ const Summary = ({ profile, skills, projects, certificates }: Props) => {
         photo={profile.photo}
         cv={profile.cv}
       />
-      <div className={TWO_COLUMNS}>
-        <SummaryAbout
-          bio={profile.bio}
-          location={profile.location}
-          languages={profile.spokenLanguages.map((language) => language.name)}
-          figures={getSummaryFigures({ projects, skills, certificates })}
-        />
-        <CoreStack rows={getCoreStack(skills)} />
-      </div>
+      {skills.length > 0 ? (
+        <div className={TWO_COLUMNS}>
+          {about}
+          <CoreStack rows={getCoreStack(skills)} />
+        </div>
+      ) : (
+        about
+      )}
       <AskNext />
     </>
   )

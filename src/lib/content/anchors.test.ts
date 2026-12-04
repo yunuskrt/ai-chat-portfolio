@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'vitest'
-import { EVERYTHING_GROUPS } from '@/components/artifacts/everything/shared'
 import { getArtifactAnchors } from '@/lib/content/anchors'
-import type { ContentLists } from '@/lib/content/derived'
+import {
+  EVERYTHING_GROUPS,
+  getEverythingGroups,
+  type ContentLists,
+} from '@/lib/content/derived'
 import { getPortfolio } from '@/lib/content/load'
 
 const FULL: ContentLists = {
@@ -61,5 +64,20 @@ describe('getArtifactAnchors', () => {
     expect(anchors.everything).toEqual(['summary', 'contact'])
     expect(anchors.projects).toEqual([])
     expect(anchors.credentials).toEqual([])
+  })
+
+  test.each([
+    ['nothing empty', {}],
+    ['no skills', { skills: [] }],
+    ['no projects or roles', { projects: [], experience: [] }],
+    [
+      'no credentials',
+      { certificates: [], education: [], profile: { spokenLanguages: [] } },
+    ],
+  ] as const)('Everything anchors equal the shown groups: %s', (_, change) => {
+    const content = { ...FULL, ...change }
+    expect(getArtifactAnchors(content).everything).toEqual(
+      getEverythingGroups(content),
+    )
   })
 })

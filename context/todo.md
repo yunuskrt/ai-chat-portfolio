@@ -63,7 +63,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 
 - [x] **Phase 28 — SEO & Metadata**: Per-locale metadata, hreflang, sitemap for 3 locales, robots, OG, JSON-LD.
 - [x] **Phase 29 — Motion & A11y Pass**: Reduced motion, focus order, live region, contrast in light and dark.
-- [ ] 🟡 **Phase 30 — System States**: Localized 404, error boundary, empty-section rules, no-JS reading path. — partially done: 30b (empty sections, no-JS reading path)
+- [x] **Phase 30 — System States**: Localized 404, error boundary, empty-section rules, no-JS reading path.
 - [ ] **Phase 31 — Real Content (manual)**: Updated CV, photo and avatar, project artwork, AI projects and skills, certificates in EN, TR, FR.
 - [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR.
 - [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch from the old site. → needs D04

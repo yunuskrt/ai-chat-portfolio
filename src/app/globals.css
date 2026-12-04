@@ -18,6 +18,9 @@
   }
 }
 
+/* no-js: until the pre-paint theme script sets data-js on <html> */
+@custom-variant no-js (&:where(html:not([data-js]) *));
+
 @layer base {
   :root {
     color-scheme: light;

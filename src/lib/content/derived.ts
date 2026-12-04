@@ -183,6 +183,40 @@ export const hasCredentials = (content: ContentLists) =>
     content.profile.spokenLanguages.length >
   0
 
+// Show everything order, from theme.md § States
+export const EVERYTHING_GROUPS = [
+  'summary',
+  'skills',
+  'projects',
+  'experience',
+  'credentials',
+  'contact',
+] as const
+
+export type EverythingGroup = (typeof EVERYTHING_GROUPS)[number]
+
+const isGroupShown = (
+  group: EverythingGroup,
+  content: ContentLists,
+): boolean => {
+  switch (group) {
+    case 'summary':
+    case 'contact':
+      return true
+    case 'skills':
+      return content.skills.length > 0
+    case 'projects':
+      return content.projects.length > 0
+    case 'experience':
+      return content.experience.length > 0
+    case 'credentials':
+      return hasCredentials(content)
+  }
+}
+
+export const getEverythingGroups = (content: ContentLists): EverythingGroup[] =>
+  EVERYTHING_GROUPS.filter((group) => isGroupShown(group, content))
+
 const isAvailable = (id: ArtifactId, content: ContentLists): boolean => {
   switch (id) {
     case 'summary':

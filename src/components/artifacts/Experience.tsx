@@ -11,8 +11,8 @@ type Props = {
 const Experience = ({ skills, experience }: Props) => {
   return (
     <>
-      <SkillsByArea skills={skills} />
-      <WorkExperience experience={experience} />
+      {skills.length > 0 && <SkillsByArea skills={skills} />}
+      {experience.length > 0 && <WorkExperience experience={experience} />}
     </>
   )
 }

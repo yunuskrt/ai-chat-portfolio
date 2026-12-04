@@ -40,7 +40,7 @@ const SplitLayout = ({ chat, canvas, split, motion, onSplit }: Props) => {
       data-collapsed={split.collapsed ?? undefined}
       data-motion={motion ?? undefined}
       style={style}
-      className="group/split flex min-h-0 flex-1"
+      className="group/split flex min-h-0 flex-1 no-js:hidden!"
     >
       <div
         id={CHAT_SLOT_ID}

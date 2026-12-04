@@ -64,7 +64,7 @@ const EmailRow = ({ email }: Props) => {
           variant="secondary"
           onClick={copy}
           aria-label={t('copyLabel')}
-          className={ROW_BUTTON}
+          className={`${ROW_BUTTON} no-js:hidden!`}
         >
           <StateIcon
             aria-hidden

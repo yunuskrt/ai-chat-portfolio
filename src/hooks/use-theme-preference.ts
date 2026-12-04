@@ -3,6 +3,7 @@
 import { useLayoutEffect, useSyncExternalStore } from 'react'
 import {
   DEFAULT_THEME_PREFERENCE,
+  JS_ATTRIBUTE,
   THEME_ATTRIBUTE,
   THEME_STORAGE_KEY,
   parseThemePreference,
@@ -59,6 +60,8 @@ const setThemePreference = (preference: ThemePreference) => {
 // A remount of <html> (dev, or a locale switch) drops the theme attribute
 export const useAppliedTheme = () => {
   useLayoutEffect(() => {
+    // A client-rendered page (the 404 shell) never ran the inline script
+    document.documentElement.setAttribute(JS_ATTRIBUTE, '')
     applyToDocument(getSnapshot())
   }, [])
 }

@@ -62,7 +62,8 @@
     },
     "sheet": {
       "close": "Fermer"
-    }
+    },
+    "noScript": "Le chat nécessite JavaScript. Tout le portfolio se trouve ci-dessous."
   },
   "artifacts": {
     "links": {

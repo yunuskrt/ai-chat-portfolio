@@ -37,7 +37,7 @@ const Header = ({ name, role, photo, cv }: Props) => {
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
         <HeaderShortcuts />
-        <div className="hidden @split:block @header:hidden">
+        <div className="hidden @split:block @header:hidden no-js:hidden!">
           <MoreMenu />
         </div>
         <a
@@ -56,7 +56,7 @@ const Header = ({ name, role, photo, cv }: Props) => {
             <span className="hidden @split:inline">{t('downloadCv')}</span>
           </ButtonLabel>
         </a>
-        <div className="@split:hidden">
+        <div className="@split:hidden no-js:hidden">
           <SettingsPopover variant="bordered" hasShortcuts />
         </div>
       </div>
