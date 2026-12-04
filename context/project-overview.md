@@ -236,7 +236,8 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 | Icons           | **lucide-react**, imported per icon                                                         |
 | Testing         | **Vitest** for the reducer, matcher, content schemas and helpers; **Playwright** for flows; Playwright MCP for UI review |
 | Tooling         | ESLint, Prettier, npm                                                                       |
-| Hosting         | Open decision D04                                                                           |
+| Hosting         | **Vercel** with the custom domain (D04)                                                     |
+| Analytics       | **Vercel Web Analytics**: cookieless, no consent banner (D10)                               |
 
 ---
 
@@ -260,8 +261,9 @@ src/
   lib/
     content/           schemas, loader, derived figures — the only reader of src/content
     chat/              reducer, matcher, timing helpers (pure, unit tested)
+    seo/               site URL, metadata, hreflang and JSON-LD builders
   types/               non-content types
-public/                CV PDF, profile photo, project artwork, OG image
+public/                CV PDF, profile photo, project artwork
 ```
 
 - The page is a Server Component that loads content once, resolves it for the current locale and passes it down; interactive parts are client components.
@@ -277,7 +279,8 @@ public/                CV PDF, profile photo, project artwork, OG image
 - **Languages:** English, Turkish and French for all UI, content and chat answers; prefixed URLs; browser-language detection
 - **Content:** everything in `portfolio.json`, with the developer's updated AI projects, skills and certificates before launch
 - **Quality:** responsive (375 → 1440+), keyboard and screen-reader usable, reduced motion, light and dark with a toggle, SEO in all three languages, deployed on the real domain
-- **Postponed:** real LLM answers, analytics (D10)
+- **Analytics:** Vercel Web Analytics (D10, Phase 28a)
+- **Postponed:** real LLM answers
 
 ---
 

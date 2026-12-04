@@ -8,7 +8,7 @@ One repository, one Next.js app, no backend:
 
 | Part    | Stack                          | Role                                                                    | Deploys to           |
 | ------- | ------------------------------ | ----------------------------------------------------------------------- | -------------------- |
-| Web app | Next.js (App Router), Tailwind | Copilot-style workspace: chat on one side, artifacts on the other       | Open decision D04    |
+| Web app | Next.js (App Router), Tailwind | Copilot-style workspace: chat on one side, artifacts on the other       | Vercel (D04)         |
 | Content | JSON in `src/content/`         | Every portfolio fact and every prewritten chat answer, in EN, TR and FR | Bundled with the app |
 | UI copy | `messages/{en,tr,fr}.json`     | Buttons, labels, empty states (next-intl)                               | Bundled with the app |
 

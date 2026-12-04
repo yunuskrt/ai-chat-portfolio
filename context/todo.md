@@ -61,7 +61,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 
 ## Part 5 — Polish & Launch
 
-- [ ] **Phase 28 — SEO & Metadata**: Per-locale metadata, hreflang, sitemap for 3 locales, robots, OG, JSON-LD.
+- [ ] 🟡 **Phase 28 — SEO & Metadata**: Per-locale metadata, hreflang, sitemap for 3 locales, robots, OG, JSON-LD. — partially done: 28b (crawlable content) left
 - [ ] **Phase 29 — Motion & A11y Pass**: Reduced motion, focus order, live region, contrast in light and dark.
 - [ ] **Phase 30 — System States**: Localized 404, error boundary, empty-section rules, no-JS reading path.
 - [ ] **Phase 31 — Real Content (manual)**: Updated CV, photo and avatar, project artwork, AI projects and skills, certificates in EN, TR, FR.
@@ -76,8 +76,6 @@ Settle each before the phase that needs it. Update the row only when the develop
 
 | ID  | Decision                                  | Options                                                     | Needed by |
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
-| D04 | Hosting                                   | Vercel · other                                             | 33        |
-| D10 | Analytics                                 | None · privacy-friendly analytics                           | 28        |
 
 ### Settled
 
@@ -94,6 +92,8 @@ Settle each before the phase that needs it. Update the row only when the develop
 | D06 | Phone number on the site | Hidden; the number stays in content and is not read |
 | D14 | CV per language | One English CV (`/cv.pdf`) for every language; per-language files can be added later with no code change |
 | D12 | How the site says answers are prewritten | Removed (Phase 23): no disclosure line anywhere, no mention of prewritten answers or models. The context bar ("Knowledge base loaded") was later removed at every width (Fix — Header Texts and Badges) |
+| D04 | Hosting | Vercel, with the developer's custom domain; deployment itself in Phase 33 (Phase 28a) |
+| D10 | Analytics | Privacy-friendly: Vercel Web Analytics, cookieless, no consent banner (Phase 28a) |
 | D08 | Artifact URLs and crawlable content | Hash per artifact (`/en#projects`, opened in Phase 27); no separate pages and no Everything page. Crawlable server HTML for every section is still to solve in Phase 28 or 30 |
 
 ---
@@ -103,4 +103,3 @@ Settle each before the phase that needs it. Update the row only when the develop
 Not phases yet — promoted into a part above only when scoped.
 
 - Real LLM answers through a small serverless endpoint over the same content
-- Analytics dashboards, if D10 chooses none

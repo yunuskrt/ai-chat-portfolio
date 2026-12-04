@@ -11,6 +11,7 @@ import ResetOnNavigate from '@/components/workspace/ResetOnNavigate'
 import Workspace from '@/components/workspace/Workspace'
 import { getAvailableArtifacts } from '@/lib/content/derived'
 import { getChat, getPortfolio } from '@/lib/content/load'
+import { buildPersonJsonLd, serializeJsonLd } from '@/lib/seo/person'
 
 type Props = {}
 
@@ -26,9 +27,17 @@ const Home = async ({}: Props) => {
     contact,
   } = getPortfolio(locale)
   const chat = getChat(locale)
+  const personJsonLd = buildPersonJsonLd(
+    { profile, contact, skills, education },
+    locale,
+  )
 
   return (
     <div className="@container flex h-dvh flex-col overflow-hidden bg-ground">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
+      />
       <ResetOnNavigate>
         <Workspace
           header={
