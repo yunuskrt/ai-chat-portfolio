@@ -3,7 +3,7 @@
 Turns a phase into one or more ready-to-implement spec files in `context/features/`.
 Writes only spec files — never implements the phase, never edits todo.md.
 
-Usage: `/todo spec` (current phase) or `/todo spec <phase-number>`.
+Usage: `/todo spec` (current phase) or `/todo spec <phase-number|E-id>` (`/todo spec 31`, `/todo spec E01`).
 
 ## Selecting the phase
 
@@ -40,6 +40,7 @@ Each spec must be independently implementable in order, and each must end in a s
 
 `context/features/phase-<NN>-<kebab-title>.md` for a single spec, e.g. `phase-12-split-workspace-layout.md`.
 Split specs get a letter suffix in build order: `phase-25a-agent-steps.md`, `phase-25b-reply-streaming.md`.
+Extra features use `e<NN>` in place of `phase-<NN>`: `e01-project-questions.md`, `e04a-…`, `e04b-…`; their H1 is `# E<NN><letter?> — <Title>`.
 If a target file already exists, show what would change and ask before overwriting.
 
 ## Spec file structure

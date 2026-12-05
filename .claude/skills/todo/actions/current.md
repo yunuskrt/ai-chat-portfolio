@@ -7,5 +7,5 @@
    - Whether it's not started or 🟡 partially implemented — if partial, quote its trailing note and point at `/todo remaining` for the breakdown
    - The one-line description from todo.md
    - Any `→ needs` dependency, and whether each is met (phase checked, or decision settled in § Open Decisions)
-   - Progress: `X/Y phases complete` (count Phase lines only, not Fix lines)
+   - Progress: `X/Y phases complete` and `X/Y extras complete` (count Phase and Extra lines separately, never Fix lines)
 4. Do not modify any file

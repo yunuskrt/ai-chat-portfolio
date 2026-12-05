@@ -2,7 +2,7 @@
 
 1. Confirm the build passes (`npm run lint`, `npm run build`, `npm test`). If not, stop and report
 2. Record the work in `context/todo.md` (this is the only history):
-   - **Phase spec** (`context/features/phase-NN…`):
+   - **Phase or extra spec** (`context/features/phase-NN…` or `context/features/eNN…`):
      - Single spec, or the last letter of a split phase → run `/todo done` logic for that phase
      - A split spec with later letters still open (e.g. `13a` of `13a`/`13b`) → leave the box unchecked, set ` 🟡 ` and ` — partially done: <specs left>` on the phase line
    - **Fix spec** (`context/fixes/…`) or inline feature → insert one line directly after the last `- [x]` line:

@@ -2,9 +2,9 @@
 
 Reprioritizes the build order by pulling a phase to the front of the queue.
 
-Requires a phase number, e.g. `/todo list 13`.
+Requires a phase number or an `E` id, e.g. `/todo list 13` or `/todo list E02`.
 
-1. If no phase number was given, error: "Usage: /todo list <phase-number>"
+1. If no phase number was given, error: "Usage: /todo list <phase-number|E-id>"
 2. Read todo.md and find the line for that phase number
    - Not found → error and show the valid range
    - Already `- [x]` → report it's already complete, change nothing

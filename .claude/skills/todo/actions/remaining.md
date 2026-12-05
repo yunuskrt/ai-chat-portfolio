@@ -9,7 +9,7 @@
    - 🟡 Partial — say what's missing
    - ❌ Not started
 5. Update that line's partial marker to match what you found — the only write this action makes:
-   - Some deliverables done, some not → ensure the line reads `- [ ] 🟡 **Phase NN — ...` and set its trailing note to ` — partially done: <one line on what's left>`
+   - Some deliverables done, some not → ensure the line reads `- [ ] 🟡 **Phase NN — ...` (or `- [ ] 🟡 **ENN — ...`) and set its trailing note to ` — partially done: <one line on what's left>`
    - Nothing started → strip any 🟡 and trailing partial note, leaving a plain `- [ ]` line
    - Everything done → leave the line as-is and say it's ready for `/todo done`; do not check the box here
    - Keep the brackets as `- [ ]` in every case

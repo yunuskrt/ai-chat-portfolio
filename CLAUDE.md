@@ -12,7 +12,7 @@ One repository, one Next.js app, no backend:
 | Content | JSON in `src/content/`         | Every portfolio fact and every prewritten chat answer, in EN, TR and FR | Bundled with the app |
 | UI copy | `messages/{en,tr,fr}.json`     | Buttons, labels, empty states (next-intl)                               | Bundled with the app |
 
-There is **no server, database or LLM call at runtime**. Answers are prewritten and matched on the client. All content lives in `src/content/` so it can be updated without touching components.
+There is **no server, database or LLM call at runtime**. Answers are prewritten and matched on the client. All content lives in `src/content/` so it can be updated without touching components. A real LLM mode is planned as extra feature E04 (`context/todo.md` § Extra Features); it changes this only once its spec is approved.
 
 Routes are locale-prefixed (`/en` default, `/tr`, `/fr`); light and dark follow the system with a header toggle.
 

@@ -12,6 +12,8 @@ Instead of a scrolling page, the site is a **copilot workspace**. Visitors ask q
 
 There is **no LLM and no backend**. Every answer is prewritten and matched on the client, so the site is fast, free to host and never says anything untrue.
 
+A **real LLM mode** is planned as extra feature E04 (§ Extra Features): a model will answer from the same content and turn the site into a real AI agent about Yunus. Until its spec changes the hard constraints, the paragraph above holds.
+
 The site is available in **English (default), Turkish and French**, and in **light and dark** themes.
 
 Two audiences, both served:
@@ -269,7 +271,7 @@ public/                CV PDF, profile photo, project artwork
 - The page is a Server Component that loads content once, resolves it for the current locale and passes it down; interactive parts are client components.
 - Localized content is resolved on the server; client components receive plain strings for one locale.
 - `lib/chat` is pure TypeScript with no React, so it is unit tested without mocks.
-- A future real-LLM mode (Deferred) would replace only the answer source behind the same intent → reply → artifact shape.
+- The real LLM mode (E04) is planned to replace only the answer source behind the same intent → reply → artifact shape.
 
 ---
 
@@ -280,7 +282,18 @@ public/                CV PDF, profile photo, project artwork
 - **Content:** everything in `portfolio.json`, with the developer's updated AI projects, skills and certificates before launch
 - **Quality:** responsive (375 → 1440+), keyboard and screen-reader usable, reduced motion, light and dark with a toggle, SEO in all three languages, deployed on the real domain
 - **Analytics:** Vercel Web Analytics (D10, Phase 28a)
-- **Postponed:** real LLM answers
+- **After the MVP features:** extra features E01–E04, ending in real LLM answers (§ Extra Features)
+
+---
+
+## ➕ Extra Features (planned)
+
+Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). Build order: **E02 → E03 → E04 → Phase 31 (real content) → E01 → Phases 32–33** (E2E, deployment). E01 comes after Phase 31 because it needs the real projects. Each gets its spec from `/todo spec E<NN>`; the lines below state the intent, not the final design.
+
+- **E01 — Project questions.** Asking about one project ("tell me about X", by its name or stack) opens Projects, scrolls to that project's card and highlights it, as a citation does. Matching data comes from content, in EN, TR and FR.
+- **E02 — Follow-up chips.** After each answer, chips suggest the next questions (e.g. after Projects: Experience, Contact). The follow-ups are localized content in `chat.json`; they are disabled while an answer runs, and chips for hidden empty sections are hidden too.
+- **E03 — More slash commands.** `/help` answers with the list of commands. `/theme system|light|dark` sets the appearance as the settings popover does. `/lang en|tr|fr` switches the language and restarts the workspace, as the dropdown does. Command names stay the same in every language; their descriptions are translated.
+- **E04 — Real LLM mode.** A real model answers visitors' questions about Yunus, grounded only in `src/content/`, through one serverless endpoint; the site becomes a real AI agent about him. Agent steps, streaming and artifacts keep the intent → reply → artifact shape. It changes Hard Constraints 1, 3 and 10, so its spec rewrites them first. Open decisions D15–D18 in `todo.md`.
 
 ---
 
@@ -300,6 +313,8 @@ public/                CV PDF, profile photo, project artwork
 12. **Every route is locale-prefixed** (`/en`, `/tr`, `/fr`); `/` only redirects.
 13. **Light and dark are equal.** Every screen and state is checked in both; the stored theme is applied before first paint.
 
+E04 (real LLM mode) will change 1, 3 and 10. Until its spec is written and approved, every constraint holds as written, including for E02 and E03.
+
 ---
 
 ## ❓ Open Decisions
@@ -314,3 +329,4 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 - Content comes from the previous site and CV; AI projects, AI skills, certificates and the new headline are still `TODO`. The previous site's Turkish and French texts are the starting point for translations.
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
+- Next: E02 (follow-up chips), E03 (more slash commands), E04 (real LLM mode), Phase 31 (real content), E01 (project questions), then Phases 32–33 (E2E, deployment).

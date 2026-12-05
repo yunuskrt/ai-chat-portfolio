@@ -6,7 +6,7 @@ argument-hint: run|check
 
 Review the codebase for cleanup tasks:
 
-1. Make sure that @context/todo.md is in order: completed `- [x]` lines (phases and fixes) sit above every incomplete line, in the order they were finished, and only Phase and Fix lines are checkboxes
+1. Make sure that @context/todo.md is in order: completed `- [x]` lines (phases and fixes) sit above every incomplete line, in the order they were finished, and only Phase, Extra (`E01`…) and Fix lines are checkboxes
 2. Make sure @context/current-feature.md holds no history and only the feature in progress (or the empty template)
 3. Find long comment blocks for a statement (more than 1 line or 75 characters)
 4. Find unnecessary console.log statements in src/

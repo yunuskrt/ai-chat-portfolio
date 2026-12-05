@@ -12,7 +12,7 @@ Writes a step-by-step manual-testing guide for a feature, or runs one and report
 
 `context/docs/<id>-manual-testing.md`, where `<id>` is:
 
-- the phase id from the spec's H1, lowercased: `Phase 12` → `phase-12`, `Phase 25a` → `phase-25a`
+- the phase id from the spec's H1, lowercased: `Phase 12` → `phase-12`, `Phase 25a` → `phase-25a`, `E01` → `e01`
 - for a fix: `fix-<kebab-name>`
 - for several specs: their ids joined in build order: `phase-24-phase-25`
 

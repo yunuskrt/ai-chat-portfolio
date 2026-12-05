@@ -8,7 +8,9 @@ This todo file is for developer-side use. **It is also the history:** completed 
 
 Phases marked **(manual)** need input only the developer can provide. `/todo spec` turns them into a checklist instead of code.
 
-`→ needs <ID>` marks a dependency on an earlier phase or an open decision (`D01`…).
+`→ needs <ID>` marks a dependency on an earlier phase, an extra feature (`E01`…) or an open decision (`D01`…).
+
+**Extra features** are work added beyond the original plan. They sit in § Extra Features and are numbered `E01`, `E02`… in the order they are added, never renumbered. They follow the same workflow, checkbox states and line-order rules as phases; their specs are `context/features/e<NN>-<kebab-title>.md`.
 
 ---
 
@@ -59,14 +61,26 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 - [x] **Fix — Settings Popover**: Language and theme move from the header to one gear settings popover
 - [x] **Fix — Chat-Only Start and Assistant Avatar**: Chat only on load, no tabs; illustrated chat avatar
 
-## Part 5 — Polish & Launch
+## Part 5 — Polish
 
 - [x] **Phase 28 — SEO & Metadata**: Per-locale metadata, hreflang, sitemap for 3 locales, robots, OG, JSON-LD.
 - [x] **Phase 29 — Motion & A11y Pass**: Reduced motion, focus order, live region, contrast in light and dark.
 - [x] **Phase 30 — System States**: Localized 404, error boundary, empty-section rules, no-JS reading path.
+
+## Extra Features
+
+Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 after Phase 31, since it needs the real projects), then 32 and 33. E02 and E03 keep the prewritten engine; E04 turns the site into a real AI agent.
+
+- [ ] **E02 — Follow-up Chips**: Each answer ends with chips for the next questions, from `chat.json`, in EN, TR, FR.
+- [ ] **E03 — More Slash Commands**: `/help` lists the commands, `/theme system|light|dark`, `/lang en|tr|fr`.
+- [ ] **E04 — Real LLM Mode**: A model answers from `src/content/` through one serverless endpoint. → needs D15, D16, D17, D18
+
+## Part 6 — Launch
+
 - [ ] **Phase 31 — Real Content (manual)**: Updated CV, photo and avatar, project artwork, AI projects and skills, certificates in EN, TR, FR.
-- [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR.
-- [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch from the old site. → needs D04
+- [ ] **E01 — Project Questions**: "Tell me about X" opens Projects at that project's card and highlights it. → needs 31
+- [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR, E01–E04 (model mocked).
+- [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch, model key and limits for E04. → needs D04, E04
 
 ---
 
@@ -76,6 +90,10 @@ Settle each before the phase that needs it. Update the row only when the develop
 
 | ID  | Decision                                  | Options                                                     | Needed by |
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
+| D15 | LLM provider and model                    | Claude (Anthropic API) · another provider; which model      | E04       |
+| D16 | Prewritten answers in LLM mode            | Kept as the fallback when the model fails or a limit hits · hybrid: chips and slash commands stay prewritten, free text goes to the model · replaced | E04 |
+| D17 | Cost and abuse limits                     | Per-visitor rate limit, daily spend cap, max message length; where the counters live | E04 |
+| D18 | Saying answers come from a model (revisits D12) | A short note near the composer · none, as D12   | E04       |
 
 ### Settled
 
@@ -100,6 +118,6 @@ Settle each before the phase that needs it. Update the row only when the develop
 
 ## Deferred
 
-Not phases yet — promoted into a part above only when scoped.
+Not phases yet — promoted into a part or § Extra Features only when scoped.
 
-- Real LLM answers through a small serverless endpoint over the same content
+- Nothing at the moment. Real LLM answers were promoted to E04.
