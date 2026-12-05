@@ -66,7 +66,7 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 ### C) Composer
 
 - Text input, send button, a row of **suggestion chips** (AI projects first).
-- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/contact`, `/cv`, `/all`), filtered as you type, keyboard navigable (↑ ↓ Enter Esc). Commands for empty sections are hidden.
+- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/contact`, `/cv`, `/all`, then `/help`, `/theme system|light|dark` and `/lang` for the other two languages, one row per argument; E03), filtered as you type, keyboard navigable (↑ ↓ Enter Esc). Commands for empty sections are hidden. `/help` answers with a clickable list of every command; `/theme` changes the appearance silently, like `/cv`; `/lang` restarts the workspace in that language, like the dropdown. A missing or unknown argument gets the fallback.
 - Pressing `/` anywhere outside a text field focuses the composer.
 - Free text is matched to an intent by keywords (see Data Models). Order of intent rules decides ties.
 
@@ -196,14 +196,15 @@ Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
                followUps?: { intent: string, question: L }[] }  // at most 3 (E02)
 ```
 
-Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`) and the assistant `avatar` (a public path, shown on assistant messages). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.
+Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`), the `help` answer (`{ reply: L, steps }`, E03) and the assistant `avatar` (a public path, shown on assistant messages). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.
 
 UI copy that is not portfolio content (buttons, empty states, step summaries like "Used 4 tools") lives in `messages/{en,tr,fr}.json` for next-intl.
 
 ### Session state (client only, not persisted)
 
 ```ts
-AnswerSource { kind: 'intro' } | { kind: 'fallback' } | { kind: 'intent', intentId, artifact }
+AnswerSource { kind: 'intro' } | { kind: 'fallback' } | { kind: 'help' }
+           | { kind: 'intent', intentId, artifact }
 Message      { kind: 'user', id, text }
            | { kind: 'assistant', id, source: AnswerSource, phase: 'steps' | 'streaming' | 'done',
                stepsDone: number, visibleWords: number }

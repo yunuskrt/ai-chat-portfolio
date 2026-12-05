@@ -15,6 +15,7 @@ const PROJECTS: AskSource = {
   artifact: 'projects',
 }
 const FALLBACK: AskSource = { kind: 'fallback' }
+const HELP: AskSource = { kind: 'help' }
 
 const run = (state: WorkspaceState, ...actions: WorkspaceAction[]) =>
   actions.reduce(workspaceReducer, state)
@@ -75,6 +76,14 @@ describe('ask', () => {
     const next = run(INITIAL_WORKSPACE, askAction(FALLBACK, 'weather?'))
     expect(lastAnswer(next).phase).toBe('streaming')
     expect(lastAnswer(next).source).toEqual(FALLBACK)
+    expect(next.canvas).toBe(INITIAL_WORKSPACE.canvas)
+    expect(next.isBusy).toBe(true)
+  })
+
+  test('help starts with steps and leaves the canvas alone', () => {
+    const next = run(INITIAL_WORKSPACE, askAction(HELP, '/help'))
+    expect(lastAnswer(next).phase).toBe('steps')
+    expect(lastAnswer(next).source).toEqual(HELP)
     expect(next.canvas).toBe(INITIAL_WORKSPACE.canvas)
     expect(next.isBusy).toBe(true)
   })
@@ -167,6 +176,24 @@ describe('answer progress', () => {
       type: 'answerDone',
     })
     expect(lastAnswer(done).phase).toBe('done')
+    expect(done.isBusy).toBe(false)
+    expect(done.canvas).toBe(INITIAL_WORKSPACE.canvas)
+  })
+
+  test('runs help from steps to done without touching the canvas', () => {
+    const done = run(
+      INITIAL_WORKSPACE,
+      askAction(HELP, '/help'),
+      { type: 'stepDone' },
+      { type: 'streamStart' },
+      { type: 'wordsShown', count: 3 },
+      { type: 'answerDone' },
+    )
+    expect(lastAnswer(done)).toMatchObject({
+      phase: 'done',
+      stepsDone: 1,
+      visibleWords: 3,
+    })
     expect(done.isBusy).toBe(false)
     expect(done.canvas).toBe(INITIAL_WORKSPACE.canvas)
   })

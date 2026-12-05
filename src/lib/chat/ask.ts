@@ -1,4 +1,10 @@
 import type { Locale } from '@/i18n/locales'
+import {
+  CV_SLASH,
+  langCommand,
+  themeCommand,
+  type SlashCommand,
+} from '@/lib/chat/commands'
 import { matchInput, type MatchableIntent } from '@/lib/chat/matcher'
 import type { AskSource } from '@/lib/chat/reducer'
 import { countWords } from '@/lib/chat/timing'
@@ -16,12 +22,17 @@ export type AskableIntent = Pick<
   'id' | 'artifact' | 'reply' | 'steps'
 >
 
-export type SubmitScript = Pick<ResolvedChat, 'fallback'> & {
+export type HelpAnswer = ResolvedChat['help']
+
+export type SubmitScript = Pick<ResolvedChat, 'fallback' | 'help'> & {
   intents: (AskableIntent & MatchableIntent)[]
 }
 
+// A command runs without a chat answer: the CV, a theme or a language
 export type SubmitPlan =
-  { kind: 'none' } | { kind: 'cv' } | { kind: 'ask'; request: AskRequest }
+  | { kind: 'none' }
+  | { kind: 'command'; command: SlashCommand }
+  | { kind: 'ask'; request: AskRequest }
 
 export const askForIntent = (
   text: string,
@@ -40,6 +51,13 @@ export const askForFallback = (text: string, fallback: string): AskRequest => ({
   wordCount: countWords(fallback),
 })
 
+export const askForHelp = (text: string, help: HelpAnswer): AskRequest => ({
+  text,
+  source: { kind: 'help' },
+  stepCount: help.steps.length,
+  wordCount: countWords(help.reply),
+})
+
 export const planSubmit = (
   input: string,
   chat: SubmitScript,
@@ -50,7 +68,13 @@ export const planSubmit = (
   const match = matchInput(text, chat.intents, locale)
   switch (match.kind) {
     case 'cv':
-      return { kind: 'cv' }
+      return { kind: 'command', command: CV_SLASH }
+    case 'theme':
+      return { kind: 'command', command: themeCommand(match.theme) }
+    case 'lang':
+      return { kind: 'command', command: langCommand(match.locale) }
+    case 'help':
+      return { kind: 'ask', request: askForHelp(text, chat.help) }
     case 'intent':
       return { kind: 'ask', request: askForIntent(text, match.intent) }
     case 'fallback':

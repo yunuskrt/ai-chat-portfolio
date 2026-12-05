@@ -9,7 +9,7 @@ export type ThemePreference = (typeof THEME_PREFERENCES)[number]
 
 const EXPLICIT_THEMES: ThemePreference[] = ['light', 'dark']
 
-const isThemePreference = (value: unknown): value is ThemePreference =>
+export const isThemePreference = (value: unknown): value is ThemePreference =>
   THEME_PREFERENCES.some((preference) => preference === value)
 
 export const parseThemePreference = (

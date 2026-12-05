@@ -13,7 +13,7 @@ export type Answer = {
   steps: Step[]
 }
 
-export type AnswerScript = Pick<ResolvedChat, 'intro' | 'fallback'> & {
+export type AnswerScript = Pick<ResolvedChat, 'intro' | 'fallback' | 'help'> & {
   intents: Pick<
     ResolvedIntent,
     'id' | 'reply' | 'artifact' | 'citations' | 'steps'
@@ -41,6 +41,13 @@ export const resolveAnswer = (
       }
     case 'fallback':
       return fallbackAnswer(chat)
+    case 'help':
+      return {
+        reply: chat.help.reply,
+        artifact: null,
+        citations: [],
+        steps: chat.help.steps,
+      }
     case 'intent': {
       const intent = chat.intents.find(({ id }) => id === source.intentId)
       return intent

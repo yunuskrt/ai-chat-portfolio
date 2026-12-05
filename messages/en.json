@@ -204,6 +204,9 @@
     "slash": {
       "title": "Commands",
       "cv": "Download CV (PDF)",
+      "help": "Show every command",
+      "theme": "Appearance: {name}",
+      "lang": "Language: {name}",
       "move": "move",
       "run": "run",
       "close": "close",

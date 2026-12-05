@@ -10,6 +10,14 @@
     "tr": "Yalnızca portfolyomdaki bilgilerle cevap veriyorum, bu sorunun cevabı bende yok. Aşağıdaki önerilerden birini dene ya da neler gösterebileceğimi görmek için `/` yaz.",
     "fr": "Je ne réponds qu'à partir de mon portfolio, je n'ai donc pas de réponse à cela. Essayez une suggestion ci-dessous ou tapez `/` pour voir ce que je peux montrer."
   },
+  "help": {
+    "reply": {
+      "en": "Here's every command you can type. Pick one below, or type `/` any time to open this list.",
+      "tr": "Yazabileceğin tüm komutlar burada. Aşağıdan birini seç ya da bu listeyi açmak için istediğin zaman `/` yaz.",
+      "fr": "Voici toutes les commandes que vous pouvez taper. Choisissez-en une ci-dessous, ou tapez `/` à tout moment pour ouvrir cette liste."
+    },
+    "steps": [{ "tool": "list_commands", "arg": "/" }]
+  },
   "intents": [
     {
       "id": "projects",

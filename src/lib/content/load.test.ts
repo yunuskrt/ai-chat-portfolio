@@ -142,6 +142,7 @@ const sampleChat = (intents: Intent[]): Chat => ({
   avatar: '/assistant-avatar.png',
   intro: L('intro'),
   fallback: L('fallback'),
+  help: { reply: L('help'), steps: [{ tool: 'list_commands', arg: '/' }] },
   intents,
 })
 
@@ -189,6 +190,16 @@ describe('checkChat', () => {
     expect(run).toThrow(/contact: contact has no anchor "phone"/)
     expect(run).toThrow(/credentials: credentials has no anchor "certificates"/)
   })
+
+  test.each(['/help', '/theme', '/lang'])(
+    'reserves %s for its built-in command',
+    (slash) => {
+      const chat = sampleChat([intent({ id: 'contact', slash })])
+      expect(() => checkChat(chat, CONTENT)).toThrow(
+        `contact: ${slash} is reserved for a built-in command`,
+      )
+    },
+  )
 
   test('skips the citations of intents for unavailable artifacts', () => {
     const chat = sampleChat([
@@ -269,11 +280,18 @@ describe('resolveChat', () => {
         expect(intents.map((i) => i.id)).toEqual(['contact'])
         expect(listChips(intents)).toEqual([])
         expect(
-          listCommands(intents).map(({ command }) => command),
+          listCommands(intents, 'en').map(({ command }) => command),
         ).not.toContain(`/${artifact}`)
         expect(listAskNext(intents).map((i) => i.id)).toEqual(['contact'])
       },
     )
+  })
+
+  test.each(LOCALES)('resolves the help answer to %s', (locale) => {
+    expect(resolveChat(chat, CONTENT, locale).help).toEqual({
+      reply: `help ${locale}`,
+      steps: [{ tool: 'list_commands', arg: '/' }],
+    })
   })
 
   test.each(LOCALES)('keeps the avatar path as is in %s', (locale) => {

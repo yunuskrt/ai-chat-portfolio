@@ -72,7 +72,7 @@ Phases marked **(manual)** need input only the developer can provide. `/todo spe
 Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 after Phase 31, since it needs the real projects), then 32 and 33. E02 and E03 keep the prewritten engine; E04 turns the site into a real AI agent.
 
 - [x] **E02 — Follow-up Chips**: Each answer ends with chips for the next questions, from `chat.json`, in EN, TR, FR.
-- [ ] **E03 — More Slash Commands**: `/help` lists the commands, `/theme system|light|dark`, `/lang en|tr|fr`.
+- [x] **E03 — More Slash Commands**: `/help` lists the commands, `/theme system|light|dark`, `/lang en|tr|fr`.
 - [ ] **E04 — Real LLM Mode**: A model answers from `src/content/` through one serverless endpoint. → needs D15, D16, D17, D18
 
 ## Part 6 — Launch

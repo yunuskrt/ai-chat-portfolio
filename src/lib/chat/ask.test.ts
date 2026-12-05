@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'vitest'
-import { askForFallback, askForIntent, planSubmit } from '@/lib/chat/ask'
+import {
+  askForFallback,
+  askForHelp,
+  askForIntent,
+  planSubmit,
+} from '@/lib/chat/ask'
 import { countWords } from '@/lib/chat/timing'
 import { getChat } from '@/lib/content/load'
 
@@ -25,8 +30,39 @@ describe('planSubmit', () => {
   })
 
   test('/cv downloads instead of asking', () => {
-    expect(planSubmit('/cv', EN, 'en')).toEqual({ kind: 'cv' })
-    expect(planSubmit(' /CV ', EN, 'en')).toEqual({ kind: 'cv' })
+    const cv = { kind: 'command', command: { kind: 'cv', command: '/cv' } }
+    expect(planSubmit('/cv', EN, 'en')).toEqual(cv)
+    expect(planSubmit(' /CV ', EN, 'en')).toEqual(cv)
+  })
+
+  test('/theme runs its command instead of asking', () => {
+    expect(planSubmit('/theme Dark', EN, 'en')).toEqual({
+      kind: 'command',
+      command: { kind: 'theme', command: '/theme dark', theme: 'dark' },
+    })
+  })
+
+  test('/lang runs its command, even for the current language', () => {
+    expect(planSubmit('/lang tr', EN, 'en')).toEqual({
+      kind: 'command',
+      command: { kind: 'lang', command: '/lang tr', locale: 'tr' },
+    })
+    expect(planSubmit('/lang en', EN, 'en')).toEqual({
+      kind: 'command',
+      command: { kind: 'lang', command: '/lang en', locale: 'en' },
+    })
+  })
+
+  test('/help asks the help answer with its steps and words', () => {
+    expect(planSubmit('/help', EN, 'en')).toEqual({
+      kind: 'ask',
+      request: askForHelp('/help', EN.help),
+    })
+  })
+
+  test('a bad theme or language argument asks the fallback', () => {
+    expect(askedId('/theme blue')).toBe('fallback')
+    expect(askedId('/lang de')).toBe('fallback')
   })
 
   test('a slash command asks its intent with its steps and words', () => {
@@ -94,3 +130,44 @@ describe('askForIntent and askForFallback', () => {
     expect(askForFallback('hi', EN.fallback).text).toBe('hi')
   })
 })
+
+describe('askForHelp', () => {
+  test('counts the help steps and reply words', () => {
+    const help = {
+      reply: 'Every **command** here.',
+      steps: [{ tool: 'a', arg: 'b' }],
+    }
+    expect(askForHelp('/help', help)).toEqual({
+      text: '/help',
+      source: { kind: 'help' },
+      stepCount: 1,
+      wordCount: countWords(help.reply),
+    })
+  })
+})
+
+describe.each(['en', 'tr', 'fr'] as const)(
+  'built-in commands in %s',
+  (locale) => {
+    const chat = getChat(locale)
+
+    test('/help asks the real help answer', () => {
+      expect(planSubmit('/help', chat, locale)).toEqual({
+        kind: 'ask',
+        request: askForHelp('/help', chat.help),
+      })
+      expect(chat.help.steps.length).toBeGreaterThan(0)
+    })
+
+    test('/theme and /lang are the same in every language', () => {
+      expect(planSubmit('/theme light', chat, locale)).toEqual({
+        kind: 'command',
+        command: { kind: 'theme', command: '/theme light', theme: 'light' },
+      })
+      expect(planSubmit('/lang fr', chat, locale)).toEqual({
+        kind: 'command',
+        command: { kind: 'lang', command: '/lang fr', locale: 'fr' },
+      })
+    })
+  },
+)

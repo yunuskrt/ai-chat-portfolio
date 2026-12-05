@@ -1,6 +1,7 @@
 import React from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 import CommandRow from '@/components/chat/slash-menu/CommandRow'
+import { useCommandDescription } from '@/hooks/use-command-description'
 import type { SlashCommand } from '@/lib/chat/commands'
 
 type Props = {
@@ -24,6 +25,7 @@ const SlashMenu = ({
 }: Props) => {
   const t = useTranslations()
   const format = useFormatter()
+  const describe = useCommandDescription()
 
   return (
     // Keeps focus in the input when a row is clicked
@@ -55,11 +57,7 @@ const SlashMenu = ({
                 key={command.command}
                 id={optionId(index)}
                 command={command.command}
-                description={
-                  command.kind === 'cv'
-                    ? t('chat.slash.cv')
-                    : t(`workspace.artifacts.${command.artifact}`)
-                }
+                description={describe(command)}
                 isHighlighted={index === highlight}
                 onHover={() => onHover(index)}
                 onRun={() => onRun(command)}

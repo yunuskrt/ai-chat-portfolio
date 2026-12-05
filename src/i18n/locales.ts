@@ -4,7 +4,7 @@ export type Locale = (typeof LOCALES)[number]
 
 export const DEFAULT_LOCALE: Locale = 'en'
 
-const isLocale = (value: string): value is Locale =>
+export const isLocale = (value: string): value is Locale =>
   (LOCALES as readonly string[]).includes(value)
 
 // The first path segment when it is a locale, for pages outside next-intl

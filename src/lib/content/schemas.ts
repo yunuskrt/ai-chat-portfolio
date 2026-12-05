@@ -172,6 +172,8 @@ export const artifactIdSchema = z.enum(ARTIFACT_IDS)
 
 const keywordList = z.array(text).min(1)
 
+const stepsSchema = z.array(z.strictObject({ tool: text, arg: text })).min(1)
+
 export const MAX_FOLLOW_UPS = 3
 
 const followUpSchema = z.strictObject({
@@ -228,7 +230,7 @@ export const intentSchema = z
       tr: keywordList,
       fr: keywordList,
     }),
-    steps: z.array(z.strictObject({ tool: text, arg: text })).min(1),
+    steps: stepsSchema,
     reply: localizedSchema,
     citations: z.array(
       z.strictObject({ artifact: artifactIdSchema, anchor: slug }),
@@ -245,6 +247,7 @@ export const chatSchema = z.strictObject({
   avatar: publicPath,
   intro: localizedSchema,
   fallback: localizedSchema,
+  help: z.strictObject({ reply: localizedSchema, steps: stepsSchema }),
   intents: z
     .array(intentSchema)
     .min(1)

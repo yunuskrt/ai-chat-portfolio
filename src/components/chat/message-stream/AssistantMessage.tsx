@@ -6,11 +6,13 @@ import SuggestionChips, {
 import ArtifactCard from '@/components/chat/message-stream/assistant-message/ArtifactCard'
 import ArtifactPreview from '@/components/chat/message-stream/assistant-message/ArtifactPreview'
 import Citations from '@/components/chat/message-stream/assistant-message/Citations'
+import CommandList from '@/components/chat/message-stream/assistant-message/CommandList'
 import ReplyText from '@/components/chat/message-stream/assistant-message/ReplyText'
 import StepsBlock from '@/components/chat/message-stream/assistant-message/StepsBlock'
 import Avatar from '@/components/workspace/Avatar'
 import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
 import type { AskRequest } from '@/lib/chat/ask'
+import type { SlashCommand } from '@/lib/chat/commands'
 import type { AssistantMessage as AssistantMessageState } from '@/lib/chat/reducer'
 import { parseReply, takeWords } from '@/lib/chat/reply'
 import type { ActiveTab } from '@/lib/chat/tabs'
@@ -28,10 +30,13 @@ type Props = {
   suggestions: SuggestionChip[]
   // Set only on the newest finished answer that still has follow-ups
   followUps?: SuggestionChip[]
+  // Listed under a help answer; without a runner the list is left out
+  commands: SlashCommand[]
   isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
   onCite: (artifact: ArtifactId, anchor: string) => void
   onAsk: (request: AskRequest) => void
+  onCommand?: (command: SlashCommand) => void
 }
 
 const AssistantMessage = ({
@@ -44,10 +49,12 @@ const AssistantMessage = ({
   preview,
   suggestions,
   followUps,
+  commands,
   isBusy,
   onOpen,
   onCite,
   onAsk,
+  onCommand,
 }: Props) => {
   const t = useTranslations('chat.followUps')
   const { source, phase, stepsDone, visibleWords } = message
@@ -86,6 +93,9 @@ const AssistantMessage = ({
         )}
         {shown.length > 0 && (
           <ReplyText segments={shown} isStreaming={phase === 'streaming'} />
+        )}
+        {isDone && source.kind === 'help' && onCommand && (
+          <CommandList commands={commands} isBusy={isBusy} onRun={onCommand} />
         )}
         {isDone && source.kind === 'fallback' && (
           <SuggestionChips chips={suggestions} isBusy={isBusy} onAsk={onAsk} />

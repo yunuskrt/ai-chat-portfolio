@@ -108,6 +108,7 @@ const validChat = () => ({
   avatar: '/assistant-avatar.png',
   intro: l('intro'),
   fallback: l('fallback'),
+  help: { reply: l('help'), steps: [{ tool: 'list_commands', arg: '/' }] },
   intents: [
     validIntent(),
     {
@@ -367,6 +368,25 @@ describe('portfolioSchema', () => {
 describe('chatSchema', () => {
   test('accepts a minimal valid chat file', () => {
     expectValid(chatSchema.safeParse(validChat()))
+  })
+
+  test('rejects a chat file without a help answer', () => {
+    expectInvalid(chatSchema.safeParse(without(validChat(), 'help')), ['help'])
+  })
+
+  test('rejects a help answer missing a language or a step', () => {
+    const chat = validChat()
+    expectInvalid(
+      chatSchema.safeParse({
+        ...chat,
+        help: { ...chat.help, reply: without(l('help'), 'tr') },
+      }),
+      ['help', 'reply', 'tr'],
+    )
+    expectInvalid(
+      chatSchema.safeParse({ ...chat, help: { ...chat.help, steps: [] } }),
+      ['help', 'steps'],
+    )
   })
 
   test('rejects a chat file without an assistant avatar', () => {

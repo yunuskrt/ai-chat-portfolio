@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import chatData from '@/content/chat.json'
 import portfolioData from '@/content/portfolio.json'
-import { LOCALES } from '@/i18n/locales'
 import {
   filterCommands,
   isSlashQuery,
@@ -14,23 +13,60 @@ import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
 const names = (commands: { command: string }[]) =>
   commands.map(({ command }) => command)
 
-const COMMANDS = listCommands(getChat('en').intents)
+const COMMANDS = listCommands(getChat('en').intents, 'en')
+
+const ARTIFACT_COMMANDS = [
+  '/summary',
+  '/projects',
+  '/experience',
+  '/certs',
+  '/contact',
+  '/cv',
+  '/all',
+]
+
+const THEME_COMMANDS = ['/theme system', '/theme light', '/theme dark']
 
 describe('listCommands', () => {
-  test('follows the artifact order with /cv just before /all', () => {
+  test('follows the artifact order, then help, theme and language', () => {
     expect(names(COMMANDS)).toEqual([
-      '/summary',
-      '/projects',
-      '/experience',
-      '/certs',
-      '/contact',
-      '/cv',
-      '/all',
+      ...ARTIFACT_COMMANDS,
+      '/help',
+      ...THEME_COMMANDS,
+      '/lang tr',
+      '/lang fr',
     ])
   })
 
-  test.each(LOCALES)('%s lists the same untranslated commands', (locale) => {
-    expect(listCommands(getChat(locale).intents)).toEqual(COMMANDS)
+  test.each([
+    ['en', ['/lang tr', '/lang fr']],
+    ['tr', ['/lang en', '/lang fr']],
+    ['fr', ['/lang en', '/lang tr']],
+  ] as const)('leaves out the current language on %s', (locale, langs) => {
+    const commands = names(listCommands(getChat(locale).intents, locale))
+    expect(commands).toEqual([
+      ...ARTIFACT_COMMANDS,
+      '/help',
+      ...THEME_COMMANDS,
+      ...langs,
+    ])
+  })
+
+  test('carries each theme and language as a value', () => {
+    expect(COMMANDS.find(({ command }) => command === '/theme dark')).toEqual({
+      kind: 'theme',
+      command: '/theme dark',
+      theme: 'dark',
+    })
+    expect(COMMANDS.find(({ command }) => command === '/lang tr')).toEqual({
+      kind: 'lang',
+      command: '/lang tr',
+      locale: 'tr',
+    })
+    expect(COMMANDS.find(({ kind }) => kind === 'help')).toEqual({
+      kind: 'help',
+      command: '/help',
+    })
   })
 
   test('carries each target', () => {
@@ -47,11 +83,14 @@ describe('listCommands', () => {
   })
 
   test('leaves out intents without a slash command', () => {
-    const commands = listCommands([
-      { id: 'skills', artifact: 'experience' },
-      { id: 'contact', artifact: 'contact', slash: '/contact' },
-    ])
-    expect(names(commands)).toEqual(['/contact', '/cv'])
+    const commands = listCommands(
+      [
+        { id: 'skills', artifact: 'experience' },
+        { id: 'contact', artifact: 'contact', slash: '/contact' },
+      ],
+      'en',
+    )
+    expect(names(commands).slice(0, 3)).toEqual(['/contact', '/cv', '/help'])
   })
 
   test('hides the command of an empty section', () => {
@@ -63,7 +102,7 @@ describe('listCommands', () => {
       profile: { ...portfolio.profile, spokenLanguages: [] },
     }
     const chat = resolveChat(chatSchema.parse(chatData), empty, 'en')
-    expect(names(listCommands(chat.intents))).not.toContain('/certs')
+    expect(names(listCommands(chat.intents, 'en'))).not.toContain('/certs')
   })
 })
 
@@ -74,6 +113,16 @@ describe('isSlashQuery', () => {
     expect(isSlashQuery('/projects now')).toBe(false)
     expect(isSlashQuery('hello')).toBe(false)
     expect(isSlashQuery(' /ex')).toBe(false)
+  })
+
+  test('stays open for one argument after /theme and /lang', () => {
+    expect(isSlashQuery('/theme ')).toBe(true)
+    expect(isSlashQuery('/theme d')).toBe(true)
+    expect(isSlashQuery('/THEME dark')).toBe(true)
+    expect(isSlashQuery('/lang tr')).toBe(true)
+    expect(isSlashQuery('/theme dark now')).toBe(false)
+    expect(isSlashQuery('/help me')).toBe(false)
+    expect(isSlashQuery('/them d')).toBe(false)
   })
 })
 
@@ -87,6 +136,16 @@ describe('filterCommands', () => {
       '/cv',
     ])
     expect(filterCommands(COMMANDS, '/xyz')).toEqual([])
+  })
+
+  test('narrows the argument rows as the argument is typed', () => {
+    expect(names(filterCommands(COMMANDS, '/th'))).toEqual(THEME_COMMANDS)
+    expect(names(filterCommands(COMMANDS, '/theme d'))).toEqual(['/theme dark'])
+    expect(names(filterCommands(COMMANDS, '/l'))).toEqual([
+      '/lang tr',
+      '/lang fr',
+    ])
+    expect(names(filterCommands(COMMANDS, '/h'))).toEqual(['/help'])
   })
 })
 

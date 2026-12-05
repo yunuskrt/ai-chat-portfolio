@@ -3,9 +3,8 @@
 import React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Select } from '@/components/ui/select'
-import { requestPageFocus } from '@/hooks/use-page-focus'
+import { useSwitchLocale } from '@/hooks/use-switch-locale'
 import { LOCALES } from '@/i18n/locales'
-import { useRouter } from '@/i18n/navigation'
 
 type Props = {
   labelledBy: string
@@ -15,7 +14,7 @@ type Props = {
 const LanguageSelect = ({ labelledBy, onSwitch }: Props) => {
   const t = useTranslations('workspace.language')
   const locale = useLocale()
-  const router = useRouter()
+  const switchLocale = useSwitchLocale()
 
   const options = LOCALES.map((value) => ({
     value,
@@ -30,9 +29,7 @@ const LanguageSelect = ({ labelledBy, onSwitch }: Props) => {
       labelledBy={labelledBy}
       onValueChange={(next) => {
         onSwitch()
-        requestPageFocus()
-        // A push, like the old language links
-        router.push('/', { locale: next })
+        switchLocale(next)
       }}
     />
   )

@@ -1,14 +1,25 @@
-import type { Locale } from '@/i18n/locales'
-import { CV_COMMAND } from '@/lib/chat/artifacts'
+import { isLocale, type Locale } from '@/i18n/locales'
+import {
+  CV_COMMAND,
+  HELP_COMMAND,
+  LANG_COMMAND,
+  THEME_COMMAND,
+} from '@/lib/chat/artifacts'
 import { normalizeText } from '@/lib/chat/normalize'
 import type { ResolvedIntent } from '@/lib/content/load'
+import { isThemePreference, type ThemePreference } from '@/lib/theme/preference'
 
 export const MIN_PREFIX_LENGTH = 4
 
 export type MatchableIntent = Pick<ResolvedIntent, 'slash' | 'keywords'>
 
 export type MatchResult<T extends MatchableIntent = ResolvedIntent> =
-  { kind: 'intent'; intent: T } | { kind: 'cv' } | { kind: 'fallback' }
+  | { kind: 'intent'; intent: T }
+  | { kind: 'cv' }
+  | { kind: 'help' }
+  | { kind: 'theme'; theme: ThemePreference }
+  | { kind: 'lang'; locale: Locale }
+  | { kind: 'fallback' }
 
 const FALLBACK = { kind: 'fallback' } as const
 
@@ -36,8 +47,19 @@ const matchSlash = <T extends MatchableIntent>(
   input: string,
   intents: readonly T[],
 ): MatchResult<T> => {
-  const command = input.split(/\s+/)[0].toLowerCase()
-  if (command === CV_COMMAND) return { kind: 'cv' }
+  const [command, argument = ''] = input.toLowerCase().split(/\s+/)
+  switch (command) {
+    case CV_COMMAND:
+      return { kind: 'cv' }
+    case HELP_COMMAND:
+      return { kind: 'help' }
+    case THEME_COMMAND:
+      return isThemePreference(argument)
+        ? { kind: 'theme', theme: argument }
+        : FALLBACK
+    case LANG_COMMAND:
+      return isLocale(argument) ? { kind: 'lang', locale: argument } : FALLBACK
+  }
   const intent = intents.find((item) => item.slash === command)
   return intent ? { kind: 'intent', intent } : FALLBACK
 }

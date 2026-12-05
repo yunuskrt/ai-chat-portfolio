@@ -50,7 +50,7 @@ const store = (preference: ThemePreference) => {
   }
 }
 
-const setThemePreference = (preference: ThemePreference) => {
+export const setThemePreference = (preference: ThemePreference) => {
   current = preference
   applyToDocument(preference)
   store(preference)

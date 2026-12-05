@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'vitest'
-import { DEFAULT_LOCALE, LOCALES, localeFromPath } from '@/i18n/locales'
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  isLocale,
+  localeFromPath,
+} from '@/i18n/locales'
 
 describe('localeFromPath', () => {
   test.each(LOCALES)('reads /%s', (locale) => {
@@ -25,5 +30,15 @@ describe('localeFromPath', () => {
 
   test('does not match a locale that is only a prefix of the segment', () => {
     expect(localeFromPath('/english')).toBe(DEFAULT_LOCALE)
+  })
+})
+
+describe('isLocale', () => {
+  test.each(LOCALES)('accepts %s', (locale) => {
+    expect(isLocale(locale)).toBe(true)
+  })
+
+  test.each(['', 'EN', 'de', 'en-US'])('rejects %j', (value) => {
+    expect(isLocale(value)).toBe(false)
   })
 })

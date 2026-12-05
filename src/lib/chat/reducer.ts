@@ -15,6 +15,7 @@ import type { ArtifactId } from '@/lib/content/schemas'
 export type AnswerSource =
   | { kind: 'intro' }
   | { kind: 'fallback' }
+  | { kind: 'help' }
   | { kind: 'intent'; intentId: string; artifact: ArtifactId }
 
 export type AskSource = Exclude<AnswerSource, { kind: 'intro' }>
@@ -94,6 +95,7 @@ const updateRunning = (
 const firstPhase = (source: AskSource): AnswerPhase => {
   switch (source.kind) {
     case 'intent':
+    case 'help':
       return 'steps'
     case 'fallback':
       return 'streaming'

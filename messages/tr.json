@@ -204,6 +204,9 @@
     "slash": {
       "title": "Komutlar",
       "cv": "CV'yi indir (PDF)",
+      "help": "Tüm komutları göster",
+      "theme": "Görünüm: {name}",
+      "lang": "Dil: {name}",
       "move": "gez",
       "run": "çalıştır",
       "close": "kapat",

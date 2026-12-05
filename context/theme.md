@@ -141,6 +141,8 @@ These hold in any final design.
 ### Slash menu
 
 - Opens when input starts with `/`, filters as you type, first item highlighted. ↑ ↓ move, Enter runs, Esc closes. `/cv` downloads the CV without a chat answer.
+- `/theme` and `/lang` take one argument, and each value is its own row (`/theme dark`, `/lang tr`); the menu stays open after the space, so `/theme d` narrows to `/theme dark`. The current language has no `/lang` row (E03).
+- `/theme` changes the appearance at once with no chat answer; `/lang` restarts the workspace in that language, as the dropdown does; `/help` answers with the list of every command as clickable rows, disabled while an answer runs.
 - `/` pressed anywhere outside a text field focuses the composer (C7).
 
 ### Canvas tabs

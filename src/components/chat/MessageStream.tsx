@@ -7,6 +7,7 @@ import React, {
   useState,
   type ReactNode,
 } from 'react'
+import { useLocale } from 'next-intl'
 import type { SuggestionChip } from '@/components/chat/SuggestionChips'
 import AssistantMessage from '@/components/chat/message-stream/AssistantMessage'
 import ReplyAnnouncer from '@/components/chat/message-stream/ReplyAnnouncer'
@@ -17,6 +18,7 @@ import {
   type AnswerScript,
 } from '@/lib/chat/answers'
 import type { AskRequest } from '@/lib/chat/ask'
+import { listCommands, type SlashCommand } from '@/lib/chat/commands'
 import type { Message } from '@/lib/chat/reducer'
 import { parseReply, toPlainText } from '@/lib/chat/reply'
 import { listFollowUps } from '@/lib/chat/suggestions'
@@ -30,7 +32,7 @@ export type AssistantIdentity = { name: string; photo: string }
 
 type StreamScript = Omit<AnswerScript, 'intents'> & {
   intents: (AnswerScript['intents'][number] &
-    Pick<ResolvedIntent, 'followUps'>)[]
+    Pick<ResolvedIntent, 'followUps' | 'slash'>)[]
 }
 
 type Props = {
@@ -45,6 +47,8 @@ type Props = {
   onOpen: (artifact: ArtifactId) => void
   onCite: (artifact: ArtifactId, anchor: string) => void
   onAsk: (request: AskRequest) => void
+  // Runs a row of the help answer's command list
+  onCommand?: (command: SlashCommand) => void
 }
 
 // Space kept above a message scrolled to the top of the list
@@ -86,7 +90,9 @@ const MessageStream = ({
   onOpen,
   onCite,
   onAsk,
+  onCommand,
 }: Props) => {
+  const locale = useLocale()
   const listRef = useRef<HTMLDivElement>(null)
   const [doneOnMount] = useState(
     () =>
@@ -102,6 +108,10 @@ const MessageStream = ({
   const followUps = useMemo(
     () => listFollowUps(messages, chat.intents),
     [messages, chat],
+  )
+  const commands = useMemo(
+    () => listCommands(chat.intents, locale),
+    [chat.intents, locale],
   )
 
   const pinned = useRef<string | null>(null)
@@ -156,10 +166,12 @@ const MessageStream = ({
             followUps={
               followUps?.messageId === message.id ? followUps.chips : undefined
             }
+            commands={commands}
             isBusy={isBusy}
             onOpen={onOpen}
             onCite={onCite}
             onAsk={onAsk}
+            onCommand={onCommand}
           />
         ),
       )}

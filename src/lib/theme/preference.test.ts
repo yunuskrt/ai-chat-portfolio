@@ -4,7 +4,9 @@ import {
   JS_ATTRIBUTE,
   THEME_ATTRIBUTE,
   THEME_SCRIPT,
+  THEME_PREFERENCES,
   THEME_STORAGE_KEY,
+  isThemePreference,
   parseThemePreference,
 } from '@/lib/theme/preference'
 
@@ -42,6 +44,16 @@ describe('parseThemePreference', () => {
     expect(parseThemePreference('')).toBe('system')
     expect(parseThemePreference('Dark')).toBe('system')
     expect(parseThemePreference('sepia')).toBe('system')
+  })
+})
+
+describe('isThemePreference', () => {
+  it.each(THEME_PREFERENCES)('accepts %s', (value) => {
+    expect(isThemePreference(value)).toBe(true)
+  })
+
+  it.each([null, undefined, '', 'Dark', 'sepia', 1])('rejects %j', (value) => {
+    expect(isThemePreference(value)).toBe(false)
   })
 })
 

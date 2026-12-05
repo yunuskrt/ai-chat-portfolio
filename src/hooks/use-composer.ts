@@ -11,13 +11,9 @@ import {
   type RefObject,
 } from 'react'
 import { useLocale } from 'next-intl'
+import { useRunCommand } from '@/hooks/use-run-command'
 import { useSlashShortcut } from '@/hooks/use-slash-shortcut'
-import {
-  askForIntent,
-  planSubmit,
-  type AskRequest,
-  type SubmitScript,
-} from '@/lib/chat/ask'
+import { planSubmit, type AskRequest, type SubmitScript } from '@/lib/chat/ask'
 import {
   filterCommands,
   isSlashQuery,
@@ -34,13 +30,6 @@ type Options = {
   inputRef: RefObject<HTMLInputElement | null>
   onAsk: (request: AskRequest) => void
   onReveal?: () => void
-}
-
-const downloadFile = (href: string) => {
-  const link = document.createElement('a')
-  link.href = href
-  link.download = ''
-  link.click()
 }
 
 // Input, slash menu and submit shared by the chat and floating composers
@@ -62,8 +51,12 @@ export const useComposer = ({
   const [hasFocus, setFocus] = useState(false)
 
   useSlashShortcut(inputRef, isShortcutOn, onReveal)
+  const run = useRunCommand({ chat, cv, isBusy, onAsk })
 
-  const commands = useMemo(() => listCommands(chat.intents), [chat.intents])
+  const commands = useMemo(
+    () => listCommands(chat.intents, locale),
+    [chat.intents, locale],
+  )
   const matches = useMemo(
     () => filterCommands(commands, text),
     [commands, text],
@@ -81,12 +74,7 @@ export const useComposer = ({
   const runCommand = (command: SlashCommand) => {
     if (isBusy) return
     changeText('')
-    if (command.kind === 'cv') {
-      downloadFile(cv)
-      return
-    }
-    const intent = chat.intents.find(({ id }) => id === command.intentId)
-    if (intent) onAsk(askForIntent(command.command, intent))
+    run(command)
   }
 
   const submit = (event?: FormEvent) => {
@@ -96,7 +84,7 @@ export const useComposer = ({
     const plan = planSubmit(text, chat, locale)
     if (plan.kind === 'none') return
     changeText('')
-    if (plan.kind === 'cv') downloadFile(cv)
+    if (plan.kind === 'command') run(plan.command)
     else onAsk(plan.request)
   }
 

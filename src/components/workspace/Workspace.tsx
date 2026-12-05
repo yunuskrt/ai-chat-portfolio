@@ -28,6 +28,7 @@ import { useHashArtifact } from '@/hooks/use-hash-artifact'
 import { useIsSplit } from '@/hooks/use-is-split'
 import { useOpenArtifact } from '@/hooks/use-open-artifact'
 import { usePageFocus } from '@/hooks/use-page-focus'
+import { useRunCommand } from '@/hooks/use-run-command'
 import { useSplit } from '@/hooks/use-split'
 import { useViewShortcut } from '@/hooks/use-view-shortcut'
 import {
@@ -117,6 +118,7 @@ const Workspace = ({
   const chips = useMemo(() => listChips(chat.intents), [chat])
   const suggestions = useMemo(() => fallbackChips(chat.intents), [chat])
   const askNext = useMemo(() => listAskNext(chat.intents), [chat])
+  const runCommand = useRunCommand({ chat, cv, isBusy, onAsk: actions.ask })
   const [jump, setJump] = useState<AnchorJump | null>(null)
   const askFromCanvas = useCallback(
     (request: AskRequest) => {
@@ -198,6 +200,7 @@ const Workspace = ({
               onOpen={onOpen}
               onCite={onCite}
               onAsk={actions.ask}
+              onCommand={runCommand}
             />
           </ChatPane>
         }

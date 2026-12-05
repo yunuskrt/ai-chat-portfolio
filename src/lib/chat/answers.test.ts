@@ -17,6 +17,10 @@ const PROJECT_STEPS = [
 const CHAT: AnswerScript = {
   intro: 'Hi, I am the intro.',
   fallback: 'I only answer from my portfolio.',
+  help: {
+    reply: 'Here is every command.',
+    steps: [{ tool: 'list_commands', arg: '/' }],
+  },
   intents: [
     {
       id: 'projects',
@@ -55,6 +59,15 @@ describe('resolveAnswer', () => {
       artifact: null,
       citations: [],
       steps: [],
+    })
+  })
+
+  test('help carries its reply and steps, with no artifact or citations', () => {
+    expect(resolveAnswer({ kind: 'help' }, CHAT)).toEqual({
+      reply: CHAT.help.reply,
+      artifact: null,
+      citations: [],
+      steps: CHAT.help.steps,
     })
   })
 

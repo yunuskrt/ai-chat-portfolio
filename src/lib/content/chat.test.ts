@@ -61,6 +61,7 @@ describe('chat.json', () => {
     })
     expect(parsed.intro[locale].trim()).not.toBe('')
     expect(parsed.fallback[locale].trim()).not.toBe('')
+    expect(parsed.help.reply[locale].trim()).not.toBe('')
   })
 
   test('keeps every intent while the portfolio has all its sections', () => {
@@ -107,6 +108,7 @@ describe('chat.json', () => {
     const texts = [
       parsed.intro,
       parsed.fallback,
+      parsed.help.reply,
       ...parsed.intents.map((intent) => intent.reply),
       ...parsed.intents.flatMap(({ followUps = [] }) =>
         followUps.map(({ question }) => question),

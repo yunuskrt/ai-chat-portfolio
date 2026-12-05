@@ -141,6 +141,49 @@ describe('matchInput with fixtures', () => {
       expect(idOf('/CV now', intents, 'fr')).toBe('cv')
     })
 
+    test('/help is its own result, ignoring extra words', () => {
+      expect(idOf('/help', intents)).toBe('help')
+      expect(idOf('/HELP me', intents, 'tr')).toBe('help')
+    })
+
+    test.each(['system', 'light', 'dark'] as const)(
+      '/theme %s carries the theme',
+      (theme) => {
+        expect(matchInput(`/theme ${theme}`, intents, 'en')).toEqual({
+          kind: 'theme',
+          theme,
+        })
+      },
+    )
+
+    test.each(['en', 'tr', 'fr'] as const)(
+      '/lang %s carries the locale',
+      (locale) => {
+        expect(matchInput(`/lang ${locale}`, intents, 'fr')).toEqual({
+          kind: 'lang',
+          locale,
+        })
+      },
+    )
+
+    test('reads theme and language arguments in any case', () => {
+      expect(matchInput('/Theme DARK', intents, 'en')).toEqual({
+        kind: 'theme',
+        theme: 'dark',
+      })
+      expect(matchInput(' /LANG Tr ', intents, 'en')).toEqual({
+        kind: 'lang',
+        locale: 'tr',
+      })
+    })
+
+    test('a missing or unknown argument falls back', () => {
+      expect(idOf('/theme', intents)).toBe('fallback')
+      expect(idOf('/theme blue', intents)).toBe('fallback')
+      expect(idOf('/lang', intents)).toBe('fallback')
+      expect(idOf('/lang de', intents)).toBe('fallback')
+    })
+
     test('an unknown command falls back instead of searching keywords', () => {
       expect(idOf('/unknown', intents)).toBe('fallback')
       expect(idOf('/project', intents)).toBe('fallback')

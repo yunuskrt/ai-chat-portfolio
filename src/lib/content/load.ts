@@ -2,7 +2,7 @@ import { z } from 'zod'
 import chatData from '@/content/chat.json'
 import portfolioData from '@/content/portfolio.json'
 import type { Locale } from '@/i18n/locales'
-import { CV_COMMAND } from '@/lib/chat/artifacts'
+import { RESERVED_COMMANDS } from '@/lib/chat/artifacts'
 import { getArtifactAnchors } from '@/lib/content/anchors'
 import { getAvailableArtifacts, type ContentLists } from '@/lib/content/derived'
 import { type Resolved, resolveLocalized } from '@/lib/content/localize'
@@ -86,8 +86,8 @@ const chatProblems = (chat: Chat, content: ContentLists): string[] => {
   const available = getAvailableArtifacts(content)
   const anchors = getArtifactAnchors(content)
   return chat.intents.flatMap(({ id, slash, artifact, citations }) => [
-    ...(slash === CV_COMMAND
-      ? [`${id}: ${CV_COMMAND} is reserved for the CV download`]
+    ...(slash && RESERVED_COMMANDS.includes(slash)
+      ? [`${id}: ${slash} is reserved for a built-in command`]
       : []),
     ...(available.includes(artifact)
       ? citations
@@ -138,6 +138,7 @@ export const resolveChat = (
     avatar: chat.avatar,
     intro: chat.intro[locale],
     fallback: chat.fallback[locale],
+    help: resolveLocalized(chat.help, locale),
     intents: intents.map((intent) => resolveIntent(intent, locale, kept)),
   }
 }
