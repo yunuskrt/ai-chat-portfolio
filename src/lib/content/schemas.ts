@@ -172,6 +172,47 @@ export const artifactIdSchema = z.enum(ARTIFACT_IDS)
 
 const keywordList = z.array(text).min(1)
 
+export const MAX_FOLLOW_UPS = 3
+
+const followUpSchema = z.strictObject({
+  intent: slug,
+  question: localizedSchema,
+})
+
+type FollowUpOwner = { id: string; followUps?: { intent: string }[] }
+
+const followUpProblem = (
+  owner: string,
+  target: string,
+  ids: Set<string>,
+  seen: Set<string>,
+): string | null => {
+  if (!ids.has(target)) return `asks the unknown intent "${target}"`
+  if (target === owner) return 'asks its own intent'
+  if (seen.has(target)) return `asks "${target}" twice`
+  return null
+}
+
+const checkFollowUps = <T extends FollowUpOwner>(
+  intents: T[],
+  ctx: z.RefinementCtx<T[]>,
+) => {
+  const ids = new Set(intents.map(({ id }) => id))
+  intents.forEach(({ id, followUps = [] }, index) => {
+    const seen = new Set<string>()
+    followUps.forEach(({ intent }, position) => {
+      const problem = followUpProblem(id, intent, ids, seen)
+      seen.add(intent)
+      if (!problem) return
+      ctx.addIssue({
+        code: 'custom',
+        message: `${id}: a follow-up ${problem}`,
+        path: [index, 'followUps', position, 'intent'],
+      })
+    })
+  })
+}
+
 export const intentSchema = z
   .strictObject({
     id: slug,
@@ -192,6 +233,7 @@ export const intentSchema = z
     citations: z.array(
       z.strictObject({ artifact: artifactIdSchema, anchor: slug }),
     ),
+    followUps: z.array(followUpSchema).max(MAX_FOLLOW_UPS).optional(),
   })
   .refine(
     (intent) =>
@@ -208,7 +250,8 @@ export const chatSchema = z.strictObject({
     .min(1)
     .superRefine(uniqueBy('intent id', (intent) => intent.id))
     .superRefine(uniqueBy('slash command', (intent) => intent.slash))
-    .superRefine(uniqueBy('chip order', (intent) => intent.chipOrder)),
+    .superRefine(uniqueBy('chip order', (intent) => intent.chipOrder))
+    .superRefine(checkFollowUps),
 })
 
 export type Localized = z.infer<typeof localizedSchema>

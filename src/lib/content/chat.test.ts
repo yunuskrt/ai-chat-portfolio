@@ -89,11 +89,28 @@ describe('chat.json', () => {
     })
   })
 
+  test('gives every intent follow-ups to other intents', () => {
+    parsed.intents.forEach(({ id, followUps = [] }) => {
+      expect(followUps.length, id).toBeGreaterThan(0)
+    })
+  })
+
+  test.each(LOCALES)('keeps every follow-up in %s', (locale) => {
+    getChat(locale).intents.forEach(({ id, followUps }) => {
+      const source = parsed.intents.find((intent) => intent.id === id)
+      expect(followUps, id).toHaveLength(source?.followUps?.length ?? 0)
+      followUps.forEach(({ question }) => expect(question).toMatch(/\?$/))
+    })
+  })
+
   test('translates every reply instead of copying English', () => {
     const texts = [
       parsed.intro,
       parsed.fallback,
       ...parsed.intents.map((intent) => intent.reply),
+      ...parsed.intents.flatMap(({ followUps = [] }) =>
+        followUps.map(({ question }) => question),
+      ),
     ]
     texts.forEach((text) => {
       expect(text.tr).not.toBe(text.en)

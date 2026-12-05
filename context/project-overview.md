@@ -51,7 +51,7 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 ### A) Chat Stream
 
 - Intro message from the assistant on load, with its Summary card. Nothing opens by itself: on desktop the workspace starts chat only with an empty canvas, and the Summary opens when the visitor asks (card, chip, `/summary`).
-- User messages on one side; assistant messages carry: a collapsible **agent steps** block, the **reply**, an **artifact card** and **citation chips**.
+- User messages on one side; assistant messages carry: a collapsible **agent steps** block, the **reply**, an **artifact card** and **citation chips**. The newest finished answer also ends with up to three **follow-up chips** (E02): questions from `chat.json` that ask other intents, skipping any already answered in the conversation; the intro and the fallback have none.
 - Replies support bold and inline code only (`**text**`, `` `code` ``), parsed into React elements. No other markdown at MVP.
 - Unmatched questions get a **fallback** reply that says the assistant only answers from the portfolio and offers the suggestion chips. It never guesses.
 
@@ -192,7 +192,8 @@ Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
                keywords: { en: string[]; tr: string[]; fr: string[] },
                steps: { tool, arg }[],         // identifiers, not translated
                reply: L,                       // may contain **bold** and `code`
-               citations: { artifact: ArtifactId, anchor: string }[] }
+               citations: { artifact: ArtifactId, anchor: string }[],
+               followUps?: { intent: string, question: L }[] }  // at most 3 (E02)
 ```
 
 Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`) and the assistant `avatar` (a public path, shown on assistant messages). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.

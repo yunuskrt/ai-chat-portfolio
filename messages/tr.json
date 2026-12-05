@@ -198,6 +198,9 @@
     "chips": {
       "label": "Öneriler"
     },
+    "followUps": {
+      "label": "Takip soruları"
+    },
     "slash": {
       "title": "Komutlar",
       "cv": "CV'yi indir (PDF)",

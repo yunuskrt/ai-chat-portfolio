@@ -66,8 +66,14 @@ export const getPortfolio = (locale: Locale): ResolvedPortfolio => {
   return resolved
 }
 
-export type ResolvedIntent = Omit<Resolved<Intent>, 'keywords'> & {
+export type ResolvedFollowUp = { intent: string; question: string }
+
+export type ResolvedIntent = Omit<
+  Resolved<Intent>,
+  'keywords' | 'followUps'
+> & {
   keywords: { local: string[]; en: string[] }
+  followUps: ResolvedFollowUp[]
 }
 
 export type ResolvedChat = Omit<Resolved<Chat>, 'intents'> & {
@@ -104,11 +110,18 @@ export const checkChat = (chat: Chat, content: ContentLists): void => {
 }
 
 const resolveIntent = (
-  { keywords, ...intent }: Intent,
+  { keywords, followUps = [], ...intent }: Intent,
   locale: Locale,
+  kept: Set<string>,
 ): ResolvedIntent => ({
   ...resolveLocalized(intent, locale),
   keywords: { local: keywords[locale], en: keywords.en },
+  followUps: followUps
+    .filter((followUp) => kept.has(followUp.intent))
+    .map(({ intent: target, question }) => ({
+      intent: target,
+      question: question[locale],
+    })),
 })
 
 export const resolveChat = (
@@ -117,13 +130,15 @@ export const resolveChat = (
   locale: Locale,
 ): ResolvedChat => {
   const available = getAvailableArtifacts(content)
+  const intents = chat.intents.filter((intent) =>
+    available.includes(intent.artifact),
+  )
+  const kept = new Set(intents.map(({ id }) => id))
   return {
     avatar: chat.avatar,
     intro: chat.intro[locale],
     fallback: chat.fallback[locale],
-    intents: chat.intents
-      .filter((intent) => available.includes(intent.artifact))
-      .map((intent) => resolveIntent(intent, locale)),
+    intents: intents.map((intent) => resolveIntent(intent, locale, kept)),
   }
 }
 

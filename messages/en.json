@@ -198,6 +198,9 @@
     "chips": {
       "label": "Suggestions"
     },
+    "followUps": {
+      "label": "Follow-up questions"
+    },
     "slash": {
       "title": "Commands",
       "cv": "Download CV (PDF)",

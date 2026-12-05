@@ -1,3 +1,4 @@
+import type { Message } from '@/lib/chat/reducer'
 import type { ResolvedIntent } from '@/lib/content/load'
 import type { ArtifactId } from '@/lib/content/schemas'
 
@@ -38,3 +39,38 @@ export const listChips = <T extends ChipIntent>(
 
 export const fallbackChips = <T extends ChipIntent>(intents: readonly T[]) =>
   listChips(intents).slice(0, FALLBACK_CHIP_COUNT)
+
+type FollowUpIntent = Pick<ResolvedIntent, 'id' | 'followUps'>
+
+export type FollowUps<T> = {
+  messageId: string
+  chips: (T & { chipLabel: string })[]
+}
+
+const answeredIntents = (messages: readonly Message[]) =>
+  new Set(
+    messages.flatMap((message) =>
+      message.kind === 'assistant' && message.source.kind === 'intent'
+        ? [message.source.intentId]
+        : [],
+    ),
+  )
+
+// Only the newest finished answer has follow-ups; asked ones are skipped
+export const listFollowUps = <T extends FollowUpIntent>(
+  messages: readonly Message[],
+  intents: readonly T[],
+): FollowUps<T> | null => {
+  const last = messages.at(-1)
+  if (last?.kind !== 'assistant' || last.phase !== 'done') return null
+  if (last.source.kind !== 'intent') return null
+  const { intentId } = last.source
+  const current = intents.find(({ id }) => id === intentId)
+  const answered = answeredIntents(messages)
+  const chips = (current?.followUps ?? []).flatMap(({ intent, question }) => {
+    const target = intents.find(({ id }) => id === intent)
+    if (!target || answered.has(intent)) return []
+    return [{ ...target, chipLabel: question }]
+  })
+  return chips.length > 0 ? { messageId: last.id, chips } : null
+}

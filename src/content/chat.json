@@ -52,6 +52,32 @@
         { "artifact": "projects", "anchor": "lineup" },
         { "artifact": "projects", "anchor": "watchlist-picker" },
         { "artifact": "projects", "anchor": "diplomatic-interactions" }
+      ],
+      "followUps": [
+        {
+          "intent": "experience",
+          "question": {
+            "en": "Where have you worked?",
+            "tr": "Nerelerde çalıştın?",
+            "fr": "Où avez-vous travaillé ?"
+          }
+        },
+        {
+          "intent": "skills",
+          "question": {
+            "en": "What's your tech stack?",
+            "tr": "Hangi teknolojileri kullanıyorsun?",
+            "fr": "Quelles technologies utilisez-vous ?"
+          }
+        },
+        {
+          "intent": "contact",
+          "question": {
+            "en": "How can I reach you?",
+            "tr": "Sana nasıl ulaşabilirim?",
+            "fr": "Comment vous contacter ?"
+          }
+        }
       ]
     },
     {
@@ -117,6 +143,32 @@
       "citations": [
         { "artifact": "experience", "anchor": "experience" },
         { "artifact": "experience", "anchor": "improva" }
+      ],
+      "followUps": [
+        {
+          "intent": "projects",
+          "question": {
+            "en": "What have you built?",
+            "tr": "Neler geliştirdin?",
+            "fr": "Qu'avez-vous construit ?"
+          }
+        },
+        {
+          "intent": "skills",
+          "question": {
+            "en": "What are your strongest skills?",
+            "tr": "En güçlü yeteneklerin neler?",
+            "fr": "Quelles sont vos compétences clés ?"
+          }
+        },
+        {
+          "intent": "credentials",
+          "question": {
+            "en": "Where did you study?",
+            "tr": "Nerede okudun?",
+            "fr": "Où avez-vous étudié ?"
+          }
+        }
       ]
     },
     {
@@ -164,7 +216,33 @@
         "tr": "Yeteneklerimi alana göre grupladım, **yapay zeka mühendisliği** en başta.",
         "fr": "Voici mes compétences regroupées par domaine, avec l'**ingénierie IA** en premier."
       },
-      "citations": [{ "artifact": "experience", "anchor": "skills" }]
+      "citations": [{ "artifact": "experience", "anchor": "skills" }],
+      "followUps": [
+        {
+          "intent": "projects",
+          "question": {
+            "en": "Which projects show these skills?",
+            "tr": "Bu yetenekleri hangi projelerde kullandın?",
+            "fr": "Quels projets montrent ces compétences ?"
+          }
+        },
+        {
+          "intent": "experience",
+          "question": {
+            "en": "Where have you worked?",
+            "tr": "Nerelerde çalıştın?",
+            "fr": "Où avez-vous travaillé ?"
+          }
+        },
+        {
+          "intent": "credentials",
+          "question": {
+            "en": "Where did you study?",
+            "tr": "Nerede okudun?",
+            "fr": "Où avez-vous étudié ?"
+          }
+        }
+      ]
     },
     {
       "id": "credentials",
@@ -230,6 +308,32 @@
       "citations": [
         { "artifact": "credentials", "anchor": "education" },
         { "artifact": "credentials", "anchor": "languages" }
+      ],
+      "followUps": [
+        {
+          "intent": "experience",
+          "question": {
+            "en": "Where have you worked?",
+            "tr": "Nerelerde çalıştın?",
+            "fr": "Où avez-vous travaillé ?"
+          }
+        },
+        {
+          "intent": "projects",
+          "question": {
+            "en": "What have you built?",
+            "tr": "Neler geliştirdin?",
+            "fr": "Qu'avez-vous construit ?"
+          }
+        },
+        {
+          "intent": "contact",
+          "question": {
+            "en": "How can I reach you?",
+            "tr": "Sana nasıl ulaşabilirim?",
+            "fr": "Comment vous contacter ?"
+          }
+        }
       ]
     },
     {
@@ -294,6 +398,32 @@
       "citations": [
         { "artifact": "contact", "anchor": "email" },
         { "artifact": "contact", "anchor": "cv" }
+      ],
+      "followUps": [
+        {
+          "intent": "summary",
+          "question": {
+            "en": "Who are you, in short?",
+            "tr": "Kısaca kimsin?",
+            "fr": "Qui êtes-vous, en bref ?"
+          }
+        },
+        {
+          "intent": "projects",
+          "question": {
+            "en": "What have you built?",
+            "tr": "Neler geliştirdin?",
+            "fr": "Qu'avez-vous construit ?"
+          }
+        },
+        {
+          "intent": "experience",
+          "question": {
+            "en": "Where have you worked?",
+            "tr": "Nerelerde çalıştın?",
+            "fr": "Où avez-vous travaillé ?"
+          }
+        }
       ]
     },
     {
@@ -335,6 +465,32 @@
       "citations": [
         { "artifact": "summary", "anchor": "hero" },
         { "artifact": "summary", "anchor": "about" }
+      ],
+      "followUps": [
+        {
+          "intent": "projects",
+          "question": {
+            "en": "What have you built?",
+            "tr": "Neler geliştirdin?",
+            "fr": "Qu'avez-vous construit ?"
+          }
+        },
+        {
+          "intent": "experience",
+          "question": {
+            "en": "Where have you worked?",
+            "tr": "Nerelerde çalıştın?",
+            "fr": "Où avez-vous travaillé ?"
+          }
+        },
+        {
+          "intent": "contact",
+          "question": {
+            "en": "How can I reach you?",
+            "tr": "Sana nasıl ulaşabilirim?",
+            "fr": "Comment vous contacter ?"
+          }
+        }
       ]
     },
     {
@@ -356,7 +512,17 @@
         "tr": "Her şey tek sayfada; her bölüme atlamak için bağlantılar da var.",
         "fr": "Voici tout sur une seule page, avec des liens pour aller à chaque section."
       },
-      "citations": []
+      "citations": [],
+      "followUps": [
+        {
+          "intent": "contact",
+          "question": {
+            "en": "How can I reach you?",
+            "tr": "Sana nasıl ulaşabilirim?",
+            "fr": "Comment vous contacter ?"
+          }
+        }
+      ]
     }
   ]
 }

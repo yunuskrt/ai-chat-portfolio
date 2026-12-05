@@ -132,7 +132,7 @@ These hold in any final design.
 2. Desktop canvas shows a "generating…" tab with skeleton cards.
 3. Steps complete one by one.
 4. Reply streams word by word with an accent caret.
-5. Done: steps collapse to "Used N tools · X.Xs", artifact card and citation chips appear, canvas shows the artifact, composer re-enables.
+5. Done: steps collapse to "Used N tools · X.Xs", artifact card and citation chips appear, then the follow-up chips (E02), canvas shows the artifact, composer re-enables. The previous answer's follow-up chips went away when this answer started.
 
 ### Fallback
 

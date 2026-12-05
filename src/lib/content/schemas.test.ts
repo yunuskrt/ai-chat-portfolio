@@ -3,6 +3,7 @@ import { LOCALES } from '@/i18n/locales'
 import {
   chatSchema,
   localizedSchema,
+  MAX_FOLLOW_UPS,
   portfolioSchema,
 } from '@/lib/content/schemas'
 
@@ -481,5 +482,77 @@ describe('chatSchema', () => {
 
   test('rejects an empty intent list', () => {
     expectInvalid(chatSchema.safeParse({ ...validChat(), intents: [] }))
+  })
+
+  describe('follow-ups', () => {
+    const ask = (intent: string) => ({ intent, question: l(`ask ${intent}`) })
+
+    const withFollowUps = (followUps: unknown[]) => {
+      const chat = validChat()
+      return {
+        ...chat,
+        intents: [{ ...chat.intents[0], followUps }, chat.intents[1]],
+      }
+    }
+
+    const issueMessages = (data: unknown) => {
+      const result = chatSchema.safeParse(data)
+      return result.success ? [] : result.error.issues.map((i) => i.message)
+    }
+
+    test('accepts follow-ups that ask other intents', () => {
+      expectValid(chatSchema.safeParse(withFollowUps([ask('show-summary')])))
+    })
+
+    test(`rejects more than ${MAX_FOLLOW_UPS} follow-ups`, () => {
+      const chat = validChat()
+      const intents = ['a', 'b', 'c', 'd'].map((id) => ({
+        ...without(validIntent(), 'chipLabel', 'chipOrder', 'slash'),
+        id,
+      }))
+      const data = {
+        ...chat,
+        intents: [
+          { ...chat.intents[0], followUps: intents.map(({ id }) => ask(id)) },
+          ...intents,
+        ],
+      }
+      expectInvalid(chatSchema.safeParse(data), ['intents', 0, 'followUps'])
+    })
+
+    test('rejects a question missing a language', () => {
+      const followUp = {
+        intent: 'show-summary',
+        question: without(l('q'), 'fr'),
+      }
+      expectInvalid(chatSchema.safeParse(withFollowUps([followUp])), [
+        'intents',
+        0,
+        'followUps',
+        0,
+        'question',
+        'fr',
+      ])
+    })
+
+    test.each([
+      [
+        'an unknown intent',
+        [ask('nowhere')],
+        /asks the unknown intent "nowhere"/,
+      ],
+      ['its own intent', [ask('show-projects')], /asks its own intent/],
+      [
+        'the same intent twice',
+        [ask('show-summary'), ask('show-summary')],
+        /asks "show-summary" twice/,
+      ],
+    ])('rejects a follow-up that asks %s', (_, followUps, message) => {
+      const data = withFollowUps(followUps)
+      expectInvalid(chatSchema.safeParse(data))
+      expect(issueMessages(data).join('\n')).toMatch(
+        new RegExp(`show-projects: a follow-up ${message.source}`),
+      )
+    })
   })
 })

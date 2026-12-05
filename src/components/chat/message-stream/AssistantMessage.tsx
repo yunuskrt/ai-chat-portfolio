@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useTranslations } from 'next-intl'
 import SuggestionChips, {
   type SuggestionChip,
 } from '@/components/chat/SuggestionChips'
@@ -25,6 +26,8 @@ type Props = {
   // Set only on the latest artifact answer in chat-only view
   preview?: ReactNode
   suggestions: SuggestionChip[]
+  // Set only on the newest finished answer that still has follow-ups
+  followUps?: SuggestionChip[]
   isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
   onCite: (artifact: ArtifactId, anchor: string) => void
@@ -40,11 +43,13 @@ const AssistantMessage = ({
   activeTab,
   preview,
   suggestions,
+  followUps,
   isBusy,
   onOpen,
   onCite,
   onAsk,
 }: Props) => {
+  const t = useTranslations('chat.followUps')
   const { source, phase, stepsDone, visibleWords } = message
   const answer = useMemo(() => resolveAnswer(source, chat), [source, chat])
   const segments = useMemo(() => parseReply(answer.reply), [answer.reply])
@@ -102,6 +107,15 @@ const AssistantMessage = ({
             />
           ))}
         {isDone && <Citations citations={answer.citations} onCite={onCite} />}
+        {isDone && followUps && (
+          <SuggestionChips
+            chips={followUps}
+            isBusy={isBusy}
+            onAsk={onAsk}
+            label={t('label')}
+            isWide
+          />
+        )}
       </div>
     </div>
   )

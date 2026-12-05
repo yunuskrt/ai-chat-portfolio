@@ -2,12 +2,14 @@ import { describe, expect, test } from 'vitest'
 import chatData from '@/content/chat.json'
 import portfolioData from '@/content/portfolio.json'
 import { LOCALES } from '@/i18n/locales'
+import type { AnswerPhase, Message } from '@/lib/chat/reducer'
 import {
   ASK_NEXT,
   FALLBACK_CHIP_COUNT,
   fallbackChips,
   listAskNext,
   listChips,
+  listFollowUps,
 } from '@/lib/chat/suggestions'
 import { getChat, resolveChat } from '@/lib/content/load'
 import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
@@ -85,5 +87,154 @@ describe('listAskNext', () => {
 
   test.each(LOCALES)('finds every Ask next intent for %s', (locale) => {
     expect(ids(listAskNext(getChat(locale).intents))).toEqual([...ASK_NEXT])
+  })
+})
+
+describe('listFollowUps', () => {
+  const INTENTS = [
+    {
+      id: 'projects',
+      chipLabel: 'Projects',
+      followUps: [
+        { intent: 'experience', question: 'Where?' },
+        { intent: 'contact', question: 'How?' },
+      ],
+    },
+    {
+      id: 'experience',
+      followUps: [
+        { intent: 'projects', question: 'What?' },
+        { intent: 'contact', question: 'How?' },
+      ],
+    },
+    { id: 'contact', followUps: [{ intent: 'projects', question: 'What?' }] },
+  ]
+
+  const INTRO: Message = {
+    kind: 'assistant',
+    id: 'm0',
+    source: { kind: 'intro' },
+    phase: 'done',
+    stepsDone: 0,
+    visibleWords: 0,
+  }
+
+  const answer = (
+    id: string,
+    intentId: string,
+    phase: AnswerPhase = 'done',
+  ): Message => ({
+    kind: 'assistant',
+    id,
+    source: { kind: 'intent', intentId, artifact: 'projects' },
+    phase,
+    stepsDone: 0,
+    visibleWords: 0,
+  })
+
+  const question = (id: string): Message => ({ kind: 'user', id, text: 'q' })
+
+  const labels = (messages: Message[]) =>
+    listFollowUps(messages, INTENTS)?.chips.map((chip) => chip.chipLabel)
+
+  test('lists the follow-ups of the finished answer, in file order', () => {
+    const followUps = listFollowUps(
+      [INTRO, question('m1'), answer('m2', 'projects')],
+      INTENTS,
+    )
+    expect(followUps?.messageId).toBe('m2')
+    expect(
+      followUps?.chips.map(({ id, chipLabel }) => [id, chipLabel]),
+    ).toEqual([
+      ['experience', 'Where?'],
+      ['contact', 'How?'],
+    ])
+  })
+
+  test('gives the target intent the question as its chip label', () => {
+    const chip = listFollowUps(
+      [question('m1'), answer('m2', 'experience')],
+      INTENTS,
+    )?.chips[0]
+    expect(chip).toMatchObject({ id: 'projects', chipLabel: 'What?' })
+  })
+
+  test('shows nothing on the intro alone', () => {
+    expect(listFollowUps([INTRO], INTENTS)).toBeNull()
+  })
+
+  test.each(['steps', 'streaming'] as const)(
+    'shows nothing while the answer is in %s',
+    (phase) => {
+      const messages = [
+        question('m1'),
+        answer('m2', 'projects'),
+        question('m3'),
+        answer('m4', 'experience', phase),
+      ]
+      expect(listFollowUps(messages, INTENTS)).toBeNull()
+    },
+  )
+
+  test('shows nothing after a fallback, even with older answers', () => {
+    const fallback: Message = {
+      ...INTRO,
+      id: 'm4',
+      source: { kind: 'fallback' },
+    }
+    const messages = [question('m1'), answer('m2', 'projects'), question('m3')]
+    expect(listFollowUps([...messages, fallback], INTENTS)).toBeNull()
+  })
+
+  test('shows nothing while the newest question waits for its answer', () => {
+    const messages = [question('m1'), answer('m2', 'projects'), question('m3')]
+    expect(listFollowUps(messages, INTENTS)).toBeNull()
+  })
+
+  test('skips intents already answered in the conversation', () => {
+    const messages = [
+      question('m1'),
+      answer('m2', 'contact'),
+      question('m3'),
+      answer('m4', 'projects'),
+    ]
+    expect(labels(messages)).toEqual(['Where?'])
+  })
+
+  test('shows nothing once every follow-up was answered', () => {
+    const messages = [
+      question('m1'),
+      answer('m2', 'projects'),
+      question('m3'),
+      answer('m4', 'contact'),
+    ]
+    expect(listFollowUps(messages, INTENTS)).toBeNull()
+  })
+
+  test('skips a follow-up whose intent is missing', () => {
+    const intents = [
+      { id: 'projects', followUps: [{ intent: 'gone', question: 'Gone?' }] },
+    ]
+    expect(listFollowUps([answer('m1', 'projects')], intents)).toBeNull()
+  })
+
+  test.each(LOCALES)(
+    'lists the real follow-ups of Projects in %s',
+    (locale) => {
+      const { intents } = getChat(locale)
+      const followUps = listFollowUps([answer('m1', 'projects')], intents)
+      expect(followUps?.chips.map(({ id }) => id)).toEqual([
+        'experience',
+        'skills',
+        'contact',
+      ])
+    },
+  )
+
+  test('does not count the intro Summary card as an answer to summary', () => {
+    const { intents } = getChat('en')
+    const messages = [INTRO, question('m1'), answer('m2', 'contact')]
+    const followUps = listFollowUps(messages, intents)
+    expect(followUps?.chips.map(({ id }) => id)).toContain('summary')
   })
 })

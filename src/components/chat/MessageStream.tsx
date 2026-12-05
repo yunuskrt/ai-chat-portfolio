@@ -19,16 +19,23 @@ import {
 import type { AskRequest } from '@/lib/chat/ask'
 import type { Message } from '@/lib/chat/reducer'
 import { parseReply, toPlainText } from '@/lib/chat/reply'
+import { listFollowUps } from '@/lib/chat/suggestions'
 import type { ActiveTab } from '@/lib/chat/tabs'
 import { getInitials } from '@/lib/content/derived'
+import type { ResolvedIntent } from '@/lib/content/load'
 import type { ArtifactId } from '@/lib/content/schemas'
 import { scrollBehavior } from '@/lib/motion'
 
 export type AssistantIdentity = { name: string; photo: string }
 
+type StreamScript = Omit<AnswerScript, 'intents'> & {
+  intents: (AnswerScript['intents'][number] &
+    Pick<ResolvedIntent, 'followUps'>)[]
+}
+
 type Props = {
   messages: Message[]
-  chat: AnswerScript
+  chat: StreamScript
   assistant: AssistantIdentity
   activeTab: ActiveTab | null
   // Artifact views for the chat-only preview; null outside that view
@@ -92,6 +99,10 @@ const MessageStream = ({
   const initials = useMemo(() => getInitials(assistant.name), [assistant.name])
   const newestUser = lastUserId(messages)
   const latest = previews ? latestArtifactAnswer(messages, chat) : null
+  const followUps = useMemo(
+    () => listFollowUps(messages, chat.intents),
+    [messages, chat],
+  )
 
   const pinned = useRef<string | null>(null)
 
@@ -142,6 +153,9 @@ const MessageStream = ({
                 : undefined
             }
             suggestions={suggestions}
+            followUps={
+              followUps?.messageId === message.id ? followUps.chips : undefined
+            }
             isBusy={isBusy}
             onOpen={onOpen}
             onCite={onCite}

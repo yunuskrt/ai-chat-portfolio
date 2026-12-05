@@ -286,6 +286,41 @@ describe('resolveChat', () => {
     const { keywords } = resolveChat(chat, CONTENT, 'en').intents[0]
     expect(keywords).toEqual({ local: ['mail'], en: ['mail'] })
   })
+
+  describe('follow-ups', () => {
+    const asking = sampleChat([
+      intent({
+        id: 'contact',
+        followUps: [
+          { intent: 'projects', question: L('built') },
+          { intent: 'summary', question: L('who') },
+        ],
+      }),
+      intent({ id: 'projects', artifact: 'projects' }),
+      intent({ id: 'summary', artifact: 'summary' }),
+    ])
+
+    test.each(LOCALES)('resolves each question to %s', (locale) => {
+      const full = { ...CONTENT, projects: [{ id: 'alpha' }] }
+      const [contact] = resolveChat(asking, full, locale).intents
+      expect(contact.followUps).toEqual([
+        { intent: 'projects', question: `built ${locale}` },
+        { intent: 'summary', question: `who ${locale}` },
+      ])
+    })
+
+    test('drops a follow-up whose intent was dropped', () => {
+      const [contact] = resolveChat(asking, CONTENT, 'en').intents
+      expect(contact.followUps).toEqual([
+        { intent: 'summary', question: 'who en' },
+      ])
+    })
+
+    test('gives an empty list to an intent without follow-ups', () => {
+      const summary = resolveChat(asking, CONTENT, 'en').intents.at(-1)
+      expect(summary?.followUps).toEqual([])
+    })
+  })
 })
 
 describe('getChat', () => {
