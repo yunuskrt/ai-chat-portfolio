@@ -263,8 +263,8 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 ## Security
 
-- No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. Server-only variables: `OPENAI_API_KEY`, `OPENAI_MODEL` (E04a) and the counter store's credentials (E04b), in `.env.local` (git-ignored) and on Vercel; `.env.example` lists their names, with no secret values (only the model name is filled in). Only `server-only` modules in `src/lib/agent/` read them, validated with Zod.
-- Server logs (`console.error` in the endpoint) never include the key, a token or the visitor's text.
+- No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. Server-only variables: `OPENAI_API_KEY`, `OPENAI_MODEL` (E04a) and the counter store's `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (E04b), in `.env.local` (git-ignored) and on Vercel; `.env.example` lists their names, with no secret values (only the model name is filled in). Only `server-only` modules in `src/lib/agent/` read them, validated with Zod.
+- Server logs (`console.error` in the endpoint) never include the key, a token, the visitor's text or IP. Visitors are counted by a SHA-256 hash of their IP only.
 - External links open with `rel="noopener noreferrer"`.
 - `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static pre-paint `THEME_SCRIPT`, a constant with no content or user data.
 - Personal data shown (email, phone) is only what the content file explicitly contains (phone: D06).

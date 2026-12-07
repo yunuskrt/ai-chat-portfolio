@@ -41,3 +41,44 @@ describe('getAgentEnv', () => {
     expect(getAgentEnv()).toBe(first)
   })
 })
+
+describe('counter store env', () => {
+  const load = async () => import('@/lib/agent/env')
+
+  beforeEach(() => {
+    vi.resetModules()
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it('reads the Upstash URL and token when both are valid', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://example.upstash.io')
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'token')
+    expect((await load()).readStoreEnv()).toEqual({
+      UPSTASH_REDIS_REST_URL: 'https://example.upstash.io',
+      UPSTASH_REDIS_REST_TOKEN: 'token',
+    })
+  })
+
+  it('returns null for a missing token or an invalid URL', async () => {
+    const { readStoreEnv } = await load()
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://example.upstash.io')
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', '')
+    expect(readStoreEnv()).toBeNull()
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'not a url')
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'token')
+    expect(readStoreEnv()).toBeNull()
+  })
+
+  it('uses the prod key prefix only on the production deployment', async () => {
+    const { getKeyPrefix } = await load()
+    vi.stubEnv('VERCEL_ENV', 'production')
+    expect(getKeyPrefix()).toBe('prod')
+    vi.stubEnv('VERCEL_ENV', 'preview')
+    expect(getKeyPrefix()).toBe('dev')
+    vi.stubEnv('VERCEL_ENV', '')
+    expect(getKeyPrefix()).toBe('dev')
+  })
+})

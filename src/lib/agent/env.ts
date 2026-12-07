@@ -18,3 +18,22 @@ export const getAgentEnv = (): AgentEnv | null => {
   }
   return cached
 }
+
+const storeEnvSchema = z.object({
+  UPSTASH_REDIS_REST_URL: z.url(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().trim().min(1),
+})
+
+export type StoreEnv = z.infer<typeof storeEnvSchema>
+
+// null when the counter store is not configured
+export const readStoreEnv = (): StoreEnv | null => {
+  const parsed = storeEnvSchema.safeParse(process.env)
+  return parsed.success ? parsed.data : null
+}
+
+export const isProduction = (): boolean => process.env.NODE_ENV === 'production'
+
+// Keys of the shared database are split by deployment, not by build mode
+export const getKeyPrefix = (): 'prod' | 'dev' =>
+  process.env.VERCEL_ENV === 'production' ? 'prod' : 'dev'

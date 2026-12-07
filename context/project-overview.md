@@ -233,6 +233,7 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 | State           | Pure reducer + custom hook. No store library, no server-data library (the one model stream is read by the hook) |
 | Validation      | **Zod** for content files at build, and for the chat endpoint's request, events and tool arguments |
 | Model           | **OpenAI** `gpt-6-luna` (D15) through the `openai` SDK and the Responses API, called only by `POST /api/chat` |
+| Usage limits    | **Upstash Redis** (`@upstash/ratelimit`, REST) counts model answers per hashed IP and for the whole site (D17); in-memory in development without it |
 | i18n            | **next-intl**: `[locale]` routing with prefixes, locale detection, `messages/` per locale   |
 | Theme           | Class/attribute on `<html>` set before paint; system default + toggle (implementation picked in the theme phase spec) |
 | Fonts           | `next/font`: **Geist** and **Geist Mono**, `latin-ext` subset (theme.md)                    |

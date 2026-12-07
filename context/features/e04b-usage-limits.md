@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -52,3 +52,14 @@ Phase 33 adds the same variables to Vercel (same database with the `prod:` prefi
   - with `curl`, send 11 requests in a minute: the 11th gets 429 and `error: limit`, and the model is not called (no OpenAI usage for it)
   - lower `SITE_PER_DAY` locally to 2 for one check, then restore it
   - the Upstash data browser shows prefixed, hashed keys only
+- **Deviations recorded during implementation**:
+  - Step B: the database is named `ai-chat-portfolio-limits` (developer's choice), eviction off. Variables: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (Context7, `Redis.fromEnv`)
+  - D17 values kept as specced: 10/minute (sliding), 40/day and 1,000/day for the site (fixed windows, reset at 00:00 UTC)
+  - Visitor IP: `x-vercel-forwarded-for`, then `x-real-ip`, then the first `x-forwarded-for` address (Vercel overwrites them); no header → one shared `unknown` visitor. Read directly, without adding `@vercel/functions`
+  - The hash is SHA-256 of the IP with an app prefix (`ai-chat-portfolio:`), not of the bare IP
+  - A fourth refusal, `store`: no store in production, a store error, or a store timeout (3 s; the library would let the request pass) all answer 429 `error: limit` and are logged
+  - The OpenAI variables are checked before the limits, so a missing key never uses quota
+  - Key prefix comes from `VERCEL_ENV` (`prod` only on the production deployment); the in-memory store is used only when `NODE_ENV` isn't `production`
+  - Counting: a visitor check that passes counts even if a later check refuses; the site counter only counts requests that passed both visitor checks
+  - Off Vercel (local), a client-sent `x-real-ip` is trusted; on Vercel it is overwritten
+  - Not done: the request body size cap suggested in E04a's review (not approved as a goal)

@@ -1,5 +1,6 @@
 import { getAgentEnv } from '@/lib/agent/env'
 import { getKnowledge } from '@/lib/agent/knowledge'
+import { checkLimits, getLimitStore } from '@/lib/agent/limits'
 import {
   chatRequestSchema,
   encodeEvent,
@@ -11,6 +12,7 @@ import {
   runAgent,
   type ModelClient,
 } from '@/lib/agent/run-agent'
+import { getVisitorId } from '@/lib/agent/visitor'
 
 // Seconds; must stay a literal for the build to read it
 export const maxDuration = 30
@@ -21,6 +23,7 @@ const STREAM_HEADERS = {
 }
 
 const FAILED: StreamEvent = { type: 'error', reason: 'failed' }
+const LIMIT: StreamEvent = { type: 'error', reason: 'limit' }
 
 const logError = (error: unknown) => {
   console.error(`[api/chat] ${describeError(error)}`)
@@ -66,6 +69,15 @@ export const POST = async (request: Request) => {
   if (!env) {
     logError(new Error('OPENAI_API_KEY or OPENAI_MODEL is missing'))
     return new Response(toStream(failed()), { headers: STREAM_HEADERS })
+  }
+  const limits = await checkLimits(
+    getVisitorId(request.headers),
+    getLimitStore(),
+    logError,
+  )
+  if (!limits.ok) {
+    if (limits.scope === 'store') logError(new Error('Counter store refused'))
+    return Response.json(LIMIT, { status: 429 })
   }
   const { locale, messages } = parsed.data
   const events = runAgent({
