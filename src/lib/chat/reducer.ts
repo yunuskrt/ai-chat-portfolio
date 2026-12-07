@@ -1,6 +1,9 @@
+import type { Citation } from '@/lib/agent/protocol'
+import type { Step } from '@/lib/chat/steps'
 import {
   INITIAL_CANVAS,
   activateTab,
+  cancelGenerating,
   closeSheet,
   closeTab,
   finishGenerating,
@@ -17,8 +20,21 @@ export type AnswerSource =
   | { kind: 'fallback' }
   | { kind: 'help' }
   | { kind: 'intent'; intentId: string; artifact: ArtifactId }
+  | { kind: 'model' }
 
 export type AskSource = Exclude<AnswerSource, { kind: 'intro' }>
+
+export type PrewrittenSource = Exclude<AskSource, { kind: 'model' }>
+
+// What a model answer has received so far; durations are measured
+export type GeneratedAnswer = {
+  steps: Step[]
+  durations: number[]
+  workMs: number
+  reply: string
+  artifact: ArtifactId | null
+  citations: Citation[]
+}
 
 export type AnswerPhase = 'steps' | 'streaming' | 'done'
 
@@ -31,6 +47,10 @@ export type AssistantMessage = {
   phase: AnswerPhase
   stepsDone: number
   visibleWords: number
+  // Model answers only
+  generated?: GeneratedAnswer
+  // Set when a failed model answer became this prewritten one
+  notice?: boolean
 }
 
 export type Message = UserMessage | AssistantMessage
@@ -47,6 +67,11 @@ export type WorkspaceAction =
   | { type: 'streamStart' }
   | { type: 'wordsShown'; count: number }
   | { type: 'answerDone' }
+  | { type: 'modelStep'; step: Step }
+  | { type: 'modelStepDone'; durationMs: number; elapsedMs: number }
+  | { type: 'modelArtifact'; artifact: ArtifactId; citations: Citation[] }
+  | { type: 'modelText'; delta: string }
+  | { type: 'modelFailed'; source: PrewrittenSource }
   | { type: 'openTab'; id: ArtifactId }
   | { type: 'activateTab'; tab: ActiveTab }
   | { type: 'closeTab'; id: ArtifactId }
@@ -92,10 +117,20 @@ const updateRunning = (
     : { ...state, messages: replaceLast(state.messages, next) }
 }
 
+export const EMPTY_GENERATED: GeneratedAnswer = {
+  steps: [],
+  durations: [],
+  workMs: 0,
+  reply: '',
+  artifact: null,
+  citations: [],
+}
+
 const firstPhase = (source: AskSource): AnswerPhase => {
   switch (source.kind) {
     case 'intent':
     case 'help':
+    case 'model':
       return 'steps'
     case 'fallback':
       return 'streaming'
@@ -121,6 +156,7 @@ const ask = (
         phase: firstPhase(source),
         stepsDone: 0,
         visibleWords: 0,
+        ...(source.kind === 'model' && { generated: EMPTY_GENERATED }),
       },
     ],
     canvas:
@@ -136,11 +172,97 @@ const finishAnswer = (state: WorkspaceState): WorkspaceState => {
   if (running === null) return state
   return {
     messages: replaceLast(state.messages, { ...running, phase: 'done' }),
-    canvas:
-      running.source.kind === 'intent'
-        ? finishGenerating(state.canvas)
-        : state.canvas,
+    canvas: finishGenerating(state.canvas),
     isBusy: false,
+  }
+}
+
+type ModelUpdate = (
+  generated: GeneratedAnswer,
+  message: AssistantMessage,
+) => Partial<AssistantMessage> | null
+
+// Steps may arrive after text, so no model action rewinds the phase
+const updateModel = (
+  state: WorkspaceState,
+  update: ModelUpdate,
+): WorkspaceState =>
+  updateRunning(state, (m) => {
+    if (m.source.kind !== 'model' || !m.generated) return m
+    const change = update(m.generated, m)
+    return change ? { ...m, ...change } : m
+  })
+
+const showArtifact = (
+  state: WorkspaceState,
+  artifact: ArtifactId,
+  citations: Citation[],
+): WorkspaceState => {
+  const next = updateModel(state, (generated) => ({
+    generated: { ...generated, artifact, citations },
+  }))
+  return next === state
+    ? state
+    : { ...next, canvas: startGenerating(next.canvas, artifact) }
+}
+
+// The running model answer becomes the matcher's answer, from the start
+const failModel = (
+  state: WorkspaceState,
+  source: PrewrittenSource,
+): WorkspaceState => {
+  const running = runningMessage(state.messages)
+  if (running?.source.kind !== 'model') return state
+  const canvas = cancelGenerating(state.canvas)
+  return {
+    ...state,
+    messages: replaceLast(state.messages, {
+      kind: 'assistant',
+      id: running.id,
+      source,
+      phase: firstPhase(source),
+      stepsDone: 0,
+      visibleWords: 0,
+      notice: true,
+    }),
+    canvas:
+      source.kind === 'intent'
+        ? startGenerating(canvas, source.artifact)
+        : canvas,
+  }
+}
+
+const modelReducer = (
+  state: WorkspaceState,
+  action: Extract<WorkspaceAction, { type: `model${string}` }>,
+): WorkspaceState => {
+  switch (action.type) {
+    case 'modelStep':
+      return updateModel(state, (generated) => ({
+        generated: { ...generated, steps: [...generated.steps, action.step] },
+      }))
+    case 'modelStepDone':
+      return updateModel(state, (generated, m) =>
+        m.stepsDone < generated.steps.length
+          ? {
+              stepsDone: m.stepsDone + 1,
+              generated: {
+                ...generated,
+                durations: [...generated.durations, action.durationMs],
+                workMs: action.elapsedMs,
+              },
+            }
+          : null,
+      )
+    case 'modelArtifact':
+      return showArtifact(state, action.artifact, action.citations)
+    case 'modelText':
+      return updateModel(state, (generated) => ({
+        phase: 'streaming',
+        generated: { ...generated, reply: generated.reply + action.delta },
+      }))
+    case 'modelFailed':
+      return failModel(state, action.source)
   }
 }
 
@@ -172,6 +294,12 @@ export const workspaceReducer = (
       )
     case 'answerDone':
       return finishAnswer(state)
+    case 'modelStep':
+    case 'modelStepDone':
+    case 'modelArtifact':
+    case 'modelText':
+    case 'modelFailed':
+      return modelReducer(state, action)
     case 'openTab':
       return withCanvas(state, openTab(state.canvas, action.id))
     case 'activateTab':

@@ -164,7 +164,8 @@
   "chat": {
     "message": {
       "you": "Vous",
-      "sources": "Sources"
+      "sources": "Sources",
+      "fallbackNotice": "Les réponses IA en direct sont en pause pour le moment ; voici une réponse enregistrée."
     },
     "card": {
       "view": "Voir",
@@ -188,7 +189,8 @@
       "placeholder": "Posez une question sur mes projets, mon expérience… ou tapez /",
       "busy": "Réponse en cours — un instant…",
       "send": "Envoyer",
-      "commands": "Afficher les commandes"
+      "commands": "Afficher les commandes",
+      "aiNote": "Les réponses sont générées par une IA à partir de ce portfolio et peuvent contenir des erreurs."
     },
     "floating": {
       "label": "Poser une autre question",

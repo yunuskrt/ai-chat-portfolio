@@ -34,7 +34,7 @@ src/
   hooks/                        custom hooks (use-copilot.ts …)
   lib/content/                  schemas.ts, load.ts, derived figures
   lib/chat/                     reducer.ts, matcher.ts, timing.ts
-  lib/agent/                    server-only model layer (env, prompt, tools, loop); protocol.ts shared
+  lib/agent/                    server-only model layer (env, prompt, tools, loop); protocol.ts shared; client.ts and stream-answer.ts run in the browser
   app/api/chat/route.ts         the chat endpoint
   types/[feature].ts            non-content types
   app/globals.css               Tailwind v4 and @theme

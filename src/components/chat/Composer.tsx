@@ -3,6 +3,7 @@
 import React, { type RefObject } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import AiNote from '@/components/chat/AiNote'
 import SlashMenu from '@/components/chat/SlashMenu'
 import {
   COMPOSER_BUSY,
@@ -25,6 +26,7 @@ type Props = {
   isShortcutOn: boolean
   inputRef: RefObject<HTMLInputElement | null>
   onAsk: (request: AskRequest) => void
+  onAskModel: (text: string) => void
   onReveal?: () => void
 }
 
@@ -38,6 +40,7 @@ const Composer = ({
   isShortcutOn,
   inputRef,
   onAsk,
+  onAskModel,
   onReveal,
 }: Props) => {
   const t = useTranslations('chat.composer')
@@ -49,7 +52,16 @@ const Composer = ({
     menuProps,
     submit,
     openMenu,
-  } = useComposer({ chat, cv, isBusy, isShortcutOn, inputRef, onAsk, onReveal })
+  } = useComposer({
+    chat,
+    cv,
+    isBusy,
+    isShortcutOn,
+    inputRef,
+    onAsk,
+    onAskModel,
+    onReveal,
+  })
 
   return (
     <div
@@ -90,6 +102,7 @@ const Composer = ({
           <ArrowUp aria-hidden className="size-4" strokeWidth={2.25} />
         </Button>
       </form>
+      <AiNote className="-mt-1.5 px-1" />
     </div>
   )
 }

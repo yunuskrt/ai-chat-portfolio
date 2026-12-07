@@ -3,6 +3,7 @@ import {
   askForFallback,
   askForHelp,
   askForIntent,
+  planFallback,
   planSubmit,
 } from '@/lib/chat/ask'
 import { countWords } from '@/lib/chat/timing'
@@ -20,6 +21,11 @@ const askedId = (input: string, locale: 'en' | 'tr' | 'fr' = 'en') => {
   const plan = planSubmit(input, getChat(locale), locale)
   if (plan.kind !== 'ask') return plan.kind
   const { source } = plan.request
+  return source.kind === 'intent' ? source.intentId : source.kind
+}
+
+const fallbackId = (input: string, locale: 'en' | 'tr' | 'fr' = 'en') => {
+  const { source } = planFallback(input, getChat(locale), locale)
   return source.kind === 'intent' ? source.intentId : source.kind
 }
 
@@ -78,20 +84,16 @@ describe('planSubmit', () => {
     })
   })
 
-  test('keywords match in each language', () => {
-    expect(askedId('What have you built?')).toBe('projects')
-    expect(askedId('Projelerini göster', 'tr')).toBe('projects')
-    expect(askedId('Quelle est votre expérience ?', 'fr')).toBe('experience')
-  })
-
-  test('English keywords are the fallback in Turkish and French', () => {
-    expect(askedId('senin stack nedir', 'tr')).toBe('skills')
-    expect(askedId('Quel est votre stack ?', 'fr')).toBe('skills')
-  })
-
-  test('Turkish dotted and dotless capitals fold before matching', () => {
-    expect(askedId('İLETİŞİM BİLGİLERİN', 'tr')).toBe('contact')
-    expect(askedId('PROJELERİNİ GÖSTER', 'tr')).toBe('projects')
+  test('typed text goes to the model, trimmed, in every language', () => {
+    expect(planSubmit('  What have you built?  ', EN, 'en')).toEqual({
+      kind: 'model',
+      text: 'What have you built?',
+    })
+    expect(planSubmit('Projelerini göster', getChat('tr'), 'tr')).toEqual({
+      kind: 'model',
+      text: 'Projelerini göster',
+    })
+    expect(askedId('Galatasaray or Fenerbahçe?')).toBe('model')
   })
 
   test('a slash command ignores case and anything after it', () => {
@@ -100,23 +102,46 @@ describe('planSubmit', () => {
     expect(askedId('/contact', 'fr')).toBe('contact')
   })
 
-  test('unmatched text and unknown commands get the fallback', () => {
-    const plan = planSubmit('Galatasaray or Fenerbahçe?', EN, 'en')
-    expect(plan).toEqual({
-      kind: 'ask',
-      request: {
-        text: 'Galatasaray or Fenerbahçe?',
-        source: { kind: 'fallback' },
-        stepCount: 0,
-        wordCount: countWords(EN.fallback),
-      },
-    })
+  test('an unknown command gets the fallback', () => {
     expect(askedId('/xyz')).toBe('fallback')
   })
 
   test('the request keeps the trimmed text', () => {
-    const plan = planSubmit('  contact  ', EN, 'en')
-    expect(plan.kind === 'ask' && plan.request.text).toBe('contact')
+    const plan = planSubmit('  /contact  ', EN, 'en')
+    expect(plan.kind === 'ask' && plan.request.text).toBe('/contact')
+  })
+})
+
+describe('planFallback', () => {
+  test('keywords match in each language', () => {
+    expect(fallbackId('What have you built?')).toBe('projects')
+    expect(fallbackId('Projelerini göster', 'tr')).toBe('projects')
+    expect(fallbackId('Quelle est votre expérience ?', 'fr')).toBe('experience')
+  })
+
+  test('English keywords are the fallback in Turkish and French', () => {
+    expect(fallbackId('senin stack nedir', 'tr')).toBe('skills')
+    expect(fallbackId('Quel est votre stack ?', 'fr')).toBe('skills')
+  })
+
+  test('Turkish dotted and dotless capitals fold before matching', () => {
+    expect(fallbackId('İLETİŞİM BİLGİLERİN', 'tr')).toBe('contact')
+    expect(fallbackId('PROJELERİNİ GÖSTER', 'tr')).toBe('projects')
+  })
+
+  test('a matched question gets its intent with steps and words', () => {
+    expect(planFallback('Show me your projects', EN, 'en')).toEqual(
+      askForIntent('Show me your projects', intentOf('projects')),
+    )
+  })
+
+  test('unmatched text gets the fallback answer', () => {
+    expect(planFallback('Galatasaray or Fenerbahçe?', EN, 'en')).toEqual({
+      text: 'Galatasaray or Fenerbahçe?',
+      source: { kind: 'fallback' },
+      stepCount: 0,
+      wordCount: countWords(EN.fallback),
+    })
   })
 })
 

@@ -4,6 +4,7 @@ import {
   GENERATING_TAB,
   INITIAL_CANVAS,
   activateTab,
+  cancelGenerating,
   closeSheet,
   closeTab,
   finishGenerating,
@@ -169,6 +170,32 @@ describe('startGenerating', () => {
   test('replaces a generation that is still running', () => {
     const running = startGenerating(SUMMARY_OPEN, 'projects')
     expect(startGenerating(running, 'contact').generating).toBe('contact')
+  })
+})
+
+describe('cancelGenerating', () => {
+  test('drops the generating tab and activates the last tab', () => {
+    const next = cancelGenerating(startGenerating(SUMMARY_OPEN, 'projects'))
+    expect(next.generating).toBeNull()
+    expect(next.tabs).toEqual(['summary'])
+    expect(next.active).toBe('summary')
+    expect(next.seen).toEqual(['summary'])
+  })
+
+  test('leaves an empty canvas when nothing else was open', () => {
+    const next = cancelGenerating(startGenerating(INITIAL_CANVAS, 'projects'))
+    expect(next.active).toBeNull()
+    expect(next.tabs).toEqual([])
+  })
+
+  test('keeps the tab the user switched to meanwhile', () => {
+    const running = startGenerating(SUMMARY_OPEN, 'projects')
+    const next = cancelGenerating(activateTab(running, 'summary'))
+    expect(next.active).toBe('summary')
+  })
+
+  test('returns the same state when nothing generates', () => {
+    expect(cancelGenerating(SUMMARY_OPEN)).toBe(SUMMARY_OPEN)
   })
 })
 

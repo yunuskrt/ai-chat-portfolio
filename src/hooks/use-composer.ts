@@ -29,6 +29,7 @@ type Options = {
   isShortcutOn: boolean
   inputRef: RefObject<HTMLInputElement | null>
   onAsk: (request: AskRequest) => void
+  onAskModel: (text: string) => void
   onReveal?: () => void
 }
 
@@ -40,6 +41,7 @@ export const useComposer = ({
   isShortcutOn,
   inputRef,
   onAsk,
+  onAskModel,
   onReveal,
 }: Options) => {
   const locale = useLocale()
@@ -84,8 +86,14 @@ export const useComposer = ({
     const plan = planSubmit(text, chat, locale)
     if (plan.kind === 'none') return
     changeText('')
-    if (plan.kind === 'command') run(plan.command)
-    else onAsk(plan.request)
+    switch (plan.kind) {
+      case 'command':
+        return run(plan.command)
+      case 'ask':
+        return onAsk(plan.request)
+      case 'model':
+        return onAskModel(plan.text)
+    }
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

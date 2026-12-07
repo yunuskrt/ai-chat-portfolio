@@ -7,7 +7,7 @@ import React, {
   useState,
   type ReactNode,
 } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import type { SuggestionChip } from '@/components/chat/SuggestionChips'
 import AssistantMessage from '@/components/chat/message-stream/AssistantMessage'
 import ReplyAnnouncer from '@/components/chat/message-stream/ReplyAnnouncer'
@@ -93,6 +93,7 @@ const MessageStream = ({
   onCommand,
 }: Props) => {
   const locale = useLocale()
+  const t = useTranslations('chat.message')
   const listRef = useRef<HTMLDivElement>(null)
   const [doneOnMount] = useState(
     () =>
@@ -140,7 +141,12 @@ const MessageStream = ({
   )
   const announcement =
     finished?.kind === 'assistant'
-      ? toPlainText(parseReply(resolveAnswer(finished.source, chat).reply))
+      ? [
+          finished.notice ? t('fallbackNotice') : '',
+          toPlainText(parseReply(resolveAnswer(finished, chat).reply)),
+        ]
+          .filter(Boolean)
+          .join(' ')
       : ''
 
   return (

@@ -56,9 +56,12 @@ const AssistantMessage = ({
   onAsk,
   onCommand,
 }: Props) => {
-  const t = useTranslations('chat.followUps')
-  const { source, phase, stepsDone, visibleWords } = message
-  const answer = useMemo(() => resolveAnswer(source, chat), [source, chat])
+  const t = useTranslations('chat')
+  const { source, phase, stepsDone, visibleWords, generated, notice } = message
+  const answer = useMemo(
+    () => resolveAnswer({ source, generated }, chat),
+    [source, generated, chat],
+  )
   const segments = useMemo(() => parseReply(answer.reply), [answer.reply])
   const isDone = phase === 'done'
   const card = useRef<HTMLButtonElement>(null)
@@ -75,7 +78,11 @@ const AssistantMessage = ({
     isOpeningFromPreview.current = true
     onOpen(artifact)
   }
-  const shown = isDone ? segments : takeWords(segments, visibleWords)
+  // A model reply shows every character received; prewritten ones by word
+  const shown =
+    isDone || generated ? segments : takeWords(segments, visibleWords)
+  const hasSteps =
+    answer.steps.length > 0 || (generated !== undefined && phase === 'steps')
 
   return (
     <div className="flex gap-3">
@@ -84,11 +91,15 @@ const AssistantMessage = ({
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <span className="sr-only">{`${name}: `}</span>
-        {answer.steps.length > 0 && (
+        {notice && (
+          <p className="text-xs text-muted">{t('message.fallbackNotice')}</p>
+        )}
+        {hasSteps && (
           <StepsBlock
             steps={answer.steps}
             phase={phase}
             stepsDone={stepsDone}
+            live={generated}
           />
         )}
         {shown.length > 0 && (
@@ -122,7 +133,7 @@ const AssistantMessage = ({
             chips={followUps}
             isBusy={isBusy}
             onAsk={onAsk}
-            label={t('label')}
+            label={t('followUps.label')}
             isWide
           />
         )}

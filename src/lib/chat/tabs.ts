@@ -73,6 +73,19 @@ export const finishGenerating = (state: CanvasState): CanvasState => {
   }
 }
 
+// Drops the generating tab without opening its artifact
+export const cancelGenerating = (state: CanvasState): CanvasState => {
+  if (state.generating === null) return state
+  return {
+    ...state,
+    generating: null,
+    active:
+      state.active === GENERATING_TAB
+        ? lastTab(state.tabs, null)
+        : state.active,
+  }
+}
+
 export const openSheet = (state: CanvasState, id: ArtifactId): CanvasState => ({
   ...openTab(state, id),
   sheet: id,

@@ -67,7 +67,7 @@ export const CanvasPreview = ({
   chat,
   assistant,
 }: CanvasPreviewProps) => {
-  const [state, actions] = useCopilot()
+  const [state, actions] = useCopilot(chat)
   const { canvas } = state
   const views = { ...FILLER_VIEWS, ...realViews }
   const asks = toAsks(chat)

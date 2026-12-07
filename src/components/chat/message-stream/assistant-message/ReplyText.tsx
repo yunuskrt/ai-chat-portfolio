@@ -33,7 +33,7 @@ const ReplyText = ({ segments, isStreaming = false }: Props) => {
       {isStreaming && (
         <span
           aria-hidden
-          className="ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-[0.2em] animate-caret bg-accent"
+          className="ml-0.5 inline-block h-[1.1em] w-0.5 translate-y-[0.2em] animate-caret bg-accent motion-reduce:hidden"
         />
       )}
     </p>

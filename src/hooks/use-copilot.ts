@@ -1,7 +1,16 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react'
-import type { AskRequest } from '@/lib/chat/ask'
+import { useLocale } from 'next-intl'
+import type { ChatRequest } from '@/lib/agent/protocol'
+import { streamAnswer } from '@/lib/agent/stream-answer'
+import type { AnswerScript } from '@/lib/chat/answers'
+import {
+  planFallback,
+  type AskRequest,
+  type SubmitScript,
+} from '@/lib/chat/ask'
+import { buildHistory } from '@/lib/chat/history'
 import { INITIAL_WORKSPACE, workspaceReducer } from '@/lib/chat/reducer'
 import type { ActiveTab } from '@/lib/chat/tabs'
 import { buildSchedule, finalActions } from '@/lib/chat/timing'
@@ -18,58 +27,107 @@ export type CanvasActions = {
 
 export type CopilotActions = CanvasActions & {
   ask: (request: AskRequest) => void
+  askModel: (text: string) => void
 }
 
-export const useCopilot = () => {
+export type CopilotScript = SubmitScript & AnswerScript
+
+export const useCopilot = (chat: CopilotScript) => {
+  const locale = useLocale()
   const [state, dispatch] = useReducer(workspaceReducer, INITIAL_WORKSPACE)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
+  const request = useRef<AbortController | null>(null)
   const isBusy = useRef(state.isBusy)
+  const messages = useRef(state.messages)
 
   useEffect(() => {
     isBusy.current = state.isBusy
-  }, [state.isBusy])
+    messages.current = state.messages
+  }, [state.isBusy, state.messages])
 
   const clearTimers = useCallback(() => {
     timers.current.forEach(clearTimeout)
     timers.current = []
   }, [])
 
-  useEffect(() => clearTimers, [clearTimers])
+  const abortModel = useCallback(() => {
+    request.current?.abort()
+    request.current = null
+  }, [])
+
+  useEffect(
+    () => () => {
+      clearTimers()
+      abortModel()
+    },
+    [clearTimers, abortModel],
+  )
+
+  const play = useCallback(({ source, stepCount, wordCount }: AskRequest) => {
+    const schedule = buildSchedule({
+      stepCount,
+      wordCount,
+      isFallback: source.kind === 'fallback',
+    })
+    if (prefersReducedMotion()) {
+      finalActions(schedule).forEach(dispatch)
+      // the batch ends idle, so the busy effect never sees a change
+      isBusy.current = false
+      return
+    }
+    timers.current = schedule.map(({ at, action }) =>
+      setTimeout(() => dispatch(action), at),
+    )
+  }, [])
 
   const ask = useCallback(
-    ({ text, source, stepCount, wordCount }: AskRequest) => {
-      if (isBusy.current || text.trim() === '') return
+    (asked: AskRequest) => {
+      if (isBusy.current || asked.text.trim() === '') return
       isBusy.current = true
       clearTimers()
-      dispatch({ type: 'ask', text, source })
-      const schedule = buildSchedule({
-        stepCount,
-        wordCount,
-        isFallback: source.kind === 'fallback',
-      })
-      if (prefersReducedMotion()) {
-        finalActions(schedule).forEach(dispatch)
-        // the batch ends idle, so the busy effect never sees a change
-        isBusy.current = false
-        return
-      }
-      timers.current = schedule.map(({ at, action }) =>
-        setTimeout(() => dispatch(action), at),
-      )
+      dispatch({ type: 'ask', text: asked.text, source: asked.source })
+      play(asked)
     },
-    [clearTimers],
+    [clearTimers, play],
+  )
+
+  const askModel = useCallback(
+    (text: string) => {
+      const question = text.trim()
+      if (isBusy.current || question === '') return
+      isBusy.current = true
+      clearTimers()
+      abortModel()
+      const body: ChatRequest = {
+        locale,
+        messages: buildHistory(messages.current, chat, question),
+      }
+      const fallback = planFallback(question, chat, locale)
+      const controller = new AbortController()
+      request.current = controller
+      dispatch({ type: 'ask', text: question, source: { kind: 'model' } })
+      void streamAnswer(body, controller, dispatch).then((outcome) => {
+        if (request.current === controller) request.current = null
+        if (outcome !== 'failed') return
+        controller.abort()
+        dispatch({ type: 'modelFailed', source: fallback.source })
+        play(fallback)
+      })
+    },
+    [chat, locale, clearTimers, abortModel, play],
   )
 
   const actions = useMemo<CopilotActions>(
     () => ({
       ask,
+      askModel,
       open: (id) => dispatch({ type: 'openTab', id }),
       activate: (tab) => dispatch({ type: 'activateTab', tab }),
       close: (id) => dispatch({ type: 'closeTab', id }),
       openSheet: (id) => dispatch({ type: 'openSheet', id }),
       closeSheet: () => dispatch({ type: 'closeSheet' }),
     }),
-    [ask],
+    [ask, askModel],
   )
 
   return [state, actions] as const

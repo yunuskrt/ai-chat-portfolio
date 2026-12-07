@@ -5,6 +5,8 @@ export const STEP_DWELL_MAX_MS = 500
 export const WORD_INTERVAL_MS = 28
 export const REPLY_MAX_MS = 1600
 export const FALLBACK_DELAY_MS = 300
+// A model answer with no first event by then becomes the matcher's answer
+export const MODEL_FIRST_EVENT_MS = 15_000
 
 // Fixed cycle inside the dwell range, so schedules stay deterministic
 const STEP_DWELL_CYCLE_MS = [320, 450, 270, 390, 500, 250]

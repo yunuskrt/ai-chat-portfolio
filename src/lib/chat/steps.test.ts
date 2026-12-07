@@ -6,7 +6,12 @@ import { LOCALES } from '@/i18n/locales'
 
 const statuses = (count: number, phase: AnswerPhase, stepsDone: number) =>
   Array.from({ length: count }, (_, index) =>
-    stepStatus(index, { phase, stepsDone }),
+    stepStatus(index, { isRunning: phase === 'steps', stepsDone }),
+  )
+
+const liveStatuses = (count: number, stepsDone: number, isRunning = true) =>
+  Array.from({ length: count }, (_, index) =>
+    stepStatus(index, { isRunning, stepsDone }),
   )
 
 describe('stepStatus', () => {
@@ -31,6 +36,12 @@ describe('stepStatus', () => {
         statuses(4, 'steps', done).filter((s) => s === 'running'),
       ).toHaveLength(1)
     }
+  })
+
+  test('a live step still runs after the reply has started', () => {
+    expect(liveStatuses(2, 1)).toEqual(['done', 'running'])
+    expect(liveStatuses(2, 2)).toEqual(['done', 'done'])
+    expect(liveStatuses(2, 1, false)).toEqual(['done', 'done'])
   })
 
   test('every step is done once the answer streams or ends', () => {

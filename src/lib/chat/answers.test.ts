@@ -6,7 +6,13 @@ import {
 } from '@/lib/chat/answers'
 import { INTRO_ARTIFACT } from '@/lib/chat/artifacts'
 import { INITIAL_CANVAS } from '@/lib/chat/tabs'
-import type { AnswerPhase, AnswerSource, Message } from '@/lib/chat/reducer'
+import {
+  EMPTY_GENERATED,
+  type AnswerPhase,
+  type AnswerSource,
+  type GeneratedAnswer,
+  type Message,
+} from '@/lib/chat/reducer'
 import { getChat } from '@/lib/content/load'
 
 const PROJECT_STEPS = [
@@ -41,7 +47,7 @@ const CHAT: AnswerScript = {
 
 describe('resolveAnswer', () => {
   test('the intro carries the Summary card, no citations and no steps', () => {
-    expect(resolveAnswer({ kind: 'intro' }, CHAT)).toEqual({
+    expect(resolveAnswer({ source: { kind: 'intro' } }, CHAT)).toEqual({
       reply: CHAT.intro,
       artifact: 'summary',
       citations: [],
@@ -54,7 +60,7 @@ describe('resolveAnswer', () => {
   })
 
   test('the fallback carries no artifact, citations or steps', () => {
-    expect(resolveAnswer({ kind: 'fallback' }, CHAT)).toEqual({
+    expect(resolveAnswer({ source: { kind: 'fallback' } }, CHAT)).toEqual({
       reply: CHAT.fallback,
       artifact: null,
       citations: [],
@@ -63,7 +69,7 @@ describe('resolveAnswer', () => {
   })
 
   test('help carries its reply and steps, with no artifact or citations', () => {
-    expect(resolveAnswer({ kind: 'help' }, CHAT)).toEqual({
+    expect(resolveAnswer({ source: { kind: 'help' } }, CHAT)).toEqual({
       reply: CHAT.help.reply,
       artifact: null,
       citations: [],
@@ -74,7 +80,13 @@ describe('resolveAnswer', () => {
   test('an intent returns its own reply, artifact and citations', () => {
     expect(
       resolveAnswer(
-        { kind: 'intent', intentId: 'projects', artifact: 'projects' },
+        {
+          source: {
+            kind: 'intent',
+            intentId: 'projects',
+            artifact: 'projects',
+          },
+        },
         CHAT,
       ),
     ).toEqual({
@@ -85,7 +97,9 @@ describe('resolveAnswer', () => {
     })
     expect(
       resolveAnswer(
-        { kind: 'intent', intentId: 'contact', artifact: 'contact' },
+        {
+          source: { kind: 'intent', intentId: 'contact', artifact: 'contact' },
+        },
         CHAT,
       ).reply,
     ).toBe('Reach me here.')
@@ -94,7 +108,9 @@ describe('resolveAnswer', () => {
   test('an unknown intent id gives the fallback answer', () => {
     expect(
       resolveAnswer(
-        { kind: 'intent', intentId: 'missing', artifact: 'projects' },
+        {
+          source: { kind: 'intent', intentId: 'missing', artifact: 'projects' },
+        },
         CHAT,
       ),
     ).toEqual({
@@ -110,7 +126,13 @@ describe('resolveAnswer', () => {
       const chat = getChat(locale)
       chat.intents.forEach((intent) => {
         const answer = resolveAnswer(
-          { kind: 'intent', intentId: intent.id, artifact: intent.artifact },
+          {
+            source: {
+              kind: 'intent',
+              intentId: intent.id,
+              artifact: intent.artifact,
+            },
+          },
           chat,
         )
         expect(answer.reply).toBe(intent.reply)
@@ -219,5 +241,70 @@ describe('latestArtifactAnswer', () => {
     expect(
       latestArtifactAnswer([assistant('a1', { kind: 'fallback' })], CHAT),
     ).toBeNull()
+  })
+})
+
+describe('generated answers', () => {
+  const generated: GeneratedAnswer = {
+    ...EMPTY_GENERATED,
+    steps: [{ tool: 'read', arg: 'projects.json' }],
+    durations: [120],
+    workMs: 400,
+    reply: 'I built **two** apps.',
+    artifact: 'projects',
+    citations: [{ artifact: 'projects', anchor: 'lineup' }],
+  }
+  const model = (
+    id: string,
+    answer: GeneratedAnswer = generated,
+    phase: AnswerPhase = 'done',
+  ): Message => ({
+    kind: 'assistant',
+    id,
+    source: { kind: 'model' },
+    phase,
+    stepsDone: answer.steps.length,
+    visibleWords: 0,
+    generated: answer,
+  })
+
+  test('a model answer resolves to what it received', () => {
+    expect(
+      resolveAnswer({ source: { kind: 'model' }, generated }, CHAT),
+    ).toEqual({
+      reply: generated.reply,
+      artifact: 'projects',
+      citations: generated.citations,
+      steps: generated.steps,
+    })
+  })
+
+  test('a model answer with nothing received yet is empty', () => {
+    expect(resolveAnswer({ source: { kind: 'model' } }, CHAT)).toEqual({
+      reply: '',
+      artifact: null,
+      citations: [],
+      steps: [],
+    })
+  })
+
+  test('the latest finished model answer with a card is previewed', () => {
+    const intro: Message = {
+      kind: 'assistant',
+      id: 'a0',
+      source: { kind: 'intro' },
+      phase: 'done',
+      stepsDone: 0,
+      visibleWords: 0,
+    }
+    const user: Message = { kind: 'user', id: 'u1', text: 'projects?' }
+    expect(latestArtifactAnswer([intro, user, model('a1')], CHAT)).toEqual({
+      id: 'a1',
+      artifact: 'projects',
+    })
+    const noCard = model('a1', { ...generated, artifact: null })
+    expect(latestArtifactAnswer([intro, user, noCard], CHAT)?.id).toBe('a0')
+    const running = model('a1', generated, 'streaming')
+    expect(latestArtifactAnswer([intro, user, running], CHAT)?.id).toBe('a0')
   })
 })

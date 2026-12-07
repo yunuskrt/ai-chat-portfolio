@@ -2,7 +2,12 @@ import { describe, expect, test } from 'vitest'
 import chatData from '@/content/chat.json'
 import portfolioData from '@/content/portfolio.json'
 import { LOCALES } from '@/i18n/locales'
-import type { AnswerPhase, Message } from '@/lib/chat/reducer'
+import {
+  EMPTY_GENERATED,
+  type AnswerPhase,
+  type Message,
+} from '@/lib/chat/reducer'
+import type { ArtifactId } from '@/lib/content/schemas'
 import {
   ASK_NEXT,
   FALLBACK_CHIP_COUNT,
@@ -94,6 +99,7 @@ describe('listFollowUps', () => {
   const INTENTS = [
     {
       id: 'projects',
+      artifact: 'projects' as const,
       chipLabel: 'Projects',
       followUps: [
         { intent: 'experience', question: 'Where?' },
@@ -102,12 +108,17 @@ describe('listFollowUps', () => {
     },
     {
       id: 'experience',
+      artifact: 'experience' as const,
       followUps: [
         { intent: 'projects', question: 'What?' },
         { intent: 'contact', question: 'How?' },
       ],
     },
-    { id: 'contact', followUps: [{ intent: 'projects', question: 'What?' }] },
+    {
+      id: 'contact',
+      artifact: 'contact' as const,
+      followUps: [{ intent: 'projects', question: 'What?' }],
+    },
   ]
 
   const INTRO: Message = {
@@ -213,7 +224,11 @@ describe('listFollowUps', () => {
 
   test('skips a follow-up whose intent is missing', () => {
     const intents = [
-      { id: 'projects', followUps: [{ intent: 'gone', question: 'Gone?' }] },
+      {
+        id: 'projects',
+        artifact: 'projects' as const,
+        followUps: [{ intent: 'gone', question: 'Gone?' }],
+      },
     ]
     expect(listFollowUps([answer('m1', 'projects')], intents)).toBeNull()
   })
@@ -236,5 +251,43 @@ describe('listFollowUps', () => {
     const messages = [INTRO, question('m1'), answer('m2', 'contact')]
     const followUps = listFollowUps(messages, intents)
     expect(followUps?.chips.map(({ id }) => id)).toContain('summary')
+  })
+
+  const modelAnswer = (
+    id: string,
+    artifact: ArtifactId | null,
+    phase: AnswerPhase = 'done',
+  ): Message => ({
+    kind: 'assistant',
+    id,
+    source: { kind: 'model' },
+    phase,
+    stepsDone: 0,
+    visibleWords: 0,
+    generated: { ...EMPTY_GENERATED, reply: 'Text.', artifact },
+  })
+
+  test('a model answer takes the follow-ups of its artifact intent', () => {
+    const messages = [question('m1'), modelAnswer('m2', 'projects')]
+    expect(labels(messages)).toEqual(['Where?', 'How?'])
+  })
+
+  test('a model answer without an artifact has no follow-ups', () => {
+    expect(listFollowUps([modelAnswer('m1', null)], INTENTS)).toBeNull()
+  })
+
+  test('a running model answer has no follow-ups', () => {
+    const running = modelAnswer('m1', 'projects', 'streaming')
+    expect(listFollowUps([running], INTENTS)).toBeNull()
+  })
+
+  test('a model answer counts as answering its artifact intent', () => {
+    const messages = [
+      question('m1'),
+      modelAnswer('m2', 'contact'),
+      question('m3'),
+      answer('m4', 'projects'),
+    ]
+    expect(labels(messages)).toEqual(['Where?'])
   })
 })

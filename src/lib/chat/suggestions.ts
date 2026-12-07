@@ -40,21 +40,31 @@ export const listChips = <T extends ChipIntent>(
 export const fallbackChips = <T extends ChipIntent>(intents: readonly T[]) =>
   listChips(intents).slice(0, FALLBACK_CHIP_COUNT)
 
-type FollowUpIntent = Pick<ResolvedIntent, 'id' | 'followUps'>
+type FollowUpIntent = Pick<ResolvedIntent, 'id' | 'artifact' | 'followUps'>
 
 export type FollowUps<T> = {
   messageId: string
   chips: (T & { chipLabel: string })[]
 }
 
-const answeredIntents = (messages: readonly Message[]) =>
-  new Set(
-    messages.flatMap((message) =>
-      message.kind === 'assistant' && message.source.kind === 'intent'
-        ? [message.source.intentId]
-        : [],
-    ),
-  )
+// A model answer counts as the first intent showing the same artifact
+const answeredIntent = (
+  message: Message,
+  intents: readonly FollowUpIntent[],
+): string | null => {
+  if (message.kind !== 'assistant') return null
+  const { source, generated } = message
+  if (source.kind === 'intent') return source.intentId
+  if (source.kind !== 'model' || !generated?.artifact) return null
+  const { artifact } = generated
+  return intents.find((intent) => intent.artifact === artifact)?.id ?? null
+}
+
+const answeredIntents = (
+  messages: readonly Message[],
+  intents: readonly FollowUpIntent[],
+) =>
+  new Set(messages.flatMap((message) => answeredIntent(message, intents) ?? []))
 
 // Only the newest finished answer has follow-ups; asked ones are skipped
 export const listFollowUps = <T extends FollowUpIntent>(
@@ -63,10 +73,10 @@ export const listFollowUps = <T extends FollowUpIntent>(
 ): FollowUps<T> | null => {
   const last = messages.at(-1)
   if (last?.kind !== 'assistant' || last.phase !== 'done') return null
-  if (last.source.kind !== 'intent') return null
-  const { intentId } = last.source
+  const intentId = answeredIntent(last, intents)
+  if (intentId === null) return null
   const current = intents.find(({ id }) => id === intentId)
-  const answered = answeredIntents(messages)
+  const answered = answeredIntents(messages, intents)
   const chips = (current?.followUps ?? []).flatMap(({ intent, question }) => {
     const target = intents.find(({ id }) => id === intent)
     if (!target || answered.has(intent)) return []

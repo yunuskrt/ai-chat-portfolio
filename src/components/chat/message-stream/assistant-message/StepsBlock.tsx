@@ -13,25 +13,30 @@ type Props = {
   steps: Step[]
   phase: AnswerPhase
   stepsDone: number
+  // Live steps arrive one by one, with measured times
+  live?: { durations: number[]; workMs: number }
 }
 
 const CHEVRON_SIZE = 14
 const MS_PER_SECOND = 1000
 
-const StepsBlock = ({ steps, phase, stepsDone }: Props) => {
+const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
   const t = useTranslations('chat.steps')
   const format = useFormatter()
   const rowsId = useId()
   const [toggled, setToggled] = useState<boolean | null>(null)
-  const durations = stepDurations(steps.length)
-  const isWorking = phase === 'steps'
+  const durations = live?.durations ?? stepDurations(steps.length)
+  const totalMs = live?.workMs ?? stepsTotalMs(steps.length)
+  // A live step may still run after the reply has started
+  const isRunning = live ? phase !== 'done' : phase === 'steps'
+  const isWorking = phase === 'steps' || (isRunning && stepsDone < steps.length)
   const isOpen = isWorking || (toggled ?? phase !== 'done')
   // Shrinks to the compact button only once the rows finish collapsing
   const [isSettled, setSettled] = useState(phase === 'done')
   const isCompact = !isOpen && isSettled
   const used = t('used', {
     count: steps.length,
-    seconds: format.number(stepsTotalMs(steps.length) / MS_PER_SECOND, {
+    seconds: format.number(totalMs / MS_PER_SECOND, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     }),
@@ -55,9 +60,11 @@ const StepsBlock = ({ steps, phase, stepsDone }: Props) => {
         <div className="flex h-9 items-center gap-2 px-3">
           <span aria-hidden className={SPINNER} />
           <span className="text-ink">{t('working')}</span>
-          <span className="ml-auto text-muted">
-            {t('progress', { done: stepsDone, total: steps.length })}
-          </span>
+          {!live && (
+            <span className="ml-auto text-muted">
+              {t('progress', { done: stepsDone, total: steps.length })}
+            </span>
+          )}
         </div>
       ) : (
         <button
@@ -83,13 +90,15 @@ const StepsBlock = ({ steps, phase, stepsDone }: Props) => {
         className={`grid transition-[grid-template-rows] duration-(--duration-base) ease-(--ease-standard) [contain:inline-size] ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
         <div className="overflow-hidden">
-          <ol className="border-t border-line py-1">
+          <ol
+            className={`border-t border-line py-1 ${steps.length === 0 ? 'hidden' : ''}`}
+          >
             {steps.map((step, index) => (
               <StepRow
                 key={`${step.tool}-${index}`}
                 step={step}
-                status={stepStatus(index, { phase, stepsDone })}
-                durationMs={durations[index]}
+                status={stepStatus(index, { isRunning, stepsDone })}
+                durationMs={durations[index] ?? 0}
               />
             ))}
           </ol>

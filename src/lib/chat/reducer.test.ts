@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import {
+  EMPTY_GENERATED,
   INITIAL_WORKSPACE,
   workspaceReducer,
   type AskSource,
@@ -287,4 +288,159 @@ test('never mutates its input', () => {
     ),
   ).not.toThrow()
   expect(start).toEqual(INITIAL_WORKSPACE)
+})
+
+describe('model answers', () => {
+  const MODEL: AskSource = { kind: 'model' }
+  const READ = { tool: 'read', arg: 'projects.json' }
+  const asked = () =>
+    run(INITIAL_WORKSPACE, askAction(MODEL, 'What did you build?'))
+
+  test('ask starts an empty generated answer in the steps phase', () => {
+    const next = asked()
+    expect(lastAnswer(next)).toMatchObject({
+      source: MODEL,
+      phase: 'steps',
+      stepsDone: 0,
+      generated: EMPTY_GENERATED,
+    })
+    expect(next.isBusy).toBe(true)
+    expect(next.canvas).toBe(INITIAL_WORKSPACE.canvas)
+  })
+
+  test('steps arrive, then finish with their measured times', () => {
+    const next = run(
+      asked(),
+      { type: 'modelStep', step: READ },
+      { type: 'modelStepDone', durationMs: 120, elapsedMs: 900 },
+    )
+    const answer = lastAnswer(next)
+    expect(answer.generated?.steps).toEqual([READ])
+    expect(answer.stepsDone).toBe(1)
+    expect(answer.generated?.durations).toEqual([120])
+    expect(answer.generated?.workMs).toBe(900)
+    expect(answer.phase).toBe('steps')
+  })
+
+  test('a step done without a running step changes nothing', () => {
+    const start = asked()
+    expect(
+      run(start, { type: 'modelStepDone', durationMs: 1, elapsedMs: 1 }),
+    ).toBe(start)
+  })
+
+  test('the artifact event opens the generating tab with its citations', () => {
+    const citations = [{ artifact: 'projects' as const, anchor: 'lineup' }]
+    const next = run(asked(), {
+      type: 'modelArtifact',
+      artifact: 'projects',
+      citations,
+    })
+    expect(lastAnswer(next).generated).toMatchObject({
+      artifact: 'projects',
+      citations,
+    })
+    expect(next.canvas.generating).toBe('projects')
+    expect(next.canvas.active).toBe(GENERATING_TAB)
+  })
+
+  test('text appends and moves the phase to streaming', () => {
+    const next = run(
+      asked(),
+      { type: 'modelText', delta: 'I built ' },
+      { type: 'modelText', delta: '**two** apps.' },
+    )
+    expect(lastAnswer(next).phase).toBe('streaming')
+    expect(lastAnswer(next).generated?.reply).toBe('I built **two** apps.')
+  })
+
+  test('steps after text keep the streaming phase', () => {
+    const next = run(
+      asked(),
+      { type: 'modelText', delta: 'Let me look. ' },
+      { type: 'modelStep', step: READ },
+    )
+    expect(lastAnswer(next).phase).toBe('streaming')
+    expect(lastAnswer(next).generated?.steps).toEqual([READ])
+    const done = run(next, {
+      type: 'modelStepDone',
+      durationMs: 80,
+      elapsedMs: 300,
+    })
+    expect(lastAnswer(done).stepsDone).toBe(1)
+    expect(lastAnswer(done).phase).toBe('streaming')
+  })
+
+  test('answerDone finishes the answer and opens its artifact', () => {
+    const next = run(
+      asked(),
+      { type: 'modelArtifact', artifact: 'projects', citations: [] },
+      { type: 'modelText', delta: 'Here.' },
+      { type: 'answerDone' },
+    )
+    expect(lastAnswer(next).phase).toBe('done')
+    expect(next.isBusy).toBe(false)
+    expect(next.canvas.tabs).toEqual(['projects'])
+    expect(next.canvas.active).toBe('projects')
+  })
+
+  test('model actions leave a prewritten answer alone', () => {
+    const start = run(INITIAL_WORKSPACE, askAction())
+    expect(run(start, { type: 'modelText', delta: 'x' })).toBe(start)
+    expect(run(start, { type: 'modelStep', step: READ })).toBe(start)
+    expect(run(start, { type: 'modelFailed', source: FALLBACK })).toBe(start)
+  })
+
+  test('a failure becomes the matcher intent, with the notice, still busy', () => {
+    const next = run(
+      asked(),
+      { type: 'modelStep', step: READ },
+      { type: 'modelArtifact', artifact: 'contact', citations: [] },
+      { type: 'modelText', delta: 'Half' },
+      { type: 'modelFailed', source: PROJECTS },
+    )
+    expect(lastAnswer(next)).toEqual({
+      kind: 'assistant',
+      id: 'm2',
+      source: PROJECTS,
+      phase: 'steps',
+      stepsDone: 0,
+      visibleWords: 0,
+      notice: true,
+    })
+    expect(next.isBusy).toBe(true)
+    expect(next.canvas.generating).toBe('projects')
+    expect(next.canvas.active).toBe(GENERATING_TAB)
+  })
+
+  test('a failure into the fallback closes the generating tab', () => {
+    const next = run(
+      asked(),
+      { type: 'modelArtifact', artifact: 'contact', citations: [] },
+      { type: 'modelFailed', source: FALLBACK },
+    )
+    expect(lastAnswer(next)).toMatchObject({
+      source: FALLBACK,
+      phase: 'streaming',
+      notice: true,
+    })
+    expect(next.canvas.generating).toBeNull()
+    expect(next.canvas.active).toBeNull()
+    const done = run(
+      next,
+      { type: 'wordsShown', count: 3 },
+      { type: 'answerDone' },
+    )
+    expect(lastAnswer(done)).toMatchObject({ phase: 'done', notice: true })
+    expect(done.isBusy).toBe(false)
+  })
+
+  test('a finished model answer ignores a late failure', () => {
+    const done = run(
+      asked(),
+      { type: 'modelText', delta: 'Done.' },
+      { type: 'answerDone' },
+    )
+    expect(run(done, { type: 'modelFailed', source: FALLBACK })).toBe(done)
+  })
 })

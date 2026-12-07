@@ -164,7 +164,8 @@
   "chat": {
     "message": {
       "you": "Sen",
-      "sources": "Kaynaklar"
+      "sources": "Kaynaklar",
+      "fallbackNotice": "Canlı yapay zekâ yanıtları şu an duraklatıldı, bu yüzden kayıtlı bir yanıt gösteriliyor."
     },
     "card": {
       "view": "Görüntüle",
@@ -188,7 +189,8 @@
       "placeholder": "Projelerimi, deneyimimi, yeteneklerimi sor… ya da / yaz",
       "busy": "Cevaplıyor — bir saniye…",
       "send": "Gönder",
-      "commands": "Komutları göster"
+      "commands": "Komutları göster",
+      "aiNote": "Yanıtlar bu portfolyodan yapay zekâ ile üretilir ve hatalı olabilir."
     },
     "floating": {
       "label": "Bir soru daha sor",

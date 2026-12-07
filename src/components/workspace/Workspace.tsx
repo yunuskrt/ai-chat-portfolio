@@ -60,7 +60,7 @@ const Workspace = ({
   available,
 }: Props) => {
   const t = useTranslations('workspace')
-  const [{ messages, canvas, isBusy }, actions] = useCopilot()
+  const [{ messages, canvas, isBusy }, actions] = useCopilot(chat)
   const {
     split,
     view,
@@ -127,6 +127,13 @@ const Workspace = ({
     },
     [openChatFromCanvas, actions],
   )
+  const askModelFromCanvas = useCallback(
+    (text: string) => {
+      openChatFromCanvas()
+      actions.askModel(text)
+    },
+    [openChatFromCanvas, actions],
+  )
   const floatingComposer = useMemo(
     () =>
       hasFloating && (
@@ -136,10 +143,19 @@ const Workspace = ({
           isBusy={isBusy}
           inputRef={floatingInput}
           onAsk={askFromCanvas}
+          onAskModel={askModelFromCanvas}
           onOpenChat={openChatFromCanvas}
         />
       ),
-    [hasFloating, chat, cv, isBusy, askFromCanvas, openChatFromCanvas],
+    [
+      hasFloating,
+      chat,
+      cv,
+      isBusy,
+      askFromCanvas,
+      askModelFromCanvas,
+      openChatFromCanvas,
+    ],
   )
 
   useHashArtifact(available, onOpen)
@@ -184,6 +200,7 @@ const Workspace = ({
                 isShortcutOn={canvas.sheet === null && !hasFloating}
                 inputRef={composerInput}
                 onAsk={actions.ask}
+                onAskModel={actions.askModel}
                 onReveal={revealChat}
               />
             }
