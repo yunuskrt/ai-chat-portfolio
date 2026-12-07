@@ -10,9 +10,7 @@ The personal portfolio of **Yunus Kerestecioglu**, software engineer (AI, full-s
 
 Instead of a scrolling page, the site is a **copilot workspace**. Visitors ask questions in a chat; the assistant shows the steps it takes ("searching projects… reading experience… building card"), streams a short answer, and opens the matching section as an **artifact** card. **AI engineering is the primary positioning hook**: the site itself should feel like an AI product.
 
-There is **no LLM and no backend**. Every answer is prewritten and matched on the client, so the site is fast, free to host and never says anything untrue.
-
-A **real LLM mode** is planned as extra feature E04 (§ Extra Features): a model will answer from the same content and turn the site into a real AI agent about Yunus. Until its spec changes the hard constraints, the paragraph above holds.
+Typed questions are answered by a **real model** (E04, OpenAI `gpt-6-luna`, D15) through **one endpoint**, `POST /api/chat`. The model reads Yunus's content through tools and answers only from it. Suggestion chips, follow-up chips and slash commands keep their **prewritten answers** from `chat.json`, and when the model fails or a usage limit hits, the prewritten matcher answers instead (D16). Every page stays static; the endpoint is the only runtime backend.
 
 The site is available in **English (default), Turkish and French**, and in **light and dark** themes.
 
@@ -232,8 +230,9 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 | Styling         | **Tailwind CSS v4**, configured in CSS with `@theme`; CSS Modules only where Tailwind is not enough |
 | UI components   | **Base UI** parts (D01), restyled to the tokens. Signature pieces (chat stream, agent steps, canvas, sheet) are bespoke |
 | Motion          | **CSS only** (D02): keyframes and transitions with a reduced-motion path; no motion library |
-| State           | Pure reducer + custom hook. No store library, no server-data library (there is no server data) |
-| Validation      | **Zod** for content files at build                                                          |
+| State           | Pure reducer + custom hook. No store library, no server-data library (the one model stream is read by the hook) |
+| Validation      | **Zod** for content files at build, and for the chat endpoint's request, events and tool arguments |
+| Model           | **OpenAI** `gpt-6-luna` (D15) through the `openai` SDK and the Responses API, called only by `POST /api/chat` |
 | i18n            | **next-intl**: `[locale]` routing with prefixes, locale detection, `messages/` per locale   |
 | Theme           | Class/attribute on `<html>` set before paint; system default + toggle (implementation picked in the theme phase spec) |
 | Fonts           | `next/font`: **Geist** and **Geist Mono**, `latin-ext` subset (theme.md)                    |
@@ -251,6 +250,7 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 messages/              en.json, tr.json, fr.json (UI copy)
 src/
   app/[locale]/        layout, page (the workspace), not-found
+  app/api/chat/        the chat endpoint (POST, streams NDJSON), the only runtime backend
   app/dev/             dev-only routes (English only)
   i18n/                next-intl routing and request config
   (request proxy)      locale detection + redirect, file named per the bundled Next.js docs
@@ -265,6 +265,7 @@ src/
   lib/
     content/           schemas, loader, derived figures — the only reader of src/content
     chat/              reducer, matcher, timing helpers (pure, unit tested)
+    agent/             server-only: env, prompt, tools, model loop; protocol.ts is shared
     seo/               site URL, metadata, hreflang and JSON-LD builders
   types/               non-content types
 public/                CV PDF, profile photo, project artwork
@@ -273,7 +274,7 @@ public/                CV PDF, profile photo, project artwork
 - The page is a Server Component that loads content once, resolves it for the current locale and passes it down; interactive parts are client components.
 - Localized content is resolved on the server; client components receive plain strings for one locale.
 - `lib/chat` is pure TypeScript with no React, so it is unit tested without mocks.
-- The real LLM mode (E04) is planned to replace only the answer source behind the same intent → reply → artifact shape.
+- The real LLM mode (E04) replaces only the answer source for typed questions, behind the same steps → reply → artifact shape. The model's tools read the same resolved content the page uses (`src/lib/agent/` calls `src/lib/content/`).
 
 ---
 
@@ -301,21 +302,21 @@ Work beyond the original plan, tracked in `todo.md` § Extra Features with their
 
 ## 🔒 Hard Constraints
 
-1. **No runtime backend, database or LLM.** Answers are prewritten and deterministic.
+1. **One runtime backend: the chat endpoint.** `POST /api/chat` is a Route Handler that calls the model (D15) and, from E04b, a counter store (D17). Content stays in `src/content/`; there is no database of content, and every page stays static.
 2. **Every fact comes from `src/content/`.** No name, date, project, figure or answer is typed into a component.
-3. **The chat never invents.** Unmatched input gets the fallback reply; nothing is generated.
+3. **The chat never invents.** The model answers only from `src/content/`, read through its tools, and says so when the content has no answer. Chips and slash commands give the prewritten answers (D16). When the model fails or a limit hits, the prewritten matcher answers, then the fallback.
 4. **Everything is reachable without chatting.** Show everything and the header shortcuts cover every section; content is in the server HTML.
 5. **CV and contact are always one tap away** on every screen size. CV is in the header at every width; Contact is a header button from 1024px and, at every width, one tap away through the Contact chip and `/contact`.
 6. **Desktop and mobile are both first-class**: split workspace above the breakpoint, full-screen chat + bottom sheet below. No horizontal page scroll at 360px.
 7. **Agent steps and streaming are presentation only.** They never block reading: reduced motion shows the result at once.
 8. **Content is validated at build.** Invalid or missing required content fails the build, never the visitor's page.
 9. **User-typed text is treated as text,** never rendered as HTML.
-10. **No secrets in the repo or the client bundle.** The MVP needs no environment variables.
+10. **No secrets in the repo or the client bundle.** The model key and store credentials live only in server environment variables (`.env.local`, Vercel), never `NEXT_PUBLIC_`; the modules that read them import `server-only`.
 11. **Every visible text exists in EN, TR and FR.** UI copy, content and chat replies; a missing translation fails the build. English is the default and the fallback for keyword matching only, never for displayed text.
 12. **Every route is locale-prefixed** (`/en`, `/tr`, `/fr`); `/` only redirects.
 13. **Light and dark are equal.** Every screen and state is checked in both; the stored theme is applied before first paint.
 
-E04 (real LLM mode) will change 1, 3 and 10. Until its spec is written and approved, every constraint holds as written, including for E02 and E03.
+E04 (real LLM mode) rewrote 1, 3 and 10 (E04a).
 
 ---
 

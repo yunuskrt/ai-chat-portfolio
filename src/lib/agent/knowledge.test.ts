@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest'
+import { buildKnowledge } from '@/lib/agent/knowledge'
+import { buildSystemPrompt } from '@/lib/agent/prompt'
+import { getPortfolio, type ResolvedPortfolio } from '@/lib/content/load'
+
+const base = getPortfolio('en')
+
+const withContent = (
+  changes: Partial<ResolvedPortfolio>,
+): ResolvedPortfolio => ({ ...base, ...changes })
+
+describe('buildKnowledge', () => {
+  it('leaves out sections with an empty list', () => {
+    const knowledge = buildKnowledge(withContent({ certificates: [] }))
+    expect(knowledge.sections).not.toContain('certificates')
+    expect(knowledge.sections).toContain('profile')
+    expect(knowledge.sections).toContain('contact')
+  })
+
+  it('never includes the phone number (D06)', () => {
+    const portfolio = withContent({
+      contact: { ...base.contact, phone: '+90 555 000 00 00' },
+    })
+    const contact = buildKnowledge(portfolio).readSection('contact')
+    expect(contact).not.toContain('phone')
+    expect(contact).not.toContain('555')
+    expect(contact).toContain(base.contact.email)
+  })
+
+  it('leaves the photo and CV paths out of the profile', () => {
+    const profile = JSON.parse(buildKnowledge(base).readSection('profile'))
+    expect(profile).not.toHaveProperty('photo')
+    expect(profile).not.toHaveProperty('cv')
+    expect(profile.name).toBe(base.profile.name)
+  })
+
+  it('reads a section as the resolved content for the locale', () => {
+    const tr = getPortfolio('tr')
+    const projects = JSON.parse(buildKnowledge(tr).readSection('projects'))
+    expect(projects[0].summary).toBe(tr.projects[0].summary)
+  })
+})
+
+describe('buildSystemPrompt', () => {
+  it('names every available section and no empty one', () => {
+    const knowledge = buildKnowledge(withContent({ certificates: [] }))
+    const prompt = buildSystemPrompt('en', knowledge)
+    knowledge.sections.forEach((section) => expect(prompt).toContain(section))
+    expect(prompt).not.toMatch(/can read: .*certificates/)
+  })
+
+  it('answers in the page language', () => {
+    const knowledge = buildKnowledge(base)
+    expect(buildSystemPrompt('tr', knowledge)).toContain('answer in Turkish')
+    expect(buildSystemPrompt('fr', knowledge)).toContain('answer in French')
+  })
+
+  it('is the same for every request in a locale (cached input)', () => {
+    const knowledge = buildKnowledge(base)
+    expect(buildSystemPrompt('en', knowledge)).toBe(
+      buildSystemPrompt('en', knowledge),
+    )
+  })
+})
+
+describe('buildSystemPrompt register', () => {
+  const knowledge = buildKnowledge(base)
+
+  it('speaks in the first person, like the prewritten replies', () => {
+    expect(buildSystemPrompt('en', knowledge)).toContain('first person')
+  })
+
+  it('matches the register of chat.json in Turkish and French', () => {
+    expect(buildSystemPrompt('tr', knowledge)).toContain('"sen"')
+    expect(buildSystemPrompt('fr', knowledge)).toContain('"vous"')
+    expect(buildSystemPrompt('en', knowledge)).not.toMatch(/"sen"|"vous"/)
+  })
+})

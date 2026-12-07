@@ -73,7 +73,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 
 - [x] **E02 — Follow-up Chips**: Each answer ends with chips for the next questions, from `chat.json`, in EN, TR, FR.
 - [x] **E03 — More Slash Commands**: `/help` lists the commands, `/theme system|light|dark`, `/lang en|tr|fr`.
-- [ ] **E04 — Real LLM Mode**: A model answers from `src/content/` through one serverless endpoint. → needs D15, D16, D17, D18
+- [ ] 🟡 **E04 — Real LLM Mode**: A model answers from `src/content/` through one serverless endpoint. → needs D15, D16, D17, D18 — partially done: E04b, E04c
 
 ## Part 6 — Launch
 
@@ -90,7 +90,6 @@ Settle each before the phase that needs it. Update the row only when the develop
 
 | ID  | Decision                                  | Options                                                     | Needed by |
 | --- | ----------------------------------------- | ----------------------------------------------------------- | --------- |
-| D15 | LLM provider and model                    | Claude (Anthropic API) · another provider; which model      | E04       |
 | D16 | Prewritten answers in LLM mode            | Kept as the fallback when the model fails or a limit hits · hybrid: chips and slash commands stay prewritten, free text goes to the model · replaced | E04 |
 | D17 | Cost and abuse limits                     | Per-visitor rate limit, daily spend cap, max message length; where the counters live | E04 |
 | D18 | Saying answers come from a model (revisits D12) | A short note near the composer · none, as D12   | E04       |
@@ -113,6 +112,7 @@ Settle each before the phase that needs it. Update the row only when the develop
 | D04 | Hosting | Vercel, with the developer's custom domain; deployment itself in Phase 33 (Phase 28a) |
 | D10 | Analytics | Privacy-friendly: Vercel Web Analytics, cookieless, no consent banner (Phase 28a) |
 | D08 | Artifact URLs and crawlable content | Hash per artifact (`/en#projects`, opened in Phase 27); no separate pages and no Everything page. Every section is in the server HTML in each language, in a hidden Everything copy (Phase 28b) |
+| D15 | LLM provider and model | OpenAI `gpt-6-luna` in development and production. Two OpenAI projects with their own keys: dev with data sharing on (free daily tokens, Build tier after a $5 credit), prod with sharing off. No mock in development: it tests the real model |
 
 ---
 

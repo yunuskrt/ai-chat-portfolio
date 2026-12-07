@@ -16,7 +16,7 @@ src/components/  presentation: renders what lib/ and content/ provide
 - **No visible text in components.** Fixed UI copy (button labels, empty states, aria-labels) comes from `messages/{en,tr,fr}.json` through next-intl. Only proper nouns, tech names and identifiers may be literal.
 - **Only `src/lib/content/` reads `src/content/`.** Components receive typed content through props from the page, never by importing JSON.
 - **The chat engine is pure.** `src/lib/chat/` has no React, no DOM, no timers that decide state; hooks drive it. Timing values (step delay, word interval) are named constants there.
-- **No runtime network calls** for content or answers. If a later phase adds one, it goes behind a single module in `src/lib/`, never inside a component.
+- **One runtime network call: the chat endpoint** (E04). The server side lives in `src/lib/agent/` (`server-only`) behind `src/app/api/chat/route.ts`; the client calls it from one module (`src/lib/agent/client.ts`, E04c), never inside a component. Content is never fetched at runtime.
 
 ## Structure
 
@@ -34,6 +34,8 @@ src/
   hooks/                        custom hooks (use-copilot.ts …)
   lib/content/                  schemas.ts, load.ts, derived figures
   lib/chat/                     reducer.ts, matcher.ts, timing.ts
+  lib/agent/                    server-only model layer (env, prompt, tools, loop); protocol.ts shared
+  app/api/chat/route.ts         the chat endpoint
   types/[feature].ts            non-content types
   app/globals.css               Tailwind v4 and @theme
 ```
@@ -136,7 +138,7 @@ Because `type Props = {}` would otherwise be rejected by `@typescript-eslint/no-
 - Only use `'use client'` when interactivity, hooks, browser APIs, or another client-only requirement is needed.
 - `app/[locale]/page.tsx` is a Server Component: it loads content once through `src/lib/content/`, resolves it for the locale and passes plain strings to the client workspace.
 - The workspace is **one route**. Artifacts, tabs and the sheet are state inside it, not route changes (artifact URLs: open decision D08).
-- Route Handlers only for genuine web needs (`robots`, `sitemap`, OG image). They are not used for chat answers.
+- Route Handlers only for genuine web needs (`robots`, `sitemap`, OG image) and the one chat endpoint, `POST /api/chat` (E04), which streams NDJSON. It sets `maxDuration` but no `runtime` export (Cache Components rejects it).
 - Use `next/font` for fonts and `next/image` for images. Static files (CV, photo) live in `public/`.
 - Follow the bundled Next.js docs referenced by `AGENTS.md`; avoid deprecated APIs.
 
@@ -261,7 +263,8 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 ## Security
 
-- No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. The MVP needs no environment variables.
+- No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. Server-only variables: `OPENAI_API_KEY`, `OPENAI_MODEL` (E04a) and the counter store's credentials (E04b), in `.env.local` (git-ignored) and on Vercel; `.env.example` lists their names, with no secret values (only the model name is filled in). Only `server-only` modules in `src/lib/agent/` read them, validated with Zod.
+- Server logs (`console.error` in the endpoint) never include the key, a token or the visitor's text.
 - External links open with `rel="noopener noreferrer"`.
 - `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static pre-paint `THEME_SCRIPT`, a constant with no content or user data.
 - Personal data shown (email, phone) is only what the content file explicitly contains (phone: D06).

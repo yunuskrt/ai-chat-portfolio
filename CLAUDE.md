@@ -4,7 +4,7 @@ Ask my portfolio anything. In English, Turkish and French, in light and dark.
 
 ## Architecture
 
-One repository, one Next.js app, no backend:
+One repository, one Next.js app, one endpoint:
 
 | Part    | Stack                          | Role                                                                    | Deploys to           |
 | ------- | ------------------------------ | ----------------------------------------------------------------------- | -------------------- |
@@ -12,7 +12,7 @@ One repository, one Next.js app, no backend:
 | Content | JSON in `src/content/`         | Every portfolio fact and every prewritten chat answer, in EN, TR and FR | Bundled with the app |
 | UI copy | `messages/{en,tr,fr}.json`     | Buttons, labels, empty states (next-intl)                               | Bundled with the app |
 
-There is **no server, database or LLM call at runtime**. Answers are prewritten and matched on the client. All content lives in `src/content/` so it can be updated without touching components. A real LLM mode is planned as extra feature E04 (`context/todo.md` § Extra Features); it changes this only once its spec is approved.
+The only runtime backend is **one endpoint, `POST /api/chat`**: it calls the model (OpenAI, D15) for typed questions and answers only from `src/content/` through tools (E04). Chips and slash commands keep their prewritten answers, and the client matcher answers when the model fails or a limit hits (D16). There is no database of content; all content lives in `src/content/` so it can be updated without touching components.
 
 Routes are locale-prefixed (`/en` default, `/tr`, `/fr`); light and dark follow the system with a header toggle.
 
@@ -46,6 +46,7 @@ Dev server runs at http://localhost:3000.
 - Completed work is recorded in `todo.md`, and only by the `/todo` and `/feature` skills
 - Do not edit todo.md file unless you told so via prompt or skill
 - No portfolio fact or chat answer is hardcoded in a component; it comes from `src/content/`
-- No backend, database or LLM call at runtime unless the spec is changed first
+- No runtime backend, database or LLM call beyond the chat endpoint (`src/app/api/chat/`, `src/lib/agent/`) unless the spec is changed first
+- Secrets (model key, store token) only in server env vars, read by `server-only` modules; never `NEXT_PUBLIC_`, never committed
 - Every visible text exists in EN, TR and FR; never add text in one language only
 - Check every UI change in light and dark
