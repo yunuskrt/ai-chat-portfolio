@@ -985,9 +985,9 @@
       "issuer": "LearnKartS (Coursera)",
       "date": "2026-06",
       "purpose": {
-        "en": "To prove I can build agentic AI systems end to end: RAG and MCP chatbots, MCP servers, and the data architecture that runs them in production.",
-        "tr": "Agentic yapay zekâ sistemlerini uçtan uca kurabildiğimi kanıtlamak için: RAG ve MCP tabanlı sohbet botları, MCP sunucuları ve bunları üretimde çalıştıran veri mimarisi.",
-        "fr": "Pour prouver que je sais construire des systèmes d'IA agentique de bout en bout : chatbots RAG et MCP, serveurs MCP et l'architecture de données qui les fait tourner en production."
+        "en": "Building agentic AI systems end to end: RAG and MCP chatbots, MCP servers, and the data architecture behind them in production.",
+        "tr": "Agentic yapay zekâ sistemlerini uçtan uca kurmak: RAG ve MCP tabanlı sohbet botları, MCP sunucuları ve üretimde onları taşıyan veri mimarisi.",
+        "fr": "Construire des systèmes d'IA agentique de bout en bout : chatbots RAG et MCP, serveurs MCP et l'architecture de données qui les porte en production."
       },
       "skills": [
         "Agentic AI",
@@ -1007,9 +1007,9 @@
       "issuer": "Traversy Media",
       "date": "2026-12",
       "purpose": {
-        "en": "To sharpen how I build software with AI coding tools, from planning documents to a production release.",
-        "tr": "Yapay zekâ kodlama araçlarıyla yazılım geliştirme biçimimi, planlama belgelerinden üretime çıkışa kadar güçlendirmek için.",
-        "fr": "Pour affiner ma façon de développer avec des outils de code IA, des documents de planification jusqu'à la mise en production."
+        "en": "How I work with AI coding tools day to day, from planning documents to a production release.",
+        "tr": "Yapay zekâ kodlama araçlarıyla gündelik çalışma biçimim, planlama belgelerinden üretime çıkışa kadar.",
+        "fr": "Ma façon de travailler au quotidien avec les outils de code IA, des documents de planification jusqu'à la mise en production."
       },
       "skills": [
         "AI-assisted development",
