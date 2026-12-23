@@ -20,6 +20,7 @@ const CredentialCard = ({ kind, credential }: Props) => {
   const locale = useLocale()
   const { id, name, issuer, date, level, purpose, skills, image } = credential
   const { pdf, verifyUrl } = credential
+  const caption = `${issuer} · ${formatYear(date, locale)}`
   const actions = [
     ...(pdf ? [{ href: pdf, label: t('viewPdf') }] : []),
     ...(verifyUrl ? [{ href: verifyUrl, label: t('verify') }] : []),
@@ -34,12 +35,14 @@ const CredentialCard = ({ kind, credential }: Props) => {
         kind={kind}
         src={image}
         alt={t(`${kind}.image`, { name })}
+        name={name}
+        caption={caption}
       />
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">
           <h4 className="text-md font-semibold tracking-tight">{name}</h4>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ui text-muted">
-            {`${issuer} · ${formatYear(date, locale)}`}
+            {caption}
             {level && (
               <span className="rounded-xs bg-soft px-2 py-0.5 font-mono text-xs text-muted">
                 {level}

@@ -25,12 +25,18 @@ export const DialogPortal = ({ children }: DialogPortalProps) => {
   return <BaseDialog.Portal>{children}</BaseDialog.Portal>
 }
 
-type DialogBackdropProps = {}
+type DialogBackdropProps = {
+  // A nested dialog draws no backdrop unless forced
+  forceRender?: boolean
+}
 
 // iOS 26+ Safari: an absolute backdrop covers the whole visual viewport
-export const DialogBackdrop = ({}: DialogBackdropProps) => {
+export const DialogBackdrop = ({ forceRender }: DialogBackdropProps) => {
   return (
-    <BaseDialog.Backdrop className="fixed inset-0 min-h-dvh bg-scrim transition-opacity duration-(--duration-base) data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute" />
+    <BaseDialog.Backdrop
+      forceRender={forceRender}
+      className="fixed inset-0 min-h-dvh bg-scrim transition-opacity duration-(--duration-base) data-ending-style:opacity-0 data-starting-style:opacity-0 supports-[-webkit-touch-callout:none]:absolute"
+    />
   )
 }
 

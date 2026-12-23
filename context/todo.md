@@ -76,6 +76,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 - [x] **E04 — Real LLM Mode**: A model answers from `src/content/` through one serverless endpoint. → needs D15, D16, D17, D18
 - [x] **Fix — Education-Only Credentials**: Credentials reads Education and /certs hides until a certificate
 - [x] **E06 — Credentials Showcase**: Certificates and badges from PDFs, with an image, purpose and skills, in Credentials and chat.
+- [x] **Fix — Credential Image Preview**: Clicking a credential image opens it large in a preview dialog
 
 ## Part 6 — Launch
 

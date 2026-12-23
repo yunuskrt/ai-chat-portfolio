@@ -143,7 +143,11 @@
         "title": "Langues parlées"
       },
       "verify": "Vérifier",
-      "viewPdf": "Voir le PDF"
+      "viewPdf": "Voir le PDF",
+      "preview": {
+        "open": "Agrandir {name}",
+        "close": "Fermer"
+      }
     },
     "contact": {
       "title": "Parlons-en",

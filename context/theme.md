@@ -76,7 +76,7 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - **Cards:** section cards with a 16px radius, a 1px line border and at most `shadow-1`. The Summary hero and the contact block are ordinary light cards (18px radius), not dark bands.
 - **Skills:** labelled rows split by hairlines; the AI row is tinted with accent soft. **Figures:** one row split by hairlines, derived from content.
 - **Project cards:** a visual slot with the project's generated line artwork (D11); a card without artwork shows no slot.
-- **Credential cards:** the certificate or badge image on a soft panel at the top (a certificate page fills the width, a badge stays a small square), then name, issuer and year, the purpose, skill pills and View PDF and Verify; two per row once the section card is wide. A missing image hides its panel.
+- **Credential cards:** the certificate or badge image on a soft panel at the top (a certificate page fills the width, a badge stays a small square), then name, issuer and year, the purpose, skill pills and View PDF and Verify; two per row once the section card is wide. Clicking the image opens it large in a preview dialog (name, issuer and year under it; Close, Esc or the scrim close it), on top of the sheet on mobile. A missing image hides its panel.
 - **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then Show everything and Contact (or `…`) and Download CV. Language and appearance live in the settings popover, not the header. CV is the only filled button in the header.
 - **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings (gear) button. Its popover holds Appearance, Language, Show everything and Contact (M09).
 - **Settings popover:** a gear opens it (tooltip and name "Settings"). Rows in claude.ai style, label left and control right, split by hairlines: Appearance (System · Light · Dark icons) and Language (a dropdown of language names). It sits at the right of the chat top row, at the right end of the canvas tab row while the chat is hidden, and in the header on mobile.
@@ -89,6 +89,7 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - Loops: spinner 800ms, caret blink 1000ms, shimmer 1400ms.
 - Script timings: step dwell 250–500ms each, word interval 28ms with a reply capped at about 1.6s, fallback after about 300ms. Named constants, tuned in Phase 25.
 - Citation jump: scroll to the section, then the accent ring fades out.
+- Credential preview: a dialog entrance (200ms fade and scale), instant with reduced motion.
 - View toggle (Phase 34): pane width 240ms ease-out, content fades in after 80ms.
 - Split divider (Phase 35): no motion; the panes follow the pointer, and snap, collapse and reset are instant.
 - Reduced motion: everything appears in its final state, no shimmer, no caret, no slide, instant view swap.

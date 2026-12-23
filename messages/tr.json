@@ -143,7 +143,11 @@
         "title": "Konuştuğum diller"
       },
       "verify": "Doğrula",
-      "viewPdf": "PDF'i görüntüle"
+      "viewPdf": "PDF'i görüntüle",
+      "preview": {
+        "open": "{name} görselini büyüt",
+        "close": "Kapat"
+      }
     },
     "contact": {
       "title": "Konuşalım",

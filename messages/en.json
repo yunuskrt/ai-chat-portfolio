@@ -143,7 +143,11 @@
         "title": "Languages I speak"
       },
       "verify": "Verify",
-      "viewPdf": "View PDF"
+      "viewPdf": "View PDF",
+      "preview": {
+        "open": "View {name} larger",
+        "close": "Close"
+      }
     },
     "contact": {
       "title": "Let's talk",

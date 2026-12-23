@@ -91,7 +91,7 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 | Summary        | `summary.tsx`      | Hero (name, headline, pitch, photo, CV + contact buttons), about, a few derived figures, core stack, "Ask next" buttons |
 | Projects       | `projects.tsx`     | Featured projects first (AI first), generated line artwork (D11), category, summary, stack pills, links, expandable case study |
 | Experience     | `experience.tsx`   | Skills grouped by area (AI marked primary), work timeline with highlights |
-| Credentials    | `credentials.tsx`  | Certificates, then badges, as image cards (purpose, skills, View PDF, Verify), then education. Titled by what exists: "Education", "Certificates and education", "Badges and education" or "Certificates, badges and education" |
+| Credentials    | `credentials.tsx`  | Certificates, then badges, as image cards (purpose, skills, View PDF, Verify; the image opens a larger preview), then education. Titled by what exists: "Education", "Certificates and education", "Badges and education" or "Certificates, badges and education" |
 | Contact        | `contact.tsx`      | Email (copy), LinkedIn, GitHub, other links, CV download                 |
 | Everything     | `everything.tsx`   | All of the above on one page                                             |
 
