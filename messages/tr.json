@@ -93,9 +93,9 @@
       },
       "askNext": {
         "label": "Şunu da sor",
-        "projects": "Yapay zeka projeleri",
+        "projects": "Projeler",
         "experience": "İş deneyimi",
-        "credentials": "Sertifikalar ve eğitim",
+        "credentials": "Eğitim",
         "contact": "İletişim bilgileri"
       }
     },
@@ -103,6 +103,7 @@
       "count": "{count, plural, other {# proje}}",
       "aiFirst": "Önce yapay zeka projeleri",
       "more": "Diğer projeler",
+      "ongoing": "{start} – günümüz",
       "caseStudy": {
         "toggle": "Vaka çalışması",
         "overview": "Genel bakış",

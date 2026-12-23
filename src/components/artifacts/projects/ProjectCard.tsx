@@ -1,10 +1,10 @@
 import React, { type ReactNode } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import CaseStudy from '@/components/artifacts/projects/project-card/CaseStudy'
 import ProjectLinks from '@/components/artifacts/projects/project-card/ProjectLinks'
 import StackPills from '@/components/artifacts/StackPills'
 import { SPAN_ROW } from '@/components/artifacts/styles'
-import { formatYearRange } from '@/lib/content/derived'
+import { formatYear, formatYearRange } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 
 type Props = {
@@ -21,8 +21,13 @@ const PAIRED_ART =
   '@two-col/column:h-44 @two-col/column:w-auto @two-col/column:border-r-0 @two-col/column:border-b'
 
 const ProjectCard = ({ project, artwork, isWide = false }: Props) => {
+  const t = useTranslations('artifacts.projects')
   const locale = useLocale()
   const { id, ai, category, title, start, end, summary, stack, links } = project
+  const dates =
+    end === null
+      ? t('ongoing', { start: formatYear(start, locale) })
+      : formatYearRange(start, end, locale)
   const hasCaseStudy = Boolean(project.overview || project.caseStudy)
 
   return (
@@ -53,7 +58,7 @@ const ProjectCard = ({ project, artwork, isWide = false }: Props) => {
               {category}
             </span>
             <span className="shrink-0 font-mono text-xs text-muted">
-              {formatYearRange(start, end, locale)}
+              {dates}
             </span>
           </div>
           <h4 className="text-xl font-semibold tracking-tight">{title}</h4>

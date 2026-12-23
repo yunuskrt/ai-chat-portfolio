@@ -12,7 +12,8 @@ import { ASK_NEXT, type AskNextId } from '@/lib/chat/suggestions'
 type Props = {}
 
 type AskNextButton = {
-  id: AskNextId
+  slot: AskNextId
+  label?: string
   onClick?: (label: string) => void
 }
 
@@ -23,10 +24,11 @@ const AskNext = ({}: Props) => {
   // Outside the workspace (dev previews) the buttons render inert
   const buttons: AskNextButton[] = workspace
     ? workspace.askNext.map((intent) => ({
-        id: intent.id,
+        slot: intent.slot,
+        label: intent.chipLabel,
         onClick: (label) => workspace.ask(askForIntent(label, intent)),
       }))
-    : ASK_NEXT.map((id) => ({ id }))
+    : ASK_NEXT.map((slot) => ({ slot }))
 
   if (buttons.length === 0) return null
 
@@ -40,16 +42,16 @@ const AskNext = ({}: Props) => {
         aria-label={t('label')}
         className="flex flex-wrap gap-2"
       >
-        {buttons.map(({ id, onClick }) => (
+        {buttons.map(({ slot, label = t(slot), onClick }) => (
           <Button
-            key={id}
+            key={slot}
             variant="secondary"
             className="rounded-full"
             disabled={workspace?.isBusy}
             focusableWhenDisabled
-            onClick={() => onClick?.(t(id))}
+            onClick={() => onClick?.(label)}
           >
-            <ButtonLabel>{t(id)}</ButtonLabel>
+            <ButtonLabel>{label}</ButtonLabel>
             <ArrowRight
               aria-hidden
               className="size-4 text-muted"

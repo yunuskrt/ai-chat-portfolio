@@ -229,6 +229,17 @@ describe('portfolioSchema', () => {
     expectValid(portfolioSchema.safeParse(data))
   })
 
+  test('accepts an ongoing project with a null end', () => {
+    const data = validPortfolio()
+    const [first, second] = data.projects
+    expectValid(
+      portfolioSchema.safeParse({
+        ...data,
+        projects: [{ ...first, end: null }, second],
+      }),
+    )
+  })
+
   test('rejects a role without an id', () => {
     const data = validPortfolio()
     const role: Partial<(typeof data.experience)[number]> = {
@@ -368,6 +379,61 @@ describe('portfolioSchema', () => {
 describe('chatSchema', () => {
   test('accepts a minimal valid chat file', () => {
     expectValid(chatSchema.safeParse(validChat()))
+  })
+
+  const withIntent = (changes: Record<string, unknown>) => {
+    const chat = validChat()
+    return { ...chat, intents: [{ ...validIntent(), ...changes }] }
+  }
+
+  test.each([
+    { artifact: 'projects', derive: 'featured' },
+    { artifact: 'projects', derive: 'ai' },
+    { artifact: 'experience', derive: 'latest-role' },
+  ])('accepts the derived citation $derive', (citation) => {
+    expectValid(chatSchema.safeParse(withIntent({ citations: [citation] })))
+  })
+
+  test.each([
+    { artifact: 'experience', derive: 'featured' },
+    { artifact: 'projects', derive: 'latest-role' },
+    { artifact: 'projects', derive: 'newest' },
+    { artifact: 'projects', derive: 'ai', anchor: 'project-one' },
+  ])('rejects the citation %o', (citation) => {
+    expectInvalid(chatSchema.safeParse(withIntent({ citations: [citation] })))
+  })
+
+  test('accepts a condition and a variant', () => {
+    const intent = {
+      when: 'ai-projects',
+      variants: [
+        {
+          when: 'certificates',
+          chipLabel: l('variant chip'),
+          reply: l('variant reply'),
+          citations: [{ artifact: 'projects', derive: 'featured' }],
+        },
+      ],
+    }
+    expectValid(chatSchema.safeParse(withIntent(intent)))
+  })
+
+  test('rejects an unknown condition', () => {
+    expectInvalid(chatSchema.safeParse(withIntent({ when: 'badges' })), [
+      'intents',
+      0,
+      'when',
+    ])
+    const variants = [{ when: 'badges', reply: l('reply') }]
+    expectInvalid(chatSchema.safeParse(withIntent({ variants })))
+  })
+
+  test('accepts companies as a keyword source, nothing else', () => {
+    expectValid(chatSchema.safeParse(withIntent({ keywordsFrom: 'companies' })))
+    expectInvalid(
+      chatSchema.safeParse(withIntent({ keywordsFrom: 'projects' })),
+      ['intents', 0, 'keywordsFrom'],
+    )
   })
 
   test('rejects a chat file without a help answer', () => {

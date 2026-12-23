@@ -77,7 +77,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 
 ## Part 6 — Launch
 
-- [ ] **Phase 31 — Real Content (manual)**: Updated CV, photo and avatar, project artwork, AI projects and skills, certificates in EN, TR, FR.
+- [ ] 🟡 **Phase 31 — Real Content (manual)**: Updated CV, photo and avatar, project artwork, AI projects and skills, certificates in EN, TR, FR. — partially done: 31b (real content) left
 - [ ] **E01 — Project Questions**: "Tell me about X" opens Projects at that project's card and highlights it. → needs 31
 - [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR, E01–E04 (model mocked).
 - [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch, model key and limits for E04. → needs D04, E04

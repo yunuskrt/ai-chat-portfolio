@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'vitest'
+import chatData from '@/content/chat.json'
+import portfolioData from '@/content/portfolio.json'
 import type { Locale } from '@/i18n/locales'
 import {
   MIN_PREFIX_LENGTH,
@@ -6,7 +8,8 @@ import {
   type MatchableIntent,
 } from '@/lib/chat/matcher'
 import { normalizeText } from '@/lib/chat/normalize'
-import { getChat } from '@/lib/content/load'
+import { getChat, getPortfolio, resolveChat } from '@/lib/content/load'
+import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
 
 type Fixture = MatchableIntent & { id: string }
 
@@ -275,6 +278,50 @@ describe.each<Locale>(['en', 'tr', 'fr'])(
         expect(result.kind === 'intent' && result.intent.id).toBe(item.id)
       })
       expect(matchInput('/cv', intents, locale)).toEqual({ kind: 'cv' })
+    })
+  },
+)
+
+// Company names come from portfolio.json, so none is typed in chat.json
+const COMPANY_QUESTIONS: Record<Locale, (company: string) => string> = {
+  en: (company) => `What did you do at ${company}?`,
+  tr: (company) => `${company}'te neler yaptın?`,
+  fr: (company) => `Qu'avez-vous fait chez ${company} ?`,
+}
+
+describe.each<Locale>(['en', 'tr', 'fr'])(
+  'company questions in %s',
+  (locale) => {
+    const ask = COMPANY_QUESTIONS[locale]
+
+    test.each(getPortfolio('en').experience.map(({ company }) => company))(
+      'sends a question about %s to experience',
+      (company) => {
+        const result = matchInput(ask(company), getChat(locale).intents, locale)
+        expect(result.kind === 'intent' && result.intent.id).toBe('experience')
+      },
+    )
+
+    test('matches a company added to the content later', () => {
+      const portfolio = portfolioSchema.parse(portfolioData)
+      const [latest] = portfolio.experience
+      const content = {
+        ...portfolio,
+        experience: [
+          { ...latest, id: 'northwind', company: 'Northwind Labs' },
+          ...portfolio.experience,
+        ],
+      }
+      const { intents } = resolveChat(
+        chatSchema.parse(chatData),
+        content,
+        locale,
+      )
+      const result = matchInput(ask('Northwind Labs'), intents, locale)
+      expect(result.kind === 'intent' && result.intent.id).toBe('experience')
+      expect(
+        matchInput(ask('Northwind Labs'), getChat(locale).intents, locale),
+      ).toEqual({ kind: 'fallback' })
     })
   },
 )

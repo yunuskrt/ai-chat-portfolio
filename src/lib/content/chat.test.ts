@@ -4,10 +4,28 @@ import chat from '@/content/chat.json'
 import portfolio from '@/content/portfolio.json'
 import { LOCALES } from '@/i18n/locales'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
-import { checkChat, getChat } from '@/lib/content/load'
+import { matchInput } from '@/lib/chat/matcher'
+import { meetsCondition } from '@/lib/content/chat-derive'
+import { checkChat, getChat, resolveChat } from '@/lib/content/load'
 import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
 
 const parsed = chatSchema.parse(chat)
+const content = portfolioSchema.parse(portfolio)
+
+const withAiProject = {
+  ...content,
+  projects: content.projects.map((project, index) =>
+    index === 0 ? { ...project, ai: true } : project,
+  ),
+}
+
+const WORD_EDGE = '[^\\p{L}\\p{N}]'
+
+const namesFact = (text: string, fact: string) =>
+  new RegExp(
+    `(^|${WORD_EDGE})${fact.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(${WORD_EDGE}|$)`,
+    'iu',
+  ).test(text)
 
 const SLASH_COMMANDS = [
   '/summary',
@@ -64,9 +82,12 @@ describe('chat.json', () => {
     expect(parsed.help.reply[locale].trim()).not.toBe('')
   })
 
-  test('keeps every intent while the portfolio has all its sections', () => {
+  test('keeps every intent whose sections and condition hold', () => {
+    const shown = parsed.intents.filter(
+      ({ when }) => when === undefined || meetsCondition(when, content),
+    )
     expect(getChat('en').intents.map((intent) => intent.id)).toEqual(
-      parsed.intents.map((intent) => intent.id),
+      shown.map((intent) => intent.id),
     )
   })
 
@@ -128,9 +149,90 @@ describe('chat.json', () => {
     })
   })
 
-  test('has no AI intent until AI projects exist', () => {
-    const keywords = parsed.intents.flatMap((intent) => intent.keywords.en)
-    expect(parsed.intents.map((intent) => intent.id)).not.toContain('ai')
-    expect(keywords).not.toContain('ai')
+  test('shows the AI intent first only while a project is AI', () => {
+    const ids = (source: typeof content) =>
+      resolveChat(parsed, source, 'en').intents.map((intent) => intent.id)
+    const noAi = {
+      ...content,
+      projects: content.projects.map((project) => ({ ...project, ai: false })),
+    }
+    expect(ids(noAi)).not.toContain('ai-projects')
+    expect(ids(withAiProject)[0]).toBe('ai-projects')
+  })
+
+  test.each(LOCALES)(
+    'sends every AI keyword to the AI intent in %s',
+    (locale) => {
+      const { intents } = resolveChat(parsed, withAiProject, locale)
+      const ai = intents.find((intent) => intent.id === 'ai-projects')
+      ai?.keywords.local.forEach((keyword) => {
+        const match = matchInput(keyword, intents, locale)
+        expect(match.kind === 'intent' && match.intent.id, keyword).toBe(
+          'ai-projects',
+        )
+      })
+    },
+  )
+
+  test('names certificates in the credentials chip once one exists', () => {
+    const certificate = {
+      name: 'Certificate',
+      issuer: 'Issuer',
+      date: '2024-02',
+      verifyUrl: 'https://issuer.example/verify/1',
+    }
+    const chip = (source: typeof content) =>
+      resolveChat(parsed, source, 'en').intents.find(
+        (intent) => intent.id === 'credentials',
+      )
+    expect(chip(content)?.citations).not.toContainEqual({
+      artifact: 'credentials',
+      anchor: 'certificates',
+    })
+    const withCertificate = chip({ ...content, certificates: [certificate] })
+    expect(withCertificate?.chipLabel).not.toBe(chip(content)?.chipLabel)
+    expect(withCertificate?.citations).toContainEqual({
+      artifact: 'credentials',
+      anchor: 'certificates',
+    })
+  })
+
+  test('names no project, role or company from the portfolio', () => {
+    const facts = [
+      ...content.projects.flatMap(({ id, title }) => [id, title]),
+      ...content.experience.flatMap(({ id, company }) => [id, company]),
+    ]
+    const texts = [
+      parsed.intro,
+      parsed.fallback,
+      parsed.help.reply,
+      ...parsed.intents.flatMap(({ reply, chipLabel, followUps = [] }) => [
+        reply,
+        ...(chipLabel ? [chipLabel] : []),
+        ...followUps.map(({ question }) => question),
+      ]),
+      ...parsed.intents.flatMap(({ variants = [] }) =>
+        variants.flatMap(({ reply, chipLabel }) =>
+          [reply, chipLabel].filter((text) => text !== undefined),
+        ),
+      ),
+    ].flatMap((text) => LOCALES.map((locale) => text[locale]))
+    const words = parsed.intents.flatMap(
+      ({ keywords, citations, variants }) => [
+        ...LOCALES.flatMap((locale) => keywords[locale]),
+        ...[
+          ...citations,
+          ...(variants ?? []).flatMap((v) => v.citations ?? []),
+        ].flatMap((citation) =>
+          'anchor' in citation ? [citation.anchor] : [],
+        ),
+      ],
+    )
+    facts.forEach((fact) => {
+      texts.forEach((text) => expect(namesFact(text, fact), text).toBe(false))
+      words.forEach((word) =>
+        expect(word.toLowerCase(), fact).not.toBe(fact.toLowerCase()),
+      )
+    })
   })
 })

@@ -10,7 +10,7 @@ export type WorkspaceActions = {
   open: (artifact: ArtifactId) => void
   ask: (request: AskRequest) => void
   isBusy: boolean
-  askNext: (AskableIntent & { id: AskNextId })[]
+  askNext: (AskableIntent & { slot: AskNextId; chipLabel?: string })[]
   toggleView: (pane: SplitPane) => void
 }
 

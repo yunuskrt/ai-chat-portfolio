@@ -23,6 +23,8 @@ import {
 
 const raw = portfolioSchema.parse(portfolioData)
 
+const ACME = { id: 'acme', company: 'Acme', start: '2024-01', end: null }
+
 const hasLocalized = (value: unknown): boolean => {
   if (isLocalized(value)) return true
   if (Array.isArray(value)) return value.some(hasLocalized)
@@ -149,7 +151,7 @@ const sampleChat = (intents: Intent[]): Chat => ({
 const CONTENT = {
   profile: { spokenLanguages: [] },
   skills: [{}],
-  experience: [{ id: 'acme' }],
+  experience: [ACME],
   projects: [],
   education: [{}],
   certificates: [],
@@ -201,6 +203,45 @@ describe('checkChat', () => {
     },
   )
 
+  test('checks variant anchors only while the variant applies', () => {
+    const chat = sampleChat([
+      intent({
+        id: 'credentials',
+        artifact: 'credentials',
+        citations: [{ artifact: 'credentials', anchor: 'education' }],
+        variants: [
+          {
+            when: 'certificates',
+            citations: [{ artifact: 'credentials', anchor: 'certificates' }],
+          },
+        ],
+      }),
+    ])
+    expect(() => checkChat(chat, CONTENT)).not.toThrow()
+    const withCertificate = { ...CONTENT, certificates: [{}] }
+    expect(() => checkChat(chat, withCertificate)).not.toThrow()
+    const noEducation = { ...withCertificate, education: [] }
+    expect(() =>
+      checkChat(
+        sampleChat([intent({ ...chat.intents[0], variants: undefined })]),
+        noEducation,
+      ),
+    ).toThrow(/credentials has no anchor "education"/)
+  })
+
+  test('skips the citations of an intent whose condition fails', () => {
+    const chat = sampleChat([
+      intent({
+        id: 'ai-projects',
+        artifact: 'projects',
+        when: 'ai-projects',
+        citations: [{ artifact: 'projects', anchor: 'gone' }],
+      }),
+    ])
+    const withProject = { ...CONTENT, projects: [{ id: 'alpha' }] }
+    expect(() => checkChat(chat, withProject)).not.toThrow()
+  })
+
   test('skips the citations of intents for unavailable artifacts', () => {
     const chat = sampleChat([
       intent({
@@ -242,7 +283,7 @@ describe('resolveChat', () => {
     const full = {
       profile: { spokenLanguages: [{}] },
       skills: [{}],
-      experience: [{ id: 'acme' }],
+      experience: [ACME],
       projects: [{ id: 'alpha' }],
       education: [{}],
       certificates: [{}],
@@ -303,6 +344,91 @@ describe('resolveChat', () => {
   test('uses the English list twice in English', () => {
     const { keywords } = resolveChat(chat, CONTENT, 'en').intents[0]
     expect(keywords).toEqual({ local: ['mail'], en: ['mail'] })
+  })
+
+  describe('content-derived parts', () => {
+    const projects = [
+      { id: 'alpha', featured: true },
+      { id: 'beta', ai: true },
+    ]
+    const source = { ...CONTENT, projects }
+
+    test('resolves derived citations to anchors', () => {
+      const chat = sampleChat([
+        intent({
+          id: 'projects',
+          artifact: 'projects',
+          citations: [{ artifact: 'projects', derive: 'featured' }],
+        }),
+        intent({
+          id: 'experience',
+          artifact: 'experience',
+          citations: [{ artifact: 'experience', derive: 'latest-role' }],
+        }),
+      ])
+      const [shown, roles] = resolveChat(chat, source, 'en').intents
+      expect(shown.citations).toEqual([
+        { artifact: 'projects', anchor: 'alpha' },
+      ])
+      expect(roles.citations).toEqual([
+        { artifact: 'experience', anchor: 'acme' },
+      ])
+    })
+
+    test('drops an intent whose condition fails, with its follow-ups', () => {
+      const chat = sampleChat([
+        intent({
+          id: 'ai-projects',
+          artifact: 'projects',
+          when: 'ai-projects',
+        }),
+        intent({
+          id: 'contact',
+          followUps: [{ intent: 'ai-projects', question: L('ai') }],
+        }),
+      ])
+      const noAi = { ...CONTENT, projects: [{ id: 'alpha' }] }
+      const hidden = resolveChat(chat, noAi, 'en').intents
+      expect(hidden.map((i) => i.id)).toEqual(['contact'])
+      expect(hidden[0].followUps).toEqual([])
+      const shown = resolveChat(chat, source, 'en').intents
+      expect(shown.map((i) => i.id)).toEqual(['ai-projects', 'contact'])
+    })
+
+    test.each(LOCALES)('applies a holding variant in %s', (locale) => {
+      const chat = sampleChat([
+        intent({
+          id: 'credentials',
+          artifact: 'credentials',
+          chipLabel: L('education'),
+          chipOrder: 0,
+          variants: [{ when: 'certificates', chipLabel: L('both') }],
+        }),
+      ])
+      const withCertificate = { ...CONTENT, certificates: [{}] }
+      const [plain] = resolveChat(chat, CONTENT, locale).intents
+      const [both] = resolveChat(chat, withCertificate, locale).intents
+      expect(plain.chipLabel).toBe(`education ${locale}`)
+      expect(both.chipLabel).toBe(`both ${locale}`)
+      expect(both).not.toHaveProperty('variants')
+    })
+
+    test('adds company names to both keyword lists once', () => {
+      const chat = sampleChat([
+        intent({
+          id: 'experience',
+          artifact: 'experience',
+          keywords: { en: ['work', 'acme'], tr: ['iş'], fr: ['travail'] },
+          keywordsFrom: 'companies',
+        }),
+      ])
+      const [tr] = resolveChat(chat, CONTENT, 'tr').intents
+      expect(tr.keywords).toEqual({
+        local: ['iş', 'acme'],
+        en: ['work', 'acme'],
+      })
+      expect(tr).not.toHaveProperty('keywordsFrom')
+    })
   })
 
   describe('follow-ups', () => {

@@ -69,9 +69,14 @@ describe('listAskNext', () => {
     expect(ids(asks)).toEqual(['projects', 'contact'])
   })
 
-  test('keeps the whole intent', () => {
+  test('keeps the whole intent and names its slot', () => {
     const [ask] = listAskNext([{ id: 'projects', reply: 'R' }])
-    expect(ask).toEqual({ id: 'projects', reply: 'R' })
+    expect(ask).toEqual({ id: 'projects', reply: 'R', slot: 'projects' })
+  })
+
+  test('fills the projects slot with AI projects while they show', () => {
+    const asks = listAskNext([{ id: 'projects' }, { id: 'ai-projects' }])
+    expect(asks).toEqual([{ id: 'ai-projects', slot: 'projects' }])
   })
 
   test('drops credentials when that section is empty', () => {
@@ -279,6 +284,23 @@ describe('listFollowUps', () => {
   test('a running model answer has no follow-ups', () => {
     const running = modelAnswer('m1', 'projects', 'streaming')
     expect(listFollowUps([running], INTENTS)).toBeNull()
+  })
+
+  test('a model answer prefers the intent named after its artifact', () => {
+    const intents = [
+      {
+        id: 'ai-projects',
+        artifact: 'projects' as const,
+        followUps: [{ intent: 'contact', question: 'AI?' }],
+      },
+      ...INTENTS,
+    ]
+    const messages = [question('m1'), modelAnswer('m2', 'projects')]
+    const followUps = listFollowUps(messages, intents)
+    expect(followUps?.chips.map(({ chipLabel }) => chipLabel)).toEqual([
+      'Where?',
+      'How?',
+    ])
   })
 
   test('a model answer counts as answering its artifact intent', () => {

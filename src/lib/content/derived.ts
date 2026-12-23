@@ -151,15 +151,17 @@ const monthFormatter = (locale: Locale) =>
 export const formatMonth = (month: string, locale: Locale): string =>
   monthFormatter(locale).format(toUtcDate(month))
 
+const yearFormatter = (locale: Locale) =>
+  new Intl.DateTimeFormat(locale, { year: 'numeric', timeZone: 'UTC' })
+
+export const formatYear = (month: string, locale: Locale): string =>
+  yearFormatter(locale).format(toUtcDate(month))
+
 export const formatYearRange = (
   start: string,
   end: string,
   locale: Locale,
-): string =>
-  new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).formatRange(toUtcDate(start), toUtcDate(end))
+): string => yearFormatter(locale).formatRange(toUtcDate(start), toUtcDate(end))
 
 export const formatMonthRange = (
   start: string,

@@ -168,6 +168,7 @@ Because `type Props = {}` would otherwise be rejected by `@typescript-eslint/no-
 - `src/lib/content/load.ts` parses the JSON files with those schemas at build and exports typed content. Invalid content throws, so the build fails, never the page.
 - Derived values (project count, sorted featured projects, date labels) are helpers in `src/lib/content/`, unit tested.
 - Chat intents are validated too: every `artifact` and citation `anchor` must exist in the content, and every intent has keywords in all three languages. A test checks it.
+- `chat.json` names no portfolio fact: no project, role or company in a reply, keyword or fixed anchor (a test checks it). Anything that depends on content is derived in `src/lib/content/chat-derive.ts` (citation rules, `keywordsFrom`, `when` conditions, variants), so a content edit never needs a `chat.json` edit.
 - The matcher normalizes text per locale (`toLocaleLowerCase` with the locale, so Turkish `İ/ı` work; accents folded for matching only).
 
 ## State

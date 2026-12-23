@@ -9,6 +9,7 @@ import {
   formatMonth,
   formatMonthRange,
   formatUrlLabel,
+  formatYear,
   formatYearRange,
   getAvailableArtifacts,
   getCoreStack,
@@ -286,6 +287,12 @@ describe('getLinkKind', () => {
     ['https://github.io.example/page', 'demo'],
   ] as const)('%s → %s', (url, kind) => {
     expect(getLinkKind(url)).toBe(kind)
+  })
+})
+
+describe('formatYear', () => {
+  test.each(LOCALES)('shows the year of a month in %s', (locale) => {
+    expect(formatYear('2025-09', locale)).toBe('2025')
   })
 })
 

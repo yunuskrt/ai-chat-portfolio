@@ -174,7 +174,9 @@ Profile      { name, fullName, headline: L, location: L, pitch: L, bio: L,
 SkillGroup   { area: L, primary?: boolean, items: string[] }   // tech names stay as-is
 Experience   { id, company, url, role: L, type: L, start: 'YYYY-MM', end: 'YYYY-MM' | null,
                location: L, summary: L, highlights: L[], tags: string[] }
-Project      { id, category: L, featured?: boolean, ai?: boolean, title, start, end, summary: L,
+Project      { id, category: L, featured?: boolean, ai?: boolean, title,
+               start, end: 'YYYY-MM' | null,           // null: ongoing (31a)
+               summary: L,
                overview?: L, caseStudy?: { problem: L, approach: L, result: L },
                stack: string[], links: { label: L, url }[] }
 Education    { school: L, degree: L, location: L, start, end, url }
@@ -189,13 +191,23 @@ Contact      { email, phone?, location: L, links: { label, url }[] }
 ```ts
 ArtifactId   'summary' | 'projects' | 'experience' | 'credentials'
              | 'contact' | 'everything'
+Condition    'ai-projects' | 'certificates'   // true when content has one (31a)
+Citation     { artifact: ArtifactId, anchor: string }          // fixed
+           | { artifact: 'projects', derive: 'featured' | 'ai' } // from content
+           | { artifact: 'experience', derive: 'latest-role' }
 Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
                keywords: { en: string[]; tr: string[]; fr: string[] },
+               keywordsFrom?: 'companies',     // adds company names (31a)
                steps: { tool, arg }[],         // identifiers, not translated
                reply: L,                       // may contain **bold** and `code`
-               citations: { artifact: ArtifactId, anchor: string }[],
-               followUps?: { intent: string, question: L }[] }  // at most 3 (E02)
+               citations: Citation[],
+               followUps?: { intent: string, question: L }[],  // at most 3 (E02)
+               when?: Condition,               // hidden while false (31a)
+               variants?: { when: Condition, chipLabel?: L, reply?: L,
+                            citations?: Citation[] }[] }  // first holding wins
 ```
+
+`chat.json` names no portfolio fact (31a): no project, role or company appears in a reply, keyword or fixed anchor, and a test enforces it. Whatever depends on content is derived when the chat resolves: a derived citation picks up to three projects (featured, or AI, in display order) or the latest role; `keywordsFrom` adds company names; `when` hides an intent such as AI projects while no project is AI; a variant swaps the credentials chip and reply once a certificate exists. The Summary's "Ask next" buttons take their labels from these chips, and the projects slot shows AI projects when they exist.
 
 Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`), the `help` answer (`{ reply: L, steps }`, E03) and the assistant `avatar` (a public path, shown on assistant messages). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.
 

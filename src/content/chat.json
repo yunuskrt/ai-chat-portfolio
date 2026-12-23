@@ -20,10 +20,78 @@
   },
   "intents": [
     {
+      "id": "ai-projects",
+      "artifact": "projects",
+      "chipLabel": {
+        "en": "AI projects",
+        "tr": "Yapay zeka projeleri",
+        "fr": "Projets IA"
+      },
+      "chipOrder": 0,
+      "keywords": {
+        "en": [
+          "ai project",
+          "ai app",
+          "artificial intelligence",
+          "llm",
+          "agent",
+          "rag",
+          "machine learning"
+        ],
+        "tr": ["ai proje", "yapay zeka proje", "llm", "ajan"],
+        "fr": [
+          "projet ia",
+          "projets ia",
+          "intelligence artificielle",
+          "llm",
+          "agent"
+        ]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "ai" },
+        { "tool": "read", "arg": "projects.json" },
+        { "tool": "filter", "arg": "ai" },
+        { "tool": "render", "arg": "projects.tsx" }
+      ],
+      "reply": {
+        "en": "Here are my **AI projects**, built around models and agents.",
+        "tr": "İşte **yapay zeka projelerim**; modeller ve ajanlar üzerine kurulu.",
+        "fr": "Voici mes **projets IA**, construits autour de modèles et d'agents."
+      },
+      "citations": [{ "artifact": "projects", "derive": "ai" }],
+      "followUps": [
+        {
+          "intent": "skills",
+          "question": {
+            "en": "What's your tech stack?",
+            "tr": "Hangi teknolojileri kullanıyorsun?",
+            "fr": "Quelles technologies utilisez-vous ?"
+          }
+        },
+        {
+          "intent": "experience",
+          "question": {
+            "en": "Where have you worked?",
+            "tr": "Nerelerde çalıştın?",
+            "fr": "Où avez-vous travaillé ?"
+          }
+        },
+        {
+          "intent": "contact",
+          "question": {
+            "en": "How can I reach you?",
+            "tr": "Sana nasıl ulaşabilirim?",
+            "fr": "Comment vous contacter ?"
+          }
+        }
+      ],
+      "when": "ai-projects"
+    },
+    {
       "id": "projects",
       "artifact": "projects",
       "chipLabel": { "en": "Projects", "tr": "Projeler", "fr": "Projets" },
-      "chipOrder": 0,
+      "chipOrder": 1,
       "slash": "/projects",
       "keywords": {
         "en": [
@@ -56,11 +124,7 @@
         "tr": "İşte projelerim, **öne çıkanlar önce**. Teknolojileri ve bağlantıları için bir karta göz at.",
         "fr": "Voici mes projets, **les projets phares d'abord**. Ouvrez une carte pour voir sa stack et ses liens."
       },
-      "citations": [
-        { "artifact": "projects", "anchor": "lineup" },
-        { "artifact": "projects", "anchor": "watchlist-picker" },
-        { "artifact": "projects", "anchor": "diplomatic-interactions" }
-      ],
+      "citations": [{ "artifact": "projects", "derive": "featured" }],
       "followUps": [
         {
           "intent": "experience",
@@ -96,7 +160,7 @@
         "tr": "İş deneyimi",
         "fr": "Expérience"
       },
-      "chipOrder": 1,
+      "chipOrder": 2,
       "slash": "/experience",
       "keywords": {
         "en": [
@@ -108,11 +172,7 @@
           "companies",
           "employer",
           "role",
-          "intern",
-          "improva",
-          "siemens",
-          "sabancidx",
-          "sap"
+          "intern"
         ],
         "tr": [
           "deneyim",
@@ -137,6 +197,7 @@
           "stage"
         ]
       },
+      "keywordsFrom": "companies",
       "steps": [
         { "tool": "search_knowledge", "arg": "experience" },
         { "tool": "read", "arg": "experience.json" },
@@ -144,13 +205,13 @@
         { "tool": "render", "arg": "experience.tsx" }
       ],
       "reply": {
-        "en": "Here's my work timeline, **current role first**, with highlights from each position.",
-        "tr": "İşte iş geçmişim; **güncel pozisyonum en üstte**, her rolün öne çıkanlarıyla birlikte.",
-        "fr": "Voici mon parcours professionnel, **le poste actuel en premier**, avec les points forts de chaque poste."
+        "en": "Here's my work timeline, **most recent first**, with highlights from each position.",
+        "tr": "İşte iş geçmişim; **en yenisi en üstte**, her rolün öne çıkanlarıyla birlikte.",
+        "fr": "Voici mon parcours professionnel, **du plus récent au plus ancien**, avec les points forts de chaque poste."
       },
       "citations": [
         { "artifact": "experience", "anchor": "experience" },
-        { "artifact": "experience", "anchor": "improva" }
+        { "artifact": "experience", "derive": "latest-role" }
       ],
       "followUps": [
         {
@@ -183,7 +244,7 @@
       "id": "skills",
       "artifact": "experience",
       "chipLabel": { "en": "Skills", "tr": "Yetenekler", "fr": "Compétences" },
-      "chipOrder": 2,
+      "chipOrder": 3,
       "keywords": {
         "en": [
           "skill",
@@ -220,9 +281,9 @@
         { "tool": "render", "arg": "experience.tsx" }
       ],
       "reply": {
-        "en": "Here are my skills grouped by area, with **AI engineering** first.",
-        "tr": "Yeteneklerimi alana göre grupladım, **yapay zeka mühendisliği** en başta.",
-        "fr": "Voici mes compétences regroupées par domaine, avec l'**ingénierie IA** en premier."
+        "en": "Here are my skills grouped by area, with my **main area** first.",
+        "tr": "Yeteneklerimi alana göre grupladım, **ana alanım** en başta.",
+        "fr": "Voici mes compétences regroupées par domaine, avec mon **domaine principal** en premier."
       },
       "citations": [{ "artifact": "experience", "anchor": "skills" }],
       "followUps": [
@@ -256,7 +317,7 @@
       "id": "credentials",
       "artifact": "credentials",
       "chipLabel": { "en": "Education", "tr": "Eğitim", "fr": "Formation" },
-      "chipOrder": 3,
+      "chipOrder": 4,
       "slash": "/certs",
       "keywords": {
         "en": [
@@ -342,13 +403,32 @@
             "fr": "Comment vous contacter ?"
           }
         }
+      ],
+      "variants": [
+        {
+          "when": "certificates",
+          "chipLabel": {
+            "en": "Certificates and education",
+            "tr": "Sertifikalar ve eğitim",
+            "fr": "Certificats et formation"
+          },
+          "reply": {
+            "en": "Here are my certificates and education, along with the languages I speak.",
+            "tr": "İşte sertifikalarım, eğitim geçmişim ve konuştuğum diller.",
+            "fr": "Voici mes certificats et ma formation, ainsi que les langues que je parle."
+          },
+          "citations": [
+            { "artifact": "credentials", "anchor": "certificates" },
+            { "artifact": "credentials", "anchor": "education" }
+          ]
+        }
       ]
     },
     {
       "id": "contact",
       "artifact": "contact",
       "chipLabel": { "en": "Contact", "tr": "İletişim", "fr": "Contact" },
-      "chipOrder": 4,
+      "chipOrder": 5,
       "slash": "/contact",
       "keywords": {
         "en": [

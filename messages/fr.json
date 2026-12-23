@@ -93,9 +93,9 @@
       },
       "askNext": {
         "label": "À demander ensuite",
-        "projects": "Projets IA",
+        "projects": "Projets",
         "experience": "Expérience professionnelle",
-        "credentials": "Certificats et formation",
+        "credentials": "Formation",
         "contact": "Coordonnées"
       }
     },
@@ -103,6 +103,7 @@
       "count": "{count, plural, one {# projet} other {# projets}}",
       "aiFirst": "Projets IA en premier",
       "more": "Autres projets",
+      "ongoing": "{start} – aujourd'hui",
       "caseStudy": {
         "toggle": "Étude de cas",
         "overview": "Aperçu",

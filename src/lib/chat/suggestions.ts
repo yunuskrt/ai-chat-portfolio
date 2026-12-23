@@ -4,7 +4,7 @@ import type { ArtifactId } from '@/lib/content/schemas'
 
 export const FALLBACK_CHIP_COUNT = 3
 
-// Intent ids match these artifact ids, as do the askNext message keys
+// Slot ids match the askNext message keys, the fallback labels
 export const ASK_NEXT = [
   'projects',
   'experience',
@@ -14,12 +14,22 @@ export const ASK_NEXT = [
 
 export type AskNextId = (typeof ASK_NEXT)[number]
 
+// A slot shows the first of its intents that the content keeps
+const ASK_NEXT_INTENTS: Record<AskNextId, readonly string[]> = {
+  projects: ['ai-projects', 'projects'],
+  experience: ['experience'],
+  credentials: ['credentials'],
+  contact: ['contact'],
+}
+
 export const listAskNext = <T extends Pick<ResolvedIntent, 'id'>>(
   intents: readonly T[],
-): (T & { id: AskNextId })[] =>
-  ASK_NEXT.flatMap((id) => {
-    const intent = intents.find((candidate) => candidate.id === id)
-    return intent ? [{ ...intent, id }] : []
+): (T & { slot: AskNextId })[] =>
+  ASK_NEXT.flatMap((slot) => {
+    const intent = ASK_NEXT_INTENTS[slot]
+      .map((id) => intents.find((candidate) => candidate.id === id))
+      .find((candidate) => candidate !== undefined)
+    return intent ? [{ ...intent, slot }] : []
   })
 
 type ChipIntent = Pick<ResolvedIntent, 'chipLabel' | 'chipOrder'>
@@ -47,7 +57,7 @@ export type FollowUps<T> = {
   chips: (T & { chipLabel: string })[]
 }
 
-// A model answer counts as the first intent showing the same artifact
+// A model answer counts as the intent named after its artifact, if any
 const answeredIntent = (
   message: Message,
   intents: readonly FollowUpIntent[],
@@ -57,7 +67,10 @@ const answeredIntent = (
   if (source.kind === 'intent') return source.intentId
   if (source.kind !== 'model' || !generated?.artifact) return null
   const { artifact } = generated
-  return intents.find((intent) => intent.artifact === artifact)?.id ?? null
+  const intent =
+    intents.find(({ id }) => id === artifact) ??
+    intents.find((candidate) => candidate.artifact === artifact)
+  return intent?.id ?? null
 }
 
 const answeredIntents = (

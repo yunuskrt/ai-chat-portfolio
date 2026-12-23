@@ -98,7 +98,7 @@ export const projectSchema = z
     ai: z.boolean().optional(),
     title: text,
     start: isoMonth,
-    end: isoMonth,
+    end: isoMonth.nullable(),
     summary: localizedSchema,
     overview: localizedSchema.optional(),
     caseStudy: z
@@ -172,6 +172,41 @@ export const artifactIdSchema = z.enum(ARTIFACT_IDS)
 
 const keywordList = z.array(text).min(1)
 
+// Each is true when the content has at least one matching entry
+export const CONTENT_CONDITIONS = ['ai-projects', 'certificates'] as const
+
+export const contentConditionSchema = z.enum(CONTENT_CONDITIONS)
+
+export const KEYWORD_SOURCES = ['companies'] as const
+
+const anchorCitationSchema = z.strictObject({
+  artifact: artifactIdSchema,
+  anchor: slug,
+})
+
+// A derived citation is picked from the content when the chat resolves
+const derivedCitationSchema = z.union([
+  z.strictObject({
+    artifact: z.literal('projects'),
+    derive: z.enum(['featured', 'ai']),
+  }),
+  z.strictObject({
+    artifact: z.literal('experience'),
+    derive: z.literal('latest-role'),
+  }),
+])
+
+const citationListSchema = z.array(
+  z.union([anchorCitationSchema, derivedCitationSchema]),
+)
+
+const variantSchema = z.strictObject({
+  when: contentConditionSchema,
+  chipLabel: localizedSchema.optional(),
+  reply: localizedSchema.optional(),
+  citations: citationListSchema.optional(),
+})
+
 const stepsSchema = z.array(z.strictObject({ tool: text, arg: text })).min(1)
 
 export const MAX_FOLLOW_UPS = 3
@@ -230,12 +265,13 @@ export const intentSchema = z
       tr: keywordList,
       fr: keywordList,
     }),
+    keywordsFrom: z.enum(KEYWORD_SOURCES).optional(),
     steps: stepsSchema,
     reply: localizedSchema,
-    citations: z.array(
-      z.strictObject({ artifact: artifactIdSchema, anchor: slug }),
-    ),
+    citations: citationListSchema,
     followUps: z.array(followUpSchema).max(MAX_FOLLOW_UPS).optional(),
+    when: contentConditionSchema.optional(),
+    variants: z.array(variantSchema).optional(),
   })
   .refine(
     (intent) =>
@@ -268,4 +304,7 @@ export type Contact = z.infer<typeof contactSchema>
 export type Portfolio = z.infer<typeof portfolioSchema>
 export type ArtifactId = z.infer<typeof artifactIdSchema>
 export type Intent = z.infer<typeof intentSchema>
+export type IntentCitation = Intent['citations'][number]
+export type AnchorCitation = z.infer<typeof anchorCitationSchema>
+export type ContentCondition = z.infer<typeof contentConditionSchema>
 export type Chat = z.infer<typeof chatSchema>

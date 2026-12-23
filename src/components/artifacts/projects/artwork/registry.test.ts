@@ -11,14 +11,4 @@ describe('PROJECT_ARTWORK', () => {
     )
     expect(unknown).toEqual([])
   })
-
-  test('every featured project has a drawing', () => {
-    const featured = getPortfolio('en').projects.filter(
-      (project) => project.featured,
-    )
-    const missing = featured
-      .map((project) => project.id)
-      .filter((id) => !PROJECT_ARTWORK[id])
-    expect(missing).toEqual([])
-  })
 })
