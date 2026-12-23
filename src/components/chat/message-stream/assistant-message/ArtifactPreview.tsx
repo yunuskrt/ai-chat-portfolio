@@ -11,6 +11,7 @@ import {
 } from '@/components/chat/message-stream/assistant-message/styles'
 import { Button, ButtonLabel } from '@/components/ui/button'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
+import { useArtifactTitle } from '@/hooks/use-artifact-title'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import type { ArtifactId } from '@/lib/content/schemas'
 import { scrollBehavior } from '@/lib/motion'
@@ -24,6 +25,7 @@ type Props = {
 // Chat-only view: the latest artifact reads inline, clipped until expanded
 const ArtifactPreview = ({ artifact, view, onOpen }: Props) => {
   const t = useTranslations()
+  const title = useArtifactTitle()
   const bodyId = useId()
   const head = useRef<HTMLDivElement>(null)
   const [isExpanded, setExpanded] = useState(false)
@@ -49,7 +51,7 @@ const ArtifactPreview = ({ artifact, view, onOpen }: Props) => {
           tsx
         </span>
         <div className="min-w-0 flex-1">
-          <h2 className={CARD_TITLE}>{t(`workspace.artifacts.${artifact}`)}</h2>
+          <h2 className={CARD_TITLE}>{title(artifact)}</h2>
           <span className={CARD_FILE}>
             {`${file} · ${t('chat.card.preview')}`}
           </span>

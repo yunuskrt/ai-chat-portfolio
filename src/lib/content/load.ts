@@ -15,6 +15,7 @@ import { getAvailableArtifacts } from '@/lib/content/derived'
 import { type Resolved, resolveLocalized } from '@/lib/content/localize'
 import {
   chatSchema,
+  intentSlashes,
   portfolioSchema,
   type AnchorCitation,
   type Chat,
@@ -99,9 +100,11 @@ const isShown = (intent: Intent, content: ChatContent) =>
 const chatProblems = (chat: Chat, content: ChatContent): string[] => {
   const anchors = getArtifactAnchors(content)
   return chat.intents.flatMap((intent) => [
-    ...(intent.slash && RESERVED_COMMANDS.includes(intent.slash)
-      ? [`${intent.id}: ${intent.slash} is reserved for a built-in command`]
-      : []),
+    ...intentSlashes(intent)
+      .filter((slash) => RESERVED_COMMANDS.includes(slash))
+      .map(
+        (slash) => `${intent.id}: ${slash} is reserved for a built-in command`,
+      ),
     ...(isShown(intent, content)
       ? applyVariant(intent, content).citations.flatMap((citation) =>
           'anchor' in citation &&

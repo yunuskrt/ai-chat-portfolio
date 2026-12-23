@@ -67,7 +67,7 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 ### C) Composer
 
 - Text input, send button, a row of **suggestion chips** (AI projects first).
-- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/contact`, `/cv`, `/all`, then `/help`, `/theme system|light|dark` and `/lang` for the other two languages, one row per argument; E03), filtered as you type, keyboard navigable (↑ ↓ Enter Esc). Commands for empty sections are hidden. `/help` answers with a clickable list of every command; `/theme` changes the appearance silently, like `/cv`; `/lang` restarts the workspace in that language, like the dropdown. A missing or unknown argument gets the fallback.
+- **Slash commands**: typing `/` opens a menu (`/summary`, `/projects`, `/experience`, `/certs`, `/contact`, `/cv`, `/all`, then `/help`, `/theme system|light|dark` and `/lang` for the other two languages, one row per argument; E03), filtered as you type, keyboard navigable (↑ ↓ Enter Esc). Commands for empty sections are hidden, and `/certs` shows only while a certificate exists. `/help` answers with a clickable list of every command; `/theme` changes the appearance silently, like `/cv`; `/lang` restarts the workspace in that language, like the dropdown. A missing or unknown argument gets the fallback.
 - Pressing `/` anywhere outside a text field focuses the composer.
 - Free text is matched to an intent by keywords (see Data Models). Order of intent rules decides ties.
 
@@ -91,7 +91,7 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 | Summary        | `summary.tsx`      | Hero (name, headline, pitch, photo, CV + contact buttons), about, a few derived figures, core stack, "Ask next" buttons |
 | Projects       | `projects.tsx`     | Featured projects first (AI first), generated line artwork (D11), category, summary, stack pills, links, expandable case study |
 | Experience     | `experience.tsx`   | Skills grouped by area (AI marked primary), work timeline with highlights |
-| Credentials    | `credentials.tsx`  | Certificates (with verify links), education                              |
+| Credentials    | `credentials.tsx`  | Certificates (with verify links), education. Titled "Education" until the first certificate |
 | Contact        | `contact.tsx`      | Email (copy), LinkedIn, GitHub, other links, CV download                 |
 | Everything     | `everything.tsx`   | All of the above on one page                                             |
 
@@ -203,11 +203,11 @@ Intent       { id, artifact: ArtifactId, chipLabel?: L, chipOrder?, slash?,
                citations: Citation[],
                followUps?: { intent: string, question: L }[],  // at most 3 (E02)
                when?: Condition,               // hidden while false (31a)
-               variants?: { when: Condition, chipLabel?: L, reply?: L,
-                            citations?: Citation[] }[] }  // first holding wins
+               variants?: { when: Condition, chipLabel?: L, slash?, reply?: L,
+                            steps?, citations?: Citation[] }[] }  // first holding wins
 ```
 
-`chat.json` names no portfolio fact (31a): no project, role or company appears in a reply, keyword or fixed anchor, and a test enforces it. Whatever depends on content is derived when the chat resolves: a derived citation picks up to three projects (featured, or AI, in display order) or the latest role; `keywordsFrom` adds company names; `when` hides an intent such as AI projects while no project is AI; a variant swaps the credentials chip and reply once a certificate exists. The Summary's "Ask next" buttons take their labels from these chips, and the projects slot shows AI projects when they exist.
+`chat.json` names no portfolio fact (31a): no project, role or company appears in a reply, keyword or fixed anchor, and a test enforces it. Whatever depends on content is derived when the chat resolves: a derived citation picks up to three projects (featured, or AI, in display order) or the latest role; `keywordsFrom` adds company names; `when` hides an intent such as AI projects while no project is AI; a variant swaps the credentials chip, reply and steps, and adds `/certs`, once a certificate exists. The Summary's "Ask next" buttons take their labels from these chips, and the projects slot shows AI projects when they exist.
 
 Intents live in `src/content/chat.json`, together with the intro message and the fallback reply (both `L`), the `help` answer (`{ reply: L, steps }`, E03) and the assistant `avatar` (a public path, shown on assistant messages). The matcher normalizes the input (lowercase, Turkish-aware, accents folded) and returns the first intent whose current-locale keywords match, in file order; if none match, it tries the English keywords; then the fallback.
 

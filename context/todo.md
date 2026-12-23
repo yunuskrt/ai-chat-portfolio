@@ -74,6 +74,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 - [x] **E02 — Follow-up Chips**: Each answer ends with chips for the next questions, from `chat.json`, in EN, TR, FR.
 - [x] **E03 — More Slash Commands**: `/help` lists the commands, `/theme system|light|dark`, `/lang en|tr|fr`.
 - [x] **E04 — Real LLM Mode**: A model answers from `src/content/` through one serverless endpoint. → needs D15, D16, D17, D18
+- [x] **Fix — Education-Only Credentials**: Credentials reads Education and /certs hides until a certificate
 
 ## Part 6 — Launch
 

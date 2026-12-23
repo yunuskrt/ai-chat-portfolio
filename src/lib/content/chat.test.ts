@@ -7,7 +7,11 @@ import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import { matchInput } from '@/lib/chat/matcher'
 import { meetsCondition } from '@/lib/content/chat-derive'
 import { checkChat, getChat, resolveChat } from '@/lib/content/load'
-import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
+import {
+  chatSchema,
+  intentSlashes,
+  portfolioSchema,
+} from '@/lib/content/schemas'
 
 const parsed = chatSchema.parse(chat)
 const content = portfolioSchema.parse(portfolio)
@@ -50,9 +54,7 @@ describe('chat.json', () => {
   })
 
   test('has exactly the slash commands of the spec, without /cv', () => {
-    const slashes = parsed.intents.flatMap((intent) =>
-      intent.slash ? [intent.slash] : [],
-    )
+    const slashes = parsed.intents.flatMap(intentSlashes)
     expect([...slashes].sort()).toEqual([...SLASH_COMMANDS].sort())
   })
 

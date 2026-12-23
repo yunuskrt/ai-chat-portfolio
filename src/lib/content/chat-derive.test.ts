@@ -136,6 +136,21 @@ describe('applyVariant', () => {
     expect(applied.citations).toEqual(base.citations)
   })
 
+  test('applies a slash command and steps the variant sets', () => {
+    const steps = [{ tool: 'read', arg: 'certificates.json' }]
+    const shown = { ...variant, slash: '/certs', steps }
+    const intent = {
+      ...base,
+      slash: undefined as string | undefined,
+      steps: [{ tool: 'read', arg: 'education.json' }],
+      variants: [shown],
+    }
+    expect(applyVariant(intent, content()).slash).toBeUndefined()
+    const applied = applyVariant(intent, content({ certificates: [{}] }))
+    expect(applied.slash).toBe('/certs')
+    expect(applied.steps).toEqual(steps)
+  })
+
   test('skips variants whose condition fails', () => {
     const ai = { when: 'ai-projects' as const, reply: base.chipLabel }
     const intent = { ...base, variants: [ai, variant] }

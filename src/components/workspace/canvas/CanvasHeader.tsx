@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslations } from 'next-intl'
 import { Button, ButtonLabel } from '@/components/ui/button'
+import { useArtifactTitle } from '@/hooks/use-artifact-title'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import { GENERATING_TAB, type ActiveTab } from '@/lib/chat/tabs'
 import type { ArtifactId } from '@/lib/content/schemas'
@@ -13,6 +14,7 @@ type Props = {
 
 const CanvasHeader = ({ active, generating, onShowEverything }: Props) => {
   const t = useTranslations('workspace')
+  const title = useArtifactTitle()
   const isGenerating = active === GENERATING_TAB
 
   return (
@@ -31,7 +33,7 @@ const CanvasHeader = ({ active, generating, onShowEverything }: Props) => {
         <>
           <div className="flex min-w-0 flex-1 items-baseline gap-2.5">
             <h2 className="min-w-0 truncate text-lg font-semibold tracking-tight">
-              {t(`artifacts.${active}`)}
+              {title(active)}
             </h2>
             <span className="shrink-0 font-mono text-sm text-muted">
               {ARTIFACT_FILES[active]}

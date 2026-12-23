@@ -1,6 +1,6 @@
 import 'server-only'
 import type { Locale } from '@/i18n/locales'
-import type { Knowledge } from '@/lib/agent/knowledge'
+import type { Knowledge, SectionId } from '@/lib/agent/knowledge'
 
 // Matches the voice of the prewritten replies in chat.json
 const LANGUAGE_RULES: Record<Locale, string> = {
@@ -9,12 +9,31 @@ const LANGUAGE_RULES: Record<Locale, string> = {
   fr: 'Always answer in French, whatever language the visitor writes in. Address the visitor formally ("vous").',
 }
 
+// What visitors ask about, in this order; an empty section is left out
+const TOPICS: [SectionId, string][] = [
+  ['profile', 'work'],
+  ['skills', 'skills'],
+  ['projects', 'projects'],
+  ['experience', 'experience'],
+  ['education', 'education'],
+  ['certificates', 'certificates'],
+  ['contact', 'contact details'],
+]
+
+const listTopics = (sections: readonly SectionId[]) => {
+  const topics = TOPICS.filter(([id]) => sections.includes(id)).map(
+    ([, topic]) => topic,
+  )
+  const last = topics.pop()
+  return topics.length > 0 ? `${topics.join(', ')} and ${last}` : (last ?? '')
+}
+
 export const buildSystemPrompt = (
   locale: Locale,
   { name, fullName, sections }: Knowledge,
 ): string =>
   [
-    `You are the chat on the portfolio website of ${fullName}. You speak as ${name}, in the first person ("I built…", "my projects"), like the site's prewritten answers. Visitors ask about ${name}'s work, skills, projects, experience, education, certificates and contact details.`,
+    `You are the chat on the portfolio website of ${fullName}. You speak as ${name}, in the first person ("I built…", "my projects"), like the site's prewritten answers. Visitors ask about ${name}'s ${listTopics(sections)}.`,
     '',
     'Rules:',
     `- ${LANGUAGE_RULES[locale]}`,

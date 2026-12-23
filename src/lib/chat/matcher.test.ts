@@ -193,6 +193,27 @@ describe('matchInput with fixtures', () => {
       expect(idOf('/mail', intents)).toBe('fallback')
       expect(idOf('/', intents)).toBe('fallback')
     })
+
+    test('/certs runs only once a certificate exists', () => {
+      const portfolio = portfolioSchema.parse(portfolioData)
+      const certificate = {
+        name: 'Cert',
+        issuer: 'Issuer',
+        date: '2026-01',
+        verifyUrl: 'https://example.com/verify',
+      }
+      const idFor = (certificates: (typeof certificate)[]) =>
+        idOf(
+          '/certs',
+          resolveChat(
+            chatSchema.parse(chatData),
+            { ...portfolio, certificates },
+            'en',
+          ).intents,
+        )
+      expect(idFor([])).toBe('fallback')
+      expect(idFor([certificate])).toBe('credentials')
+    })
   })
 
   test('falls back for unmatched and blank input', () => {

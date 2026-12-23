@@ -5,6 +5,7 @@ import tr from '@messages/tr.json'
 import { LOCALES } from '@/i18n/locales'
 import {
   CORE_STACK_LIMIT,
+  credentialsLabelKey,
   EVERYTHING_GROUPS,
   formatMonth,
   formatMonthRange,
@@ -13,6 +14,7 @@ import {
   formatYearRange,
   getAvailableArtifacts,
   getCoreStack,
+  getCredentialsState,
   getEverythingGroups,
   getFigures,
   getInitials,
@@ -599,5 +601,43 @@ describe('pairProjects', () => {
     expect(pairProjects([], true)).toEqual([])
     expect(wide([plain('a')], false)).toEqual(['a'])
     expect(wide([plain('a')], true)).toEqual(['a'])
+  })
+})
+
+describe('getCredentialsState', () => {
+  test('holds education only while there are no certificates', () => {
+    expect(getCredentialsState({ certificates: [] })).toBe('education')
+  })
+
+  test('holds certificates once one exists', () => {
+    expect(getCredentialsState({ certificates: [{}] })).toBe('certificates')
+  })
+})
+
+describe('credentialsLabelKey', () => {
+  test('reads Education for credentials while it holds no certificate', () => {
+    expect(credentialsLabelKey('credentials', 'education')).toBe(
+      'credentialsEducation',
+    )
+  })
+
+  test('keeps the credentials key once a certificate exists', () => {
+    expect(credentialsLabelKey('credentials', 'certificates')).toBe(
+      'credentials',
+    )
+  })
+
+  test('leaves every other id as it is', () => {
+    expect(credentialsLabelKey('projects', 'education')).toBe('projects')
+  })
+
+  test.each(LOCALES)('has a title and a nav label in %s', (locale) => {
+    const MESSAGES = { en, tr, fr }
+    expect(MESSAGES[locale].workspace.artifacts.credentialsEducation).not.toBe(
+      '',
+    )
+    expect(
+      MESSAGES[locale].artifacts.everything.nav.credentialsEducation,
+    ).not.toBe('')
   })
 })

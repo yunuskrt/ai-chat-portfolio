@@ -9,7 +9,10 @@ import Summary from '@/components/artifacts/Summary'
 import Header from '@/components/workspace/Header'
 import ResetOnNavigate from '@/components/workspace/ResetOnNavigate'
 import Workspace from '@/components/workspace/Workspace'
-import { getAvailableArtifacts } from '@/lib/content/derived'
+import {
+  getAvailableArtifacts,
+  getCredentialsState,
+} from '@/lib/content/derived'
 import { getChat, getPortfolio } from '@/lib/content/load'
 import { buildPersonJsonLd, serializeJsonLd } from '@/lib/seo/person'
 
@@ -56,6 +59,7 @@ const Home = async ({}: Props) => {
             education,
             certificates,
           })}
+          credentials={getCredentialsState({ certificates })}
           chat={chat}
           assistant={{ name: profile.name, photo: chat.avatar }}
           cv={profile.cv}

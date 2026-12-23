@@ -49,6 +49,21 @@ describe('buildSystemPrompt', () => {
     expect(prompt).not.toMatch(/can read: .*certificates/)
   })
 
+  it('names certificates as a topic only while there are some', () => {
+    const empty = buildKnowledge(withContent({ certificates: [] }))
+    expect(buildSystemPrompt('en', empty)).not.toMatch(/certificate/i)
+    const certificate = {
+      name: 'Cert',
+      issuer: 'Issuer',
+      date: '2026-01',
+      verifyUrl: 'https://example.com/verify',
+    }
+    const full = buildKnowledge(withContent({ certificates: [certificate] }))
+    expect(buildSystemPrompt('en', full)).toContain(
+      'education, certificates and contact details',
+    )
+  })
+
   it('answers in the page language', () => {
     const knowledge = buildKnowledge(base)
     expect(buildSystemPrompt('tr', knowledge)).toContain('answer in Turkish')

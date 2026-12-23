@@ -7,6 +7,7 @@ import {
   FILE_BADGE,
 } from '@/components/chat/message-stream/assistant-message/styles'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
+import { useArtifactTitle } from '@/hooks/use-artifact-title'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import type { ArtifactId } from '@/lib/content/schemas'
 
@@ -19,6 +20,7 @@ type Props = {
 
 const ArtifactCard = ({ artifact, isShowing, onOpen, ref }: Props) => {
   const t = useTranslations()
+  const title = useArtifactTitle()
 
   return (
     <button
@@ -31,9 +33,7 @@ const ArtifactCard = ({ artifact, isShowing, onOpen, ref }: Props) => {
         tsx
       </span>
       <span className="min-w-0 flex-1">
-        <span className={CARD_TITLE}>
-          {t(`workspace.artifacts.${artifact}`)}
-        </span>
+        <span className={CARD_TITLE}>{title(artifact)}</span>
         <span className={CARD_FILE}>{ARTIFACT_FILES[artifact]}</span>
       </span>
       <span className="shrink-0 text-ui font-medium">

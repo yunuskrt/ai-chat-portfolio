@@ -516,6 +516,20 @@ describe('chatSchema', () => {
     expectInvalid(chatSchema.safeParse(data), ['intents', 1])
   })
 
+  test('rejects a variant slash command another intent uses', () => {
+    const data = validChat()
+    const taken = { when: 'certificates', slash: data.intents[0].slash }
+    Reflect.set(data.intents[1], 'variants', [taken])
+    expectInvalid(chatSchema.safeParse(data), ['intents', 1])
+  })
+
+  test('accepts the same slash command on an intent and its variant', () => {
+    const data = validChat()
+    const own = { when: 'certificates', slash: data.intents[1].slash }
+    Reflect.set(data.intents[1], 'variants', [own])
+    expectValid(chatSchema.safeParse(data))
+  })
+
   test('rejects a duplicate chip order', () => {
     const data = validChat()
     data.intents[1].chipOrder = data.intents[0].chipOrder

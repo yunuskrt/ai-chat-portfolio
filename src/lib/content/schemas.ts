@@ -200,14 +200,20 @@ const citationListSchema = z.array(
   z.union([anchorCitationSchema, derivedCitationSchema]),
 )
 
+const stepsSchema = z.array(z.strictObject({ tool: text, arg: text })).min(1)
+
+const slashSchema = z
+  .string()
+  .regex(/^\/[a-z]+$/, { error: 'Expected a slash command like /name' })
+
 const variantSchema = z.strictObject({
   when: contentConditionSchema,
   chipLabel: localizedSchema.optional(),
+  slash: slashSchema.optional(),
+  steps: stepsSchema.optional(),
   reply: localizedSchema.optional(),
   citations: citationListSchema.optional(),
 })
-
-const stepsSchema = z.array(z.strictObject({ tool: text, arg: text })).min(1)
 
 export const MAX_FOLLOW_UPS = 3
 
@@ -256,10 +262,7 @@ export const intentSchema = z
     artifact: artifactIdSchema,
     chipLabel: localizedSchema.optional(),
     chipOrder: z.int().min(0).optional(),
-    slash: z
-      .string()
-      .regex(/^\/[a-z]+$/, { error: 'Expected a slash command like /name' })
-      .optional(),
+    slash: slashSchema.optional(),
     keywords: z.strictObject({
       en: keywordList,
       tr: keywordList,
@@ -279,6 +282,36 @@ export const intentSchema = z
     { error: 'chipOrder needs a chipLabel', path: ['chipOrder'] },
   )
 
+type SlashOwner = {
+  slash?: string
+  variants?: { slash?: string }[]
+}
+
+// Every command an intent can show, from itself or its variants
+export const intentSlashes = ({ slash, variants = [] }: SlashOwner) => [
+  ...new Set(
+    [slash, ...variants.map((variant) => variant.slash)].filter(
+      (command) => command !== undefined,
+    ),
+  ),
+]
+
+const checkSlashes = (intents: SlashOwner[], ctx: z.RefinementCtx) => {
+  const seen = new Set<string>()
+  intents.forEach((intent, index) => {
+    intentSlashes(intent).forEach((command) => {
+      if (seen.has(command)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Duplicate slash command: ${command}`,
+          path: [index],
+        })
+      }
+      seen.add(command)
+    })
+  })
+}
+
 export const chatSchema = z.strictObject({
   avatar: publicPath,
   intro: localizedSchema,
@@ -288,7 +321,7 @@ export const chatSchema = z.strictObject({
     .array(intentSchema)
     .min(1)
     .superRefine(uniqueBy('intent id', (intent) => intent.id))
-    .superRefine(uniqueBy('slash command', (intent) => intent.slash))
+    .superRefine(checkSlashes)
     .superRefine(uniqueBy('chip order', (intent) => intent.chipOrder))
     .superRefine(checkFollowUps),
 })

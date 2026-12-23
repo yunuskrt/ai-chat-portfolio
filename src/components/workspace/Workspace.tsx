@@ -23,6 +23,7 @@ import SplitLayout, {
   CHAT_SLOT_ID,
 } from '@/components/workspace/SplitLayout'
 import type { AnchorJump } from '@/hooks/use-anchor-jump'
+import { CredentialsStateContext } from '@/hooks/use-artifact-title'
 import { useCopilot } from '@/hooks/use-copilot'
 import { useHashArtifact } from '@/hooks/use-hash-artifact'
 import { useIsSplit } from '@/hooks/use-is-split'
@@ -37,6 +38,7 @@ import {
 } from '@/hooks/use-workspace-actions'
 import type { AskRequest } from '@/lib/chat/ask'
 import { fallbackChips, listAskNext, listChips } from '@/lib/chat/suggestions'
+import type { CredentialsState } from '@/lib/content/derived'
 import type { ResolvedChat } from '@/lib/content/load'
 import type { ArtifactId } from '@/lib/content/schemas'
 import type { SplitPane } from '@/lib/layout/split'
@@ -49,6 +51,7 @@ type Props = {
   cv: string
   views: CanvasViews
   available: ArtifactId[]
+  credentials: CredentialsState
 }
 
 const Workspace = ({
@@ -58,6 +61,7 @@ const Workspace = ({
   cv,
   views,
   available,
+  credentials,
 }: Props) => {
   const t = useTranslations('workspace')
   const [{ messages, canvas, isBusy }, actions] = useCopilot(chat)
@@ -187,69 +191,71 @@ const Workspace = ({
 
   return (
     <WorkspaceActionsContext value={shortcuts}>
-      {header}
-      <SplitLayout
-        chat={
-          <ChatPane
-            footer={
-              <Composer
+      <CredentialsStateContext value={credentials}>
+        {header}
+        <SplitLayout
+          chat={
+            <ChatPane
+              footer={
+                <Composer
+                  chat={chat}
+                  chips={chips}
+                  cv={cv}
+                  isBusy={isBusy}
+                  isShortcutOn={canvas.sheet === null && !hasFloating}
+                  inputRef={composerInput}
+                  onAsk={actions.ask}
+                  onAskModel={actions.askModel}
+                  onReveal={revealChat}
+                />
+              }
+            >
+              <MessageStream
+                messages={messages}
                 chat={chat}
-                chips={chips}
-                cv={cv}
+                assistant={assistant}
+                // A collapsed canvas shows nothing, so no card says "Showing"
+                activeTab={split.collapsed === 'canvas' ? null : canvas.active}
+                previews={isSplit && view === 'chat' ? views : null}
+                suggestions={suggestions}
                 isBusy={isBusy}
-                isShortcutOn={canvas.sheet === null && !hasFloating}
-                inputRef={composerInput}
+                onOpen={onOpen}
+                onCite={onCite}
                 onAsk={actions.ask}
-                onAskModel={actions.askModel}
-                onReveal={revealChat}
+                onCommand={runCommand}
               />
-            }
-          >
-            <MessageStream
-              messages={messages}
-              chat={chat}
-              assistant={assistant}
-              // A collapsed canvas shows nothing, so no card says "Showing"
-              activeTab={split.collapsed === 'canvas' ? null : canvas.active}
-              previews={isSplit && view === 'chat' ? views : null}
-              suggestions={suggestions}
-              isBusy={isBusy}
-              onOpen={onOpen}
-              onCite={onCite}
-              onAsk={actions.ask}
-              onCommand={runCommand}
+            </ChatPane>
+          }
+          canvas={
+            <Canvas
+              state={canvas}
+              views={views}
+              actions={actions}
+              jump={jump}
+              isWide={view === 'artifact'}
+              isChatHidden={isSplit && view === 'artifact'}
+              footer={floatingComposer}
             />
-          </ChatPane>
-        }
-        canvas={
-          <Canvas
-            state={canvas}
-            views={views}
-            actions={actions}
-            jump={jump}
-            isWide={view === 'artifact'}
-            isChatHidden={isSplit && view === 'artifact'}
-            footer={floatingComposer}
-          />
-        }
-        split={split}
-        motion={motion}
-        onSplit={setSplit}
-      />
-      <ArtifactSheet
-        sheet={canvas.sheet}
-        tabs={canvas.tabs}
-        views={views}
-        onSwitch={actions.openSheet}
-        onClose={actions.closeSheet}
-        jump={jump}
-        fallbackFocus={composerInput}
-      />
-      {/* Every section in the server HTML, for crawlers and for JS off */}
-      <main className="@container/column mx-auto hidden w-full max-w-reading flex-col gap-4 px-4 py-6 @split:px-8 @split:py-7 no-js:flex">
-        <p className="text-base text-muted">{t('noScript')}</p>
-        {views.everything}
-      </main>
+          }
+          split={split}
+          motion={motion}
+          onSplit={setSplit}
+        />
+        <ArtifactSheet
+          sheet={canvas.sheet}
+          tabs={canvas.tabs}
+          views={views}
+          onSwitch={actions.openSheet}
+          onClose={actions.closeSheet}
+          jump={jump}
+          fallbackFocus={composerInput}
+        />
+        {/* Every section in the server HTML, for crawlers and for JS off */}
+        <main className="@container/column mx-auto hidden w-full max-w-reading flex-col gap-4 px-4 py-6 @split:px-8 @split:py-7 no-js:flex">
+          <p className="text-base text-muted">{t('noScript')}</p>
+          {views.everything}
+        </main>
+      </CredentialsStateContext>
     </WorkspaceActionsContext>
   )
 }

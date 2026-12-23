@@ -236,3 +236,20 @@ const isAvailable = (id: ArtifactId, content: ContentLists): boolean => {
 
 export const getAvailableArtifacts = (content: ContentLists): ArtifactId[] =>
   ARTIFACT_IDS.filter((id) => isAvailable(id, content))
+
+// What the Credentials artifact holds, which decides its labels
+export type CredentialsState = 'education' | 'certificates'
+
+export const getCredentialsState = (content: {
+  certificates: readonly unknown[]
+}): CredentialsState =>
+  content.certificates.length > 0 ? 'certificates' : 'education'
+
+export const CREDENTIALS_EDUCATION_KEY = 'credentialsEducation'
+
+// Credentials keeps its own message key unless it holds education only
+export const credentialsLabelKey = <T extends string>(
+  id: T,
+  state: CredentialsState,
+): T | typeof CREDENTIALS_EDUCATION_KEY =>
+  id === 'credentials' && state === 'education' ? CREDENTIALS_EDUCATION_KEY : id

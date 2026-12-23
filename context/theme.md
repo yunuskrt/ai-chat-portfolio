@@ -201,3 +201,4 @@ These hold in any final design.
 ### Empty content
 
 - A section whose list is empty is hidden with its chip, its slash command, its tab and its place in Show everything.
+- With no certificate, the Credentials title reads "Education" everywhere (canvas header, sheet, card, preview, slash descriptions, Show everything nav) and `/certs` is hidden; the first certificate brings both back.

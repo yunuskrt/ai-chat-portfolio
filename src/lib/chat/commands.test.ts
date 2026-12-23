@@ -7,7 +7,7 @@ import {
   listCommands,
   moveHighlight,
 } from '@/lib/chat/commands'
-import { getChat, resolveChat } from '@/lib/content/load'
+import { getChat, getPortfolio, resolveChat } from '@/lib/content/load'
 import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
 
 const names = (commands: { command: string }[]) =>
@@ -15,11 +15,21 @@ const names = (commands: { command: string }[]) =>
 
 const COMMANDS = listCommands(getChat('en').intents, 'en')
 
+// /certs shows only while the content has a certificate
+const CERTS = getPortfolio('en').certificates.length > 0 ? ['/certs'] : []
+
+const CERTIFICATE = {
+  name: 'Cert',
+  issuer: 'Issuer',
+  date: '2026-01',
+  verifyUrl: 'https://example.com/verify',
+}
+
 const ARTIFACT_COMMANDS = [
   '/summary',
   '/projects',
   '/experience',
-  '/certs',
+  ...CERTS,
   '/contact',
   '/cv',
   '/all',
@@ -104,6 +114,18 @@ describe('listCommands', () => {
     const chat = resolveChat(chatSchema.parse(chatData), empty, 'en')
     expect(names(listCommands(chat.intents, 'en'))).not.toContain('/certs')
   })
+
+  test.each([
+    [[], false],
+    [[CERTIFICATE], true],
+  ] as const)('lists /certs only with a certificate', (certificates, shown) => {
+    const portfolio = portfolioSchema.parse(portfolioData)
+    const content = { ...portfolio, certificates: [...certificates] }
+    const chat = resolveChat(chatSchema.parse(chatData), content, 'en')
+    expect(names(listCommands(chat.intents, 'en')).includes('/certs')).toBe(
+      shown,
+    )
+  })
 })
 
 describe('isSlashQuery', () => {
@@ -131,7 +153,7 @@ describe('filterCommands', () => {
     expect(filterCommands(COMMANDS, '/')).toEqual(COMMANDS)
     expect(names(filterCommands(COMMANDS, '/EX'))).toEqual(['/experience'])
     expect(names(filterCommands(COMMANDS, '/c'))).toEqual([
-      '/certs',
+      ...CERTS,
       '/contact',
       '/cv',
     ])

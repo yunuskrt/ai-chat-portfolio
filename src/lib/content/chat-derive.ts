@@ -78,8 +78,8 @@ export const deriveCitations = (
 
 type VariantTarget = Pick<
   Intent,
-  'variants' | 'chipLabel' | 'reply' | 'citations'
->
+  'variants' | 'chipLabel' | 'slash' | 'reply' | 'citations'
+> & { steps?: Intent['steps'] }
 
 // The first variant whose condition holds overrides the fields it sets
 export const applyVariant = <T extends VariantTarget>(
@@ -90,10 +90,12 @@ export const applyVariant = <T extends VariantTarget>(
     meetsCondition(when, content),
   )
   if (!variant) return intent
-  const { chipLabel, reply, citations } = variant
+  const { chipLabel, slash, steps, reply, citations } = variant
   return {
     ...intent,
     ...(chipLabel && { chipLabel }),
+    ...(slash && { slash }),
+    ...(steps && { steps }),
     ...(reply && { reply }),
     ...(citations && { citations }),
   }

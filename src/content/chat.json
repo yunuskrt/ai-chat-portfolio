@@ -318,7 +318,6 @@
       "artifact": "credentials",
       "chipLabel": { "en": "Education", "tr": "Eğitim", "fr": "Formation" },
       "chipOrder": 4,
-      "slash": "/certs",
       "keywords": {
         "en": [
           "education",
@@ -366,7 +365,6 @@
       "steps": [
         { "tool": "search_knowledge", "arg": "credentials" },
         { "tool": "read", "arg": "education.json" },
-        { "tool": "read", "arg": "certificates.json" },
         { "tool": "render", "arg": "credentials.tsx" }
       ],
       "reply": {
@@ -412,6 +410,13 @@
             "tr": "Sertifikalar ve eğitim",
             "fr": "Certificats et formation"
           },
+          "slash": "/certs",
+          "steps": [
+            { "tool": "search_knowledge", "arg": "credentials" },
+            { "tool": "read", "arg": "education.json" },
+            { "tool": "read", "arg": "certificates.json" },
+            { "tool": "render", "arg": "credentials.tsx" }
+          ],
           "reply": {
             "en": "Here are my certificates and education, along with the languages I speak.",
             "tr": "İşte sertifikalarım, eğitim geçmişim ve konuştuğum diller.",

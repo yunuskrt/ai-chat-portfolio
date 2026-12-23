@@ -45,6 +45,7 @@
       "projects": "Featured projects",
       "experience": "Experience and skills",
       "credentials": "Certificates and education",
+      "credentialsEducation": "Education",
       "contact": "Contact",
       "everything": "Everything"
     },
@@ -158,6 +159,7 @@
         "projects": "Projects",
         "experience": "Experience",
         "credentials": "Credentials",
+        "credentialsEducation": "Education",
         "contact": "Contact"
       }
     }

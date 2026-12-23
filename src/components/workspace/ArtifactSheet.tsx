@@ -22,6 +22,7 @@ import type { CanvasViews } from '@/components/workspace/Canvas'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import { SCROLL_REGION } from '@/components/workspace/styles'
 import { useAnchorJump, type AnchorJump } from '@/hooks/use-anchor-jump'
+import { useArtifactTitle } from '@/hooks/use-artifact-title'
 import { useIsSplit } from '@/hooks/use-is-split'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import type { ArtifactId } from '@/lib/content/schemas'
@@ -48,6 +49,7 @@ const ArtifactSheet = ({
   fallbackFocus,
 }: Props) => {
   const t = useTranslations('workspace')
+  const title = useArtifactTitle()
   const bodyRef = useRef<HTMLDivElement>(null)
   const [body, setBody] = useState<HTMLDivElement | null>(null)
   const opener = useRef<Element | null>(null)
@@ -110,7 +112,7 @@ const ArtifactSheet = ({
               <div className="flex shrink-0 items-start gap-3 px-5 pt-3 pb-4">
                 <div className="min-w-0 flex-1">
                   <BaseDialog.Title className="truncate text-xl font-semibold tracking-tight">
-                    {t(`artifacts.${shown}`)}
+                    {title(shown)}
                   </BaseDialog.Title>
                   <BaseDialog.Description className="mt-0.5 font-mono text-sm text-muted">
                     {ARTIFACT_FILES[shown]}

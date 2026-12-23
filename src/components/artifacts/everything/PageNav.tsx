@@ -2,14 +2,19 @@
 
 import React, { type MouseEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import type { EverythingGroup } from '@/lib/content/derived'
+import {
+  credentialsLabelKey,
+  type CredentialsState,
+  type EverythingGroup,
+} from '@/lib/content/derived'
 import { scrollToAnchor } from '@/lib/scroll'
 
 type Props = {
   groups: EverythingGroup[]
+  credentials: CredentialsState
 }
 
-const PageNav = ({ groups }: Props) => {
+const PageNav = ({ groups, credentials }: Props) => {
   const t = useTranslations('artifacts.everything')
 
   const scrollTo = (event: MouseEvent<HTMLAnchorElement>, group: string) => {
@@ -34,7 +39,7 @@ const PageNav = ({ groups }: Props) => {
               onClick={(event) => scrollTo(event, group)}
               className="inline-flex rounded-full border border-line bg-pane px-3 py-1 text-sm text-ink transition-[color,background-color] duration-(--duration-fast) hover:bg-soft"
             >
-              {t(`nav.${group}`)}
+              {t(`nav.${credentialsLabelKey(group, credentials)}`)}
             </a>
           </li>
         ))}

@@ -8,6 +8,7 @@ import SummaryAbout from '@/components/artifacts/SummaryAbout'
 import SummaryHero from '@/components/artifacts/SummaryHero'
 import WorkExperience from '@/components/artifacts/WorkExperience'
 import {
+  getCredentialsState,
   getEverythingGroups,
   getSummaryFigures,
   type EverythingGroup,
@@ -75,7 +76,10 @@ const Everything = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <PageNav groups={shown} />
+      <PageNav
+        groups={shown}
+        credentials={getCredentialsState({ certificates })}
+      />
       {shown.map((group) => (
         <div key={group} data-anchor={group} className="flex flex-col gap-4">
           {sections[group]}

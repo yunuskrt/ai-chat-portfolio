@@ -45,6 +45,7 @@
       "projects": "Öne çıkan projeler",
       "experience": "Deneyim ve yetenekler",
       "credentials": "Sertifikalar ve eğitim",
+      "credentialsEducation": "Eğitim",
       "contact": "İletişim",
       "everything": "Her şey"
     },
@@ -158,6 +159,7 @@
         "projects": "Projeler",
         "experience": "Deneyim",
         "credentials": "Belgeler",
+        "credentialsEducation": "Eğitim",
         "contact": "İletişim"
       }
     }

@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from 'vitest'
 import { z } from 'zod'
+import chatData from '@/content/chat.json'
 import portfolioData from '@/content/portfolio.json'
 import { LOCALES } from '@/i18n/locales'
 import { listCommands } from '@/lib/chat/commands'
@@ -15,6 +16,7 @@ import {
   resolvePortfolio,
 } from '@/lib/content/load'
 import {
+  chatSchema,
   localizedSchema,
   portfolioSchema,
   type Chat,
@@ -202,6 +204,19 @@ describe('checkChat', () => {
       )
     },
   )
+
+  test('reserves built-in commands in a variant too', () => {
+    const chat = sampleChat([
+      intent({
+        id: 'credentials',
+        artifact: 'credentials',
+        variants: [{ when: 'certificates', slash: '/help' }],
+      }),
+    ])
+    expect(() => checkChat(chat, CONTENT)).toThrow(
+      'credentials: /help is reserved for a built-in command',
+    )
+  })
 
   test('checks variant anchors only while the variant applies', () => {
     const chat = sampleChat([
@@ -477,6 +492,28 @@ describe('getChat', () => {
       expect(item.keywords.en.length).toBeGreaterThan(0)
       expect(item.keywords.local.length).toBeGreaterThan(0)
     })
+  })
+
+  test('reads certificates only once one exists', () => {
+    const chat = chatSchema.parse(chatData)
+    const certificate = {
+      name: 'Cert',
+      issuer: 'Issuer',
+      date: '2026-01',
+      verifyUrl: 'https://example.com/verify',
+    }
+    const credentials = (certificates: (typeof certificate)[]) =>
+      resolveChat(chat, { ...raw, certificates }, 'en').intents.find(
+        (item) => item.id === 'credentials',
+      )
+    const readsCertificates = (certificates: (typeof certificate)[]) =>
+      credentials(certificates)?.steps.some((step) =>
+        step.arg.includes('certificates'),
+      )
+    expect(credentials([])?.slash).toBeUndefined()
+    expect(readsCertificates([])).toBe(false)
+    expect(credentials([certificate])?.slash).toBe('/certs')
+    expect(readsCertificates([certificate])).toBe(true)
   })
 
   test('caches per locale', () => {
