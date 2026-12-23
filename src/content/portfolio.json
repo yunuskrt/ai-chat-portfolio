@@ -978,7 +978,48 @@
       "url": "https://www.sp.k12.tr"
     }
   ],
-  "certificates": [],
+  "certificates": [
+    {
+      "id": "full-stack-agentic-ai",
+      "name": "Full Stack Agentic AI",
+      "issuer": "LearnKartS (Coursera)",
+      "date": "2026-06",
+      "purpose": {
+        "en": "To prove I can build agentic AI systems end to end: RAG and MCP chatbots, MCP servers, and the data architecture that runs them in production.",
+        "tr": "Agentic yapay zekâ sistemlerini uçtan uca kurabildiğimi kanıtlamak için: RAG ve MCP tabanlı sohbet botları, MCP sunucuları ve bunları üretimde çalıştıran veri mimarisi.",
+        "fr": "Pour prouver que je sais construire des systèmes d'IA agentique de bout en bout : chatbots RAG et MCP, serveurs MCP et l'architecture de données qui les fait tourner en production."
+      },
+      "skills": [
+        "Agentic AI",
+        "RAG",
+        "MCP",
+        "MCP servers",
+        "Chatbots",
+        "Data architecture"
+      ],
+      "image": "/credentials/full-stack-agentic-ai.webp",
+      "pdf": "/credentials/full-stack-agentic-ai.pdf",
+      "verifyUrl": "https://coursera.org/verify/specialization/RSH0QJ6FGVVT"
+    },
+    {
+      "id": "coding-with-ai",
+      "name": "Coding With AI - Planning To Production",
+      "issuer": "Traversy Media",
+      "date": "2026-12",
+      "purpose": {
+        "en": "To sharpen how I build software with AI coding tools, from planning documents to a production release.",
+        "tr": "Yapay zekâ kodlama araçlarıyla yazılım geliştirme biçimimi, planlama belgelerinden üretime çıkışa kadar güçlendirmek için.",
+        "fr": "Pour affiner ma façon de développer avec des outils de code IA, des documents de planification jusqu'à la mise en production."
+      },
+      "skills": [
+        "AI-assisted development",
+        "Prompt engineering",
+        "Planning documents"
+      ],
+      "image": "/credentials/coding-with-ai.webp",
+      "pdf": "/credentials/coding-with-ai.pdf"
+    }
+  ],
   "badges": [],
   "contact": {
     "email": "yunuskrt@gmail.com",

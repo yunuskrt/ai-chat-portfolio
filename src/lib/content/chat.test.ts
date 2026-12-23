@@ -209,12 +209,13 @@ describe('chat.json', () => {
       resolveChat(parsed, source, 'en').intents.find(
         (intent) => intent.id === 'credentials',
       )
-    expect(chip(content)?.citations).not.toContainEqual({
+    const none = chip({ ...content, certificates: [] })
+    expect(none?.citations).not.toContainEqual({
       artifact: 'credentials',
       anchor: 'certificates',
     })
     const withCertificate = chip({ ...content, certificates: [certificate] })
-    expect(withCertificate?.chipLabel).not.toBe(chip(content)?.chipLabel)
+    expect(withCertificate?.chipLabel).not.toBe(none?.chipLabel)
     expect(withCertificate?.citations).toContainEqual({
       artifact: 'credentials',
       anchor: 'certificates',
