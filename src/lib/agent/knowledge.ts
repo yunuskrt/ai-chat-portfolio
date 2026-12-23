@@ -12,6 +12,7 @@ export const SECTION_IDS = [
   'projects',
   'education',
   'certificates',
+  'badges',
   'contact',
 ] as const
 
@@ -31,6 +32,9 @@ const without = (value: object, keys: string[]) =>
     Object.entries(value).filter(([key]) => !keys.includes(key)),
   )
 
+// The model reads what a credential says, not where its files live
+const CREDENTIAL_FILES = ['image', 'pdf']
+
 const sectionContent = (
   portfolio: ResolvedPortfolio,
   section: SectionId,
@@ -41,6 +45,9 @@ const sectionContent = (
     case 'contact':
       // D06: the phone number is never read
       return without(portfolio.contact, ['phone'])
+    case 'certificates':
+    case 'badges':
+      return portfolio[section].map((item) => without(item, CREDENTIAL_FILES))
     default:
       return portfolio[section]
   }

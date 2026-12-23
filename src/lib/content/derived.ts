@@ -251,18 +251,30 @@ export const sortCredentials = <T extends { date: string }>(
 ): T[] => [...items].sort((a, b) => b.date.localeCompare(a.date))
 
 // What the Credentials artifact holds, which decides its labels
-export type CredentialsState = 'education' | 'certificates'
+export type CredentialsState = 'education' | 'certificates' | 'badges' | 'all'
 
 export const getCredentialsState = (content: {
   certificates: readonly unknown[]
-}): CredentialsState =>
-  content.certificates.length > 0 ? 'certificates' : 'education'
+  badges: readonly unknown[]
+}): CredentialsState => {
+  const hasCertificates = content.certificates.length > 0
+  const hasBadges = content.badges.length > 0
+  if (hasCertificates && hasBadges) return 'all'
+  if (hasCertificates) return 'certificates'
+  return hasBadges ? 'badges' : 'education'
+}
 
-export const CREDENTIALS_EDUCATION_KEY = 'credentialsEducation'
+const CREDENTIALS_KEYS = {
+  education: 'credentialsEducation',
+  certificates: 'credentials',
+  badges: 'credentialsBadges',
+  all: 'credentialsAll',
+} as const satisfies Record<CredentialsState, string>
 
-// Credentials keeps its own message key unless it holds education only
+type CredentialsKey = (typeof CREDENTIALS_KEYS)[CredentialsState]
+
+// Credentials takes the message key of what it holds; others keep theirs
 export const credentialsLabelKey = <T extends string>(
   id: T,
   state: CredentialsState,
-): T | typeof CREDENTIALS_EDUCATION_KEY =>
-  id === 'credentials' && state === 'education' ? CREDENTIALS_EDUCATION_KEY : id
+): T | CredentialsKey => (id === 'credentials' ? CREDENTIALS_KEYS[state] : id)

@@ -31,6 +31,8 @@ export const meetsCondition = (
       return content.projects.some((project) => project.ai)
     case 'certificates':
       return content.certificates.length > 0
+    case 'badges':
+      return content.badges.length > 0
   }
 }
 

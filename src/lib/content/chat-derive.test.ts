@@ -45,6 +45,14 @@ describe('meetsCondition', () => {
     const certificates = [{ id: 'cert', date: '2025-01' }]
     expect(meetsCondition('certificates', content({ certificates }))).toBe(true)
   })
+
+  test('badges holds once one badge exists, apart from certificates', () => {
+    const certificates = [{ id: 'cert', date: '2025-01' }]
+    expect(meetsCondition('badges', content({ certificates }))).toBe(false)
+    const badges = [{ id: 'badge', date: '2025-01' }]
+    expect(meetsCondition('badges', content({ badges }))).toBe(true)
+    expect(meetsCondition('certificates', content({ badges }))).toBe(false)
+  })
 })
 
 describe('deriveCitations', () => {

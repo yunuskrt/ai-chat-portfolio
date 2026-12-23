@@ -46,6 +46,8 @@
       "experience": "Expérience et compétences",
       "credentials": "Certificats et formation",
       "credentialsEducation": "Formation",
+      "credentialsBadges": "Badges et formation",
+      "credentialsAll": "Certificats, badges et formation",
       "contact": "Contact",
       "everything": "Tout"
     },
@@ -167,6 +169,8 @@
         "experience": "Expérience",
         "credentials": "Diplômes",
         "credentialsEducation": "Formation",
+        "credentialsBadges": "Diplômes",
+        "credentialsAll": "Diplômes",
         "contact": "Contact"
       }
     }

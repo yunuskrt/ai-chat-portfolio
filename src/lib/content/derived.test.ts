@@ -677,41 +677,49 @@ describe('pairProjects', () => {
 })
 
 describe('getCredentialsState', () => {
-  test('holds education only while there are no certificates', () => {
-    expect(getCredentialsState({ certificates: [] })).toBe('education')
-  })
+  const item = { id: 'item', date: '2025-01' }
 
-  test('holds certificates once one exists', () => {
-    expect(
-      getCredentialsState({ certificates: [{ id: 'cert', date: '2025-01' }] }),
-    ).toBe('certificates')
+  test.each([
+    { label: 'neither', certificates: [], badges: [], state: 'education' },
+    {
+      label: 'a certificate',
+      certificates: [item],
+      badges: [],
+      state: 'certificates',
+    },
+    { label: 'a badge', certificates: [], badges: [item], state: 'badges' },
+    { label: 'both', certificates: [item], badges: [item], state: 'all' },
+  ] as const)('with $label holds $state', ({ certificates, badges, state }) => {
+    expect(getCredentialsState({ certificates, badges })).toBe(state)
   })
 })
 
 describe('credentialsLabelKey', () => {
-  test('reads Education for credentials while it holds no certificate', () => {
-    expect(credentialsLabelKey('credentials', 'education')).toBe(
-      'credentialsEducation',
-    )
-  })
-
-  test('keeps the credentials key once a certificate exists', () => {
-    expect(credentialsLabelKey('credentials', 'certificates')).toBe(
-      'credentials',
-    )
+  test.each([
+    ['education', 'credentialsEducation'],
+    ['certificates', 'credentials'],
+    ['badges', 'credentialsBadges'],
+    ['all', 'credentialsAll'],
+  ] as const)('maps %s to %s for credentials', (state, key) => {
+    expect(credentialsLabelKey('credentials', state)).toBe(key)
   })
 
   test('leaves every other id as it is', () => {
     expect(credentialsLabelKey('projects', 'education')).toBe('projects')
+    expect(credentialsLabelKey('projects', 'all')).toBe('projects')
   })
 
-  test.each(LOCALES)('has a title and a nav label in %s', (locale) => {
-    const MESSAGES = { en, tr, fr }
-    expect(MESSAGES[locale].workspace.artifacts.credentialsEducation).not.toBe(
-      '',
-    )
-    expect(
-      MESSAGES[locale].artifacts.everything.nav.credentialsEducation,
-    ).not.toBe('')
-  })
+  test.each(LOCALES)(
+    'has a title and a nav label for every state in %s',
+    (locale) => {
+      const MESSAGES = { en, tr, fr }
+      const { workspace, artifacts } = MESSAGES[locale]
+      const states = ['education', 'certificates', 'badges', 'all'] as const
+      states.forEach((state) => {
+        const key = credentialsLabelKey('credentials', state)
+        expect(workspace.artifacts[key], `${key}`).toBeTruthy()
+        expect(artifacts.everything.nav[key], `${key}`).toBeTruthy()
+      })
+    },
+  )
 })

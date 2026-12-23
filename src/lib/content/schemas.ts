@@ -225,7 +225,11 @@ export const artifactIdSchema = z.enum(ARTIFACT_IDS)
 const keywordList = z.array(text).min(1)
 
 // Each is true when the content has at least one matching entry
-export const CONTENT_CONDITIONS = ['ai-projects', 'certificates'] as const
+export const CONTENT_CONDITIONS = [
+  'ai-projects',
+  'certificates',
+  'badges',
+] as const
 
 export const contentConditionSchema = z.enum(CONTENT_CONDITIONS)
 

@@ -61,7 +61,7 @@ const Home = async ({}: Props) => {
             certificates,
             badges,
           })}
-          credentials={getCredentialsState({ certificates })}
+          credentials={getCredentialsState({ certificates, badges })}
           chat={chat}
           assistant={{ name: profile.name, photo: chat.avatar }}
           cv={profile.cv}

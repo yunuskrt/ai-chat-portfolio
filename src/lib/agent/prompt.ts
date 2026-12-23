@@ -17,6 +17,7 @@ const TOPICS: [SectionId, string][] = [
   ['experience', 'experience'],
   ['education', 'education'],
   ['certificates', 'certificates'],
+  ['badges', 'badges'],
   ['contact', 'contact details'],
 ]
 

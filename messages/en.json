@@ -46,6 +46,8 @@
       "experience": "Experience and skills",
       "credentials": "Certificates and education",
       "credentialsEducation": "Education",
+      "credentialsBadges": "Badges and education",
+      "credentialsAll": "Certificates, badges and education",
       "contact": "Contact",
       "everything": "Everything"
     },
@@ -167,6 +169,8 @@
         "experience": "Experience",
         "credentials": "Credentials",
         "credentialsEducation": "Education",
+        "credentialsBadges": "Credentials",
+        "credentialsAll": "Credentials",
         "contact": "Contact"
       }
     }

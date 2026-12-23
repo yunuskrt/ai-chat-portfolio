@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -76,3 +76,10 @@ UI copy added to `messages/{en,tr,fr}.json` (TR and FR are drafts to review):
   - with no badge: no Badges chip, `/badges` absent from the menu and `/help`, and the titles unchanged
   - add one temporary badge, then one certificate, locally (not committed). Each time check the canvas header, sheet, card, chat-only preview, slash menu, `/help`, Show everything nav, the Badges chip and its answer, and a typed question to the model about badges
   - EN, TR and FR, light and dark, at 375px and 1280px
+
+**Deviations recorded during implementation:**
+
+- `CredentialsStateContext` defaults to `'all'` instead of `'certificates'`: dev previews keep the full title, which now names badges too
+- The test that rejected an unknown condition used `badges`, which is now valid; it uses `skills` instead
+- In the `all` state, `/certs` and `/badges` share one description in the slash menu and `/help` ("Certificates, badges and education"), because a command shows its artifact's title. The spec keeps `useArtifactTitle` as it is, so this stays
+- Verified with a temporary badge (made from the profile photo with `cwebp`), then a temporary certificate (made with `npm run credential-image` from `public/cv.pdf`), both removed afterwards. A typed French question to the model read `badges.json` and cited the badge by its id

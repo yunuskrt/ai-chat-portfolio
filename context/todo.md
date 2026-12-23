@@ -75,12 +75,12 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 - [x] **E03 — More Slash Commands**: `/help` lists the commands, `/theme system|light|dark`, `/lang en|tr|fr`.
 - [x] **E04 — Real LLM Mode**: A model answers from `src/content/` through one serverless endpoint. → needs D15, D16, D17, D18
 - [x] **Fix — Education-Only Credentials**: Credentials reads Education and /certs hides until a certificate
+- [x] **E06 — Credentials Showcase**: Certificates and badges from PDFs, with an image, purpose and skills, in Credentials and chat.
 
 ## Part 6 — Launch
 
 - [ ] 🟡 **Phase 31 — Real Content (manual)**: Updated CV, photo and avatar, project artwork, AI projects and skills, certificates in EN, TR, FR. — partially done: 31b (real content) left
 - [ ] **E01 — Project Questions**: "Tell me about X" opens Projects at that project's card and highlights it. → needs 31
-- [ ] 🟡 **E06 — Credentials Showcase**: Certificates and badges from PDFs, with an image, purpose and skills, in Credentials and chat. — partially done: E06b left
 - [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR, E01–E04 (model mocked).
 - [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch, model key and limits for E04. → needs D04, E04
 

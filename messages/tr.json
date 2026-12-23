@@ -46,6 +46,8 @@
       "experience": "Deneyim ve yetenekler",
       "credentials": "Sertifikalar ve eğitim",
       "credentialsEducation": "Eğitim",
+      "credentialsBadges": "Rozetler ve eğitim",
+      "credentialsAll": "Sertifikalar, rozetler ve eğitim",
       "contact": "İletişim",
       "everything": "Her şey"
     },
@@ -167,6 +169,8 @@
         "experience": "Deneyim",
         "credentials": "Belgeler",
         "credentialsEducation": "Eğitim",
+        "credentialsBadges": "Belgeler",
+        "credentialsAll": "Belgeler",
         "contact": "İletişim"
       }
     }

@@ -5,6 +5,18 @@ import { getPortfolio, type ResolvedPortfolio } from '@/lib/content/load'
 
 const base = getPortfolio('en')
 
+const CREDENTIAL = {
+  id: 'cred',
+  name: 'Credential',
+  issuer: 'Issuer',
+  date: '2026-01',
+  purpose: 'Why I took it',
+  skills: ['Python'],
+  image: '/credentials/cred.webp',
+  pdf: '/credentials/cred.pdf',
+  verifyUrl: 'https://example.com/verify',
+}
+
 const withContent = (
   changes: Partial<ResolvedPortfolio>,
 ): ResolvedPortfolio => ({ ...base, ...changes })
@@ -34,6 +46,28 @@ describe('buildKnowledge', () => {
     expect(profile.name).toBe(base.profile.name)
   })
 
+  it('reads badges only while there is one', () => {
+    const empty = buildKnowledge(withContent({ badges: [] }))
+    expect(empty.sections).not.toContain('badges')
+    const full = buildKnowledge(withContent({ badges: [CREDENTIAL] }))
+    const { sections } = full
+    expect(sections.indexOf('badges')).toBe(sections.indexOf('contact') - 1)
+  })
+
+  it.each(['certificates', 'badges'] as const)(
+    'leaves the image and PDF paths out of %s',
+    (section) => {
+      const knowledge = buildKnowledge(withContent({ [section]: [CREDENTIAL] }))
+      const [item] = JSON.parse(knowledge.readSection(section))
+      expect(item).not.toHaveProperty('image')
+      expect(item).not.toHaveProperty('pdf')
+      expect(item).toMatchObject({
+        id: 'cred',
+        verifyUrl: CREDENTIAL.verifyUrl,
+      })
+    },
+  )
+
   it('reads a section as the resolved content for the locale', () => {
     const tr = getPortfolio('tr')
     const projects = JSON.parse(buildKnowledge(tr).readSection('projects'))
@@ -42,6 +76,15 @@ describe('buildKnowledge', () => {
 })
 
 describe('buildSystemPrompt', () => {
+  it('names badges as a topic only while there are some', () => {
+    const empty = buildKnowledge(withContent({ badges: [] }))
+    expect(buildSystemPrompt('en', empty)).not.toMatch(/badge/i)
+    const full = buildKnowledge(withContent({ badges: [CREDENTIAL] }))
+    expect(buildSystemPrompt('en', full)).toContain(
+      'badges and contact details',
+    )
+  })
+
   it('names every available section and no empty one', () => {
     const knowledge = buildKnowledge(withContent({ certificates: [] }))
     const prompt = buildSystemPrompt('en', knowledge)

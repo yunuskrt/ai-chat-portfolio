@@ -9,8 +9,7 @@ import {
 import type { ArtifactId } from '@/lib/content/schemas'
 
 // Dev previews render without a workspace and keep the full title
-export const CredentialsStateContext =
-  createContext<CredentialsState>('certificates')
+export const CredentialsStateContext = createContext<CredentialsState>('all')
 
 // The translated title of an artifact, as its content decides
 export const useArtifactTitle = () => {

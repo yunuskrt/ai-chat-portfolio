@@ -4,7 +4,9 @@ import chat from '@/content/chat.json'
 import portfolio from '@/content/portfolio.json'
 import { LOCALES } from '@/i18n/locales'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
+import { listCommands } from '@/lib/chat/commands'
 import { matchInput } from '@/lib/chat/matcher'
+import { listChips } from '@/lib/chat/suggestions'
 import { meetsCondition } from '@/lib/content/chat-derive'
 import { checkChat, getChat, resolveChat } from '@/lib/content/load'
 import {
@@ -23,6 +25,21 @@ const withAiProject = {
   ),
 }
 
+const withBadge = {
+  ...content,
+  badges: [
+    {
+      id: 'badge',
+      name: 'Badge',
+      issuer: 'Issuer',
+      date: '2025-03',
+      purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+      skills: ['AWS'],
+      image: '/credentials/badge.webp',
+    },
+  ],
+}
+
 const WORD_EDGE = '[^\\p{L}\\p{N}]'
 
 const namesFact = (text: string, fact: string) =>
@@ -36,6 +53,7 @@ const SLASH_COMMANDS = [
   '/projects',
   '/experience',
   '/certs',
+  '/badges',
   '/contact',
   '/all',
 ]
@@ -200,6 +218,37 @@ describe('chat.json', () => {
     expect(withCertificate?.citations).toContainEqual({
       artifact: 'credentials',
       anchor: 'certificates',
+    })
+  })
+
+  test('offers badges as a chip and /badges only while a badge exists', () => {
+    const intents = (source: typeof content) =>
+      resolveChat(parsed, source, 'en').intents
+    const chips = (source: typeof content) =>
+      listChips(intents(source)).map((intent) => intent.id)
+    const commands = (source: typeof content) =>
+      listCommands(intents(source), 'en').map(({ command }) => command)
+
+    expect(chips(content)).not.toContain('badges')
+    expect(commands(content)).not.toContain('/badges')
+    expect(matchInput('/badges', intents(content), 'en')).toEqual({
+      kind: 'fallback',
+    })
+
+    expect(chips(withBadge)).toContain('badges')
+    expect(chips(withBadge).at(-1)).toBe('contact')
+    expect(commands(withBadge)).toContain('/badges')
+    const match = matchInput('/badges', intents(withBadge), 'en')
+    expect(match.kind === 'intent' && match.intent.id).toBe('badges')
+  })
+
+  test.each(LOCALES)('sends every badge keyword to badges in %s', (locale) => {
+    const { intents } = resolveChat(parsed, withBadge, locale)
+    const intent = intents.find(({ id }) => id === 'badges')
+    expect(intent).toBeDefined()
+    intent?.keywords.local.forEach((keyword) => {
+      const match = matchInput(keyword, intents, locale)
+      expect(match.kind === 'intent' && match.intent.id, keyword).toBe('badges')
     })
   })
 

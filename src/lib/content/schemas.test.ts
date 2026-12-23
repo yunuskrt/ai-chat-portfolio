@@ -523,12 +523,12 @@ describe('chatSchema', () => {
   })
 
   test('rejects an unknown condition', () => {
-    expectInvalid(chatSchema.safeParse(withIntent({ when: 'badges' })), [
+    expectInvalid(chatSchema.safeParse(withIntent({ when: 'skills' })), [
       'intents',
       0,
       'when',
     ])
-    const variants = [{ when: 'badges', reply: l('reply') }]
+    const variants = [{ when: 'skills', reply: l('reply') }]
     expectInvalid(chatSchema.safeParse(withIntent({ variants })))
   })
 

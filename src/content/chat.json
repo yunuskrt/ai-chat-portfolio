@@ -430,10 +430,60 @@
       ]
     },
     {
+      "id": "badges",
+      "artifact": "credentials",
+      "chipLabel": { "en": "Badges", "tr": "Rozetler", "fr": "Badges" },
+      "chipOrder": 5,
+      "slash": "/badges",
+      "when": "badges",
+      "keywords": {
+        "en": ["badge", "badges"],
+        "tr": ["rozet", "rozetler", "rozetlerin", "badge"],
+        "fr": ["badge", "badges"]
+      },
+      "steps": [
+        { "tool": "search_knowledge", "arg": "badges" },
+        { "tool": "read", "arg": "badges.json" },
+        { "tool": "render", "arg": "credentials.tsx" }
+      ],
+      "reply": {
+        "en": "Here are my badges, with what each one proves and the skills behind it.",
+        "tr": "İşte rozetlerim; her birinin neyi kanıtladığı ve arkasındaki yetenekler.",
+        "fr": "Voici mes badges, avec ce que chacun atteste et les compétences associées."
+      },
+      "citations": [{ "artifact": "credentials", "anchor": "badges" }],
+      "followUps": [
+        {
+          "intent": "credentials",
+          "question": {
+            "en": "Where did you study?",
+            "tr": "Nerede okudun?",
+            "fr": "Où avez-vous étudié ?"
+          }
+        },
+        {
+          "intent": "projects",
+          "question": {
+            "en": "What have you built?",
+            "tr": "Neler geliştirdin?",
+            "fr": "Qu'avez-vous construit ?"
+          }
+        },
+        {
+          "intent": "contact",
+          "question": {
+            "en": "How can I reach you?",
+            "tr": "Sana nasıl ulaşabilirim?",
+            "fr": "Comment vous contacter ?"
+          }
+        }
+      ]
+    },
+    {
       "id": "contact",
       "artifact": "contact",
       "chipLabel": { "en": "Contact", "tr": "İletişim", "fr": "Contact" },
-      "chipOrder": 5,
+      "chipOrder": 6,
       "slash": "/contact",
       "keywords": {
         "en": [

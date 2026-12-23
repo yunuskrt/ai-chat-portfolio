@@ -87,7 +87,7 @@ const Everything = ({
     <div className="flex flex-col gap-4">
       <PageNav
         groups={shown}
-        credentials={getCredentialsState({ certificates })}
+        credentials={getCredentialsState({ certificates, badges })}
       />
       {shown.map((group) => (
         <div key={group} data-anchor={group} className="flex flex-col gap-4">
