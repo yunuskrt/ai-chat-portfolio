@@ -22,19 +22,26 @@ import {
   getSkillRows,
   getSummaryFigures,
   pairProjects,
+  sortCredentials,
   sortExperience,
   sortProjects,
 } from '@/lib/content/derived'
 import { getPortfolio } from '@/lib/content/load'
 
 describe('getFigures', () => {
-  test('counts projects, skill areas and certificates', () => {
+  test('counts projects, skill areas, certificates and badges', () => {
     const figures = getFigures({
       projects: [{}, {}, {}],
       skills: [{}, {}],
       certificates: [],
+      badges: [{}],
     })
-    expect(figures).toEqual({ projects: 3, skillAreas: 2, certificates: 0 })
+    expect(figures).toEqual({
+      projects: 3,
+      skillAreas: 2,
+      certificates: 0,
+      badges: 1,
+    })
   })
 })
 
@@ -43,7 +50,8 @@ describe('getSummaryFigures', () => {
     const figures = getSummaryFigures({
       projects: [{}, {}, {}],
       skills: [{}, {}],
-      certificates: [{}],
+      certificates: [{ id: 'cert', date: '2025-01' }],
+      badges: [],
     })
     expect(figures).toEqual([
       { id: 'projects', count: 3 },
@@ -57,6 +65,7 @@ describe('getSummaryFigures', () => {
       projects: [{}],
       skills: [{}, {}],
       certificates: [],
+      badges: [],
     })
     expect(figures.map((figure) => figure.id)).toEqual([
       'projects',
@@ -64,9 +73,27 @@ describe('getSummaryFigures', () => {
     ])
   })
 
+  test('lists badges after certificates', () => {
+    const figures = getSummaryFigures({
+      projects: [],
+      skills: [],
+      certificates: [{}],
+      badges: [{}, {}],
+    })
+    expect(figures).toEqual([
+      { id: 'certificates', count: 1 },
+      { id: 'badges', count: 2 },
+    ])
+  })
+
   test('returns nothing when every count is zero', () => {
     expect(
-      getSummaryFigures({ projects: [], skills: [], certificates: [] }),
+      getSummaryFigures({
+        projects: [],
+        skills: [],
+        certificates: [],
+        badges: [],
+      }),
     ).toEqual([])
   })
 })
@@ -390,7 +417,8 @@ describe('getEverythingGroups', () => {
     experience: [{ id: 'acme' }],
     projects: [{ id: 'alpha' }],
     education: [{}],
-    certificates: [{}],
+    certificates: [{ id: 'cert', date: '2025-01' }],
+    badges: [],
   }
 
   test('shows every group in order when nothing is empty', () => {
@@ -411,7 +439,19 @@ describe('getEverythingGroups', () => {
     const groups = getEverythingGroups({
       ...full,
       certificates: [],
+      badges: [],
       education: [],
+    })
+    expect(groups).toContain('credentials')
+  })
+
+  test('keeps credentials with badges only', () => {
+    const groups = getEverythingGroups({
+      ...full,
+      certificates: [],
+      badges: [{ id: 'badge', date: '2025-01' }],
+      education: [],
+      profile: { spokenLanguages: [] },
     })
     expect(groups).toContain('credentials')
   })
@@ -420,6 +460,7 @@ describe('getEverythingGroups', () => {
     const groups = getEverythingGroups({
       ...full,
       certificates: [],
+      badges: [],
       education: [],
       profile: { spokenLanguages: [] },
     })
@@ -435,6 +476,7 @@ describe('getEverythingGroups', () => {
         projects: [],
         education: [],
         certificates: [],
+        badges: [],
       }),
     ).toEqual(['summary', 'contact'])
   })
@@ -447,7 +489,8 @@ describe('getAvailableArtifacts', () => {
     experience: [{ id: 'acme' }],
     projects: [{ id: 'alpha' }],
     education: [{}],
-    certificates: [{}],
+    certificates: [{ id: 'cert', date: '2025-01' }],
+    badges: [],
   }
   const empty = {
     profile: { spokenLanguages: [] },
@@ -456,6 +499,7 @@ describe('getAvailableArtifacts', () => {
     projects: [],
     education: [],
     certificates: [],
+    badges: [],
   }
 
   test('lists every artifact for the real content, in order', () => {
@@ -499,12 +543,22 @@ describe('getAvailableArtifacts', () => {
     const noCredentials = {
       ...full,
       certificates: [],
+      badges: [],
       education: [],
       profile: { spokenLanguages: [] },
     }
     expect(getAvailableArtifacts(noCredentials)).not.toContain('credentials')
     expect(
-      getAvailableArtifacts({ ...noCredentials, certificates: [{}] }),
+      getAvailableArtifacts({
+        ...noCredentials,
+        certificates: [{ id: 'cert', date: '2025-01' }],
+      }),
+    ).toContain('credentials')
+    expect(
+      getAvailableArtifacts({
+        ...noCredentials,
+        badges: [{ id: 'badge', date: '2025-01' }],
+      }),
     ).toContain('credentials')
     expect(
       getAvailableArtifacts({
@@ -512,6 +566,24 @@ describe('getAvailableArtifacts', () => {
         profile: { spokenLanguages: [{}] },
       }),
     ).toContain('credentials')
+  })
+})
+
+describe('sortCredentials', () => {
+  test('puts the newest first and keeps the order of equal dates', () => {
+    const items = [
+      { id: 'old', date: '2023-05' },
+      { id: 'first', date: '2025-01' },
+      { id: 'second', date: '2025-01' },
+      { id: 'mid', date: '2024-09' },
+    ]
+    expect(sortCredentials(items).map((item) => item.id)).toEqual([
+      'first',
+      'second',
+      'mid',
+      'old',
+    ])
+    expect(items[0].id).toBe('old')
   })
 })
 
@@ -610,7 +682,9 @@ describe('getCredentialsState', () => {
   })
 
   test('holds certificates once one exists', () => {
-    expect(getCredentialsState({ certificates: [{}] })).toBe('certificates')
+    expect(
+      getCredentialsState({ certificates: [{ id: 'cert', date: '2025-01' }] }),
+    ).toBe('certificates')
   })
 })
 

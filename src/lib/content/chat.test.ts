@@ -178,10 +178,14 @@ describe('chat.json', () => {
 
   test('names certificates in the credentials chip once one exists', () => {
     const certificate = {
+      id: 'cert',
       name: 'Certificate',
       issuer: 'Issuer',
       date: '2024-02',
       verifyUrl: 'https://issuer.example/verify/1',
+      purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+      skills: ['Python'],
+      image: '/credentials/cert.webp',
     }
     const chip = (source: typeof content) =>
       resolveChat(parsed, source, 'en').intents.find(

@@ -5,19 +5,22 @@ type FigureSource = {
   projects: readonly unknown[]
   skills: readonly unknown[]
   certificates: readonly unknown[]
+  badges: readonly unknown[]
 }
 
 export const getFigures = ({
   projects,
   skills,
   certificates,
+  badges,
 }: FigureSource) => ({
   projects: projects.length,
   skillAreas: skills.length,
   certificates: certificates.length,
+  badges: badges.length,
 })
 
-export type FigureId = 'projects' | 'skillAreas' | 'certificates'
+export type FigureId = 'projects' | 'skillAreas' | 'certificates' | 'badges'
 
 export type Figure = { id: FigureId; count: number }
 
@@ -25,6 +28,7 @@ const FIGURE_ORDER: readonly FigureId[] = [
   'projects',
   'skillAreas',
   'certificates',
+  'badges',
 ]
 
 export const getSummaryFigures = (source: FigureSource): Figure[] => {
@@ -170,17 +174,21 @@ export const formatMonthRange = (
 ): string =>
   monthFormatter(locale).formatRange(toUtcDate(start), toUtcDate(end))
 
+type CredentialItem = { id: string; date: string }
+
 export type ContentLists = {
   profile: { spokenLanguages: readonly unknown[] }
   skills: readonly unknown[]
   experience: readonly { id: string }[]
   projects: readonly { id: string }[]
   education: readonly unknown[]
-  certificates: readonly unknown[]
+  certificates: readonly CredentialItem[]
+  badges: readonly CredentialItem[]
 }
 
 export const hasCredentials = (content: ContentLists) =>
   content.certificates.length +
+    content.badges.length +
     content.education.length +
     content.profile.spokenLanguages.length >
   0
@@ -236,6 +244,11 @@ const isAvailable = (id: ArtifactId, content: ContentLists): boolean => {
 
 export const getAvailableArtifacts = (content: ContentLists): ArtifactId[] =>
   ARTIFACT_IDS.filter((id) => isAvailable(id, content))
+
+// Newest first; Array.prototype.sort is stable, so equal dates keep order
+export const sortCredentials = <T extends { date: string }>(
+  items: readonly T[],
+): T[] => [...items].sort((a, b) => b.date.localeCompare(a.date))
 
 // What the Credentials artifact holds, which decides its labels
 export type CredentialsState = 'education' | 'certificates'

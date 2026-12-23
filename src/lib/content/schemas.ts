@@ -124,12 +124,61 @@ export const educationSchema = z
   })
   .refine(isOrdered, ORDER_ERROR)
 
+const credentialFile = (extension: string) =>
+  publicPath.regex(new RegExp(`^/credentials/[^/]+\\.${extension}$`), {
+    error: `Expected /credentials/<file>.${extension}`,
+  })
+
+// Official names stay as issued; only the purpose is translated
 export const certificateSchema = z.strictObject({
+  id: slug,
   name: text,
   issuer: text,
   date: isoMonth,
-  verifyUrl: externalUrl,
+  purpose: localizedSchema,
+  skills: z.array(text).min(1),
+  image: credentialFile('webp'),
+  pdf: credentialFile('pdf').optional(),
+  verifyUrl: externalUrl.optional(),
 })
+
+export const badgeSchema = certificateSchema.extend({
+  level: text.optional(),
+})
+
+// Section anchors of the Credentials artifact, so no item id can take one
+const CREDENTIAL_SECTIONS = [
+  'certificates',
+  'badges',
+  'education',
+  'languages',
+] as const
+
+const checkCredentialIds = (
+  {
+    certificates,
+    badges,
+  }: { certificates: { id: string }[]; badges: { id: string }[] },
+  ctx: z.RefinementCtx,
+) => {
+  const seen = new Set<string>()
+  const lists = { certificates, badges }
+  Object.entries(lists).forEach(([list, items]) =>
+    items.forEach(({ id }, index) => {
+      const isSection = CREDENTIAL_SECTIONS.some((section) => section === id)
+      if (isSection || seen.has(id)) {
+        ctx.addIssue({
+          code: 'custom',
+          message: isSection
+            ? `Credential id is a section anchor: ${id}`
+            : `Duplicate credential id: ${id}`,
+          path: [list, index, 'id'],
+        })
+      }
+      seen.add(id)
+    }),
+  )
+}
 
 export const contactSchema = z.strictObject({
   email: z.email(),
@@ -138,26 +187,29 @@ export const contactSchema = z.strictObject({
   links: z.array(brandLinkSchema),
 })
 
-export const portfolioSchema = z.strictObject({
-  profile: profileSchema,
-  skills: z
-    .array(skillGroupSchema)
-    .min(1)
-    .refine((groups) => groups.filter((group) => group.primary).length <= 1, {
-      error: 'At most one skill group can be primary',
-    }),
-  experience: z
-    .array(experienceSchema)
-    .min(1)
-    .superRefine(uniqueBy('experience id', (role) => role.id)),
-  projects: z
-    .array(projectSchema)
-    .min(1)
-    .superRefine(uniqueBy('project id', (project) => project.id)),
-  education: z.array(educationSchema).min(1),
-  certificates: z.array(certificateSchema),
-  contact: contactSchema,
-})
+export const portfolioSchema = z
+  .strictObject({
+    profile: profileSchema,
+    skills: z
+      .array(skillGroupSchema)
+      .min(1)
+      .refine((groups) => groups.filter((group) => group.primary).length <= 1, {
+        error: 'At most one skill group can be primary',
+      }),
+    experience: z
+      .array(experienceSchema)
+      .min(1)
+      .superRefine(uniqueBy('experience id', (role) => role.id)),
+    projects: z
+      .array(projectSchema)
+      .min(1)
+      .superRefine(uniqueBy('project id', (project) => project.id)),
+    education: z.array(educationSchema).min(1),
+    certificates: z.array(certificateSchema),
+    badges: z.array(badgeSchema),
+    contact: contactSchema,
+  })
+  .superRefine(checkCredentialIds)
 
 export const ARTIFACT_IDS = [
   'summary',
@@ -333,6 +385,7 @@ export type Experience = z.infer<typeof experienceSchema>
 export type Project = z.infer<typeof projectSchema>
 export type Education = z.infer<typeof educationSchema>
 export type Certificate = z.infer<typeof certificateSchema>
+export type Badge = z.infer<typeof badgeSchema>
 export type Contact = z.infer<typeof contactSchema>
 export type Portfolio = z.infer<typeof portfolioSchema>
 export type ArtifactId = z.infer<typeof artifactIdSchema>

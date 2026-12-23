@@ -1,8 +1,20 @@
-import { getEverythingGroups, type ContentLists } from '@/lib/content/derived'
+import {
+  getEverythingGroups,
+  sortCredentials,
+  type ContentLists,
+} from '@/lib/content/derived'
 import type { ArtifactId } from '@/lib/content/schemas'
 
 const when = (condition: boolean, ...anchors: string[]) =>
   condition ? anchors : []
+
+// A section's anchor, then one per item, in display order
+const withItems = (section: string, items: ContentLists['certificates']) =>
+  when(
+    items.length > 0,
+    section,
+    ...sortCredentials(items).map((item) => item.id),
+  )
 
 // Mirrors the data-anchor values the artifact components render
 export const getArtifactAnchors = (
@@ -19,7 +31,8 @@ export const getArtifactAnchors = (
       ...content.experience.map((role) => role.id),
     ],
     credentials: [
-      ...when(content.certificates.length > 0, 'certificates'),
+      ...withItems('certificates', content.certificates),
+      ...withItems('badges', content.badges),
       ...when(content.education.length > 0, 'education'),
       ...when(content.profile.spokenLanguages.length > 0, 'languages'),
     ],

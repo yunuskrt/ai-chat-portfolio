@@ -23,6 +23,7 @@ type Props = Pick<
   | 'projects'
   | 'education'
   | 'certificates'
+  | 'badges'
   | 'contact'
 >
 
@@ -33,6 +34,7 @@ const Everything = ({
   projects,
   education,
   certificates,
+  badges,
   contact,
 }: Props) => {
   const sections: Record<EverythingGroup, ReactNode> = {
@@ -49,7 +51,12 @@ const Everything = ({
           bio={profile.bio}
           location={profile.location}
           languages={profile.spokenLanguages.map((language) => language.name)}
-          figures={getSummaryFigures({ projects, skills, certificates })}
+          figures={getSummaryFigures({
+            projects,
+            skills,
+            certificates,
+            badges,
+          })}
         />
       </>
     ),
@@ -59,6 +66,7 @@ const Everything = ({
     credentials: (
       <Credentials
         certificates={certificates}
+        badges={badges}
         education={education}
         languages={profile.spokenLanguages}
       />
@@ -72,6 +80,7 @@ const Everything = ({
     projects,
     education,
     certificates,
+    badges,
   })
 
   return (

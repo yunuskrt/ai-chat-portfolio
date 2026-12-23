@@ -53,10 +53,14 @@ describe('buildSystemPrompt', () => {
     const empty = buildKnowledge(withContent({ certificates: [] }))
     expect(buildSystemPrompt('en', empty)).not.toMatch(/certificate/i)
     const certificate = {
+      id: 'cert',
       name: 'Cert',
       issuer: 'Issuer',
       date: '2026-01',
       verifyUrl: 'https://example.com/verify',
+      purpose: 'Why I took it',
+      skills: ['Python'],
+      image: '/credentials/cert.webp',
     }
     const full = buildKnowledge(withContent({ certificates: [certificate] }))
     expect(buildSystemPrompt('en', full)).toContain(

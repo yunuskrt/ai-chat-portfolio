@@ -27,6 +27,7 @@ const Home = async ({}: Props) => {
     projects,
     education,
     certificates,
+    badges,
     contact,
   } = getPortfolio(locale)
   const chat = getChat(locale)
@@ -58,6 +59,7 @@ const Home = async ({}: Props) => {
             projects,
             education,
             certificates,
+            badges,
           })}
           credentials={getCredentialsState({ certificates })}
           chat={chat}
@@ -70,6 +72,7 @@ const Home = async ({}: Props) => {
                 skills={skills}
                 projects={projects}
                 certificates={certificates}
+                badges={badges}
               />
             ),
             projects: <Projects projects={projects} />,
@@ -77,6 +80,7 @@ const Home = async ({}: Props) => {
             credentials: (
               <Credentials
                 certificates={certificates}
+                badges={badges}
                 education={education}
                 languages={profile.spokenLanguages}
               />
@@ -90,6 +94,7 @@ const Home = async ({}: Props) => {
                 projects={projects}
                 education={education}
                 certificates={certificates}
+                badges={badges}
                 contact={contact}
               />
             ),

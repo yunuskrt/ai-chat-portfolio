@@ -197,10 +197,14 @@ describe('matchInput with fixtures', () => {
     test('/certs runs only once a certificate exists', () => {
       const portfolio = portfolioSchema.parse(portfolioData)
       const certificate = {
+        id: 'cert',
         name: 'Cert',
         issuer: 'Issuer',
         date: '2026-01',
         verifyUrl: 'https://example.com/verify',
+        purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+        skills: ['Python'],
+        image: '/credentials/cert.webp',
       }
       const idFor = (certificates: (typeof certificate)[]) =>
         idOf(

@@ -76,6 +76,7 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - **Cards:** section cards with a 16px radius, a 1px line border and at most `shadow-1`. The Summary hero and the contact block are ordinary light cards (18px radius), not dark bands.
 - **Skills:** labelled rows split by hairlines; the AI row is tinted with accent soft. **Figures:** one row split by hairlines, derived from content.
 - **Project cards:** a visual slot with the project's generated line artwork (D11); a card without artwork shows no slot.
+- **Credential cards:** the certificate or badge image on a soft panel at the top (a certificate page fills the width, a badge stays a small square), then name, issuer and year, the purpose, skill pills and View PDF and Verify; two per row once the section card is wide. A missing image hides its panel.
 - **Header (desktop, 60px, pane, 1px bottom line):** avatar (34px profile photo, radius 10, online dot), name and role; then Show everything and Contact (or `…`) and Download CV. Language and appearance live in the settings popover, not the header. CV is the only filled button in the header.
 - **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings (gear) button. Its popover holds Appearance, Language, Show everything and Contact (M09).
 - **Settings popover:** a gear opens it (tooltip and name "Settings"). Rows in claude.ai style, label left and control right, split by hairlines: Appearance (System · Light · Dark icons) and Language (a dropdown of language names). It sits at the right of the chat top row, at the right end of the canvas tab row while the chat is hidden, and in the header on mobile.
@@ -179,7 +180,7 @@ These hold in any final design.
 
 ### Show everything
 
-- Every section on one page in the canvas (desktop) or sheet (mobile), in the order: summary, about, skills, projects, experience, certificates, education, contact.
+- Every section on one page in the canvas (desktop) or sheet (mobile), in the order: summary, about, skills, projects, experience, certificates, badges, education, contact.
 
 ### Contact actions
 

@@ -208,7 +208,7 @@ Content update: new certificate. Follow the rules in context/docs/content-update
 The PDF is at <path to the PDF>. Verify link: <URL or "none">.
 Why I took it: <e.g. to prove proficiency in AI engineering, required for my role at …>.
 Read the PDF and draft the entry: name and issuer as written on it (not translated), month (YYYY-MM), purpose, and the skills it proves. Show me the draft and ask for approval.
-Then make its image with the E06 script, copy the PDF to public/credentials/, and add the entry to src/content/portfolio.json. Check that the Credentials labels and the /certs command now name certificates, and that a typed question about the skill it proves (e.g. "What is your knowledge in AI engineering?") cites it.
+Then make its image and copy its PDF with `npm run credential-image -- <path to the PDF> <id>` (needs `brew install poppler` once), and add the entry to src/content/portfolio.json. Check that the Credentials labels and the /certs command now name certificates, and that a typed question about the skill it proves (e.g. "What is your knowledge in AI engineering?") cites it.
 ```
 
 **Certificate changed** (renewed, new verify link, new purpose)
@@ -217,7 +217,7 @@ Then make its image with the E06 script, copy the PDF to public/credentials/, an
 Content update: change the certificate <certificate name>. Follow the rules in context/docs/content-update-prompts.md § Rules.
 
 What changed: <e.g. renewed in 2027-05 with a new PDF at <path>, new verify link <URL>, new purpose>.
-Update src/content/portfolio.json; if there's a new PDF, replace the file and its image. Keep its id.
+Update src/content/portfolio.json; if there's a new PDF, run `npm run credential-image -- <path to the PDF> <id> --force` to replace the file and its image. Keep its id.
 ```
 
 **Certificate removed**
@@ -240,7 +240,7 @@ Content update: new badge. Follow the rules in context/docs/content-update-promp
 The PDF is at <path to the PDF>. Verify link: <URL or "none">.
 Why I earned it: <e.g. to prove proficiency in AI engineering>.
 Read the PDF and draft the entry: name and issuer as written on it (not translated), month (YYYY-MM), level if it has one, purpose, and the skills it proves. Show me the draft and ask for approval.
-Then make its image with the E06 script, copy the PDF to public/credentials/, and add the entry to the badges in src/content/portfolio.json. Check that the /badges command and chip appear, that the Credentials artifact shows it, and that a typed question about the skill it proves cites it.
+Then make its image and copy its PDF with `npm run credential-image -- <path to the PDF> <id>` (needs `brew install poppler` once), and add the entry to the badges in src/content/portfolio.json. Check that the /badges command and chip appear, that the Credentials artifact shows it, and that a typed question about the skill it proves cites it.
 ```
 
 **Badge changed**
@@ -249,7 +249,7 @@ Then make its image with the E06 script, copy the PDF to public/credentials/, an
 Content update: change the badge <badge name>. Follow the rules in context/docs/content-update-prompts.md § Rules.
 
 What changed: <e.g. new level, renewed in 2027-05 with a new PDF at <path>, new verify link>.
-Update src/content/portfolio.json; if there's a new PDF, replace the file and its image. Keep its id.
+Update src/content/portfolio.json; if there's a new PDF, run `npm run credential-image -- <path to the PDF> <id> --force` to replace the file and its image. Keep its id.
 ```
 
 **Badge removed**

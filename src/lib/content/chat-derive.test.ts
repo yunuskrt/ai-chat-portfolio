@@ -22,6 +22,7 @@ const content = (changes: Partial<ChatContent> = {}): ChatContent => ({
   projects: [],
   education: [],
   certificates: [],
+  badges: [],
   ...changes,
 })
 
@@ -41,7 +42,7 @@ describe('meetsCondition', () => {
 
   test('certificates holds once one certificate exists', () => {
     expect(meetsCondition('certificates', content())).toBe(false)
-    const certificates = [{}]
+    const certificates = [{ id: 'cert', date: '2025-01' }]
     expect(meetsCondition('certificates', content({ certificates }))).toBe(true)
   })
 })
@@ -130,7 +131,10 @@ describe('applyVariant', () => {
   test('overrides only the fields the first holding variant sets', () => {
     const later = { ...variant, reply: base.chipLabel }
     const intent = { ...base, variants: [variant, later] }
-    const applied = applyVariant(intent, content({ certificates: [{}] }))
+    const applied = applyVariant(
+      intent,
+      content({ certificates: [{ id: 'cert', date: '2025-01' }] }),
+    )
     expect(applied.reply).toEqual(variant.reply)
     expect(applied.chipLabel).toEqual(base.chipLabel)
     expect(applied.citations).toEqual(base.citations)
@@ -146,7 +150,10 @@ describe('applyVariant', () => {
       variants: [shown],
     }
     expect(applyVariant(intent, content()).slash).toBeUndefined()
-    const applied = applyVariant(intent, content({ certificates: [{}] }))
+    const applied = applyVariant(
+      intent,
+      content({ certificates: [{ id: 'cert', date: '2025-01' }] }),
+    )
     expect(applied.slash).toBe('/certs')
     expect(applied.steps).toEqual(steps)
   })
@@ -154,7 +161,10 @@ describe('applyVariant', () => {
   test('skips variants whose condition fails', () => {
     const ai = { when: 'ai-projects' as const, reply: base.chipLabel }
     const intent = { ...base, variants: [ai, variant] }
-    const applied = applyVariant(intent, content({ certificates: [{}] }))
+    const applied = applyVariant(
+      intent,
+      content({ certificates: [{ id: 'cert', date: '2025-01' }] }),
+    )
     expect(applied.reply).toEqual(variant.reply)
   })
 })

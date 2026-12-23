@@ -85,6 +85,7 @@ const validPortfolio = () => ({
     },
   ],
   certificates: [],
+  badges: [],
   contact: {
     email: 'person@example.com',
     location: l('location'),
@@ -144,10 +145,14 @@ const expectInvalid = (result: ParseResult, path?: PropertyKey[]) => {
 }
 
 const sampleCertificate = () => ({
+  id: 'cert',
   name: 'Certificate',
   issuer: 'Issuer',
   date: '2024-02',
   verifyUrl: 'https://issuer.example/verify/1',
+  purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+  skills: ['Python'],
+  image: '/credentials/cert.webp',
 })
 
 describe('localizedSchema', () => {
@@ -335,12 +340,111 @@ describe('portfolioSchema', () => {
     )
   })
 
+  test('accepts a badge with and without a level', () => {
+    const plain = { ...sampleCertificate(), id: 'badge' }
+    const badge = { ...plain, level: 'Associate' }
+    expectValid(
+      portfolioSchema.safeParse({ ...validPortfolio(), badges: [badge] }),
+    )
+    expectValid(
+      portfolioSchema.safeParse({ ...validPortfolio(), badges: [plain] }),
+    )
+  })
+
+  test('accepts a credential with no PDF and no verify link', () => {
+    const certificate: Record<string, unknown> = sampleCertificate()
+    delete certificate.verifyUrl
+    expectValid(
+      portfolioSchema.safeParse({
+        ...validPortfolio(),
+        certificates: [certificate],
+      }),
+    )
+  })
+
+  test('accepts a PDF under /credentials/', () => {
+    const certificate = { ...sampleCertificate(), pdf: '/credentials/cert.pdf' }
+    expectValid(
+      portfolioSchema.safeParse({
+        ...validPortfolio(),
+        certificates: [certificate],
+      }),
+    )
+  })
+
+  test.each([
+    ['image', '/cert.webp'],
+    ['image', '/credentials/cert.png'],
+    ['pdf', '/credentials/cert.webp'],
+    ['pdf', '/docs/cert.pdf'],
+  ])('rejects the %s path %s', (field, path) => {
+    const certificate = { ...sampleCertificate(), [field]: path }
+    const result = portfolioSchema.safeParse({
+      ...validPortfolio(),
+      certificates: [certificate],
+    })
+    expectInvalid(result, ['certificates', 0, field])
+  })
+
+  test('rejects a purpose missing a language', () => {
+    const certificate = {
+      ...sampleCertificate(),
+      purpose: { en: 'Why en', tr: 'Why tr' },
+    }
+    const result = portfolioSchema.safeParse({
+      ...validPortfolio(),
+      certificates: [certificate],
+    })
+    expectInvalid(result, ['certificates', 0, 'purpose', 'fr'])
+  })
+
+  test('rejects a credential with no skills', () => {
+    const certificate = { ...sampleCertificate(), skills: [] }
+    const result = portfolioSchema.safeParse({
+      ...validPortfolio(),
+      certificates: [certificate],
+    })
+    expectInvalid(result, ['certificates', 0, 'skills'])
+  })
+
+  test('rejects an id a certificate and a badge share', () => {
+    const result = portfolioSchema.safeParse({
+      ...validPortfolio(),
+      certificates: [sampleCertificate()],
+      badges: [sampleCertificate()],
+    })
+    expectInvalid(result, ['badges', 0, 'id'])
+  })
+
+  test('rejects an id two certificates share', () => {
+    const result = portfolioSchema.safeParse({
+      ...validPortfolio(),
+      certificates: [sampleCertificate(), sampleCertificate()],
+    })
+    expectInvalid(result, ['certificates', 1, 'id'])
+  })
+
+  test.each(['certificates', 'badges', 'education', 'languages'])(
+    'rejects the section anchor %s as an id',
+    (id) => {
+      const result = portfolioSchema.safeParse({
+        ...validPortfolio(),
+        badges: [{ ...sampleCertificate(), id }],
+      })
+      expectInvalid(result, ['badges', 0, 'id'])
+    },
+  )
+
   test('rejects a certificate with empty placeholder fields', () => {
     const certificate = {
+      id: 'cert',
       name: 'Certificate',
       issuer: '',
       date: '',
       verifyUrl: '',
+      purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+      skills: ['Python'],
+      image: '/credentials/cert.webp',
     }
     const result = portfolioSchema.safeParse({
       ...validPortfolio(),

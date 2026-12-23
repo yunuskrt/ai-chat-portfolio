@@ -87,7 +87,8 @@
       "figures": {
         "projects": "{count, plural, one {projet} other {projets}}",
         "skillAreas": "{count, plural, one {domaine technique} other {domaines techniques}}",
-        "certificates": "{count, plural, one {certificat} other {certificats}}"
+        "certificates": "{count, plural, one {certificat} other {certificats}}",
+        "badges": "{count, plural, one {badge} other {badges}}"
       },
       "stack": {
         "title": "Stack principal"
@@ -127,14 +128,20 @@
     "credentials": {
       "certificates": {
         "title": "Certificats",
-        "verify": "Vérifier"
+        "image": "Certificat {name}"
+      },
+      "badges": {
+        "title": "Badges",
+        "image": "Badge {name}"
       },
       "education": {
         "title": "Formation"
       },
       "languages": {
         "title": "Langues parlées"
-      }
+      },
+      "verify": "Vérifier",
+      "viewPdf": "Voir le PDF"
     },
     "contact": {
       "title": "Parlons-en",

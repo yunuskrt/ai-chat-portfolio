@@ -91,11 +91,11 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 | Summary        | `summary.tsx`      | Hero (name, headline, pitch, photo, CV + contact buttons), about, a few derived figures, core stack, "Ask next" buttons |
 | Projects       | `projects.tsx`     | Featured projects first (AI first), generated line artwork (D11), category, summary, stack pills, links, expandable case study |
 | Experience     | `experience.tsx`   | Skills grouped by area (AI marked primary), work timeline with highlights |
-| Credentials    | `credentials.tsx`  | Certificates (with verify links), education. Titled "Education" until the first certificate |
+| Credentials    | `credentials.tsx`  | Certificates, then badges, as image cards (purpose, skills, View PDF, Verify), then education. Titled "Education" until the first certificate |
 | Contact        | `contact.tsx`      | Email (copy), LinkedIn, GitHub, other links, CV download                 |
 | Everything     | `everything.tsx`   | All of the above on one page                                             |
 
-Figures shown on the Summary are **derived from content** (counts of projects, areas, certificates), never typed in. Artifact titles are translated; file names are not.
+Figures shown on the Summary are **derived from content** (counts of projects, areas, certificates, badges), never typed in. Artifact titles are translated; file names are not.
 
 ### G) Header & Shortcuts
 
@@ -180,7 +180,9 @@ Project      { id, category: L, featured?: boolean, ai?: boolean, title,
                overview?: L, caseStudy?: { problem: L, approach: L, result: L },
                stack: string[], links: { label: L, url }[] }
 Education    { school: L, degree: L, location: L, start, end, url }
-Certificate  { name, issuer, date, verifyUrl }        // official names, not translated
+Certificate  { id, name, issuer, date, purpose: L, skills: string[],   // name, issuer official
+               image, pdf?, verifyUrl? }   // image and pdf under /credentials/
+Badge        Certificate & { level? }                // official level, not translated
 Contact      { email, phone?, location: L, links: { label, url }[] }
 ```
 

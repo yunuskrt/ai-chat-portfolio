@@ -19,10 +19,14 @@ const COMMANDS = listCommands(getChat('en').intents, 'en')
 const CERTS = getPortfolio('en').certificates.length > 0 ? ['/certs'] : []
 
 const CERTIFICATE = {
+  id: 'cert',
   name: 'Cert',
   issuer: 'Issuer',
   date: '2026-01',
   verifyUrl: 'https://example.com/verify',
+  purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+  skills: ['Python'],
+  image: '/credentials/cert.webp',
 }
 
 const ARTIFACT_COMMANDS = [

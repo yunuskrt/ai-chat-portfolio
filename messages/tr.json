@@ -87,7 +87,8 @@
       "figures": {
         "projects": "{count, plural, other {proje}}",
         "skillAreas": "{count, plural, other {çalışma alanı}}",
-        "certificates": "{count, plural, other {sertifika}}"
+        "certificates": "{count, plural, other {sertifika}}",
+        "badges": "{count, plural, other {rozet}}"
       },
       "stack": {
         "title": "Temel teknolojiler"
@@ -127,14 +128,20 @@
     "credentials": {
       "certificates": {
         "title": "Sertifikalar",
-        "verify": "Doğrula"
+        "image": "{name} sertifikası"
+      },
+      "badges": {
+        "title": "Rozetler",
+        "image": "{name} rozeti"
       },
       "education": {
         "title": "Eğitim"
       },
       "languages": {
         "title": "Konuştuğum diller"
-      }
+      },
+      "verify": "Doğrula",
+      "viewPdf": "PDF'i görüntüle"
     },
     "contact": {
       "title": "Konuşalım",

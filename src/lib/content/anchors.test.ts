@@ -13,7 +13,8 @@ const FULL: ContentLists = {
   experience: [{ id: 'acme' }],
   projects: [{ id: 'alpha' }, { id: 'beta' }],
   education: [{}],
-  certificates: [{}],
+  certificates: [{ id: 'cert', date: '2025-01' }],
+  badges: [{ id: 'badge', date: '2025-02' }],
 }
 
 describe('getArtifactAnchors', () => {
@@ -22,7 +23,14 @@ describe('getArtifactAnchors', () => {
       summary: ['hero', 'about', 'stack'],
       projects: ['alpha', 'beta'],
       experience: ['skills', 'experience', 'acme'],
-      credentials: ['certificates', 'education', 'languages'],
+      credentials: [
+        'certificates',
+        'cert',
+        'badges',
+        'badge',
+        'education',
+        'languages',
+      ],
       contact: ['contact', 'email', 'cv'],
       everything: [...EVERYTHING_GROUPS],
     })
@@ -44,12 +52,27 @@ describe('getArtifactAnchors', () => {
       ...FULL,
       skills: [],
       certificates: [],
+      badges: [],
       profile: { spokenLanguages: [] },
     })
     expect(anchors.summary).toEqual(['hero', 'about'])
     expect(anchors.experience).toEqual(['experience', 'acme'])
     expect(anchors.credentials).toEqual(['education'])
     expect(anchors.everything).not.toContain('skills')
+  })
+
+  test('lists credential ids newest first after their section', () => {
+    const anchors = getArtifactAnchors({
+      ...FULL,
+      certificates: [],
+      badges: [
+        { id: 'older', date: '2024-01' },
+        { id: 'newer', date: '2025-06' },
+      ],
+      education: [],
+      profile: { spokenLanguages: [] },
+    })
+    expect(anchors.credentials).toEqual(['badges', 'newer', 'older'])
   })
 
   test('drops whole groups from Everything when their lists are empty', () => {
@@ -60,6 +83,7 @@ describe('getArtifactAnchors', () => {
       projects: [],
       education: [],
       certificates: [],
+      badges: [],
     })
     expect(anchors.everything).toEqual(['summary', 'contact'])
     expect(anchors.projects).toEqual([])
@@ -72,7 +96,12 @@ describe('getArtifactAnchors', () => {
     ['no projects or roles', { projects: [], experience: [] }],
     [
       'no credentials',
-      { certificates: [], education: [], profile: { spokenLanguages: [] } },
+      {
+        certificates: [],
+        badges: [],
+        education: [],
+        profile: { spokenLanguages: [] },
+      },
     ],
   ] as const)('Everything anchors equal the shown groups: %s', (_, change) => {
     const content = { ...FULL, ...change }

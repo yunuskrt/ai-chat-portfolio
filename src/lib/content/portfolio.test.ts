@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import portfolio from '@/content/portfolio.json'
@@ -56,5 +58,18 @@ describe('portfolio.json', () => {
         : [],
     )
     expect(copied).toEqual([])
+  })
+})
+
+describe('credential files', () => {
+  test('every image and PDF exists under public/', () => {
+    const data = portfolioSchema.parse(portfolio)
+    const paths = [...data.certificates, ...data.badges].flatMap((item) =>
+      item.pdf ? [item.image, item.pdf] : [item.image],
+    )
+    const missing = paths.filter(
+      (path) => !existsSync(join(process.cwd(), 'public', path)),
+    )
+    expect(missing).toEqual([])
   })
 })

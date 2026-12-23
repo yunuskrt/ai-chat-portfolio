@@ -9,16 +9,22 @@ import type { ResolvedPortfolio } from '@/lib/content/load'
 
 type Props = Pick<
   ResolvedPortfolio,
-  'profile' | 'skills' | 'projects' | 'certificates'
+  'profile' | 'skills' | 'projects' | 'certificates' | 'badges'
 >
 
-const Summary = ({ profile, skills, projects, certificates }: Props) => {
+const Summary = ({
+  profile,
+  skills,
+  projects,
+  certificates,
+  badges,
+}: Props) => {
   const about = (
     <SummaryAbout
       bio={profile.bio}
       location={profile.location}
       languages={profile.spokenLanguages.map((language) => language.name)}
-      figures={getSummaryFigures({ projects, skills, certificates })}
+      figures={getSummaryFigures({ projects, skills, certificates, badges })}
     />
   )
 

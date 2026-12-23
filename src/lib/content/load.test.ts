@@ -127,6 +127,36 @@ describe('resolvePortfolio cv', () => {
   })
 })
 
+describe('resolvePortfolio credentials', () => {
+  const credential = {
+    id: 'cert',
+    name: 'Official Name',
+    issuer: 'Official Issuer',
+    date: '2025-01',
+    purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+    skills: ['Python'],
+    image: '/credentials/cert.webp',
+  }
+  const portfolio = {
+    ...raw,
+    certificates: [credential],
+    badges: [{ ...credential, id: 'badge', level: 'Associate' }],
+  }
+
+  test.each(LOCALES)('translates only the purpose in %s', (locale) => {
+    const { certificates, badges } = resolvePortfolio(portfolio, locale)
+    expect(certificates[0]).toEqual({
+      ...credential,
+      purpose: `Why ${locale}`,
+    })
+    expect(badges[0]).toMatchObject({
+      name: 'Official Name',
+      level: 'Associate',
+      purpose: `Why ${locale}`,
+    })
+  })
+})
+
 const L = (text: string) => ({
   en: `${text} en`,
   tr: `${text} tr`,
@@ -157,6 +187,7 @@ const CONTENT = {
   projects: [],
   education: [{}],
   certificates: [],
+  badges: [],
 }
 
 describe('checkChat', () => {
@@ -233,7 +264,10 @@ describe('checkChat', () => {
       }),
     ])
     expect(() => checkChat(chat, CONTENT)).not.toThrow()
-    const withCertificate = { ...CONTENT, certificates: [{}] }
+    const withCertificate = {
+      ...CONTENT,
+      certificates: [{ id: 'cert', date: '2025-01' }],
+    }
     expect(() => checkChat(chat, withCertificate)).not.toThrow()
     const noEducation = { ...withCertificate, education: [] }
     expect(() =>
@@ -301,7 +335,8 @@ describe('resolveChat', () => {
       experience: [ACME],
       projects: [{ id: 'alpha' }],
       education: [{}],
-      certificates: [{}],
+      certificates: [{ id: 'cert', date: '2025-01' }],
+      badges: [],
     }
     const chatFor = (artifact: 'projects' | 'experience' | 'credentials') =>
       sampleChat([
@@ -320,7 +355,12 @@ describe('resolveChat', () => {
       ['experience', { skills: [], experience: [] }],
       [
         'credentials',
-        { certificates: [], education: [], profile: { spokenLanguages: [] } },
+        {
+          certificates: [],
+          badges: [],
+          education: [],
+          profile: { spokenLanguages: [] },
+        },
       ],
     ] as const)(
       'drops %s with its chip, slash command and Ask next',
@@ -420,7 +460,10 @@ describe('resolveChat', () => {
           variants: [{ when: 'certificates', chipLabel: L('both') }],
         }),
       ])
-      const withCertificate = { ...CONTENT, certificates: [{}] }
+      const withCertificate = {
+        ...CONTENT,
+        certificates: [{ id: 'cert', date: '2025-01' }],
+      }
       const [plain] = resolveChat(chat, CONTENT, locale).intents
       const [both] = resolveChat(chat, withCertificate, locale).intents
       expect(plain.chipLabel).toBe(`education ${locale}`)
@@ -497,10 +540,14 @@ describe('getChat', () => {
   test('reads certificates only once one exists', () => {
     const chat = chatSchema.parse(chatData)
     const certificate = {
+      id: 'cert',
       name: 'Cert',
       issuer: 'Issuer',
       date: '2026-01',
       verifyUrl: 'https://example.com/verify',
+      purpose: { en: 'Why en', tr: 'Why tr', fr: 'Why fr' },
+      skills: ['Python'],
+      image: '/credentials/cert.webp',
     }
     const credentials = (certificates: (typeof certificate)[]) =>
       resolveChat(chat, { ...raw, certificates }, 'en').intents.find(

@@ -11,7 +11,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "prebuild": "vitest run src/lib/content src/i18n"
+    "prebuild": "vitest run src/lib/content src/i18n",
+    "credential-image": "bash scripts/credential-image.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
