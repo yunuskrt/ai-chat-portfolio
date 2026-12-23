@@ -16,10 +16,16 @@ import {
   listChips,
   listFollowUps,
 } from '@/lib/chat/suggestions'
-import { getChat, resolveChat } from '@/lib/content/load'
+import { getChat, getPortfolio, resolveChat } from '@/lib/content/load'
 import { chatSchema, portfolioSchema } from '@/lib/content/schemas'
 
 const ids = (chips: { id: string }[]) => chips.map(({ id }) => id)
+
+// the AI projects intent shows only while the content has an AI project
+const AI_PROJECTS = getPortfolio('en').projects.some(({ ai }) => ai)
+  ? ['ai-projects']
+  : []
+const PROJECTS_SLOT = AI_PROJECTS[0] ?? 'projects'
 
 describe('listChips', () => {
   test('sorts by chipOrder and drops intents without a label', () => {
@@ -34,6 +40,7 @@ describe('listChips', () => {
   test.each(LOCALES)('lists the real chips in order for %s', (locale) => {
     const chips = listChips(getChat(locale).intents)
     expect(ids(chips)).toEqual([
+      ...AI_PROJECTS,
       'projects',
       'experience',
       'skills',
@@ -48,7 +55,12 @@ describe('fallbackChips', () => {
   test('returns the first chips only', () => {
     const chips = fallbackChips(getChat('en').intents)
     expect(chips).toHaveLength(FALLBACK_CHIP_COUNT)
-    expect(ids(chips)).toEqual(['projects', 'experience', 'skills'])
+    expect(ids(chips)).toEqual(
+      [...AI_PROJECTS, 'projects', 'experience', 'skills'].slice(
+        0,
+        FALLBACK_CHIP_COUNT,
+      ),
+    )
   })
 })
 
@@ -89,14 +101,17 @@ describe('listAskNext', () => {
     }
     const chat = resolveChat(chatSchema.parse(chatData), empty, 'en')
     expect(ids(listAskNext(chat.intents))).toEqual([
-      'projects',
+      PROJECTS_SLOT,
       'experience',
       'contact',
     ])
   })
 
   test.each(LOCALES)('finds every Ask next intent for %s', (locale) => {
-    expect(ids(listAskNext(getChat(locale).intents))).toEqual([...ASK_NEXT])
+    expect(ids(listAskNext(getChat(locale).intents))).toEqual([
+      PROJECTS_SLOT,
+      ...ASK_NEXT.slice(1),
+    ])
   })
 })
 

@@ -28,19 +28,45 @@
       "fr": "Je suis diplômé en informatique et ingénierie de l'Université Sabanci, avec un semestre d'échange Erasmus+ à l'Université Claude Bernard Lyon I. Je travaille aujourd'hui chez Improva comme développeur cloud SAP BTP, où je construis des intégrations entre systèmes cloud et sur site. Auparavant, j'ai été ingénieur full-stack à temps partiel dans l'équipe de transformation numérique de Siemens, puis stagiaire ingénieur logiciel chez SabanciDX, sur le suivi de flotte en temps réel."
     },
     "photo": "/profile-photo.jpeg",
-    "cv": { "en": "/cv.pdf" },
+    "cv": {
+      "en": "/cv.pdf"
+    },
     "spokenLanguages": [
       {
-        "name": { "en": "Turkish", "tr": "Türkçe", "fr": "Turc" },
-        "level": { "en": "Native", "tr": "Anadil", "fr": "Langue maternelle" }
+        "name": {
+          "en": "Turkish",
+          "tr": "Türkçe",
+          "fr": "Turc"
+        },
+        "level": {
+          "en": "Native",
+          "tr": "Anadil",
+          "fr": "Langue maternelle"
+        }
       },
       {
-        "name": { "en": "English", "tr": "İngilizce", "fr": "Anglais" },
-        "level": { "en": "Advanced", "tr": "İleri", "fr": "Avancé" }
+        "name": {
+          "en": "English",
+          "tr": "İngilizce",
+          "fr": "Anglais"
+        },
+        "level": {
+          "en": "Advanced",
+          "tr": "İleri",
+          "fr": "Avancé"
+        }
       },
       {
-        "name": { "en": "French", "tr": "Fransızca", "fr": "Français" },
-        "level": { "en": "Advanced", "tr": "İleri", "fr": "Avancé" }
+        "name": {
+          "en": "French",
+          "tr": "Fransızca",
+          "fr": "Français"
+        },
+        "level": {
+          "en": "Advanced",
+          "tr": "İleri",
+          "fr": "Avancé"
+        }
       }
     ],
     "interests": [
@@ -69,9 +95,21 @@
         "tr": "Bulut bilişim",
         "fr": "Informatique cloud"
       },
-      { "en": "Movies", "tr": "Filmler", "fr": "Films" },
-      { "en": "Music", "tr": "Müzik", "fr": "Musique" },
-      { "en": "LEGO", "tr": "LEGO", "fr": "LEGO" }
+      {
+        "en": "Movies",
+        "tr": "Filmler",
+        "fr": "Films"
+      },
+      {
+        "en": "Music",
+        "tr": "Müzik",
+        "fr": "Musique"
+      },
+      {
+        "en": "LEGO",
+        "tr": "LEGO",
+        "fr": "LEGO"
+      }
     ]
   },
   "skills": [
@@ -155,7 +193,11 @@
       ]
     },
     {
-      "area": { "en": "Other", "tr": "Diğer", "fr": "Autres" },
+      "area": {
+        "en": "Other",
+        "tr": "Diğer",
+        "fr": "Autres"
+      },
       "items": [
         "C++",
         "SQL",
@@ -175,7 +217,11 @@
         "tr": "SAP BTP Bulut Geliştirici – Teknik Danışman",
         "fr": "Développeur Cloud SAP BTP – Consultant technique"
       },
-      "type": { "en": "Full-time", "tr": "Tam zamanlı", "fr": "Temps plein" },
+      "type": {
+        "en": "Full-time",
+        "tr": "Tam zamanlı",
+        "fr": "Temps plein"
+      },
       "start": "2024-12",
       "end": null,
       "location": {
@@ -297,7 +343,11 @@
         "tr": "Yazılım Mühendisi Stajyeri",
         "fr": "Stagiaire ingénieur logiciel"
       },
-      "type": { "en": "Internship", "tr": "Staj", "fr": "Stage" },
+      "type": {
+        "en": "Internship",
+        "tr": "Staj",
+        "fr": "Stage"
+      },
       "start": "2022-06",
       "end": "2022-08",
       "location": {
@@ -339,6 +389,175 @@
   ],
   "projects": [
     {
+      "id": "dev-vault",
+      "category": {
+        "en": "AI developer tool",
+        "tr": "Yapay zeka destekli geliştirici aracı",
+        "fr": "Outil IA pour développeurs"
+      },
+      "featured": true,
+      "ai": true,
+      "title": "Dev Vault",
+      "start": "2026-08",
+      "end": null,
+      "summary": {
+        "en": "A local-first knowledge vault for developers, published on npm. Snippets, prompts, notes and commands live as Markdown in your own Git repository, with search, AI help and an MCP server for AI coding tools.",
+        "tr": "npm'de yayımlanan, yerelde çalışan bir geliştirici bilgi kasası. Kod parçaları, promptlar, notlar ve komutlar senin Git reponda Markdown olarak durur; arama, yapay zeka desteği ve yapay zeka kodlama araçları için bir MCP sunucusu içerir.",
+        "fr": "Un coffre de connaissances local pour développeurs, publié sur npm. Snippets, prompts, notes et commandes sont stockés en Markdown dans votre propre dépôt Git, avec recherche, aide par IA et un serveur MCP pour les outils de code IA."
+      },
+      "caseStudy": {
+        "problem": {
+          "en": "Developer knowledge is scattered across notes apps, gists and chats, often in someone else's cloud.",
+          "tr": "Geliştirici bilgisi not uygulamalarına, gist'lere ve sohbetlere dağılmış durumda; çoğu zaman da başkasının bulutunda.",
+          "fr": "Le savoir d'un développeur est éparpillé entre applis de notes, gists et conversations, souvent dans le cloud de quelqu'un d'autre."
+        },
+        "approach": {
+          "en": "An npm CLI starts a local Next.js app over a Git repository of Markdown files, with full-text search, a code editor and Git commit and sync. Optional OpenAI features suggest tags, summarize, explain code and improve prompts. An MCP server lets Claude Code or Cursor search and save items.",
+          "tr": "Bir npm CLI'ı, Markdown dosyalarından oluşan bir Git reposu üzerinde yerel bir Next.js uygulaması başlatır: tam metin arama, kod editörü, Git commit ve senkronizasyon. İsteğe bağlı OpenAI özellikleri etiket önerir, özetler, kodu açıklar ve promptları iyileştirir. Bir MCP sunucusu, Claude Code veya Cursor'ın kayıtları aramasını ve kaydetmesini sağlar.",
+          "fr": "Un CLI npm lance une application Next.js locale sur un dépôt Git de fichiers Markdown, avec recherche plein texte, éditeur de code, commit et synchronisation Git. Des fonctions OpenAI optionnelles suggèrent des tags, résument, expliquent le code et améliorent les prompts. Un serveur MCP permet à Claude Code ou Cursor de chercher et d'enregistrer des éléments."
+        },
+        "result": {
+          "en": "Published as the devvault npm package with a docs site. Over 120 unit test files and Playwright end-to-end tests run in CI.",
+          "tr": "devvault adıyla npm paketi olarak ve bir dokümantasyon sitesiyle yayımlandı. 120'den fazla birim test dosyası ve Playwright uçtan uca testleri CI'da çalışıyor.",
+          "fr": "Publié comme paquet npm devvault avec un site de documentation. Plus de 120 fichiers de tests unitaires et des tests de bout en bout Playwright tournent en CI."
+        }
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "CLI",
+        "Git",
+        "OpenAI API",
+        "MCP server",
+        "Full-text search",
+        "Playwright"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/dev-vault"
+        },
+        {
+          "label": {
+            "en": "npm package",
+            "tr": "npm paketi",
+            "fr": "Paquet npm"
+          },
+          "url": "https://www.npmjs.com/package/devvault"
+        },
+        {
+          "label": {
+            "en": "Website",
+            "tr": "Web sitesi",
+            "fr": "Site web"
+          },
+          "url": "https://yunuskrt.github.io/dev-vault/"
+        }
+      ]
+    },
+    {
+      "id": "ai-chat-portfolio",
+      "category": {
+        "en": "AI agent",
+        "tr": "Yapay zeka ajanı",
+        "fr": "Agent IA"
+      },
+      "featured": true,
+      "ai": true,
+      "title": "AI Chat Portfolio",
+      "start": "2026-12",
+      "end": null,
+      "summary": {
+        "en": "This site: a copilot-style portfolio where an AI agent answers questions about my work from my own content, in English, Turkish and French.",
+        "tr": "Bu site: bir yapay zeka ajanının çalışmalarımla ilgili soruları kendi içeriğimden yanıtladığı, copilot tarzında bir portfolyo. İngilizce, Türkçe ve Fransızca.",
+        "fr": "Ce site : un portfolio façon copilote où un agent IA répond aux questions sur mon travail à partir de mon propre contenu, en anglais, turc et français."
+      },
+      "caseStudy": {
+        "problem": {
+          "en": "A scrolling portfolio makes visitors hunt for what they need, and a plain chatbot can make things up.",
+          "tr": "Kaydırmalı bir portfolyoda ziyaretçi aradığını kendisi bulmak zorunda kalır; sıradan bir sohbet botu ise uydurabilir.",
+          "fr": "Un portfolio à faire défiler oblige le visiteur à chercher ce qu'il veut, et un simple chatbot peut inventer."
+        },
+        "approach": {
+          "en": "An OpenAI tool-calling agent reads only the site's validated content. It streams its steps and reply, and opens the matching section beside the chat. Rate limits per visitor and for the whole site run on Upstash Redis. A prewritten intent matcher answers when the model fails or a limit hits.",
+          "tr": "Araç çağıran bir OpenAI ajanı yalnızca sitenin doğrulanmış içeriğini okur. Adımlarını ve yanıtını akış halinde gösterir, ilgili bölümü sohbetin yanında açar. Ziyaretçi başına ve site geneli kullanım sınırları Upstash Redis üzerinde çalışır. Model hata verdiğinde ya da bir sınıra ulaşıldığında önceden yazılmış bir niyet eşleştirici yanıt verir.",
+          "fr": "Un agent OpenAI à appels d'outils ne lit que le contenu validé du site. Il diffuse ses étapes et sa réponse en continu, et ouvre la section correspondante à côté du chat. Des limites par visiteur et pour tout le site tournent sur Upstash Redis. Un moteur d'intentions préécrit répond quand le modèle échoue ou qu'une limite est atteinte."
+        },
+        "result": {
+          "en": "Every answer is grounded in the portfolio's content, and pages stay static and crawlable in three languages.",
+          "tr": "Her yanıt portfolyonun içeriğine dayanır; sayfalar üç dilde statik ve arama motorlarınca taranabilir kalır.",
+          "fr": "Chaque réponse s'appuie sur le contenu du portfolio, et les pages restent statiques et indexables en trois langues."
+        }
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "OpenAI API",
+        "AI agent",
+        "Tool calling",
+        "Streaming",
+        "Upstash Redis",
+        "i18n"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/ai-chat-portfolio"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-ai-agent-vibe-template",
+      "category": {
+        "en": "AI agent template",
+        "tr": "Yapay zeka ajanı şablonu",
+        "fr": "Modèle d'agent IA"
+      },
+      "featured": true,
+      "ai": true,
+      "title": "nextjs-ai-agent-vibe-template",
+      "start": "2026-12",
+      "end": "2026-12",
+      "summary": {
+        "en": "A Next.js starter for AI agents: a streaming chat agent with a tool loop that works with any of three model providers, plus a spec-driven Claude Code workflow.",
+        "tr": "Yapay zeka ajanları için bir Next.js başlangıç şablonu: üç model sağlayıcısından herhangi biriyle çalışan araç döngülü, akışlı bir sohbet ajanı ve spec odaklı bir Claude Code iş akışı.",
+        "fr": "Un modèle Next.js pour agents IA : un agent de chat en streaming avec une boucle d'outils compatible avec trois fournisseurs de modèles, et un workflow Claude Code piloté par les specs."
+      },
+      "overview": {
+        "en": "Ships a /api/chat route with Gemini, OpenAI and Anthropic adapters, Zod-validated tools, a versioned system prompt, limits and NDJSON streaming. The agent loop is tested against a scripted fake model. Claude Code skills take each feature, including tool, prompt and eval changes, from spec to review.",
+        "tr": "Gemini, OpenAI ve Anthropic adaptörlü bir /api/chat rotası, Zod ile doğrulanan araçlar, sürümlü bir sistem promptu, sınırlar ve NDJSON akışıyla gelir. Ajan döngüsü senaryolu sahte bir modele karşı test edilir. Claude Code skill'leri her özelliği, araç, prompt ve eval değişiklikleri dahil, spec'ten incelemeye taşır.",
+        "fr": "Fournit une route /api/chat avec des adaptateurs Gemini, OpenAI et Anthropic, des outils validés par Zod, un prompt système versionné, des limites et un streaming NDJSON. La boucle de l'agent est testée contre un faux modèle scripté. Des skills Claude Code mènent chaque fonctionnalité, y compris les changements d'outils, de prompt et d'évals, de la spec à la revue."
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "AI agent",
+        "Tool calling",
+        "OpenAI",
+        "Anthropic",
+        "Gemini",
+        "Claude Code"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/nextjs-ai-agent-vibe-template"
+        }
+      ]
+    },
+    {
       "id": "lineup",
       "category": {
         "en": "Full-stack + mobile",
@@ -347,78 +566,174 @@
       },
       "featured": true,
       "title": "Lineup",
-      "start": "2024-05",
-      "end": "2024-10",
+      "start": "2026-09",
+      "end": null,
       "summary": {
-        "en": "A 3-part system: a Python ETL pipeline, a NestJS REST API and a Flutter mobile game built on soccer data scraped from Transfermarkt.",
-        "tr": "Üç parçalı bir sistem: Transfermarkt'tan kazınan futbol verileri üzerine kurulu bir Python ETL pipeline'ı, bir NestJS REST API ve bir Flutter mobil oyunu.",
-        "fr": "Un système en trois parties : un pipeline ETL Python, une API REST NestJS et un jeu mobile Flutter, construits sur des données de football extraites de Transfermarkt."
+        "en": "A cross-platform football trivia game. You name a real match's starting XI against a 15-second clock, solo or in live 1v1 duels between web, iOS and Android players.",
+        "tr": "Platformlar arası bir futbol bilgi oyunu. Gerçek bir maçın ilk 11'ini 15 saniyelik sürelerle tahmin edersin; tek başına ya da web, iOS ve Android oyuncuları arasında canlı 1v1 düellolarda.",
+        "fr": "Un jeu de culture foot multiplateforme. Vous citez le onze de départ d'un vrai match contre un chrono de 15 secondes, en solo ou en duel 1v1 en direct entre joueurs web, iOS et Android."
       },
-      "overview": {
-        "en": "Combines data engineering, back-end and mobile. A Python ETL pipeline scrapes Transfermarkt into MongoDB, a NestJS REST API exposes it with filtering, and a Flutter game lets users guess team lineups.",
-        "tr": "Veri mühendisliği, arka uç ve mobili bir araya getirir. Python ETL pipeline'ı Transfermarkt verilerini MongoDB'ye aktarır, NestJS REST API bu verileri filtreleme ile sunar ve Flutter oyunu kullanıcıların takım kadrolarını tahmin etmesini sağlar.",
-        "fr": "Combine ingénierie des données, backend et mobile. Un pipeline ETL Python extrait les données de Transfermarkt vers MongoDB, une API REST NestJS les expose avec filtrage, et un jeu Flutter permet aux utilisateurs de deviner les compositions d'équipe."
+      "caseStudy": {
+        "problem": {
+          "en": "A random fixture makes a dull quiz, and players type names in every spelling.",
+          "tr": "Rastgele bir maç sıkıcı bir bilgi yarışması çıkarır; oyuncular da isimleri her türlü yazılışla girer.",
+          "fr": "Un match pris au hasard donne un quiz ennuyeux, et les joueurs tapent les noms dans toutes les orthographes."
+        },
+        "approach": {
+          "en": "An offline ETL pipeline (Python and Scrapy for extraction, TypeScript transforms) scrapes Transfermarkt. It scores each match's memorability with era normalization and keeps only XIs that are fully guessable. A NestJS back-end with Socket.IO, Prisma and PostgreSQL runs matchmaking and a server-side rules engine. It matches guesses with Unicode normalization, alias tables and trigram fuzzy search.",
+          "tr": "Çevrimdışı bir ETL hattı (çıkarma için Python ve Scrapy, dönüşümler için TypeScript) Transfermarkt'tan veri kazır. Her maçın akılda kalıcılığını döneme göre normalize ederek puanlar ve yalnızca tamamen tahmin edilebilir 11'leri tutar. Socket.IO, Prisma ve PostgreSQL kullanan bir NestJS arka ucu eşleştirmeyi ve sunucu tarafındaki kural motorunu çalıştırır. Tahminleri Unicode normalizasyonu, takma ad tabloları ve trigram tabanlı bulanık aramayla eşleştirir.",
+          "fr": "Un pipeline ETL hors ligne (Python et Scrapy pour l'extraction, transformations en TypeScript) scrape Transfermarkt. Il note la mémorabilité de chaque match, normalisée par époque, et ne garde que les onze entièrement devinables. Un backend NestJS avec Socket.IO, Prisma et PostgreSQL gère le matchmaking et un moteur de règles côté serveur. Il reconnaît les réponses grâce à la normalisation Unicode, des tables d'alias et une recherche floue par trigrammes."
+        },
+        "result": {
+          "en": "One back-end serves a Next.js web client and an Expo React Native app for iOS and Android.",
+          "tr": "Tek bir arka uç, bir Next.js web istemcisine ve iOS ile Android için bir Expo React Native uygulamasına hizmet verir.",
+          "fr": "Un seul backend sert un client web Next.js et une application Expo React Native pour iOS et Android."
+        }
       },
       "stack": [
-        "Python",
-        "Web scraping",
-        "ETL",
-        "MongoDB",
         "NestJS",
-        "REST API",
-        "Flutter"
+        "Socket.IO",
+        "PostgreSQL",
+        "Prisma",
+        "Next.js",
+        "React Native",
+        "Python",
+        "Scrapy",
+        "ETL"
       ],
       "links": [
+        {
+          "label": {
+            "en": "Web repo",
+            "tr": "Web reposu",
+            "fr": "Dépôt web"
+          },
+          "url": "https://github.com/yunuskrt/lineup-web"
+        },
+        {
+          "label": {
+            "en": "Back-end repo",
+            "tr": "Arka uç reposu",
+            "fr": "Dépôt backend"
+          },
+          "url": "https://github.com/yunuskrt/lineup-backend"
+        },
+        {
+          "label": {
+            "en": "Scraper repo",
+            "tr": "Scraper reposu",
+            "fr": "Dépôt scraper"
+          },
+          "url": "https://github.com/yunuskrt/lineup-scraper"
+        },
         {
           "label": {
             "en": "Mobile repo",
             "tr": "Mobil uygulama reposu",
             "fr": "Dépôt mobile"
           },
-          "url": "https://github.com/yunuskrt/LineupApp"
-        },
-        {
-          "label": { "en": "API repo", "tr": "API reposu", "fr": "Dépôt API" },
-          "url": "https://github.com/yunuskrt/LineupAPI"
-        },
-        {
-          "label": { "en": "ETL repo", "tr": "ETL reposu", "fr": "Dépôt ETL" },
-          "url": "https://github.com/yunuskrt/LineupScraper"
+          "url": "https://github.com/yunuskrt/lineup-mobile"
         }
       ]
     },
     {
-      "id": "watchlist-picker",
+      "id": "legacy-run",
       "category": {
-        "en": "Full-stack",
-        "tr": "Full-stack",
-        "fr": "Full-stack"
+        "en": "Full-stack game",
+        "tr": "Full-stack oyun",
+        "fr": "Jeu full-stack"
       },
       "featured": true,
-      "title": "Watchlist Picker",
-      "start": "2025-07",
-      "end": "2025-07",
+      "title": "Legacy Run",
+      "start": "2026-08",
+      "end": "2026-12",
       "summary": {
-        "en": "Scrapes a Letterboxd watchlist, enriches it with TMDB data, streams loading progress with server-sent events and filters by rating, year, platform and genre.",
-        "tr": "Bir Letterboxd izleme listesini kazır, TMDB verileriyle zenginleştirir, yükleme ilerlemesini sunucu gönderimli olaylarla (SSE) canlı aktarır ve puan, yıl, platform ve türe göre filtreler.",
-        "fr": "Extrait une watchlist Letterboxd, l'enrichit avec les données TMDB, diffuse la progression du chargement via des server-sent events et filtre par note, année, plateforme et genre."
+        "en": "An NBA draft and playoff simulation game. You draft five legends from real seasons since 1981, then play through a bracket of historical playoff teams.",
+        "tr": "Bir NBA draft ve playoff simülasyon oyunu. 1981'den bu yana gerçek sezonlardan beş efsane seçer, ardından tarihi playoff takımlarından oluşan bir eşleşme tablosunda oynarsın.",
+        "fr": "Un jeu de draft et de simulation de playoffs NBA. Vous draftez cinq légendes issues de vraies saisons depuis 1981, puis affrontez un tableau d'équipes de playoffs historiques."
+      },
+      "caseStudy": {
+        "problem": {
+          "en": "Fantasy drafts usually come down to picking the five highest ratings.",
+          "tr": "Fantezi draftlar genelde en yüksek puanlı beş oyuncuyu seçmeye indirgenir.",
+          "fr": "Les drafts fantasy se résument souvent à choisir les cinq meilleures notes."
+        },
+        "approach": {
+          "en": "A Playwright scraper and a Python rating engine (PER, BPM, Win Shares, VORP) rate 20,260 player-seasons into PostgreSQL. A seeded engine simulates best-of-7 series possession by possession. A fixed formation, limited rerolls and a one-copy rule force real draft trade-offs.",
+          "tr": "Bir Playwright kazıyıcısı ve bir Python puanlama motoru (PER, BPM, Win Shares, VORP) 20.260 oyuncu-sezonunu puanlayıp PostgreSQL'e yükler. Tohumlu bir motor 7 maç üzerinden serileri hücum hücum simüle eder. Sabit diziliş, sınırlı yeniden çekme hakkı ve her oyuncudan tek kopya kuralı draftta gerçek tercihler yapmaya zorlar.",
+          "fr": "Un scraper Playwright et un moteur de notation en Python (PER, BPM, Win Shares, VORP) notent 20 260 saisons de joueurs dans PostgreSQL. Un moteur à graine simule des séries au meilleur des 7 matchs, possession par possession. Une formation fixe, des relances limitées et une règle d'un exemplaire par joueur imposent de vrais choix de draft."
+        },
+        "result": {
+          "en": "Playable end to end on Vercel, with rate-limited REST endpoints, replays from a seed and a shareable card rendered on the server.",
+          "tr": "Vercel'de baştan sona oynanabilir; kullanım sınırlı REST uç noktaları, tohumdan tekrar oynatma ve sunucuda üretilen paylaşılabilir bir kart içerir.",
+          "fr": "Jouable de bout en bout sur Vercel, avec des endpoints REST limités en débit, des rejeux à partir d'une graine et une carte partageable générée côté serveur."
+        }
       },
       "stack": [
         "Next.js",
         "TypeScript",
+        "PostgreSQL",
+        "Prisma",
         "Web scraping",
-        "TMDB API",
-        "SSE",
-        "Theming"
+        "Playwright",
+        "Python",
+        "Simulation"
       ],
       "links": [
         {
-          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
-          "url": "https://github.com/yunuskrt/WatchlistPicker"
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/legacy-run"
         },
         {
-          "label": { "en": "Demo", "tr": "Canlı demo", "fr": "Démo" },
-          "url": "https://watchlist-picker-lime.vercel.app/"
+          "label": {
+            "en": "Demo",
+            "tr": "Canlı demo",
+            "fr": "Démo"
+          },
+          "url": "https://legacy-run-eight.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-vibe-template",
+      "category": {
+        "en": "Starter template",
+        "tr": "Başlangıç şablonu",
+        "fr": "Modèle de démarrage"
+      },
+      "title": "nextjs-vibe-template",
+      "start": "2026-12",
+      "end": "2026-12",
+      "summary": {
+        "en": "A Next.js starter template with a spec-driven Claude Code workflow: plan, spec, implement, test and review each feature.",
+        "tr": "Spec odaklı bir Claude Code iş akışına sahip Next.js başlangıç şablonu: her özelliği planla, spec'ini yaz, geliştir, test et ve incele.",
+        "fr": "Un modèle de démarrage Next.js avec un workflow Claude Code piloté par les specs : planifier, spécifier, implémenter, tester et relire chaque fonctionnalité."
+      },
+      "overview": {
+        "en": "Next.js, strict TypeScript, Tailwind CSS v4, ESLint, Prettier and Vitest run behind one check command. Context files, 4 Claude Code skills, 4 read-only review subagents and Playwright MCP turn a brief into phased, reviewed features.",
+        "tr": "Next.js, katı TypeScript, Tailwind CSS v4, ESLint, Prettier ve Vitest tek bir kontrol komutuyla çalışır. Bağlam dosyaları, 4 Claude Code skill'i, 4 salt okunur inceleme alt ajanı ve Playwright MCP bir brifi aşamalara bölünmüş, incelenmiş özelliklere dönüştürür.",
+        "fr": "Next.js, TypeScript strict, Tailwind CSS v4, ESLint, Prettier et Vitest tournent derrière une seule commande de vérification. Des fichiers de contexte, 4 skills Claude Code, 4 sous-agents de revue en lecture seule et Playwright MCP transforment un brief en fonctionnalités livrées par phases et relues."
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vitest",
+        "Claude Code",
+        "Spec-driven development"
+      ],
+      "links": [
+        {
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/nextjs-vibe-template"
         }
       ]
     },
@@ -429,170 +744,174 @@
         "tr": "Ön yüz / veri görselleştirme",
         "fr": "Frontend / datavisualisation"
       },
-      "featured": true,
       "title": "Diplomatic Interactions",
       "start": "2024-03",
       "end": "2024-06",
       "summary": {
-        "en": "Front-end of a Next.js (TypeScript) app visualizing international relations through maps, tables, heatmaps and analytical reports.",
-        "tr": "Uluslararası ilişkileri haritalar, tablolar, ısı haritaları ve analitik raporlarla görselleştiren bir Next.js (TypeScript) uygulamasının ön yüzü.",
-        "fr": "Front-end d'une application Next.js (TypeScript) qui visualise les relations internationales à travers des cartes, des tableaux, des cartes thermiques et des rapports analytiques."
+        "en": "Front-end of a TÜBİTAK-funded Sabancı University research project. It shows diplomatic interactions between countries on maps, networks and charts.",
+        "tr": "TÜBİTAK destekli bir Sabancı Üniversitesi araştırma projesinin ön yüzü. Ülkeler arasındaki diplomatik etkileşimleri haritalar, ağlar ve grafiklerle gösterir.",
+        "fr": "Frontend d'un projet de recherche de l'Université Sabancı financé par TÜBİTAK. Il montre les interactions diplomatiques entre pays sur des cartes, des réseaux et des graphiques."
       },
-      "stack": ["Next.js", "TypeScript", "Semantic UI", "Chart.js"],
+      "overview": {
+        "en": "I designed and built the baseline: an SVG choropleth world map, a directed network graph, Chart.js topic charts, and filters by country, type, channel, topic and date. Country pages are rendered on the server, and Next.js API routes serve a sample dataset.",
+        "tr": "Temel sürümü ben tasarlayıp geliştirdim: SVG koroplet dünya haritası, yönlü bir ağ grafiği, Chart.js konu grafikleri ve ülke, tür, kanal, konu ve tarihe göre filtreler. Ülke sayfaları sunucuda render edilir; Next.js API rotaları örnek bir veri seti sunar.",
+        "fr": "J'ai conçu et réalisé la base : une carte du monde choroplèthe en SVG, un graphe de réseau orienté, des graphiques par thème avec Chart.js et des filtres par pays, type, canal, thème et date. Les pages pays sont rendues côté serveur, et des routes API Next.js servent un jeu de données d'exemple."
+      },
+      "stack": [
+        "Next.js",
+        "React",
+        "JavaScript",
+        "SSR",
+        "Chart.js",
+        "Network graph",
+        "Data visualization"
+      ],
       "links": [
         {
-          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
-          "url": "https://github.com/yunuskrt/DiplomaticInteractions"
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/diplomatic-interactions"
         },
         {
-          "label": { "en": "Demo", "tr": "Canlı demo", "fr": "Démo" },
+          "label": {
+            "en": "Website",
+            "tr": "Web sitesi",
+            "fr": "Site web"
+          },
           "url": "https://www.globaldiplomacy.net/"
         }
       ]
     },
     {
-      "id": "setting-configurator",
+      "id": "watchlist-picker",
       "category": {
         "en": "Full-stack",
         "tr": "Full-stack",
         "fr": "Full-stack"
       },
-      "title": "Setting Configurator",
-      "start": "2024-06",
-      "end": "2024-06",
+      "title": "Watchlist Picker",
+      "start": "2025-07",
+      "end": "2025-07",
       "summary": {
-        "en": "Configuration management app for country-specific parameters with token verification, concurrency control and activity tracking.",
-        "tr": "Token doğrulama, eşzamanlılık kontrolü ve etkinlik takibi içeren, ülkeye özgü parametreler için bir konfigürasyon yönetimi uygulaması.",
-        "fr": "Application de gestion de configuration pour des paramètres propres à chaque pays, avec vérification de jeton, contrôle de concurrence et suivi des activités."
+        "en": "Finds which films on a Letterboxd watchlist are streaming in Turkey, and picks one at random.",
+        "tr": "Bir Letterboxd izleme listesindeki filmlerden hangilerinin Türkiye'de yayın platformlarında olduğunu bulur ve rastgele birini seçer.",
+        "fr": "Trouve quels films d'une watchlist Letterboxd sont disponibles en streaming en Turquie, et en choisit un au hasard."
       },
-      "stack": ["Vue.js", "Express.js", "Firebase", "REST API"],
-      "links": [
-        {
-          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
-          "url": "https://github.com/yunuskrt/SettingConfigurator"
-        },
-        {
-          "label": { "en": "Demo", "tr": "Canlı demo", "fr": "Démo" },
-          "url": "https://setting-configurator.vercel.app"
-        }
-      ]
-    },
-    {
-      "id": "birthday-tracker",
-      "category": {
-        "en": "Full-stack",
-        "tr": "Full-stack",
-        "fr": "Full-stack"
-      },
-      "title": "Birthday Tracker",
-      "start": "2024-06",
-      "end": "2024-06",
-      "summary": {
-        "en": "Birthday reminder app with JWT auth, a filterable dashboard, full CRUD and unit tests.",
-        "tr": "JWT kimlik doğrulaması, filtrelenebilir bir pano, tam CRUD ve birim testleri içeren bir doğum günü hatırlatma uygulaması.",
-        "fr": "Application de rappels d'anniversaire avec authentification JWT, tableau de bord filtrable, CRUD complet et tests unitaires."
+      "overview": {
+        "en": "A Next.js API route scrapes the watchlist with Cheerio and enriches each film through the TMDB API. It streams live progress to the browser with Server-Sent Events. Results are cached in IndexedDB for 7 days and can be filtered, sorted and exported to Excel.",
+        "tr": "Bir Next.js API rotası izleme listesini Cheerio ile kazır ve her filmi TMDB API ile zenginleştirir. Canlı ilerlemeyi Server-Sent Events ile tarayıcıya akıtır. Sonuçlar IndexedDB'de 7 gün önbelleğe alınır; filtrelenebilir, sıralanabilir ve Excel'e aktarılabilir.",
+        "fr": "Une route API Next.js scrape la watchlist avec Cheerio et enrichit chaque film via l'API TMDB. Elle diffuse la progression en direct au navigateur avec les Server-Sent Events. Les résultats sont mis en cache 7 jours dans IndexedDB et peuvent être filtrés, triés et exportés vers Excel."
       },
       "stack": [
-        "NestJS",
-        "JWT",
         "Next.js",
-        "Bootstrap",
-        "MongoDB",
-        "Unit testing"
+        "TypeScript",
+        "Web scraping",
+        "Cheerio",
+        "TMDB API",
+        "Server-Sent Events",
+        "IndexedDB",
+        "Material UI"
       ],
       "links": [
         {
-          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
-          "url": "https://github.com/yunuskrt/BirthdayTracker"
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/watchlist-picker"
+        },
+        {
+          "label": {
+            "en": "Demo",
+            "tr": "Canlı demo",
+            "fr": "Démo"
+          },
+          "url": "https://watchlist-picker-lime.vercel.app/"
         }
       ]
     },
     {
       "id": "world-cup-api",
-      "category": { "en": "Back-end", "tr": "Arka uç", "fr": "Backend" },
-      "title": "World Cup Game API",
-      "start": "2024-02",
-      "end": "2024-02",
-      "summary": {
-        "en": "REST API for a fantasy World Cup game with user management, automated daily tournament simulations, leaderboards and rewards.",
-        "tr": "Kullanıcı yönetimi, otomatik günlük turnuva simülasyonları, liderlik tabloları ve ödüller içeren bir fantezi Dünya Kupası oyunu için REST API.",
-        "fr": "API REST pour un jeu de Coupe du monde fantasy, avec gestion des utilisateurs, simulations quotidiennes automatisées de tournois, classements et récompenses."
-      },
-      "stack": ["Spring Boot", "MySQL", "REST API", "Cron jobs"],
-      "links": [
-        {
-          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
-          "url": "https://github.com/yunuskrt/SpringBootWorldCup"
-        }
-      ]
-    },
-    {
-      "id": "employee-dashboard",
       "category": {
-        "en": "Full-stack",
-        "tr": "Full-stack",
-        "fr": "Full-stack"
+        "en": "Back-end",
+        "tr": "Arka uç",
+        "fr": "Backend"
       },
-      "title": "Employee Management Dashboard",
-      "start": "2023-08",
-      "end": "2023-08",
+      "title": "Spring Boot World Cup",
+      "start": "2026-12",
+      "end": "2026-12",
       "summary": {
-        "en": "Corporate project and employee tracking app with dashboards, skill management and project assignment.",
-        "tr": "Panolar, beceri yönetimi ve proje atama içeren kurumsal proje ve çalışan takip uygulaması.",
-        "fr": "Application de suivi des projets et des employés en entreprise, avec tableaux de bord, gestion des compétences et attribution de projets."
+        "en": "A Spring Boot REST API for a mobile game's daily World Cup tournament: group matchmaking, rewards, and real-time group and country leaderboards.",
+        "tr": "Bir mobil oyunun günlük Dünya Kupası turnuvası için Spring Boot REST API'si: grup eşleştirme, ödüller ve gerçek zamanlı grup ve ülke sıralamaları.",
+        "fr": "Une API REST Spring Boot pour le tournoi quotidien de Coupe du monde d'un jeu mobile : matchmaking par groupes, récompenses et classements de groupe et de pays en temps réel."
+      },
+      "overview": {
+        "en": "Built to stay correct under parallel requests: atomic conditional updates, row locks, sharded country counters and SKIP LOCKED matchmaking lanes on MySQL. Integration tests run on a real MySQL with Testcontainers, including tests that send requests in parallel and a load test that runs a whole tournament day.",
+        "tr": "Paralel isteklerde doğru kalacak şekilde tasarlandı: MySQL üzerinde atomik koşullu güncellemeler, satır kilitleri, parçalanmış ülke sayaçları ve SKIP LOCKED ile eşleştirme kulvarları. Entegrasyon testleri Testcontainers ile gerçek bir MySQL üzerinde çalışır; paralel istek gönderen testler ve tüm bir turnuva gününü koşturan bir yük testi de dahil.",
+        "fr": "Conçue pour rester correcte sous requêtes parallèles : mises à jour conditionnelles atomiques, verrous de ligne, compteurs de pays shardés et files de matchmaking avec SKIP LOCKED sur MySQL. Les tests d'intégration tournent sur un vrai MySQL avec Testcontainers, dont des tests de requêtes parallèles et un test de charge qui joue une journée complète de tournoi."
       },
       "stack": [
-        "PHP",
+        "Java",
+        "Spring Boot",
         "MySQL",
-        "AJAX",
-        "jQuery",
-        "Semantic UI",
-        "DataTables",
-        "Highcharts"
+        "JPA",
+        "Concurrency",
+        "Testcontainers",
+        "Docker",
+        "REST API"
       ],
       "links": [
         {
-          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
-          "url": "https://github.com/yunuskrt/UserMgmDashboard"
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/spring-boot-world-cup"
         }
       ]
     },
     {
-      "id": "cloud-computing",
-      "category": { "en": "Cloud", "tr": "Bulut", "fr": "Cloud" },
-      "title": "Cloud Computing Project",
-      "start": "2023-04",
-      "end": "2023-05",
+      "id": "spring-boot-vibe-template",
+      "category": {
+        "en": "Starter template",
+        "tr": "Başlangıç şablonu",
+        "fr": "Modèle de démarrage"
+      },
+      "title": "spring-boot-vibe-template",
+      "start": "2026-12",
+      "end": "2026-12",
       "summary": {
-        "en": "MERN app on Google Cloud: front-end on a Compute Engine VM, Dockerized back-end on Cloud Run, MongoDB on another VM.",
-        "tr": "Google Cloud üzerinde bir MERN uygulaması: ön yüz bir Compute Engine sanal makinesinde, Docker'lı arka uç Cloud Run'da, MongoDB ise ayrı bir sanal makinede.",
-        "fr": "Application MERN sur Google Cloud : front-end sur une VM Compute Engine, backend dockerisé sur Cloud Run, MongoDB sur une autre VM."
+        "en": "A Spring Boot starter template with a spec-driven Claude Code workflow.",
+        "tr": "Spec odaklı bir Claude Code iş akışına sahip Spring Boot başlangıç şablonu.",
+        "fr": "Un modèle de démarrage Spring Boot avec un workflow Claude Code piloté par les specs."
+      },
+      "overview": {
+        "en": "Java 17, Spring Boot and Maven, with Spotless formatting, Checkstyle, separate unit and integration test stages, and Docker Compose. Claude Code skills and review subagents take each feature from spec to review.",
+        "tr": "Java 17, Spring Boot ve Maven; Spotless biçimlendirme, Checkstyle, ayrı birim ve entegrasyon test aşamaları ve Docker Compose ile. Claude Code skill'leri ve inceleme alt ajanları her özelliği spec'ten incelemeye taşır.",
+        "fr": "Java 17, Spring Boot et Maven, avec formatage Spotless, Checkstyle, étapes séparées de tests unitaires et d'intégration, et Docker Compose. Des skills Claude Code et des sous-agents de revue mènent chaque fonctionnalité de la spec à la revue."
       },
       "stack": [
-        "Google Cloud Platform",
-        "Cloud Run",
-        "Compute Engine",
+        "Java",
+        "Spring Boot",
+        "Maven",
         "Docker",
-        "MongoDB"
+        "Checkstyle",
+        "Claude Code",
+        "Spec-driven development"
       ],
-      "links": []
-    },
-    {
-      "id": "portfolio-v2",
-      "category": { "en": "Front-end", "tr": "Ön yüz", "fr": "Frontend" },
-      "title": "yunuskerestecioglu.com (v2)",
-      "start": "2025-09",
-      "end": "2025-10",
-      "summary": {
-        "en": "Previous portfolio: Next.js, TypeScript and Tailwind, in English, Turkish and French.",
-        "tr": "Önceki portföy: Next.js, TypeScript ve Tailwind ile; İngilizce, Türkçe ve Fransızca.",
-        "fr": "Portfolio précédent : Next.js, TypeScript et Tailwind, en anglais, turc et français."
-      },
-      "stack": ["Next.js", "TypeScript", "Tailwind CSS", "next-intl"],
       "links": [
         {
-          "label": { "en": "GitHub", "tr": "GitHub", "fr": "GitHub" },
-          "url": "https://github.com/yunuskrt/yunuskerestecioglu.com"
+          "label": {
+            "en": "GitHub",
+            "tr": "GitHub",
+            "fr": "GitHub"
+          },
+          "url": "https://github.com/yunuskrt/spring-boot-vibe-template"
         }
       ]
     }
@@ -673,8 +992,14 @@
         "label": "LinkedIn",
         "url": "https://www.linkedin.com/in/yunus-kerestecio%C4%9Flu-8b6570249/"
       },
-      { "label": "GitHub", "url": "https://github.com/yunuskrt" },
-      { "label": "LeetCode", "url": "https://leetcode.com/u/ykerestecioglu/" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/yunuskrt"
+      },
+      {
+        "label": "LeetCode",
+        "url": "https://leetcode.com/u/ykerestecioglu/"
+      }
     ]
   }
 }
