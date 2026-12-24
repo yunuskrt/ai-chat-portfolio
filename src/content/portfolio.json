@@ -3,14 +3,14 @@
     "name": "Yunus Kerestecioglu",
     "fullName": "Yunus Tan Kerestecioglu",
     "headline": {
-      "en": "Software Engineer and Full-stack Developer",
-      "tr": "Yazılım Mühendisi ve Full-stack Geliştirici",
-      "fr": "Ingénieur logiciel et développeur full-stack"
+      "en": "Software Engineer — AI & Full-Stack",
+      "tr": "Yazılım Mühendisi — Yapay Zeka ve Full-Stack",
+      "fr": "Ingénieur logiciel — IA et full-stack"
     },
     "role": {
-      "en": "Software engineer",
-      "tr": "Bilgisayar mühendisi",
-      "fr": "Ingénieur informatique"
+      "en": "AI & full-stack engineer",
+      "tr": "Yapay zeka ve full-stack mühendisi",
+      "fr": "Ingénieur IA et full-stack"
     },
     "location": {
       "en": "Istanbul, Turkey",
@@ -18,14 +18,14 @@
       "fr": "Istanbul, Turquie"
     },
     "pitch": {
-      "en": "I build web, back-end and mobile applications, from Python data pipelines and REST APIs to multi-environment cloud integrations.",
-      "tr": "Python veri pipeline'larından REST API'lere ve çok ortamlı bulut entegrasyonlarına kadar web, arka uç ve mobil uygulamalar geliştiriyorum.",
-      "fr": "Je développe des applications web, backend et mobiles, des pipelines de données Python et des API REST jusqu'aux intégrations cloud multi-environnements."
+      "en": "I build AI agents and full-stack applications, from tool-calling chat agents and MCP servers to web, mobile and SAP BTP cloud integrations.",
+      "tr": "Araç çağıran sohbet ajanlarından ve MCP sunucularından web, mobil ve SAP BTP bulut entegrasyonlarına kadar yapay zeka ajanları ve full-stack uygulamalar geliştiriyorum.",
+      "fr": "Je développe des agents IA et des applications full-stack, des agents conversationnels à appels d'outils et serveurs MCP jusqu'aux intégrations web, mobiles et cloud SAP BTP."
     },
     "bio": {
-      "en": "I graduated in Computer Science and Engineering from Sabanci University, with an Erasmus+ exchange semester at Université Claude Bernard Lyon I. I now work at Improva as an SAP BTP cloud developer, building integrations between cloud and on-premise systems. Before that, I was a part-time full-stack engineer on Siemens' digital transformation team and a software engineer intern at SabanciDX, working on real-time fleet tracking.",
-      "tr": "Sabancı Üniversitesi Bilgisayar Bilimleri ve Mühendisliği bölümünden mezun oldum; bir dönemimi Erasmus+ değişim programıyla Université Claude Bernard Lyon I'de geçirdim. Şu anda Improva'da SAP BTP bulut geliştiricisi olarak bulut ve yerinde (on-premise) sistemler arasında entegrasyonlar geliştiriyorum. Daha önce Siemens'in dijital dönüşüm ekibinde yarı zamanlı full-stack mühendis, SabancıDX'te ise gerçek zamanlı filo takibi üzerinde çalışan yazılım mühendisi stajyeri olarak görev aldım.",
-      "fr": "Je suis diplômé en informatique et ingénierie de l'Université Sabanci, avec un semestre d'échange Erasmus+ à l'Université Claude Bernard Lyon I. Je travaille aujourd'hui chez Improva comme développeur cloud SAP BTP, où je construis des intégrations entre systèmes cloud et sur site. Auparavant, j'ai été ingénieur full-stack à temps partiel dans l'équipe de transformation numérique de Siemens, puis stagiaire ingénieur logiciel chez SabanciDX, sur le suivi de flotte en temps réel."
+      "en": "I graduated in Computer Science and Engineering from Sabanci University, with an Erasmus+ exchange semester at Université Claude Bernard Lyon I. I now work at Improva as an SAP BTP & AI technical consultant, modernizing legacy SAP solutions with generative AI and building integrations between cloud and on-premise systems. Before that, I was a part-time full-stack engineer on Siemens' digital transformation team and a software engineer intern at SabanciDX, working on real-time fleet tracking. Outside work, I build AI tools such as Dev Vault, an npm knowledge vault with an MCP server.",
+      "tr": "Sabancı Üniversitesi Bilgisayar Bilimleri ve Mühendisliği bölümünden mezun oldum; bir dönemimi Erasmus+ değişim programıyla Université Claude Bernard Lyon I'de geçirdim. Şu anda Improva'da SAP BTP ve yapay zeka teknik danışmanı olarak eski SAP çözümlerini üretken yapay zekayla modernize ediyor, bulut ve yerinde (on-premise) sistemler arasında entegrasyonlar geliştiriyorum. Daha önce Siemens'in dijital dönüşüm ekibinde yarı zamanlı full-stack mühendis, SabancıDX'te ise gerçek zamanlı filo takibi üzerinde çalışan yazılım mühendisi stajyeri olarak görev aldım. İş dışında, MCP sunuculu bir npm bilgi kasası olan Dev Vault gibi yapay zeka araçları geliştiriyorum.",
+      "fr": "Je suis diplômé en informatique et ingénierie de l'Université Sabanci, avec un semestre d'échange Erasmus+ à l'Université Claude Bernard Lyon I. Je travaille aujourd'hui chez Improva comme consultant technique SAP BTP et IA : je modernise des solutions SAP historiques avec l'IA générative et je construis des intégrations entre systèmes cloud et sur site. Auparavant, j'ai été ingénieur full-stack à temps partiel dans l'équipe de transformation numérique de Siemens, puis stagiaire ingénieur logiciel chez SabanciDX, sur le suivi de flotte en temps réel. En dehors du travail, je crée des outils d'IA comme Dev Vault, un coffre de connaissances publié sur npm avec un serveur MCP."
     },
     "photo": "/profile-photo.jpeg",
     "cv": {
@@ -121,89 +121,97 @@
       },
       "primary": true,
       "items": [
-        "LLM agents and tool calling",
+        "LLM agents",
+        "Tool calling",
+        "MCP",
         "RAG",
-        "vector databases",
-        "evals",
-        "LLM SDKs"
+        "OpenAI API",
+        "Anthropic",
+        "Gemini",
+        "Prompt engineering",
+        "Claude Code"
       ]
     },
     {
       "area": {
-        "en": "Front-end",
-        "tr": "Ön yüz geliştirme",
-        "fr": "Développement frontend"
+        "en": "Programming languages",
+        "tr": "Programlama dilleri",
+        "fr": "Langages de programmation"
+      },
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Java",
+        "C++",
+        "SQL",
+        "PHP",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "area": {
+        "en": "Front-end and mobile",
+        "tr": "Ön yüz ve mobil",
+        "fr": "Frontend et mobile"
       },
       "items": [
         "React",
         "Next.js",
+        "React Native",
+        "Tailwind CSS",
+        "Figma",
         "Vue.js",
-        "JavaScript",
-        "TypeScript",
-        "HTML",
-        "CSS",
-        "Tailwind CSS"
+        "Flutter"
       ]
     },
     {
       "area": {
-        "en": "Back-end",
-        "tr": "Arka uç geliştirme",
-        "fr": "Développement backend"
+        "en": "Back-end and data",
+        "tr": "Arka uç ve veri",
+        "fr": "Backend et données"
       },
       "items": [
         "Node.js",
-        "Express",
         "NestJS",
         "Spring Boot",
-        "Flask",
-        "PHP",
         ".NET Core",
-        "Python"
+        "REST APIs",
+        "Socket.IO",
+        "PostgreSQL",
+        "MySQL",
+        "Prisma",
+        "Redis",
+        "Web scraping and ETL",
+        "Express",
+        "Flask",
+        "MongoDB",
+        "Firebase"
       ]
     },
     {
       "area": {
-        "en": "Databases",
-        "tr": "Veritabanları",
-        "fr": "Bases de données"
+        "en": "Cloud",
+        "tr": "Bulut",
+        "fr": "Cloud"
       },
-      "items": ["PostgreSQL", "MySQL", "MongoDB", "Firebase"]
+      "items": ["SAP BTP", "Google Cloud", "Cloud Run"]
     },
     {
       "area": {
-        "en": "Mobile",
-        "tr": "Mobil geliştirme",
-        "fr": "Développement mobile"
-      },
-      "items": ["React Native", "Flutter"]
-    },
-    {
-      "area": {
-        "en": "Cloud and DevOps",
-        "tr": "Bulut ve DevOps",
-        "fr": "Cloud et DevOps"
+        "en": "DevOps and testing",
+        "tr": "DevOps ve test",
+        "fr": "DevOps et tests"
       },
       "items": [
-        "Google Cloud Platform",
-        "Cloud Run",
+        "Git",
         "Docker",
-        "SAP BTP",
-        "Datadog"
-      ]
-    },
-    {
-      "area": {
-        "en": "Other",
-        "tr": "Diğer",
-        "fr": "Autres"
-      },
-      "items": [
-        "C++",
-        "SQL",
-        "Figma",
-        "REST API design",
-        "Web scraping and ETL"
+        "CI",
+        "Datadog",
+        "Playwright",
+        "Vitest",
+        "Unit testing"
       ]
     }
   ],
@@ -213,9 +221,9 @@
       "company": "Improva",
       "url": "https://www.improva.com.tr/en/",
       "role": {
-        "en": "SAP BTP Cloud Developer – Technical Consultant",
-        "tr": "SAP BTP Bulut Geliştirici – Teknik Danışman",
-        "fr": "Développeur Cloud SAP BTP – Consultant technique"
+        "en": "SAP BTP & AI Technical Consultant",
+        "tr": "SAP BTP ve Yapay Zeka Teknik Danışmanı",
+        "fr": "Consultant technique SAP BTP et IA"
       },
       "type": {
         "en": "Full-time",
@@ -230,49 +238,48 @@
         "fr": "Istanbul, Turquie"
       },
       "summary": {
-        "en": "Built and managed multi-environment cloud integrations, enabling smooth connectivity, user identity propagation and access management across BTP, on-premise and cloud systems.",
-        "tr": "BTP, yerinde (on-premise) ve bulut sistemleri arasında sorunsuz bağlantı, kullanıcı kimliği aktarımı ve erişim yönetimi sağlayan çok ortamlı bulut entegrasyonları geliştirdim ve yönettim.",
-        "fr": "Construit et géré des intégrations cloud multi-environnements, permettant une connectivité fluide, la propagation de l'identité utilisateur et la gestion des accès entre BTP, les systèmes sur site et le cloud."
+        "en": "Modernizing legacy SAP solutions with generative AI, and designing SAP BTP applications and integrations across cloud and on-premise systems.",
+        "tr": "Eski SAP çözümlerini üretken yapay zekayla modernize ediyor; bulut ve yerinde sistemler arasında SAP BTP uygulamaları ve entegrasyonları tasarlıyorum.",
+        "fr": "Modernisation de solutions SAP historiques avec l'IA générative, et conception d'applications et d'intégrations SAP BTP entre systèmes cloud et sur site."
       },
       "highlights": [
         {
-          "en": "Configured multi-environment cloud infrastructure, including service instances, destinations and authentication flow.",
-          "tr": "Hizmet örnekleri, hedefler (destinations) ve kimlik doğrulama akışı dahil olmak üzere çok ortamlı bulut altyapısını yapılandırdım.",
-          "fr": "Configuré une infrastructure cloud multi-environnements, y compris des instances de service, des destinations et un flux d'authentification."
+          "en": "Analyze and convert legacy ABAP code with generative AI and prompt engineering, helping move a large-scale SAP GUI solution to SAP BTP ABAP Environment and ABAP Cloud.",
+          "tr": "Eski ABAP kodunu üretken yapay zeka ve prompt mühendisliğiyle analiz edip dönüştürüyor, büyük ölçekli bir SAP GUI çözümünün SAP BTP ABAP Environment ve ABAP Cloud'a taşınmasına katkı sağlıyorum.",
+          "fr": "Analyse et conversion de code ABAP historique avec l'IA générative et le prompt engineering, pour migrer une solution SAP GUI à grande échelle vers SAP BTP ABAP Environment et ABAP Cloud."
         },
         {
-          "en": "Integrated on-premise and cloud systems via HTTP and RFC protocols.",
-          "tr": "Yerinde ve bulut sistemlerini HTTP ve RFC protokolleri aracılığıyla entegre ettim.",
-          "fr": "Intégré des systèmes sur site et cloud via les protocoles HTTP et RFC."
+          "en": "Define target architecture and reusable modernization patterns with RAP, ABAP CDS, Fiori Elements and released SAP APIs.",
+          "tr": "RAP, ABAP CDS, Fiori Elements ve yayımlanmış SAP API'leriyle hedef mimariyi ve yeniden kullanılabilir modernizasyon kalıplarını tanımlıyorum.",
+          "fr": "Définition de l'architecture cible et de modèles de modernisation réutilisables avec RAP, ABAP CDS, Fiori Elements et les API SAP publiées."
         },
         {
-          "en": "Implemented user identity propagation, carrying the logged-in user's email from the BTP/Work Zone front-end on Cloud to on-premise back-end services.",
-          "tr": "Oturum açmış kullanıcının e-posta adresini Bulut'taki BTP/Work Zone ön yüzünden yerinde arka uç hizmetlerine taşıyan kullanıcı kimliği aktarımını uyguladım.",
-          "fr": "Mis en place la propagation de l'identité utilisateur, en transmettant l'e-mail de l'utilisateur connecté du front-end BTP/Work Zone dans le Cloud aux services backend sur site."
+          "en": "Design and develop SAP BTP supplier portal features as technical architect for an enterprise client, including an on-premise application that manages IAS cloud users through released standard APIs.",
+          "tr": "Kurumsal bir müşteri için teknik mimar olarak SAP BTP tedarikçi portalı özelliklerini tasarlayıp geliştiriyorum; buna IAS bulut kullanıcılarını yayımlanmış standart API'lerle yöneten yerinde bir uygulama da dahil.",
+          "fr": "Conception et développement, en tant qu'architecte technique pour un client grand compte, de fonctionnalités d'un portail fournisseurs SAP BTP, dont une application sur site qui gère les utilisateurs cloud IAS via les API standard publiées."
         },
         {
-          "en": "Troubleshot connectivity issues such as certificate-based trust between environments, CORS errors and auth failures from misassigned roles.",
-          "tr": "Ortamlar arası sertifika tabanlı güven, CORS hataları ve yanlış atanmış rollerden kaynaklanan kimlik doğrulama hataları gibi bağlantı sorunlarını giderdim.",
-          "fr": "Résolu des problèmes de connectivité tels que la confiance par certificat entre environnements, les erreurs CORS et les échecs d'authentification dus à des rôles mal attribués."
+          "en": "Develop an SAP Build Process Automation bot that filters eligible materials in SAP S/4HANA, creates their reservations and logs each run for traceability.",
+          "tr": "SAP S/4HANA'da uygun malzemeleri filtreleyen, rezervasyonlarını oluşturan ve izlenebilirlik için her çalışmayı kaydeden bir SAP Build Process Automation botu geliştiriyorum.",
+          "fr": "Développement d'un bot SAP Build Process Automation qui filtre les matériels éligibles dans SAP S/4HANA, crée leurs réservations et journalise chaque exécution pour la traçabilité."
         },
         {
-          "en": "Managed user roles and access control across BTP subaccounts using role collections and IAS identity services.",
-          "tr": "Rol koleksiyonları ve IAS kimlik hizmetlerini kullanarak BTP alt hesapları genelinde kullanıcı rollerini ve erişim kontrolünü yönettim.",
-          "fr": "Géré les rôles utilisateurs et le contrôle d'accès dans les sous-comptes BTP à l'aide de collections de rôles et des services d'identité IAS."
-        },
-        {
-          "en": "Maintained technical specifications and documentation.",
-          "tr": "Teknik spesifikasyonları ve dokümantasyonu güncel tuttum.",
-          "fr": "Maintenu les spécifications techniques et la documentation."
+          "en": "Integrate on-premise SAP systems with SAP BTP over HTTP and RFC, propagating the signed-in user's identity end to end and managing access with role collections and IAS.",
+          "tr": "Yerinde SAP sistemlerini HTTP ve RFC üzerinden SAP BTP ile entegre ediyor, oturum açmış kullanıcının kimliğini uçtan uca aktarıyor ve erişimi rol koleksiyonları ve IAS ile yönetiyorum.",
+          "fr": "Intégration des systèmes SAP sur site avec SAP BTP via HTTP et RFC, avec propagation de bout en bout de l'identité de l'utilisateur connecté et gestion des accès par collections de rôles et IAS."
         }
       ],
       "tags": [
         "SAP BTP",
-        "JavaScript",
-        "Cloud Integration",
-        "Connectivity",
-        "IAS",
-        "DevOps and environment management"
+        "Generative AI",
+        "Prompt engineering",
+        "ABAP Cloud",
+        "RAP",
+        "ABAP CDS",
+        "Fiori Elements",
+        "SAP Build Process Automation",
+        "SAP S/4HANA",
+        "IAS"
       ]
     },
     {
@@ -515,45 +522,71 @@
       ]
     },
     {
-      "id": "nextjs-ai-agent-vibe-template",
+      "id": "vibe-templates",
       "category": {
-        "en": "AI agent template",
-        "tr": "Yapay zeka ajanı şablonu",
-        "fr": "Modèle d'agent IA"
+        "en": "AI starter templates",
+        "tr": "Yapay zeka başlangıç şablonları",
+        "fr": "Modèles de démarrage IA"
       },
       "featured": true,
       "ai": true,
-      "title": "nextjs-ai-agent-vibe-template",
+      "title": "Spec-Driven Vibe Coding Templates",
       "start": "2026-12",
       "end": "2026-12",
       "summary": {
-        "en": "A Next.js starter for AI agents: a streaming chat agent with a tool loop that works with any of three model providers, plus a spec-driven Claude Code workflow.",
-        "tr": "Yapay zeka ajanları için bir Next.js başlangıç şablonu: üç model sağlayıcısından herhangi biriyle çalışan araç döngülü, akışlı bir sohbet ajanı ve spec odaklı bir Claude Code iş akışı.",
-        "fr": "Un modèle Next.js pour agents IA : un agent de chat en streaming avec une boucle d'outils compatible avec trois fournisseurs de modèles, et un workflow Claude Code piloté par les specs."
+        "en": "Three starter templates (Next.js AI agent, Next.js and Spring Boot) where Claude Code skills take each feature from spec to review.",
+        "tr": "Claude Code skill'lerinin her özelliği spec'ten incelemeye taşıdığı üç başlangıç şablonu (Next.js yapay zeka ajanı, Next.js ve Spring Boot).",
+        "fr": "Trois modèles de démarrage (agent IA Next.js, Next.js et Spring Boot) où des skills Claude Code mènent chaque fonctionnalité de la spec à la revue."
       },
       "overview": {
-        "en": "Ships a /api/chat route with Gemini, OpenAI and Anthropic adapters, Zod-validated tools, a versioned system prompt, limits and NDJSON streaming. The agent loop is tested against a scripted fake model. Claude Code skills take each feature, including tool, prompt and eval changes, from spec to review.",
-        "tr": "Gemini, OpenAI ve Anthropic adaptörlü bir /api/chat rotası, Zod ile doğrulanan araçlar, sürümlü bir sistem promptu, sınırlar ve NDJSON akışıyla gelir. Ajan döngüsü senaryolu sahte bir modele karşı test edilir. Claude Code skill'leri her özelliği, araç, prompt ve eval değişiklikleri dahil, spec'ten incelemeye taşır.",
-        "fr": "Fournit une route /api/chat avec des adaptateurs Gemini, OpenAI et Anthropic, des outils validés par Zod, un prompt système versionné, des limites et un streaming NDJSON. La boucle de l'agent est testée contre un faux modèle scripté. Des skills Claude Code mènent chaque fonctionnalité, y compris les changements d'outils, de prompt et d'évals, de la spec à la revue."
+        "en": "The AI agent starter ships a streaming /api/chat route with OpenAI, Anthropic and Gemini adapters, Zod-validated tools and a versioned system prompt, tested against a scripted fake model. The Next.js starter runs strict TypeScript, Tailwind CSS, ESLint and Vitest behind one check command. The Spring Boot starter adds Maven, Checkstyle, separate unit and integration tests and Docker Compose. All three share context files, Claude Code skills and read-only review subagents.",
+        "tr": "Yapay zeka ajanı şablonu; OpenAI, Anthropic ve Gemini adaptörlü, akışlı bir /api/chat rotası, Zod ile doğrulanan araçlar ve sürümlü bir sistem promptuyla gelir ve senaryolu sahte bir modele karşı test edilir. Next.js şablonu katı TypeScript, Tailwind CSS, ESLint ve Vitest'i tek bir kontrol komutunda çalıştırır. Spring Boot şablonu Maven, Checkstyle, ayrı birim ve entegrasyon testleri ve Docker Compose ekler. Üçü de bağlam dosyalarını, Claude Code skill'lerini ve salt okunur inceleme alt ajanlarını paylaşır.",
+        "fr": "Le modèle d'agent IA fournit une route /api/chat en streaming avec des adaptateurs OpenAI, Anthropic et Gemini, des outils validés par Zod et un prompt système versionné, testée contre un faux modèle scripté. Le modèle Next.js exécute TypeScript strict, Tailwind CSS, ESLint et Vitest derrière une seule commande de vérification. Le modèle Spring Boot ajoute Maven, Checkstyle, des tests unitaires et d'intégration séparés et Docker Compose. Les trois partagent des fichiers de contexte, des skills Claude Code et des sous-agents de revue en lecture seule."
       },
       "stack": [
+        "Claude Code",
         "Next.js",
         "TypeScript",
-        "AI agent",
-        "Tool calling",
         "OpenAI",
         "Anthropic",
         "Gemini",
-        "Claude Code"
+        "Zod",
+        "Java",
+        "Spring Boot",
+        "Docker"
       ],
       "links": [
         {
           "label": {
-            "en": "GitHub",
-            "tr": "GitHub",
-            "fr": "GitHub"
+            "en": "GitHub list",
+            "tr": "GitHub listesi",
+            "fr": "Liste GitHub"
+          },
+          "url": "https://github.com/stars/yunuskrt/lists/vibe-templates"
+        },
+        {
+          "label": {
+            "en": "AI agent template",
+            "tr": "Yapay zeka ajanı şablonu",
+            "fr": "Modèle d'agent IA"
           },
           "url": "https://github.com/yunuskrt/nextjs-ai-agent-vibe-template"
+        },
+        {
+          "label": {
+            "en": "Next.js template",
+            "tr": "Next.js şablonu",
+            "fr": "Modèle Next.js"
+          },
+          "url": "https://github.com/yunuskrt/nextjs-vibe-template"
+        },
+        {
+          "label": {
+            "en": "Spring Boot template",
+            "tr": "Spring Boot şablonu",
+            "fr": "Modèle Spring Boot"
+          },
+          "url": "https://github.com/yunuskrt/spring-boot-vibe-template"
         }
       ]
     },
@@ -699,45 +732,6 @@
       ]
     },
     {
-      "id": "nextjs-vibe-template",
-      "category": {
-        "en": "Starter template",
-        "tr": "Başlangıç şablonu",
-        "fr": "Modèle de démarrage"
-      },
-      "title": "nextjs-vibe-template",
-      "start": "2026-12",
-      "end": "2026-12",
-      "summary": {
-        "en": "A Next.js starter template with a spec-driven Claude Code workflow: plan, spec, implement, test and review each feature.",
-        "tr": "Spec odaklı bir Claude Code iş akışına sahip Next.js başlangıç şablonu: her özelliği planla, spec'ini yaz, geliştir, test et ve incele.",
-        "fr": "Un modèle de démarrage Next.js avec un workflow Claude Code piloté par les specs : planifier, spécifier, implémenter, tester et relire chaque fonctionnalité."
-      },
-      "overview": {
-        "en": "Next.js, strict TypeScript, Tailwind CSS v4, ESLint, Prettier and Vitest run behind one check command. Context files, 4 Claude Code skills, 4 read-only review subagents and Playwright MCP turn a brief into phased, reviewed features.",
-        "tr": "Next.js, katı TypeScript, Tailwind CSS v4, ESLint, Prettier ve Vitest tek bir kontrol komutuyla çalışır. Bağlam dosyaları, 4 Claude Code skill'i, 4 salt okunur inceleme alt ajanı ve Playwright MCP bir brifi aşamalara bölünmüş, incelenmiş özelliklere dönüştürür.",
-        "fr": "Next.js, TypeScript strict, Tailwind CSS v4, ESLint, Prettier et Vitest tournent derrière une seule commande de vérification. Des fichiers de contexte, 4 skills Claude Code, 4 sous-agents de revue en lecture seule et Playwright MCP transforment un brief en fonctionnalités livrées par phases et relues."
-      },
-      "stack": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Vitest",
-        "Claude Code",
-        "Spec-driven development"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "GitHub",
-            "tr": "GitHub",
-            "fr": "GitHub"
-          },
-          "url": "https://github.com/yunuskrt/nextjs-vibe-template"
-        }
-      ]
-    },
-    {
       "id": "diplomatic-interactions",
       "category": {
         "en": "Front-end / data viz",
@@ -874,46 +868,6 @@
           "url": "https://github.com/yunuskrt/spring-boot-world-cup"
         }
       ]
-    },
-    {
-      "id": "spring-boot-vibe-template",
-      "category": {
-        "en": "Starter template",
-        "tr": "Başlangıç şablonu",
-        "fr": "Modèle de démarrage"
-      },
-      "title": "spring-boot-vibe-template",
-      "start": "2026-12",
-      "end": "2026-12",
-      "summary": {
-        "en": "A Spring Boot starter template with a spec-driven Claude Code workflow.",
-        "tr": "Spec odaklı bir Claude Code iş akışına sahip Spring Boot başlangıç şablonu.",
-        "fr": "Un modèle de démarrage Spring Boot avec un workflow Claude Code piloté par les specs."
-      },
-      "overview": {
-        "en": "Java 17, Spring Boot and Maven, with Spotless formatting, Checkstyle, separate unit and integration test stages, and Docker Compose. Claude Code skills and review subagents take each feature from spec to review.",
-        "tr": "Java 17, Spring Boot ve Maven; Spotless biçimlendirme, Checkstyle, ayrı birim ve entegrasyon test aşamaları ve Docker Compose ile. Claude Code skill'leri ve inceleme alt ajanları her özelliği spec'ten incelemeye taşır.",
-        "fr": "Java 17, Spring Boot et Maven, avec formatage Spotless, Checkstyle, étapes séparées de tests unitaires et d'intégration, et Docker Compose. Des skills Claude Code et des sous-agents de revue mènent chaque fonctionnalité de la spec à la revue."
-      },
-      "stack": [
-        "Java",
-        "Spring Boot",
-        "Maven",
-        "Docker",
-        "Checkstyle",
-        "Claude Code",
-        "Spec-driven development"
-      ],
-      "links": [
-        {
-          "label": {
-            "en": "GitHub",
-            "tr": "GitHub",
-            "fr": "GitHub"
-          },
-          "url": "https://github.com/yunuskrt/spring-boot-vibe-template"
-        }
-      ]
     }
   ],
   "education": [
@@ -986,7 +940,7 @@
       "date": "2026-06",
       "purpose": {
         "en": "Building agentic AI systems end to end: RAG and MCP chatbots, MCP servers, and the data architecture behind them in production.",
-        "tr": "Agentic yapay zekâ sistemlerini uçtan uca kurmak: RAG ve MCP tabanlı sohbet botları, MCP sunucuları ve üretimde onları taşıyan veri mimarisi.",
+        "tr": "Agentic yapay zeka sistemlerini uçtan uca kurmak: RAG ve MCP tabanlı sohbet botları, MCP sunucuları ve üretimde onları taşıyan veri mimarisi.",
         "fr": "Construire des systèmes d'IA agentique de bout en bout : chatbots RAG et MCP, serveurs MCP et l'architecture de données qui les porte en production."
       },
       "skills": [
@@ -1008,7 +962,7 @@
       "date": "2026-12",
       "purpose": {
         "en": "How I work with AI coding tools day to day, from planning documents to a production release.",
-        "tr": "Yapay zekâ kodlama araçlarıyla gündelik çalışma biçimim, planlama belgelerinden üretime çıkışa kadar.",
+        "tr": "Yapay zeka kodlama araçlarıyla gündelik çalışma biçimim, planlama belgelerinden üretime çıkışa kadar.",
         "fr": "Ma façon de travailler au quotidien avec les outils de code IA, des documents de planification jusqu'à la mise en production."
       },
       "skills": [
