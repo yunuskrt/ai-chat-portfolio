@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildKnowledge } from '@/lib/agent/knowledge'
 import { buildSystemPrompt } from '@/lib/agent/prompt'
+import { MAX_CITATIONS } from '@/lib/agent/tools'
 import { getPortfolio, type ResolvedPortfolio } from '@/lib/content/load'
 
 const base = getPortfolio('en')
@@ -108,6 +109,33 @@ describe('buildSystemPrompt', () => {
     const full = buildKnowledge(withContent({ certificates: [certificate] }))
     expect(buildSystemPrompt('en', full)).toContain(
       'education, certificates and contact details',
+    )
+  })
+
+  it('reads every section with evidence for a topic question', () => {
+    const topicRule = (changes: Partial<ResolvedPortfolio>) =>
+      buildSystemPrompt('en', buildKnowledge(withContent(changes)))
+        .split('\n')
+        .find((line) => line.includes('topic, skill area or technology'))
+    expect(topicRule({ certificates: [], badges: [] })).toContain(
+      'can hold evidence: skills, projects and experience.',
+    )
+    expect(
+      topicRule({ certificates: [CREDENTIAL], badges: [CREDENTIAL] }),
+    ).toContain(
+      'can hold evidence: skills, projects, experience, certificates and badges.',
+    )
+  })
+
+  it('cites up to the limit from any view, as chips only', () => {
+    const prompt = buildSystemPrompt('en', buildKnowledge(base))
+    expect(prompt).toContain(`cite up to ${MAX_CITATIONS} items`)
+    expect(prompt).toContain('from any view')
+    expect(prompt).toContain(
+      'Never write anchors, file names or citation marks',
+    )
+    expect(prompt).toContain(
+      'show_artifact for contact with found set to false',
     )
   })
 

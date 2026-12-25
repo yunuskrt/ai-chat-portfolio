@@ -155,6 +155,7 @@ These hold in any final design.
 ### Citations
 
 - A citation chip scrolls its artifact to the anchored section and shows the accent ring once. It does not expand a case study (C6).
+- A model answer's chips may cite other views than the one it opened (E05): a chip opens its own view (canvas tab or sheet), then jumps.
 
 ### Resizing the split
 

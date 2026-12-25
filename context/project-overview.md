@@ -51,7 +51,7 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 - Intro message from the assistant on load, with its Summary card. Nothing opens by itself: on desktop the workspace starts chat only with an empty canvas, and the Summary opens when the visitor asks (card, chip, `/summary`).
 - User messages on one side; assistant messages carry: a collapsible **agent steps** block, the **reply**, an **artifact card** and **citation chips**. The newest finished answer also ends with up to three **follow-up chips** (E02): questions from `chat.json` that ask other intents, skipping any already answered in the conversation; the intro and the fallback have none.
 - Replies support bold and inline code only (`**text**`, `` `code` ``), parsed into React elements. No other markdown at MVP.
-- Typed questions are answered by the model (E04): its tool calls show as live steps, the reply streams in as it arrives, and the artifact it chose opens with its citations. The model sees the last turns of the conversation; help and fallback answers are left out.
+- Typed questions are answered by the model (E04): its tool calls show as live steps, the reply streams in as it arrives, and the artifact it chose opens with its citations. A question about a topic or technology ("What do you know about AI engineering?") reads every section with evidence and cites up to six items across them; the section with most of the evidence opens, and a question the content can't answer opens Contact with no citations (E05). The model sees the last turns of the conversation; help and fallback answers are left out.
 - When the model fails or a limit hits, the running answer becomes the matcher's prewritten answer, starting with one muted line saying live AI answers are paused (`chat.message.fallbackNotice`). Chips, follow-up chips, "Ask next" buttons and slash commands always give the prewritten answers.
 - Unmatched questions get a **fallback** reply that says the assistant only answers from the portfolio and offers the suggestion chips. It never guesses.
 
@@ -314,12 +314,13 @@ public/                CV PDF, profile photo, project artwork
 
 ## ➕ Extra Features (planned)
 
-Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). Build order: **E02 → E03 → E04 → Phase 31 (real content) → E01 → Phases 32–33** (E2E, deployment). E01 comes after Phase 31 because it needs the real projects. Each gets its spec from `/todo spec E<NN>`; the lines below state the intent, not the final design.
+Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). Build order: **E02 → E03 → E04 → Phase 31 (real content) → E05 → E01 → Phases 32–33** (E2E, deployment). E01 comes after Phase 31 because it needs the real projects. Each gets its spec from `/todo spec E<NN>`; the lines below state the intent, not the final design.
 
 - **E01 — Project questions.** Asking about one project ("tell me about X", by its name or stack) opens Projects, scrolls to that project's card and highlights it, as a citation does. Matching data comes from content, in EN, TR and FR.
 - **E02 — Follow-up chips.** After each answer, chips suggest the next questions (e.g. after Projects: Experience, Contact). The follow-ups are localized content in `chat.json`; they are disabled while an answer runs, and chips for hidden empty sections are hidden too.
 - **E03 — More slash commands.** `/help` answers with the list of commands. `/theme system|light|dark` sets the appearance as the settings popover does. `/lang en|tr|fr` switches the language and restarts the workspace, as the dropdown does. Command names stay the same in every language; their descriptions are translated.
 - **E04 — Real LLM mode.** A real model answers visitors' questions about Yunus, grounded only in `src/content/`, through one serverless endpoint; the site becomes a real AI agent about him. Agent steps, streaming and artifacts keep the intent → reply → artifact shape. It changes Hard Constraints 1, 3 and 10, so its spec rewrites them first. Open decisions D15–D18 in `todo.md`.
+- **E05 — Topic answers.** A typed question about a topic or technology cites related skills, projects, roles, certificates and badges across sections, not only the one view that opens. Comes before E01.
 
 ---
 

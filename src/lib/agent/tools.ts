@@ -5,7 +5,11 @@ import type { Knowledge, SectionId } from '@/lib/agent/knowledge'
 import type { AgentStep, Citation } from '@/lib/agent/protocol'
 import type { ArtifactId } from '@/lib/content/schemas'
 
-export const MAX_CITATIONS = 3
+export const MAX_CITATIONS = 6
+
+const PAIR_SEPARATOR = '#'
+
+const NO_ANSWER_VIEW: ArtifactId = 'contact'
 
 export type ToolCall = { name: string; arguments: string }
 
@@ -20,10 +24,28 @@ const readSectionSchema = (knowledge: Knowledge) =>
     section: z.enum(knowledge.sections as [SectionId, ...SectionId[]]),
   })
 
+// Everything only repeats the other views' anchors, so it is never cited
+const citableViews = ({ artifacts }: Knowledge) =>
+  artifacts.filter((id) => id !== 'everything')
+
+const citablePairs = (knowledge: Knowledge) =>
+  citableViews(knowledge).flatMap((id) =>
+    knowledge.anchors[id].map((anchor) => `${id}${PAIR_SEPARATOR}${anchor}`),
+  )
+
 const showArtifactSchema = (knowledge: Knowledge) =>
   z.strictObject({
     artifact: z.enum(knowledge.artifacts as [ArtifactId, ...ArtifactId[]]),
+    found: z.boolean(),
     anchors: z.array(z.string()).max(MAX_CITATIONS),
+  })
+
+// The model is offered only real pairs; the server still checks each one
+const showArtifactParameters = (knowledge: Knowledge) =>
+  showArtifactSchema(knowledge).extend({
+    anchors: z
+      .array(z.enum(citablePairs(knowledge) as [string, ...string[]]))
+      .max(MAX_CITATIONS),
   })
 
 const toParameters = (schema: z.ZodType): Record<string, unknown> => {
@@ -32,8 +54,10 @@ const toParameters = (schema: z.ZodType): Record<string, unknown> => {
   return parameters
 }
 
-const anchorList = ({ artifacts, anchors }: Knowledge) =>
-  artifacts.map((id) => `${id}: ${anchors[id].join(', ')}`).join('; ')
+const anchorList = (knowledge: Knowledge) =>
+  citableViews(knowledge)
+    .map((id) => `${id}: ${knowledge.anchors[id].join(', ')}`)
+    .join('; ')
 
 export const buildTools = (knowledge: Knowledge): FunctionTool[] => [
   {
@@ -47,8 +71,8 @@ export const buildTools = (knowledge: Knowledge): FunctionTool[] => [
   {
     type: 'function',
     name: 'show_artifact',
-    description: `Open the portfolio view the answer is about, with up to ${MAX_CITATIONS} anchors that support it. Anchors per view: ${anchorList(knowledge)}.`,
-    parameters: toParameters(showArtifactSchema(knowledge)),
+    description: `Open the portfolio view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view, as view${PAIR_SEPARATOR}anchor. Set found to true only if the sections mention what the visitor asked about; set it to false when nothing in them mentions it (for example a technology that appears in no section), even if the reply says so. With found false, contact opens and nothing is cited. Anchors per view: ${anchorList(knowledge)}.`,
+    parameters: toParameters(showArtifactParameters(knowledge)),
     strict: true,
   },
 ]
@@ -78,14 +102,25 @@ const readSection = (args: unknown, knowledge: Knowledge): ToolResult => {
   }
 }
 
+// Only called on a pair from citablePairs, so both parts are known
+const toCitation = (pair: string): Citation => {
+  const at = pair.indexOf(PAIR_SEPARATOR)
+  return {
+    artifact: pair.slice(0, at) as ArtifactId,
+    anchor: pair.slice(at + 1),
+  }
+}
+
 const showArtifact = (args: unknown, knowledge: Knowledge): ToolResult => {
   const parsed = showArtifactSchema(knowledge).safeParse(args)
   if (!parsed.success) return rejected('Unknown artifact')
-  const { artifact, anchors } = parsed.data
-  const known = knowledge.anchors[artifact]
-  const citations = [...new Set(anchors)]
-    .filter((anchor) => known.includes(anchor))
-    .map((anchor) => ({ artifact, anchor }))
+  const { found, anchors } = parsed.data
+  // Without an answer, contact opens and nothing is cited
+  const artifact = found ? parsed.data.artifact : NO_ANSWER_VIEW
+  const pairs = citablePairs(knowledge)
+  const citations = [...new Set(found ? anchors : [])]
+    .filter((pair) => pairs.includes(pair))
+    .map(toCitation)
   return {
     step: { tool: 'render', arg: `${artifact}.tsx` },
     artifact: { artifact, citations },

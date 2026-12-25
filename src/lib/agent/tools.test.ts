@@ -64,9 +64,16 @@ describe('read_section', () => {
 })
 
 describe('show_artifact', () => {
+  const project = `projects#${projectId}`
+  const roleId = portfolio.experience[0].id
+
   it('returns a render step and the artifact with its citations', () => {
     const result = runTool(
-      call('show_artifact', { artifact: 'projects', anchors: [projectId] }),
+      call('show_artifact', {
+        found: true,
+        artifact: 'projects',
+        anchors: [project],
+      }),
       knowledge,
     )
     expect(result.step).toEqual({ tool: 'render', arg: 'projects.tsx' })
@@ -77,11 +84,44 @@ describe('show_artifact', () => {
     expect(output(result)).toEqual({ ok: true })
   })
 
-  it('drops unknown and repeated anchors', () => {
+  it('cites items from several views, in the given order', () => {
     const result = runTool(
       call('show_artifact', {
+        found: true,
         artifact: 'projects',
-        anchors: [projectId, 'made-up', projectId],
+        anchors: [
+          project,
+          'experience#skills',
+          `experience#${roleId}`,
+          'contact#email',
+        ],
+      }),
+      knowledge,
+    )
+    expect(result.artifact).toEqual({
+      artifact: 'projects',
+      citations: [
+        { artifact: 'projects', anchor: projectId },
+        { artifact: 'experience', anchor: 'skills' },
+        { artifact: 'experience', anchor: roleId },
+        { artifact: 'contact', anchor: 'email' },
+      ],
+    })
+  })
+
+  it('drops unknown, malformed, repeated and Everything anchors', () => {
+    const result = runTool(
+      call('show_artifact', {
+        found: true,
+        artifact: 'projects',
+        anchors: [
+          project,
+          'projects#made-up',
+          projectId,
+          'blog#post',
+          'everything#projects',
+          project,
+        ],
       }),
       knowledge,
     )
@@ -90,32 +130,69 @@ describe('show_artifact', () => {
     ])
   })
 
-  it('keeps anchors of the shown artifact only', () => {
+  it('opens contact and cites nothing when the sections hold no answer', () => {
     const result = runTool(
       call('show_artifact', {
-        artifact: 'contact',
-        anchors: [projectId, 'email'],
+        found: false,
+        artifact: 'experience',
+        anchors: ['experience#skills', project],
       }),
       knowledge,
     )
-    expect(result.artifact?.citations).toEqual([
-      { artifact: 'contact', anchor: 'email' },
-    ])
+    expect(result.step).toEqual({ tool: 'render', arg: 'contact.tsx' })
+    expect(result.artifact).toEqual({ artifact: 'contact', citations: [] })
   })
 
-  it('rejects unknown artifacts and too many anchors', () => {
+  it('rejects a call without found', () => {
+    const result = runTool(
+      call('show_artifact', { artifact: 'projects', anchors: [project] }),
+      knowledge,
+    )
+    expect(result.artifact).toBeNull()
+  })
+
+  it('rejects unknown artifacts and more than the citation limit', () => {
+    expect(MAX_CITATIONS).toBe(6)
     const unknown = runTool(
-      call('show_artifact', { artifact: 'blog', anchors: [] }),
+      call('show_artifact', { found: true, artifact: 'blog', anchors: [] }),
       knowledge,
     )
     expect(unknown.step).toBeNull()
     expect(unknown.artifact).toBeNull()
-    const anchors = Array.from({ length: MAX_CITATIONS + 1 }, () => projectId)
+    const anchors = Array.from({ length: MAX_CITATIONS + 1 }, () => project)
     const tooMany = runTool(
-      call('show_artifact', { artifact: 'projects', anchors }),
+      call('show_artifact', { found: true, artifact: 'projects', anchors }),
       knowledge,
     )
     expect(tooMany.artifact).toBeNull()
+  })
+})
+
+describe('show_artifact parameters', () => {
+  const anchorEnum = (target: typeof knowledge): string[] => {
+    const parameters = buildTools(target)[1].parameters as {
+      properties: { anchors: { items: { enum: string[] }; maxItems: number } }
+    }
+    expect(parameters.properties.anchors.maxItems).toBe(MAX_CITATIONS)
+    return parameters.properties.anchors.items.enum
+  }
+
+  it('offers every artifact#anchor pair except Everything', () => {
+    const expected = knowledge.artifacts
+      .filter((id) => id !== 'everything')
+      .flatMap((id) => knowledge.anchors[id].map((anchor) => `${id}#${anchor}`))
+    expect(anchorEnum(knowledge)).toEqual(expected)
+    expect(
+      anchorEnum(knowledge).some((pair) => pair.startsWith('everything#')),
+    ).toBe(false)
+  })
+
+  it('follows the content', () => {
+    const certificate = portfolio.certificates[0].id
+    expect(anchorEnum(knowledge)).toContain(`credentials#${certificate}`)
+    const empty = buildKnowledge({ ...portfolio, certificates: [] })
+    expect(anchorEnum(empty)).not.toContain(`credentials#${certificate}`)
+    expect(anchorEnum(empty)).not.toContain('credentials#certificates')
   })
 })
 

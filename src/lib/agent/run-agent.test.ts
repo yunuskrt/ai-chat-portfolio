@@ -88,7 +88,7 @@ describe('runAgent', () => {
     const read = functionCall('read_section', { section: 'projects' }, 'a')
     const show = functionCall(
       'show_artifact',
-      { artifact: 'projects', anchors: [] },
+      { artifact: 'projects', found: true, anchors: [] },
       'b',
     )
     const { client, requests } = fakeClient([
