@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -86,3 +86,8 @@ What the AI checks after each round:
   - `suggestions.test.ts` now derives the AI projects chip from content: it assumed no AI project, and the first one turned the chip on as 31a intended
   - New shared constant `ART_ON_HIGHLIGHT_LINE` (an on-accent stroke) for the check mark in the Spring template drawing
   - Legacy Run's repo moved to `github.com/yunuskrt/legacy-run`; the site and `github_projects.md` use the new URL
+  - The 3 vibe templates became one card, "Spec-Driven Vibe Coding Templates" (`vibe-templates`), with a GitHub list link and one link per repo, to match the new CV. It reuses the agent template drawing; `NextjsTemplateArt` and `SpringTemplateArt` were deleted (developer's choice)
+  - Later rounds done before launch: the new CV (built from the site's content, AI-first), 2 certificates, the Improva role from the developer's own description, skills in the CV's 6 groups, and an AI-first headline, role, pitch and bio. The profile name stays "Yunus Kerestecioglu"
+  - Skills the CV leaves out (Vue.js, Express, Flask, MongoDB, Firebase, Flutter, Cloud Run) stay on the site, though no project or role backs them (developer's choice)
+  - Turkish content writes "yapay zeka" without the circumflex, as the rest of the site does; two UI lines in `messages/tr.json` still say "zekâ"
+  - Photo and assistant avatar stay as they are (developer confirmed); the CV's new `.ai` domain is left for Phase 33, since `SITE_URL` still says `.com`
