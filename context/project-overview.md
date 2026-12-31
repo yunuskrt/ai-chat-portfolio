@@ -272,6 +272,7 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 
 ```text
 messages/              en.json, tr.json, fr.json (UI copy)
+e2e/                   Playwright tests of the built site, with a mocked model
 src/
   app/[locale]/        layout, page (the workspace), not-found
   app/api/chat/        the chat endpoint (POST, streams NDJSON), the only runtime backend

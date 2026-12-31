@@ -38,6 +38,7 @@ Dev server runs at http://localhost:3000.
 - **Production server**: `npm run start`
 - **Lint**: `npm run lint`
 - **Test**: `npm test` (added in Phase 01)
+- **E2E tests**: `npm run e2e` (builds, then runs Playwright on port 3100); `npm run e2e:only` skips the build
 
 **IMPORTANT:** Be careful about all of below while implementation:
 

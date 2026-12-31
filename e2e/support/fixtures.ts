@@ -1,0 +1,69 @@
+import { expect, test as base } from '@playwright/test'
+import { createCopy, type Copy } from '@e2e/support/copy'
+import { ModelMock } from '@e2e/support/mock-chat'
+import { Workspace } from '@e2e/support/workspace'
+import type { Locale } from '@/i18n/locales'
+import { CHAT_ENDPOINT } from '@/lib/agent/client'
+
+export type AppOptions = {
+  appLocale: Locale
+  // Only the test of the real endpoint turns this on
+  allowEndpoint: boolean
+}
+
+type AppFixtures = {
+  copy: Copy
+  guard: void
+  model: ModelMock
+  workspace: Workspace
+}
+
+export const test = base.extend<AppOptions & AppFixtures>({
+  appLocale: ['en', { option: true }],
+  allowEndpoint: [false, { option: true }],
+
+  copy: async ({ appLocale }, provide) => {
+    await provide(createCopy(appLocale))
+  },
+
+  // Fails any test whose page breaks, or that calls the endpoint for real
+  guard: [
+    async ({ page, allowEndpoint }, provide) => {
+      const problems: string[] = []
+      page.on('pageerror', (error) => problems.push(`Page: ${error.message}`))
+      page.on('console', (message) => {
+        if (message.type() === 'error')
+          problems.push(`Console: ${message.text()}`)
+      })
+      page.on('request', (request) => {
+        const isEndpoint = new URL(request.url()).pathname === CHAT_ENDPOINT
+        if (isEndpoint && !allowEndpoint)
+          problems.push('The page called the real chat endpoint')
+      })
+      // These two scripts exist only on Vercel
+      await page.route('**/_vercel/**', (route) =>
+        route.fulfill({ contentType: 'text/javascript', body: '' }),
+      )
+      await provide()
+      expect(problems).toEqual([])
+    },
+    { auto: true },
+  ],
+
+  model: async ({ page }, provide) => {
+    const model = new ModelMock(page)
+    await model.install()
+    await provide(model)
+  },
+
+  workspace: async ({ page, copy, isMobile }, provide) => {
+    await provide(new Workspace(page, copy, isMobile))
+  },
+})
+
+export { expect }
+
+// Motion is off by default, so answers appear at once
+export const WITH_MOTION = {
+  contextOptions: { reducedMotion: 'no-preference' },
+} as const

@@ -11,6 +11,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
+    "e2e": "npm run build && playwright test",
+    "e2e:only": "playwright test",
     "prebuild": "vitest run src/lib/content src/i18n",
     "credential-image": "bash scripts/credential-image.sh"
   },
@@ -31,6 +33,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19",

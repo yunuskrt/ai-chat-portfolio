@@ -22,6 +22,7 @@ src/components/  presentation: renders what lib/ and content/ provide
 
 ```text
 messages/                       en.json, tr.json, fr.json (UI copy, same keys in all three)
+e2e/                            Playwright tests (*.spec.ts) and their helpers in support/
 src/
   app/[locale]/page.tsx         the workspace; every public route sits under [locale]
   app/[locale]/layout.tsx       sets <html lang>, theme script, next-intl provider
@@ -253,7 +254,12 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 - `src/lib/chat/` is **mandatory** coverage: matching order, matching in each locale plus the English fallback, Turkish case folding, slash commands, fallback, tab open/close/activate, busy state.
 - i18n integrity tests: message files have identical keys; every localized content field has `en`, `tr` and `fr`.
 - Colocate tests as `*.test.ts` next to the code under test. Vitest, Node environment, no network.
-- Flows (chip → steps → artifact, mobile sheet, Show everything, language switch, theme toggle) are Playwright tests in `e2e/` (Phase 32).
+- Flows are Playwright tests in `e2e/` (Phase 32), run with `npm run e2e` against the production build on port 3100:
+  - `desktop` is Chromium and `mobile` is WebKit at iPhone size. A test runs on desktop; tag it `@both` or `@mobile` for the phone.
+  - Take `test` from `@e2e/support/fixtures`. It fails on a page error, a console error or a real call to `/api/chat`; the `model` fixture plays the endpoint. The test server has no OpenAI key, so it can't reach the model.
+  - Find controls by role and label, and take every expected text from `createCopy` (messages and content). No `data-testid`.
+  - No retries, no `waitForTimeout`, no loop that waits. For timed moments, use `page.clock`.
+  - Reduced motion is on by default; a test of motion uses `WITH_MOTION`.
 
 ## Code Quality
 

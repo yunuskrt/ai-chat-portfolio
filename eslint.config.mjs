@@ -41,7 +41,14 @@ const eslintConfig = defineConfig([
     rules: { 'no-console': ['error', { allow: ['info'] }] },
   },
   prettier,
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'test-results/**',
+    'playwright-report/**',
+    'next-env.d.ts',
+  ]),
 ])
 
 export default eslintConfig
