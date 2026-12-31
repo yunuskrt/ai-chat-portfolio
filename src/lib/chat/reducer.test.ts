@@ -335,10 +335,12 @@ describe('model answers', () => {
       type: 'modelArtifact',
       artifact: 'projects',
       citations,
+      focus: 'lineup',
     })
     expect(lastAnswer(next).generated).toMatchObject({
       artifact: 'projects',
       citations,
+      focus: 'lineup',
     })
     expect(next.canvas.generating).toBe('projects')
     expect(next.canvas.active).toBe(GENERATING_TAB)
@@ -374,7 +376,12 @@ describe('model answers', () => {
   test('answerDone finishes the answer and opens its artifact', () => {
     const next = run(
       asked(),
-      { type: 'modelArtifact', artifact: 'projects', citations: [] },
+      {
+        type: 'modelArtifact',
+        artifact: 'projects',
+        citations: [],
+        focus: null,
+      },
       { type: 'modelText', delta: 'Here.' },
       { type: 'answerDone' },
     )
@@ -395,7 +402,12 @@ describe('model answers', () => {
     const next = run(
       asked(),
       { type: 'modelStep', step: READ },
-      { type: 'modelArtifact', artifact: 'contact', citations: [] },
+      {
+        type: 'modelArtifact',
+        artifact: 'projects',
+        citations: [],
+        focus: 'lineup',
+      },
       { type: 'modelText', delta: 'Half' },
       { type: 'modelFailed', source: PROJECTS },
     )
@@ -416,7 +428,12 @@ describe('model answers', () => {
   test('a failure into the fallback closes the generating tab', () => {
     const next = run(
       asked(),
-      { type: 'modelArtifact', artifact: 'contact', citations: [] },
+      {
+        type: 'modelArtifact',
+        artifact: 'contact',
+        citations: [],
+        focus: null,
+      },
       { type: 'modelFailed', source: FALLBACK },
     )
     expect(lastAnswer(next)).toMatchObject({

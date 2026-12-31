@@ -91,7 +91,21 @@ describe('stream events', () => {
 
   it('rejects unknown types and artifacts', () => {
     expect(streamEventSchema.safeParse({ type: 'html' }).success).toBe(false)
-    const artifact = { type: 'artifact', artifact: 'blog', citations: [] }
+    const artifact = {
+      type: 'artifact',
+      artifact: 'blog',
+      citations: [],
+      focus: null,
+    }
     expect(streamEventSchema.safeParse(artifact).success).toBe(false)
+  })
+
+  it('carries an artifact focus as an anchor or null, never left out', () => {
+    const artifact = { type: 'artifact', artifact: 'projects', citations: [] }
+    const parses = (event: object) => streamEventSchema.safeParse(event).success
+    expect(parses({ ...artifact, focus: 'lineup' })).toBe(true)
+    expect(parses({ ...artifact, focus: null })).toBe(true)
+    expect(parses({ ...artifact, focus: '' })).toBe(false)
+    expect(parses(artifact)).toBe(false)
   })
 })

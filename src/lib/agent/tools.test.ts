@@ -73,6 +73,7 @@ describe('show_artifact', () => {
         found: true,
         artifact: 'projects',
         anchors: [project],
+        focus: null,
       }),
       knowledge,
     )
@@ -80,6 +81,7 @@ describe('show_artifact', () => {
     expect(result.artifact).toEqual({
       artifact: 'projects',
       citations: [{ artifact: 'projects', anchor: projectId }],
+      focus: null,
     })
     expect(output(result)).toEqual({ ok: true })
   })
@@ -95,6 +97,7 @@ describe('show_artifact', () => {
           `experience#${roleId}`,
           'contact#email',
         ],
+        focus: null,
       }),
       knowledge,
     )
@@ -106,6 +109,7 @@ describe('show_artifact', () => {
         { artifact: 'experience', anchor: roleId },
         { artifact: 'contact', anchor: 'email' },
       ],
+      focus: null,
     })
   })
 
@@ -122,6 +126,7 @@ describe('show_artifact', () => {
           'everything#projects',
           project,
         ],
+        focus: null,
       }),
       knowledge,
     )
@@ -136,35 +141,127 @@ describe('show_artifact', () => {
         found: false,
         artifact: 'experience',
         anchors: ['experience#skills', project],
+        focus: project,
       }),
       knowledge,
     )
     expect(result.step).toEqual({ tool: 'render', arg: 'contact.tsx' })
-    expect(result.artifact).toEqual({ artifact: 'contact', citations: [] })
+    expect(result.artifact).toEqual({
+      artifact: 'contact',
+      citations: [],
+      focus: null,
+    })
   })
 
-  it('rejects a call without found', () => {
-    const result = runTool(
-      call('show_artifact', { artifact: 'projects', anchors: [project] }),
+  it('rejects a call without found or focus', () => {
+    const noFound = runTool(
+      call('show_artifact', {
+        artifact: 'projects',
+        anchors: [project],
+        focus: null,
+      }),
       knowledge,
     )
-    expect(result.artifact).toBeNull()
+    expect(noFound.artifact).toBeNull()
+    const noFocus = runTool(
+      call('show_artifact', {
+        found: true,
+        artifact: 'projects',
+        anchors: [project],
+      }),
+      knowledge,
+    )
+    expect(noFocus.artifact).toBeNull()
   })
 
   it('rejects unknown artifacts and more than the citation limit', () => {
     expect(MAX_CITATIONS).toBe(6)
     const unknown = runTool(
-      call('show_artifact', { found: true, artifact: 'blog', anchors: [] }),
+      call('show_artifact', {
+        found: true,
+        artifact: 'blog',
+        anchors: [],
+        focus: null,
+      }),
       knowledge,
     )
     expect(unknown.step).toBeNull()
     expect(unknown.artifact).toBeNull()
     const anchors = Array.from({ length: MAX_CITATIONS + 1 }, () => project)
     const tooMany = runTool(
-      call('show_artifact', { found: true, artifact: 'projects', anchors }),
+      call('show_artifact', {
+        found: true,
+        artifact: 'projects',
+        anchors,
+        focus: null,
+      }),
       knowledge,
     )
     expect(tooMany.artifact).toBeNull()
+  })
+})
+
+describe('show_artifact focus', () => {
+  const project = `projects#${projectId}`
+  const roleId = portfolio.experience[0].id
+  const show = (args: Record<string, unknown>) =>
+    runTool(call('show_artifact', { found: true, ...args }), knowledge).artifact
+
+  it('keeps a real item of the view that opens, as its anchor', () => {
+    expect(
+      show({ artifact: 'projects', anchors: [project], focus: project }),
+    ).toEqual({
+      artifact: 'projects',
+      citations: [{ artifact: 'projects', anchor: projectId }],
+      focus: projectId,
+    })
+    expect(
+      show({
+        artifact: 'experience',
+        anchors: [],
+        focus: `experience#${roleId}`,
+      })?.focus,
+    ).toBe(roleId)
+  })
+
+  it('drops a focus in another view, unknown, malformed or in Everything', () => {
+    const focusOf = (focus: string) =>
+      show({ artifact: 'projects', anchors: [project], focus })?.focus
+    expect(focusOf(`experience#${roleId}`)).toBeNull()
+    expect(focusOf('projects#made-up')).toBeNull()
+    expect(focusOf(projectId)).toBeNull()
+    expect(focusOf('everything#projects')).toBeNull()
+  })
+
+  it('cites a focus the model left out first, within the limit', () => {
+    const others = knowledge.artifacts
+      .filter((id) => id !== 'everything')
+      .flatMap((id) => knowledge.anchors[id].map((anchor) => `${id}#${anchor}`))
+      .filter((pair) => pair !== project)
+      .slice(0, MAX_CITATIONS)
+    expect(others).toHaveLength(MAX_CITATIONS)
+    const result = show({
+      artifact: 'projects',
+      anchors: others,
+      focus: project,
+    })
+    expect(result?.citations).toHaveLength(MAX_CITATIONS)
+    expect(result?.citations[0]).toEqual({
+      artifact: 'projects',
+      anchor: projectId,
+    })
+  })
+
+  it('keeps the model order when the focus is already cited', () => {
+    const result = show({
+      artifact: 'projects',
+      anchors: ['experience#skills', project],
+      focus: project,
+    })
+    expect(result?.citations).toEqual([
+      { artifact: 'experience', anchor: 'skills' },
+      { artifact: 'projects', anchor: projectId },
+    ])
   })
 })
 
@@ -185,6 +282,19 @@ describe('show_artifact parameters', () => {
     expect(
       anchorEnum(knowledge).some((pair) => pair.startsWith('everything#')),
     ).toBe(false)
+  })
+
+  it('requires a focus that is one of the pairs, or null', () => {
+    const parameters = buildTools(knowledge)[1].parameters as {
+      required: string[]
+      properties: { focus: { anyOf: { type: string; enum?: string[] }[] } }
+    }
+    expect(parameters.required).toContain('focus')
+    const types = parameters.properties.focus.anyOf.map(({ type }) => type)
+    expect(types).toEqual(['string', 'null'])
+    expect(parameters.properties.focus.anyOf[0].enum).toEqual(
+      anchorEnum(knowledge),
+    )
   })
 
   it('follows the content', () => {

@@ -15,7 +15,11 @@ export type ToolCall = { name: string; arguments: string }
 
 export type ToolResult = {
   step: AgentStep | null
-  artifact: { artifact: ArtifactId; citations: Citation[] } | null
+  artifact: {
+    artifact: ArtifactId
+    citations: Citation[]
+    focus: string | null
+  } | null
   output: string
 }
 
@@ -38,15 +42,17 @@ const showArtifactSchema = (knowledge: Knowledge) =>
     artifact: z.enum(knowledge.artifacts as [ArtifactId, ...ArtifactId[]]),
     found: z.boolean(),
     anchors: z.array(z.string()).max(MAX_CITATIONS),
+    focus: z.string().nullable(),
   })
 
 // The model is offered only real pairs; the server still checks each one
-const showArtifactParameters = (knowledge: Knowledge) =>
-  showArtifactSchema(knowledge).extend({
-    anchors: z
-      .array(z.enum(citablePairs(knowledge) as [string, ...string[]]))
-      .max(MAX_CITATIONS),
+const showArtifactParameters = (knowledge: Knowledge) => {
+  const pair = z.enum(citablePairs(knowledge) as [string, ...string[]])
+  return showArtifactSchema(knowledge).extend({
+    anchors: z.array(pair).max(MAX_CITATIONS),
+    focus: pair.nullable(),
   })
+}
 
 const toParameters = (schema: z.ZodType): Record<string, unknown> => {
   const parameters: Record<string, unknown> = { ...z.toJSONSchema(schema) }
@@ -71,7 +77,7 @@ export const buildTools = (knowledge: Knowledge): FunctionTool[] => [
   {
     type: 'function',
     name: 'show_artifact',
-    description: `Open the portfolio view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view, as view${PAIR_SEPARATOR}anchor. Set found to true only if the sections mention what the visitor asked about; set it to false when nothing in them mentions it (for example a technology that appears in no section), even if the reply says so. With found false, contact opens and nothing is cited. Anchors per view: ${anchorList(knowledge)}.`,
+    description: `Open the portfolio view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view, as view${PAIR_SEPARATOR}anchor. Set found to true only if the sections mention what the visitor asked about; set it to false when nothing in them mentions it (for example a technology that appears in no section), even if the reply says so. With found false, contact opens and nothing is cited. Set focus to the one item the answer is about (one project, role, certificate or badge), as view${PAIR_SEPARATOR}anchor in the view that opens; set it to null for a topic, a whole section or no answer. Anchors per view: ${anchorList(knowledge)}.`,
     parameters: toParameters(showArtifactParameters(knowledge)),
     strict: true,
   },
@@ -111,19 +117,35 @@ const toCitation = (pair: string): Citation => {
   }
 }
 
+// A focus must be a real item of the view that opens
+const keepFocus = (
+  focus: string | null,
+  artifact: ArtifactId,
+  pairs: string[],
+): Citation | null => {
+  if (focus === null || !pairs.includes(focus)) return null
+  const citation = toCitation(focus)
+  return citation.artifact === artifact ? citation : null
+}
+
 const showArtifact = (args: unknown, knowledge: Knowledge): ToolResult => {
   const parsed = showArtifactSchema(knowledge).safeParse(args)
   if (!parsed.success) return rejected('Unknown artifact')
-  const { found, anchors } = parsed.data
+  const { found, anchors, focus } = parsed.data
   // Without an answer, contact opens and nothing is cited
   const artifact = found ? parsed.data.artifact : NO_ANSWER_VIEW
   const pairs = citablePairs(knowledge)
-  const citations = [...new Set(found ? anchors : [])]
+  const kept = found ? keepFocus(focus, artifact, pairs) : null
+  // A focus the model forgot to cite leads the chips
+  const leading =
+    kept && focus !== null && !anchors.includes(focus) ? [focus] : []
+  const citations = [...new Set(found ? [...leading, ...anchors] : [])]
     .filter((pair) => pairs.includes(pair))
+    .slice(0, MAX_CITATIONS)
     .map(toCitation)
   return {
     step: { tool: 'render', arg: `${artifact}.tsx` },
-    artifact: { artifact, citations },
+    artifact: { artifact, citations, focus: kept?.anchor ?? null },
     output: JSON.stringify({ ok: true }),
   }
 }

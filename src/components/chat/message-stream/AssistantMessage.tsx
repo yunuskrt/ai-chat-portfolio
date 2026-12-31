@@ -74,9 +74,14 @@ const AssistantMessage = ({
     card.current?.focus()
   }, [preview])
 
+  // An answer about one item opens its artifact at that item
+  const openAnswer = (artifact: ArtifactId) => {
+    if (answer.focus) onCite(artifact, answer.focus)
+    else onOpen(artifact)
+  }
   const openFromPreview = (artifact: ArtifactId) => {
     isOpeningFromPreview.current = true
-    onOpen(artifact)
+    openAnswer(artifact)
   }
   // A model reply shows every character received; prewritten ones by word
   const shown =
@@ -124,7 +129,7 @@ const AssistantMessage = ({
               ref={card}
               artifact={answer.artifact}
               isShowing={activeTab === answer.artifact}
-              onOpen={onOpen}
+              onOpen={openAnswer}
             />
           ))}
         {isDone && <Citations citations={answer.citations} onCite={onCite} />}

@@ -52,6 +52,7 @@ describe('resolveAnswer', () => {
       artifact: 'summary',
       citations: [],
       steps: [],
+      focus: null,
     })
   })
 
@@ -65,6 +66,7 @@ describe('resolveAnswer', () => {
       artifact: null,
       citations: [],
       steps: [],
+      focus: null,
     })
   })
 
@@ -74,6 +76,7 @@ describe('resolveAnswer', () => {
       artifact: null,
       citations: [],
       steps: CHAT.help.steps,
+      focus: null,
     })
   })
 
@@ -94,6 +97,7 @@ describe('resolveAnswer', () => {
       artifact: 'projects',
       citations: [{ artifact: 'projects', anchor: 'lineup' }],
       steps: PROJECT_STEPS,
+      focus: null,
     })
     expect(
       resolveAnswer(
@@ -118,6 +122,7 @@ describe('resolveAnswer', () => {
       artifact: null,
       citations: [],
       steps: [],
+      focus: null,
     })
   })
 
@@ -253,6 +258,7 @@ describe('generated answers', () => {
     reply: 'I built **two** apps.',
     artifact: 'projects',
     citations: [{ artifact: 'projects', anchor: 'lineup' }],
+    focus: 'lineup',
   }
   const model = (
     id: string,
@@ -268,7 +274,7 @@ describe('generated answers', () => {
     generated: answer,
   })
 
-  test('a model answer resolves to what it received', () => {
+  test('a model answer resolves to what it received, with its focus', () => {
     expect(
       resolveAnswer({ source: { kind: 'model' }, generated }, CHAT),
     ).toEqual({
@@ -276,6 +282,7 @@ describe('generated answers', () => {
       artifact: 'projects',
       citations: generated.citations,
       steps: generated.steps,
+      focus: 'lineup',
     })
   })
 
@@ -285,6 +292,7 @@ describe('generated answers', () => {
       artifact: null,
       citations: [],
       steps: [],
+      focus: null,
     })
   })
 

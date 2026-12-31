@@ -88,7 +88,7 @@ describe('runAgent', () => {
     const read = functionCall('read_section', { section: 'projects' }, 'a')
     const show = functionCall(
       'show_artifact',
-      { artifact: 'projects', found: true, anchors: [] },
+      { artifact: 'projects', found: true, anchors: [], focus: null },
       'b',
     )
     const { client, requests } = fakeClient([
@@ -99,7 +99,7 @@ describe('runAgent', () => {
       { type: 'step', tool: 'read', arg: 'projects.json' },
       { type: 'stepDone' },
       { type: 'step', tool: 'render', arg: 'projects.tsx' },
-      { type: 'artifact', artifact: 'projects', citations: [] },
+      { type: 'artifact', artifact: 'projects', citations: [], focus: null },
       { type: 'stepDone' },
       { type: 'text', delta: 'My projects.' },
       { type: 'done' },

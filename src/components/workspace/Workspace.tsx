@@ -23,6 +23,7 @@ import SplitLayout, {
   CHAT_SLOT_ID,
 } from '@/components/workspace/SplitLayout'
 import type { AnchorJump } from '@/hooks/use-anchor-jump'
+import { useAnswerFocus } from '@/hooks/use-answer-focus'
 import { CredentialsStateContext } from '@/hooks/use-artifact-title'
 import { useCopilot } from '@/hooks/use-copilot'
 import { useHashArtifact } from '@/hooks/use-hash-artifact'
@@ -165,13 +166,19 @@ const Workspace = ({
   useHashArtifact(available, onOpen)
   usePageFocus()
 
+  const jumpTo = useCallback(
+    (artifact: ArtifactId, anchor: string) =>
+      setJump((last) => ({ artifact, anchor, seq: (last?.seq ?? 0) + 1 })),
+    [],
+  )
   const onCite = useCallback(
     (artifact: ArtifactId, anchor: string) => {
       onOpen(artifact)
-      setJump((last) => ({ artifact, anchor, seq: (last?.seq ?? 0) + 1 }))
+      jumpTo(artifact, anchor)
     },
-    [onOpen],
+    [onOpen, jumpTo],
   )
+  useAnswerFocus(messages, isSplit && isPaneOn(view, 'canvas'), jumpTo)
 
   const shortcuts = useMemo<WorkspaceActions>(
     () => ({

@@ -34,6 +34,8 @@ export type GeneratedAnswer = {
   reply: string
   artifact: ArtifactId | null
   citations: Citation[]
+  // The one item the answer is about, an anchor in its artifact
+  focus: string | null
 }
 
 export type AnswerPhase = 'steps' | 'streaming' | 'done'
@@ -69,7 +71,12 @@ export type WorkspaceAction =
   | { type: 'answerDone' }
   | { type: 'modelStep'; step: Step }
   | { type: 'modelStepDone'; durationMs: number; elapsedMs: number }
-  | { type: 'modelArtifact'; artifact: ArtifactId; citations: Citation[] }
+  | {
+      type: 'modelArtifact'
+      artifact: ArtifactId
+      citations: Citation[]
+      focus: string | null
+    }
   | { type: 'modelText'; delta: string }
   | { type: 'modelFailed'; source: PrewrittenSource }
   | { type: 'openTab'; id: ArtifactId }
@@ -124,6 +131,7 @@ export const EMPTY_GENERATED: GeneratedAnswer = {
   reply: '',
   artifact: null,
   citations: [],
+  focus: null,
 }
 
 const firstPhase = (source: AskSource): AnswerPhase => {
@@ -195,11 +203,14 @@ const updateModel = (
 
 const showArtifact = (
   state: WorkspaceState,
-  artifact: ArtifactId,
-  citations: Citation[],
+  {
+    artifact,
+    citations,
+    focus,
+  }: Extract<WorkspaceAction, { type: 'modelArtifact' }>,
 ): WorkspaceState => {
   const next = updateModel(state, (generated) => ({
-    generated: { ...generated, artifact, citations },
+    generated: { ...generated, artifact, citations, focus },
   }))
   return next === state
     ? state
@@ -255,7 +266,7 @@ const modelReducer = (
           : null,
       )
     case 'modelArtifact':
-      return showArtifact(state, action.artifact, action.citations)
+      return showArtifact(state, action)
     case 'modelText':
       return updateModel(state, (generated) => ({
         phase: 'streaming',

@@ -37,7 +37,12 @@ describe('streamAnswer', () => {
       eventsOf([
         { type: 'step', tool: 'read', arg: 'projects.json' },
         { type: 'stepDone' },
-        { type: 'artifact', artifact: 'projects', citations: [] },
+        {
+          type: 'artifact',
+          artifact: 'projects',
+          citations: [{ artifact: 'projects', anchor: 'lineup' }],
+          focus: 'lineup',
+        },
         { type: 'text', delta: 'I built ' },
         { type: 'text', delta: 'two apps.' },
         { type: 'done' },
@@ -55,6 +60,12 @@ describe('streamAnswer', () => {
     expect(actions[0]).toEqual({
       type: 'modelStep',
       step: { tool: 'read', arg: 'projects.json' },
+    })
+    expect(actions[2]).toEqual({
+      type: 'modelArtifact',
+      artifact: 'projects',
+      citations: [{ artifact: 'projects', anchor: 'lineup' }],
+      focus: 'lineup',
     })
     const stepDone = actions[1]
     expect(

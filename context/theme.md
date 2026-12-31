@@ -134,7 +134,7 @@ These hold in any final design.
 2. Desktop canvas shows a "generating…" tab with skeleton cards. A model answer shows it when the model picks its artifact.
 3. Steps complete one by one. A model answer's steps arrive live: each spins until its tool finishes, then shows its measured duration.
 4. Reply streams word by word with an accent caret; a model reply grows as its text arrives.
-5. Done: steps collapse to "Used N tools · X.Xs", artifact card and citation chips appear, then the follow-up chips (E02), canvas shows the artifact, composer re-enables. The previous answer's follow-up chips went away when this answer started.
+5. Done: steps collapse to "Used N tools · X.Xs", artifact card and citation chips appear, then the follow-up chips (E02), canvas shows the artifact, composer re-enables. The previous answer's follow-up chips went away when this answer started. A model answer about one item (E01) opens the canvas at that card with the citation ring, when the canvas shows; in chat only its card and "Open in artifact view" open at the card.
 
 ### Fallback
 
@@ -178,7 +178,7 @@ These hold in any final design.
 
 ### Mobile sheet
 
-- Opens from an artifact card or a citation. Shows title, file name, Close, chips for other opened artifacts. Scrim tap, Close or Esc closes it; focus returns to the card.
+- Opens from an artifact card or a citation. A model answer about one item (E01) opens it at that card, with the ring. Shows title, file name, Close, chips for other opened artifacts. Scrim tap, Close or Esc closes it; focus returns to the card.
 
 ### Show everything
 

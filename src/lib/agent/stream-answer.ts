@@ -49,6 +49,7 @@ export const streamAnswer = async (
             type: 'modelArtifact',
             artifact: event.artifact,
             citations: event.citations,
+            focus: event.focus,
           })
           break
         case 'text':

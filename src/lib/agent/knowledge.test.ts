@@ -127,6 +127,22 @@ describe('buildSystemPrompt', () => {
     )
   })
 
+  it('focuses the one item a question is about, and nothing else', () => {
+    const focusRule = (changes: Partial<ResolvedPortfolio>) =>
+      buildSystemPrompt('en', buildKnowledge(withContent(changes)))
+        .split('\n')
+        .find((line) => line.includes('set focus to it'))
+    expect(focusRule({ certificates: [], badges: [] })).toContain(
+      'about one item, such as one project or role,',
+    )
+    expect(
+      focusRule({ certificates: [CREDENTIAL], badges: [CREDENTIAL] }),
+    ).toContain('such as one project, role, certificate or badge,')
+    expect(focusRule({})).toContain(
+      'including a topic, a whole section or no answer, sets focus to null',
+    )
+  })
+
   it('cites up to the limit from any view, as chips only', () => {
     const prompt = buildSystemPrompt('en', buildKnowledge(base))
     expect(prompt).toContain(`cite up to ${MAX_CITATIONS} items`)

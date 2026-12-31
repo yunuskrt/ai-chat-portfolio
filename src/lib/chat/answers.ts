@@ -15,6 +15,8 @@ export type Answer = {
   artifact: ArtifactId | null
   citations: Citation[]
   steps: Step[]
+  // Model answers only: the item to open the artifact at
+  focus: string | null
 }
 
 export type AnswerScript = Pick<ResolvedChat, 'intro' | 'fallback' | 'help'> & {
@@ -29,6 +31,7 @@ const fallbackAnswer = (chat: AnswerScript): Answer => ({
   artifact: null,
   citations: [],
   steps: [],
+  focus: null,
 })
 
 export type AnswerMessage = Pick<AssistantMessage, 'source' | 'generated'>
@@ -39,8 +42,9 @@ export const resolveAnswer = (
 ): Answer => {
   switch (source.kind) {
     case 'model': {
-      const { reply, artifact, citations, steps } = generated ?? EMPTY_GENERATED
-      return { reply, artifact, citations, steps }
+      const { reply, artifact, citations, steps, focus } =
+        generated ?? EMPTY_GENERATED
+      return { reply, artifact, citations, steps, focus }
     }
     case 'intro':
       return {
@@ -48,6 +52,7 @@ export const resolveAnswer = (
         artifact: INTRO_ARTIFACT,
         citations: [],
         steps: [],
+        focus: null,
       }
     case 'fallback':
       return fallbackAnswer(chat)
@@ -57,6 +62,7 @@ export const resolveAnswer = (
         artifact: null,
         citations: [],
         steps: chat.help.steps,
+        focus: null,
       }
     case 'intent': {
       const intent = chat.intents.find(({ id }) => id === source.intentId)
@@ -66,6 +72,7 @@ export const resolveAnswer = (
             artifact: intent.artifact,
             citations: intent.citations,
             steps: intent.steps,
+            focus: null,
           }
         : fallbackAnswer(chat)
     }

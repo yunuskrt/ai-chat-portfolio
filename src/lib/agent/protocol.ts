@@ -51,6 +51,7 @@ export const streamEventSchema = z.discriminatedUnion('type', [
     type: z.literal('artifact'),
     artifact: artifactIdSchema,
     citations: z.array(citationSchema),
+    focus: z.string().min(1).nullable(),
   }),
   z.strictObject({ type: z.literal('text'), delta: z.string() }),
   z.strictObject({ type: z.literal('done') }),

@@ -31,16 +31,37 @@ const EVIDENCE: SectionId[] = [
   'badges',
 ]
 
+// One item a question can be about, by the section that holds it
+const ITEMS: [SectionId, string][] = [
+  ['projects', 'project'],
+  ['experience', 'role'],
+  ['certificates', 'certificate'],
+  ['badges', 'badge'],
+]
+
+const joinWords = (words: string[], last: string) => {
+  const final = words.pop()
+  return words.length > 0
+    ? `${words.join(', ')} ${last} ${final}`
+    : (final ?? '')
+}
+
+const pickWords = (
+  table: [SectionId, string][],
+  sections: readonly SectionId[],
+  only: readonly SectionId[] = sections,
+) =>
+  table
+    .filter(([id]) => sections.includes(id) && only.includes(id))
+    .map(([, word]) => word)
+
 const listTopics = (
   sections: readonly SectionId[],
   only: readonly SectionId[] = sections,
-) => {
-  const topics = TOPICS.filter(
-    ([id]) => sections.includes(id) && only.includes(id),
-  ).map(([, topic]) => topic)
-  const last = topics.pop()
-  return topics.length > 0 ? `${topics.join(', ')} and ${last}` : (last ?? '')
-}
+) => joinWords(pickWords(TOPICS, sections, only), 'and')
+
+const listItems = (sections: readonly SectionId[]) =>
+  joinWords(pickWords(ITEMS, sections), 'or')
 
 export const buildSystemPrompt = (
   locale: Locale,
@@ -55,6 +76,7 @@ export const buildSystemPrompt = (
     `- Use only facts returned by read_section. Before answering a question about ${name}, call read_section for each section you need. Never guess dates, companies, figures, links or anything else.`,
     `- After reading, call show_artifact once, then write the reply. Set found to true only if the sections mention what was asked. Open the view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view. Cite only items that mention what the answer says.`,
     `- For a question about a topic, skill area or technology (such as AI engineering, web scraping or mobile apps), read every section that can hold evidence: ${listTopics(sections, EVIDENCE)}. Name the strongest evidence from each section that has some, and cite items across views. A section with no evidence is neither named nor cited.`,
+    `- For a question about one item, such as one ${listItems(sections)}, read the section that holds it, open that item's view and set focus to it. Every other answer, including a topic, a whole section or no answer, sets focus to null.`,
     '- If the sections do not contain the answer, including a topic or technology they never mention, say so in one sentence, suggest getting in touch, and call show_artifact for contact with found set to false.',
     `- If a message is a greeting, small talk, or unrelated to ${name} or ${name}'s work, call no tools: reply in one sentence and, for unrelated requests, offer to talk about the portfolio instead.`,
     '- Formatting: plain sentences. Only **bold** and `code` are allowed; no headings, lists, links, tables or other markdown. Never write anchors, file names or citation marks in the reply: the cited items show as chips under it.',
