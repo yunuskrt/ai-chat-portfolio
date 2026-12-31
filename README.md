@@ -13,7 +13,7 @@ A scrolling portfolio makes visitors hunt for what they need, and a plain chatbo
 
 ## Demo
 
-Website: [yunuskerestecioglu.ai](https://yunuskerestecioglu.ai)
+Website: [yunuskerestecioglu.com](https://yunuskerestecioglu.com)
 
 ![The chat answers a question about AI projects while the Projects section is open beside it](context/docs/demo.png)
 
@@ -110,6 +110,7 @@ src/
 | Unit tests          | `npm test`         | Agent, chat logic, rate limits and content with Vitest               |
 | End-to-end tests    | `npm run e2e`      | Desktop, mobile and accessibility with Playwright and a mocked model |
 | Live LLM evaluation | `npm run e2e:live` | Views and citations chosen by the real model (uses paid tokens)      |
+| Deployed site check | `npm run e2e:site` | Domain, page tags, files and endpoint of the live site               |
 | Lint                | `npm run lint`     | ESLint rules                                                         |
 
 Install the test browsers once with `npx playwright install chromium webkit`.
@@ -123,4 +124,4 @@ Install the test browsers once with `npx playwright install chromium webkit`.
 
 © Yunus Kerestecioglu. All rights reserved. The code and content may not be reused without permission.
 
-[GitHub](https://github.com/yunuskrt) · [LinkedIn](https://www.linkedin.com/in/yunuskerestecioglu) · [Portfolio](https://yunuskerestecioglu.ai)
+[GitHub](https://github.com/yunuskrt) · [LinkedIn](https://www.linkedin.com/in/yunuskerestecioglu) · [Portfolio](https://yunuskerestecioglu.com)

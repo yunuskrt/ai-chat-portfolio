@@ -263,6 +263,7 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
   - No retries, no `waitForTimeout`, no loop that waits. For timed moments, use `page.clock`.
   - Reduced motion is on by default; a test of motion uses `WITH_MOTION`.
   - `e2e/live/` is the one check with the real model (32c). Only `npm run e2e:live` runs it: 12 questions, each once, with its own limits in `playwright.live.config.ts`. The replies land in `test-results/live-model.md` for a person to read.
+  - `e2e/site/` checks the deployed site (33a) with `npm run e2e:site`, together with the page and file tests. It starts no server, asks the model nothing and has its own limits in `playwright.site.config.ts`.
 
 ## Code Quality
 

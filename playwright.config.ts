@@ -5,8 +5,8 @@ import { BASE_URL, createServer, SECOND } from '@e2e/support/server'
 // A retry would hide a flaky test, and every limit below ends the run
 export default defineConfig<AppOptions>({
   testDir: 'e2e',
-  // Asks the real model: only npm run e2e:live runs it
-  testIgnore: '**/live/**',
+  // The real model and the deployed site have their own commands
+  testIgnore: ['**/live/**', '**/site/**'],
   outputDir: 'test-results/e2e',
   forbidOnly: true,
   fullyParallel: true,

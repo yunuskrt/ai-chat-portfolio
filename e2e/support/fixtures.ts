@@ -20,6 +20,11 @@ type AppFixtures = {
   workspace: Workspace
 }
 
+// Vercel may serve them from an address of its own, outside /_vercel
+const isVercelScript = ({ pathname }: URL) =>
+  pathname.startsWith('/_vercel/') ||
+  (pathname.endsWith('.js') && !pathname.startsWith('/_next/'))
+
 export const test = base.extend<AppOptions & AppFixtures>({
   appLocale: ['en', { option: true }],
   allowEndpoint: [false, { option: true }],
@@ -45,8 +50,8 @@ export const test = base.extend<AppOptions & AppFixtures>({
         if (isEndpoint && !allowEndpoint)
           problems.push('The page called the real chat endpoint')
       })
-      // These two scripts exist only on Vercel
-      await page.route('**/_vercel/**', (route) =>
+      // Both Vercel scripts stay empty, so no test visit is counted
+      await page.route(isVercelScript, (route) =>
         route.fulfill({ contentType: 'text/javascript', body: '' }),
       )
       await provide()

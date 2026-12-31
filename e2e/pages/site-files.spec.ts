@@ -1,4 +1,5 @@
 import { expect, test } from '@e2e/support/fixtures'
+import { VERCEL_PACKAGES, vercelScript } from '@e2e/support/vercel'
 import { LOCALES } from '@/i18n/locales'
 import { absoluteUrl } from '@/lib/seo/site'
 
@@ -7,11 +8,6 @@ const ICONS = {
   '/icon.svg': 'image/svg+xml',
   '/apple-icon.png': 'image/png',
 }
-
-const VERCEL_SCRIPTS = [
-  '/_vercel/insights/script.js',
-  '/_vercel/speed-insights/script.js',
-]
 
 const DEV_PAGES = ['/dev/theme', '/dev/kit', '/dev/canvas']
 
@@ -66,9 +62,7 @@ for (const path of DEV_PAGES) {
 }
 
 test('the page asks for both Vercel scripts', async ({ page, workspace }) => {
-  const asked = VERCEL_SCRIPTS.map((path) =>
-    page.waitForRequest((request) => new URL(request.url()).pathname === path),
-  )
   await workspace.open()
-  await Promise.all(asked)
+  for (const name of VERCEL_PACKAGES)
+    await expect(vercelScript(page, name)).toHaveAttribute('src', /\.js$/)
 })

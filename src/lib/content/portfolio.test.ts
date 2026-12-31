@@ -5,6 +5,7 @@ import { z } from 'zod'
 import portfolio from '@/content/portfolio.json'
 import { isLocalized } from '@/lib/content/localize'
 import { portfolioSchema } from '@/lib/content/schemas'
+import { SITE_URL } from '@/lib/seo/site'
 
 const IDENTICAL_ACROSS_LOCALES = [
   'LEGO',
@@ -49,6 +50,13 @@ describe('portfolio.json', () => {
       .filter(({ value }) => typeof value === 'string' && /TODO/.test(value))
       .map(({ path }) => path)
     expect(placeholders).toEqual([])
+  })
+
+  test('links this project to the address the site uses', () => {
+    const project = portfolio.projects.find(
+      ({ id }) => id === 'ai-chat-portfolio',
+    )
+    expect(project?.links.map(({ url }) => url)).toContain(SITE_URL)
   })
 
   // D06: the repository is public. Only the path is shown on a failure

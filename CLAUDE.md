@@ -40,6 +40,7 @@ Dev server runs at http://localhost:3000.
 - **Test**: `npm test` (added in Phase 01)
 - **E2E tests**: `npm run e2e` (builds, then runs Playwright on port 3100); `npm run e2e:only` skips the build
 - **Live model check**: `npm run e2e:live` asks the real model 12 questions once each. It uses paid tokens: run it only when asked, never in a loop or in the background
+- **Deployed site check**: `npm run e2e:site` checks the live site after a deployment, on the deployed commit. It asks the model nothing; `SITE_CHECK_URL` points it at another address
 
 **IMPORTANT:** Be careful about all of below while implementation:
 

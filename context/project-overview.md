@@ -6,7 +6,7 @@
 
 ## 📌 Core Idea
 
-The personal portfolio of **Yunus Kerestecioglu**, software engineer (AI, full-stack, back-end, mobile), at `yunuskerestecioglu.ai` (D19).
+The personal portfolio of **Yunus Kerestecioglu**, software engineer (AI, full-stack, back-end, mobile), at `yunuskerestecioglu.com` (D19).
 
 Instead of a scrolling page, the site is a **copilot workspace**. Visitors ask questions in a chat; the assistant shows the steps it takes ("searching projects… reading experience… building card"), streams a short answer, and links to the matching section, an **artifact**, when it shows more than the answer. **AI engineering is the primary positioning hook**: the site itself should feel like an AI product.
 
@@ -369,4 +369,4 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
 - The Playwright suite covers the chat, the workspace, every artifact, the pages and accessibility (Phase 32a, 32b).
 - A separate check asks the real model 12 questions, once, before launch (Phase 32c).
-- Next: Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).
+- Next: Phase 33, the last one: deployment on `yunuskerestecioglu.com`, in place of the old portfolio.
