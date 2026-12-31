@@ -319,7 +319,7 @@ public/                CV PDF, profile photo, project artwork
 
 ## ➕ Extra Features
 
-Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). E01–E06 are built, finished in this order: **E02 → E03 → E04 → E06 → Phase 31 (real content) → E05 → E01**. E07 and E08 come next, before Phase 32. The lines below state the intent; the specs in `context/features/` record what was built.
+Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). E01–E07 are built, finished in this order: **E02 → E03 → E04 → E06 → Phase 31 (real content) → E05 → E01 → E07**. E08 comes next, before Phase 32. The lines below state the intent; the specs in `context/features/` record what was built.
 
 - **E01 — Project questions.** Asking about one item by name (a project, role, certificate or badge: "tell me about X") opens its view at that card and highlights it, as a citation does. The model names the item as a focus in `show_artifact`, checked by the server; the canvas lands on it when the answer finishes, and in chat only or on mobile the See more link opens at it. Model answers only: the prewritten matcher is unchanged, and stack questions are topic answers (E05).
 - **E02 — Follow-up chips.** After each answer, chips suggest the next questions (e.g. after Projects: Experience, Contact). The follow-ups are localized content in `chat.json`; they are disabled while an answer runs, and chips for hidden empty sections are hidden too.
@@ -360,8 +360,8 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 ## 📌 Status
 
-- **Visitor features complete; launch is next.** Every phase through 31 and the extra features E01–E06 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
+- **Visitor features complete; launch is next.** Every phase through 31 and the extra features E01–E07 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
 - The real content is in (Phase 31): CV, projects, skills and certificates in all three languages, with no `TODO` fields left.
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
-- Next: E07 (site icon), E08 (observability), Phase 32 (E2E suite), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).
+- Next: E08 (observability), Phase 32 (E2E suite), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).

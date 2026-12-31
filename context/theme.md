@@ -81,6 +81,7 @@ Paper and graphite neutrals with one ember accent. The accent means only "the ag
 - **Header (mobile):** avatar, name (truncates first), CV (44px) and one settings (gear) button. Its popover holds Appearance, Language, Show everything and Contact (M09).
 - **Settings popover:** a gear opens it (tooltip and name "Settings"). Rows in claude.ai style, label left and control right, split by hairlines: Appearance (System · Light · Dark icons) and Language (a dropdown of language names). It sits at the right of the chat top row, at the right end of the canvas tab row while the chat is hidden, and in the header on mobile.
 - **Avatar:** the header shows the profile photo through `next/image` (34px, radius 10). Assistant messages show an illustrated avatar (`chat.json` `avatar`, a transparent PNG) in a 26px circle on accent soft with a 1px line ring, which reads in both themes. Initials only if the image fails.
+- **Site icon:** a bold "Y" with a short typing cursor at its right, like the streaming caret (E07). Ink tile, warm white letter and ember cursor; on a dark browser theme the tile turns light and the letter ink. `src/app/icon.svg` is the source; `favicon.ico` and `apple-icon.png` are exports in the light colours, the last one a full square.
 
 ### Motion
 
