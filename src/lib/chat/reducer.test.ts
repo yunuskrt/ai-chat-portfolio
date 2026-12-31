@@ -144,6 +144,19 @@ describe('answer progress', () => {
     expect(done.canvas.seen).toEqual(['projects'])
   })
 
+  test('an intent cut off mid-steps finishes with its artifact', () => {
+    const done = run(
+      INITIAL_WORKSPACE,
+      askAction(),
+      { type: 'stepDone' },
+      { type: 'answerDone' },
+    )
+    expect(lastAnswer(done).phase).toBe('done')
+    expect(done.isBusy).toBe(false)
+    expect(done.canvas.generating).toBeNull()
+    expect(done.canvas.active).toBe('projects')
+  })
+
   test('keeps a tab the user picked while generating', () => {
     const done = run(
       INITIAL_WORKSPACE,
@@ -468,6 +481,29 @@ describe('model answers', () => {
     )
     expect(lastAnswer(done)).toMatchObject({ phase: 'done', notice: true })
     expect(done.isBusy).toBe(false)
+  })
+
+  test('a model answer cut off midway finishes as the matcher answer', () => {
+    const done = run(
+      asked(),
+      {
+        type: 'modelArtifact',
+        artifact: 'contact',
+        citations: [],
+        focus: null,
+      },
+      { type: 'modelText', delta: 'Half' },
+      { type: 'modelFailed', source: PROJECTS },
+      { type: 'answerDone' },
+    )
+    expect(lastAnswer(done)).toMatchObject({
+      source: PROJECTS,
+      phase: 'done',
+      notice: true,
+    })
+    expect(done.isBusy).toBe(false)
+    expect(done.canvas.generating).toBeNull()
+    expect(done.canvas.tabs).toEqual(['projects'])
   })
 
   test('a finished model answer ignores a late failure', () => {

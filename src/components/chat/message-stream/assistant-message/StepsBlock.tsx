@@ -7,7 +7,6 @@ import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import type { AnswerPhase } from '@/lib/chat/reducer'
 import { stepStatus, type Step } from '@/lib/chat/steps'
 import { stepDurations, stepsTotalMs } from '@/lib/chat/timing'
-import { prefersReducedMotion } from '@/lib/motion'
 
 type Props = {
   steps: Step[]
@@ -19,6 +18,12 @@ type Props = {
 
 const CHEVRON_SIZE = 14
 const MS_PER_SECOND = 1000
+
+const BOX_OPEN = 'w-full rounded-lg bg-soft'
+const BUTTON_OPEN = 'h-9 px-3'
+// Without motion no transition ends, so the closed block shrinks in CSS
+const BOX_CLOSING = `${BOX_OPEN} motion-reduce:w-fit motion-reduce:rounded-sm motion-reduce:bg-pane`
+const BUTTON_CLOSING = `${BUTTON_OPEN} motion-reduce:h-7 motion-reduce:px-2.5`
 
 const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
   const t = useTranslations('chat.steps')
@@ -34,6 +39,16 @@ const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
   // Shrinks to the compact button only once the rows finish collapsing
   const [isSettled, setSettled] = useState(phase === 'done')
   const isCompact = !isOpen && isSettled
+  const boxSize = isCompact
+    ? 'w-fit rounded-sm bg-pane'
+    : isOpen
+      ? BOX_OPEN
+      : BOX_CLOSING
+  const buttonSize = isCompact
+    ? 'h-7 px-2.5'
+    : isOpen
+      ? BUTTON_OPEN
+      : BUTTON_CLOSING
   const used = t('used', {
     count: steps.length,
     seconds: format.number(totalMs / MS_PER_SECOND, {
@@ -45,7 +60,7 @@ const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
 
   const toggle = () => {
     setToggled(!isOpen)
-    setSettled(isOpen && prefersReducedMotion())
+    setSettled(false)
   }
 
   const onRowsTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
@@ -53,9 +68,7 @@ const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
   }
 
   return (
-    <div
-      className={`border border-line font-mono text-xs ${isCompact ? 'w-fit rounded-sm bg-pane' : 'w-full rounded-lg bg-soft'}`}
-    >
+    <div className={`border border-line font-mono text-xs ${boxSize}`}>
       {isWorking ? (
         <div className="flex h-9 items-center gap-2 px-3">
           <span aria-hidden className={SPINNER} />
@@ -72,7 +85,7 @@ const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
           aria-expanded={isOpen}
           aria-controls={rowsId}
           onClick={toggle}
-          className={`flex w-full items-center gap-1.5 text-left text-muted transition-[color,background-color] duration-(--duration-fast) hover:text-ink ${isCompact ? 'h-7 px-2.5' : 'h-9 px-3'}`}
+          className={`flex w-full items-center gap-1.5 text-left text-muted transition-[color,background-color] duration-(--duration-fast) hover:text-ink ${buttonSize}`}
         >
           <Chevron
             aria-hidden

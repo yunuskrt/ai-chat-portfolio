@@ -136,6 +136,8 @@ These hold in any final design.
 4. Reply streams word by word with an accent caret; a model reply grows as its text arrives.
 5. Done: steps collapse to "Used N tools · X.Xs", the See more row (link and tags) appears if the answer has an artifact, then the follow-up chips (E02), canvas shows the artifact, composer re-enables. The previous answer's follow-up chips went away when this answer started. A model answer about one item (E01) opens the canvas at that card with the citation ring, when the canvas shows; in chat only its See more link opens at the card.
 
+Leaving the page (a language switch) finishes the running answer at once, so Back never shows a frozen chat. A model answer cut off this way becomes the matcher's answer, as when it fails.
+
 ### Fallback
 
 - Input matched no intent: user message, then a short reply saying the assistant only answers from the portfolio, pointing to chips and `/`. No steps, no artifact, canvas unchanged.

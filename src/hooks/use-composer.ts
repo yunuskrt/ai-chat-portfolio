@@ -109,7 +109,12 @@ export const useComposer = ({
     } else if (event.key === 'Enter' && current) {
       event.preventDefault()
       runCommand(current)
-    } else if (event.key === 'Tab' && current && current.command !== text) {
+    } else if (
+      event.key === 'Tab' &&
+      !event.shiftKey &&
+      current &&
+      current.command !== text
+    ) {
       event.preventDefault()
       changeText(current.command)
     }

@@ -72,6 +72,12 @@ describe('counter store env', () => {
     expect(readStoreEnv()).toBeNull()
   })
 
+  it('returns null for the Redis address in place of the REST one', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'rediss://default:pw@example.com:6379')
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'token')
+    expect((await load()).readStoreEnv()).toBeNull()
+  })
+
   it('uses the prod key prefix only on the production deployment', async () => {
     const { getKeyPrefix } = await load()
     vi.stubEnv('VERCEL_ENV', 'production')

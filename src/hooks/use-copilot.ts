@@ -11,7 +11,11 @@ import {
   type SubmitScript,
 } from '@/lib/chat/ask'
 import { buildHistory } from '@/lib/chat/history'
-import { INITIAL_WORKSPACE, workspaceReducer } from '@/lib/chat/reducer'
+import {
+  INITIAL_WORKSPACE,
+  workspaceReducer,
+  type PrewrittenSource,
+} from '@/lib/chat/reducer'
 import type { ActiveTab } from '@/lib/chat/tabs'
 import { buildSchedule, finalActions } from '@/lib/chat/timing'
 import type { ArtifactId } from '@/lib/content/schemas'
@@ -32,11 +36,16 @@ export type CopilotActions = CanvasActions & {
 
 export type CopilotScript = SubmitScript & AnswerScript
 
+type ModelRequest = {
+  controller: AbortController
+  fallback: PrewrittenSource
+}
+
 export const useCopilot = (chat: CopilotScript) => {
   const locale = useLocale()
   const [state, dispatch] = useReducer(workspaceReducer, INITIAL_WORKSPACE)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
-  const request = useRef<AbortController | null>(null)
+  const request = useRef<ModelRequest | null>(null)
   const isBusy = useRef(state.isBusy)
   const messages = useRef(state.messages)
 
@@ -51,17 +60,20 @@ export const useCopilot = (chat: CopilotScript) => {
   }, [])
 
   const abortModel = useCallback(() => {
-    request.current?.abort()
+    request.current?.controller.abort()
     request.current = null
   }, [])
 
-  useEffect(
-    () => () => {
-      clearTimers()
-      abortModel()
-    },
-    [clearTimers, abortModel],
-  )
+  // A hidden page keeps its state, so Back must find a finished answer
+  const settle = useCallback(() => {
+    const source = request.current?.fallback
+    clearTimers()
+    abortModel()
+    if (source) dispatch({ type: 'modelFailed', source })
+    dispatch({ type: 'answerDone' })
+  }, [clearTimers, abortModel])
+
+  useEffect(() => settle, [settle])
 
   const play = useCallback(({ source, stepCount, wordCount }: AskRequest) => {
     const schedule = buildSchedule({
@@ -104,10 +116,12 @@ export const useCopilot = (chat: CopilotScript) => {
       }
       const fallback = planFallback(question, chat, locale)
       const controller = new AbortController()
-      request.current = controller
+      request.current = { controller, fallback: fallback.source }
       dispatch({ type: 'ask', text: question, source: { kind: 'model' } })
       void streamAnswer(body, controller, dispatch).then((outcome) => {
-        if (request.current === controller) request.current = null
+        // A settled answer must not start again
+        if (request.current?.controller !== controller) return
+        request.current = null
         if (outcome !== 'failed') return
         controller.abort()
         dispatch({ type: 'modelFailed', source: fallback.source })

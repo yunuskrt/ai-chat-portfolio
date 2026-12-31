@@ -20,7 +20,8 @@ export const getAgentEnv = (): AgentEnv | null => {
 }
 
 const storeEnvSchema = z.object({
-  UPSTASH_REDIS_REST_URL: z.url(),
+  // The client's error repeats a rejected URL, password included
+  UPSTASH_REDIS_REST_URL: z.url({ protocol: /^https?$/ }),
   UPSTASH_REDIS_REST_TOKEN: z.string().trim().min(1),
 })
 

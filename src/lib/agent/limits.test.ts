@@ -196,6 +196,13 @@ describe('getLimitStore', () => {
     expect(Object.keys(store ?? {})).toEqual(['minute', 'day', 'site'])
   })
 
+  it('returns no store in production for a Redis address, without throwing', async () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', 'rediss://default:pw@example.com:6379')
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'token')
+    expect((await load())()).toBeNull()
+  })
+
   it('returns no store in production without its variables', async () => {
     vi.stubEnv('NODE_ENV', 'production')
     expect((await load())()).toBeNull()
