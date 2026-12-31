@@ -6,7 +6,7 @@
 
 ## 📌 Core Idea
 
-The personal portfolio of **Yunus Kerestecioglu**, software engineer (AI, full-stack, back-end, mobile), at `yunuskerestecioglu.com`.
+The personal portfolio of **Yunus Kerestecioglu**, software engineer (AI, full-stack, back-end, mobile), at `yunuskerestecioglu.ai` (D19).
 
 Instead of a scrolling page, the site is a **copilot workspace**. Visitors ask questions in a chat; the assistant shows the steps it takes ("searching projects… reading experience… building card"), streams a short answer, and links to the matching section, an **artifact**, when it shows more than the answer. **AI engineering is the primary positioning hook**: the site itself should feel like an AI product.
 
@@ -319,7 +319,7 @@ public/                CV PDF, profile photo, project artwork
 
 ## ➕ Extra Features
 
-Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). All are built, finished in this order: **E02 → E03 → E04 → E06 → Phase 31 (real content) → E05 → E01**. The lines below state the intent; the specs in `context/features/` record what was built.
+Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). E01–E06 are built, finished in this order: **E02 → E03 → E04 → E06 → Phase 31 (real content) → E05 → E01**. E07 and E08 come next, before Phase 32. The lines below state the intent; the specs in `context/features/` record what was built.
 
 - **E01 — Project questions.** Asking about one item by name (a project, role, certificate or badge: "tell me about X") opens its view at that card and highlights it, as a citation does. The model names the item as a focus in `show_artifact`, checked by the server; the canvas lands on it when the answer finishes, and in chat only or on mobile the See more link opens at it. Model answers only: the prewritten matcher is unchanged, and stack questions are topic answers (E05).
 - **E02 — Follow-up chips.** After each answer, chips suggest the next questions (e.g. after Projects: Experience, Contact). The follow-ups are localized content in `chat.json`; they are disabled while an answer runs, and chips for hidden empty sections are hidden too.
@@ -327,6 +327,8 @@ Work beyond the original plan, tracked in `todo.md` § Extra Features with their
 - **E04 — Real LLM mode.** A real model answers visitors' questions about Yunus, grounded only in `src/content/`, through one serverless endpoint; the site becomes a real AI agent about him. Agent steps, streaming and artifacts keep the intent → reply → artifact shape. It changes Hard Constraints 1, 3 and 10, so its spec rewrote them first. Decisions D15–D18 in `todo.md`.
 - **E05 — Topic answers.** A typed question about a topic or technology cites related skills, projects, roles, certificates and badges across sections, not only the one view that opens.
 - **E06 — Credentials showcase.** Certificates and badges as image cards with a purpose and skills, in Credentials and in the chat.
+- **E07 — Site icon.** The site's own favicon and Apple touch icon, in its style and readable on light and dark browser tabs, replacing the Next.js default.
+- **E08 — Observability.** The developer learns when the live chat fails, which visitors never see because prewritten answers take over: one log line per typed question (answered, failed or limited, duration, tokens), server error alerts by email through Sentry, and Vercel Speed Insights. Never the visitor's text or IP.
 
 ---
 
@@ -358,8 +360,8 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 ## 📌 Status
 
-- **Features complete; launch is next.** Every phase through 31 and the extra features E01–E06 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
+- **Visitor features complete; launch is next.** Every phase through 31 and the extra features E01–E06 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
 - The real content is in (Phase 31): CV, projects, skills and certificates in all three languages, with no `TODO` fields left.
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
-- Next: Phase 32 (E2E suite), then Phase 33 (deployment).
+- Next: E07 (site icon), E08 (observability), Phase 32 (E2E suite), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).
