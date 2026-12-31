@@ -11,7 +11,7 @@ Review the codebase for cleanup tasks:
 3. Find long comment blocks for a statement (more than 1 line or 75 characters)
 4. Find unnecessary console.log statements in src/
 5. Find unused imports
-6. Check for stale TODO comments in code (content `TODO` fields in `src/content/` are tracked by Phase 31, not here — just list how many remain)
+6. Check for stale TODO comments in code (also list any `TODO` left in `src/content/`; there should be none)
 7. Find orphaned/unused files, including unused content fields and images in `public/`
 8. Check that context files match actual project state (structure, stack, commands, open decisions already settled in code)
 9. If `.env*` files exist, check that `.env.production` has the same variables (not always the same value) as `.env`. If something is missing, tell me.

@@ -1,7 +1,4 @@
 {
-  "common": {
-    "present": "Present"
-  },
   "workspace": {
     "header": {
       "downloadCv": "Download CV",

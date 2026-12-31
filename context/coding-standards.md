@@ -35,6 +35,9 @@ src/
   lib/content/                  schemas.ts, load.ts, derived figures
   lib/chat/                     reducer.ts, matcher.ts, timing.ts
   lib/agent/                    server-only model layer (env, prompt, tools, loop); protocol.ts shared; client.ts and stream-answer.ts run in the browser
+  lib/layout/                   split and view rules
+  lib/seo/                      site URL, metadata, hreflang, JSON-LD
+  lib/theme/                    theme preference, contrast helpers
   app/api/chat/route.ts         the chat endpoint
   types/[feature].ts            non-content types
   app/globals.css               Tailwind v4 and @theme

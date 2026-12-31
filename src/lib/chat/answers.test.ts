@@ -35,7 +35,7 @@ const CHAT: AnswerScript = {
 }
 
 describe('resolveAnswer', () => {
-  test('the intro carries the Summary card, no citations and no steps', () => {
+  test('the intro links to the Summary, with no citations or steps', () => {
     expect(resolveAnswer({ source: { kind: 'intro' } }, CHAT)).toEqual({
       reply: CHAT.intro,
       artifact: 'summary',
@@ -45,7 +45,7 @@ describe('resolveAnswer', () => {
     })
   })
 
-  test('no tab opens on load, even for the intro card', () => {
+  test('no tab opens on load, even for the intro', () => {
     expect(INITIAL_CANVAS.active).toBeNull()
   })
 

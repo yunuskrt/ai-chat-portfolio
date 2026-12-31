@@ -1,7 +1,7 @@
 import React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import StackPills from '@/components/artifacts/StackPills'
-import StatusPill from '@/components/workspace/StatusPill'
+import StatusPill from '@/components/artifacts/work-experience/work-timeline/timeline-item/StatusPill'
 import { formatMonth, formatMonthRange } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 

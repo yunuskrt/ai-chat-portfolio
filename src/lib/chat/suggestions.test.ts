@@ -266,7 +266,7 @@ describe('listFollowUps', () => {
     },
   )
 
-  test('does not count the intro Summary card as an answer to summary', () => {
+  test('does not count the intro Summary link as an answer to summary', () => {
     const { intents } = getChat('en')
     const messages = [INTRO, question('m1'), answer('m2', 'contact')]
     const followUps = listFollowUps(messages, intents)

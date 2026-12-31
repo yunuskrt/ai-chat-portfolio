@@ -38,7 +38,7 @@ const deepFreeze = <T>(value: T): T => {
 }
 
 describe('INITIAL_WORKSPACE', () => {
-  test('starts with a finished intro, Summary open and not busy', () => {
+  test('starts with a finished intro, no tab open and not busy', () => {
     expect(INITIAL_WORKSPACE.messages).toEqual([
       {
         kind: 'assistant',

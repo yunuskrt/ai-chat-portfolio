@@ -199,7 +199,7 @@ These hold in any final design.
 ### Language switch
 
 - First visit to `/`: detected language, or English. Later visits: the remembered language.
-- Picking a language in the settings popover's dropdown closes the popover and goes to the same page under the new prefix and restarts the workspace there: new intro, Summary open, conversation not carried over (C12).
+- Picking a language in the settings popover's dropdown closes the popover and goes to the same page under the new prefix and restarts the workspace there: new intro, chat only, conversation not carried over (C12).
 - Typed messages are matched against the current language's keywords, then English.
 
 ### Empty content

@@ -114,7 +114,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 - **Locales:** `en` (default), `tr`, `fr`. Library: **next-intl** (used on the previous site).
 - **URLs:** every page lives under a locale prefix: `/en`, `/tr`, `/fr`. `/` redirects.
 - **First visit:** the browser language (`Accept-Language`) picks `tr` or `fr` when it matches; anything else gets `en`. The chosen language is remembered in a cookie and wins over detection on later visits.
-- **Switcher:** a dropdown (English · Türkçe · Français) in the settings popover. Switching changes the URL prefix and restarts the workspace in that language (intro + Summary); the conversation is not carried over.
+- **Switcher:** a dropdown (English · Türkçe · Français) in the settings popover. Switching changes the URL prefix and restarts the workspace in that language (the intro alone, chat only); the conversation is not carried over.
 - **Everything visible is translated:** UI copy (`messages/{en,tr,fr}.json`), portfolio content and chat content (localized fields, see Data Models), metadata and dates (formatted with `Intl` for the locale).
 - **Chat per language:** each intent has keywords and a reply per language. Free text is matched against the current language's keywords first, then English keywords (people often type tech terms in English).
 - **Same in every language:** slash command names (`/projects`…), artifact file names (`projects.tsx`), agent step identifiers (`search_knowledge("projects")`), proper nouns and tech names. Their labels and descriptions are translated.
@@ -154,7 +154,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 
 ## 🗄️ Data Models
 
-All content lives in `src/content/` as JSON and is validated with **Zod** at build time. Types come from `z.infer`. The starting data is `src/content/portfolio.json`, extracted from the previous site and CV (English only); Phase 03 converts it to localized fields, and fields marked `TODO` are filled in by the developer (Phase 31).
+All content lives in `src/content/` as JSON and is validated with **Zod** at build time. Types come from `z.infer`. Portfolio facts are in `src/content/portfolio.json` and chat answers in `src/content/chat.json`.
 
 Every human-readable text is a **localized field**; facts that don't change by language (URLs, dates, ids, tech names) are stored once:
 
@@ -221,7 +221,8 @@ UI copy that is not portfolio content (buttons, empty states, step summaries lik
 AnswerSource { kind: 'intro' } | { kind: 'fallback' } | { kind: 'help' }
            | { kind: 'intent', intentId, artifact } | { kind: 'model' }
 Generated    { steps: { tool, arg }[], durations: number[], workMs: number,  // measured
-               reply: string, artifact: ArtifactId | null, citations }
+               reply: string, artifact: ArtifactId | null, citations,
+               focus: string | null }   // anchor of the one item asked about (E01)
 Message      { kind: 'user', id, text }
            | { kind: 'assistant', id, source: AnswerSource, phase: 'steps' | 'streaming' | 'done',
                stepsDone: number, visibleWords: number,
@@ -280,6 +281,8 @@ src/
     workspace/         header, split layout, canvas, tabs, mobile sheet
     chat/              message stream, agent steps, composer, chips, slash menu
     artifacts/         one folder per artifact + shared section parts
+    seo/               Open Graph card
+    system/            404 and error page layout
     ui/                kit parts (D01)
     dev/               dev-only helpers
   content/             portfolio.json, chat.json
@@ -289,7 +292,9 @@ src/
     chat/              reducer, matcher, timing helpers (pure, unit tested)
     agent/             server-only: env, prompt, tools, model loop; protocol.ts is shared;
                        client.ts (the one fetch) and stream-answer.ts run in the browser
+    layout/            split and view rules
     seo/               site URL, metadata, hreflang and JSON-LD builders
+    theme/             theme preference and contrast helpers
   types/               non-content types
 public/                CV PDF, profile photo, project artwork
 ```
@@ -312,15 +317,16 @@ public/                CV PDF, profile photo, project artwork
 
 ---
 
-## ➕ Extra Features (planned)
+## ➕ Extra Features
 
-Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). Build order: **E02 → E03 → E04 → Phase 31 (real content) → E05 → E01 → Phases 32–33** (E2E, deployment). E01 comes after Phase 31 because it needs the real projects. Each gets its spec from `/todo spec E<NN>`; the lines below state the intent, not the final design.
+Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). All are built, finished in this order: **E02 → E03 → E04 → E06 → Phase 31 (real content) → E05 → E01**. The lines below state the intent; the specs in `context/features/` record what was built.
 
 - **E01 — Project questions.** Asking about one item by name (a project, role, certificate or badge: "tell me about X") opens its view at that card and highlights it, as a citation does. The model names the item as a focus in `show_artifact`, checked by the server; the canvas lands on it when the answer finishes, and in chat only or on mobile the See more link opens at it. Model answers only: the prewritten matcher is unchanged, and stack questions are topic answers (E05).
 - **E02 — Follow-up chips.** After each answer, chips suggest the next questions (e.g. after Projects: Experience, Contact). The follow-ups are localized content in `chat.json`; they are disabled while an answer runs, and chips for hidden empty sections are hidden too.
 - **E03 — More slash commands.** `/help` answers with the list of commands. `/theme system|light|dark` sets the appearance as the settings popover does. `/lang en|tr|fr` switches the language and restarts the workspace, as the dropdown does. Command names stay the same in every language; their descriptions are translated.
-- **E04 — Real LLM mode.** A real model answers visitors' questions about Yunus, grounded only in `src/content/`, through one serverless endpoint; the site becomes a real AI agent about him. Agent steps, streaming and artifacts keep the intent → reply → artifact shape. It changes Hard Constraints 1, 3 and 10, so its spec rewrites them first. Open decisions D15–D18 in `todo.md`.
-- **E05 — Topic answers.** A typed question about a topic or technology cites related skills, projects, roles, certificates and badges across sections, not only the one view that opens. Comes before E01.
+- **E04 — Real LLM mode.** A real model answers visitors' questions about Yunus, grounded only in `src/content/`, through one serverless endpoint; the site becomes a real AI agent about him. Agent steps, streaming and artifacts keep the intent → reply → artifact shape. It changes Hard Constraints 1, 3 and 10, so its spec rewrote them first. Decisions D15–D18 in `todo.md`.
+- **E05 — Topic answers.** A typed question about a topic or technology cites related skills, projects, roles, certificates and badges across sections, not only the one view that opens.
+- **E06 — Credentials showcase.** Certificates and badges as image cards with a purpose and skills, in Credentials and in the chat.
 
 ---
 
@@ -352,8 +358,8 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 ## 📌 Status
 
-- **Setup stage.** The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
-- Content comes from the previous site and CV; AI projects, AI skills, certificates and the new headline are still `TODO`. The previous site's Turkish and French texts are the starting point for translations.
+- **Features complete; launch is next.** Every phase through 31 and the extra features E01–E06 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
+- The real content is in (Phase 31): CV, projects, skills and certificates in all three languages, with no `TODO` fields left.
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
-- Next: E02 (follow-up chips), E03 (more slash commands), E04 (real LLM mode), Phase 31 (real content), E01 (project questions), then Phases 32–33 (E2E, deployment).
+- Next: Phase 32 (E2E suite), then Phase 33 (deployment).

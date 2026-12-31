@@ -1,7 +1,4 @@
 {
-  "common": {
-    "present": "Günümüz"
-  },
   "workspace": {
     "header": {
       "downloadCv": "CV'yi indir",
