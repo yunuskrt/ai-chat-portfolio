@@ -127,6 +127,27 @@ describe('buildSystemPrompt', () => {
     )
   })
 
+  it('opens a view only when it adds to the reply', () => {
+    const prompt = (changes: Partial<ResolvedPortfolio>) =>
+      buildSystemPrompt('en', buildKnowledge(withContent(changes)))
+    const bare = prompt({ certificates: [], badges: [] })
+    expect(bare).toContain('Call show_artifact at most once')
+    expect(bare).toContain(
+      'shows more than the reply, as for skills, projects, experience, education and contact details.',
+    )
+    expect(
+      prompt({ certificates: [CREDENTIAL], badges: [CREDENTIAL] }),
+    ).toContain('education, certificates, badges and contact details.')
+  })
+
+  it('skips the view for a short fact', () => {
+    const rule = buildSystemPrompt('en', buildKnowledge(base))
+      .split('\n')
+      .find((line) => line.includes('short fact'))
+    expect(rule).toContain('name, location, spoken languages or interests')
+    expect(rule).toContain('do not call show_artifact')
+  })
+
   it('focuses the one item a question is about, and nothing else', () => {
     const focusRule = (changes: Partial<ResolvedPortfolio>) =>
       buildSystemPrompt('en', buildKnowledge(withContent(changes)))

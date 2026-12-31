@@ -28,6 +28,15 @@ describe('buildTools', () => {
     })
   })
 
+  it('describes show_artifact as optional', () => {
+    const show = buildTools(knowledge).find(
+      (tool) => tool.name === 'show_artifact',
+    )
+    expect(show?.description).toContain(
+      'only when a view shows more than the reply; skip it for a short fact',
+    )
+  })
+
   it('offers only available sections and artifacts', () => {
     const empty = buildKnowledge({ ...portfolio, certificates: [] })
     const text = JSON.stringify(buildTools(empty)[0].parameters)

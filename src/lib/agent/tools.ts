@@ -77,7 +77,7 @@ export const buildTools = (knowledge: Knowledge): FunctionTool[] => [
   {
     type: 'function',
     name: 'show_artifact',
-    description: `Open the portfolio view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view, as view${PAIR_SEPARATOR}anchor. Set found to true only if the sections mention what the visitor asked about; set it to false when nothing in them mentions it (for example a technology that appears in no section), even if the reply says so. With found false, contact opens and nothing is cited. Set focus to the one item the answer is about (one project, role, certificate or badge), as view${PAIR_SEPARATOR}anchor in the view that opens; set it to null for a topic, a whole section or no answer. Anchors per view: ${anchorList(knowledge)}.`,
+    description: `Call at most once, only when a view shows more than the reply; skip it for a short fact such as a name or location. Open the portfolio view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view, as view${PAIR_SEPARATOR}anchor. Set found to true only if the sections mention what the visitor asked about; set it to false when nothing in them mentions it (for example a technology that appears in no section), even if the reply says so. With found false, contact opens and nothing is cited. Set focus to the one item the answer is about (one project, role, certificate or badge), as view${PAIR_SEPARATOR}anchor in the view that opens; set it to null for a topic, a whole section or no answer. Anchors per view: ${anchorList(knowledge)}.`,
     parameters: toParameters(showArtifactParameters(knowledge)),
     strict: true,
   },

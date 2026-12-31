@@ -1,13 +1,12 @@
-import React, { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import React, { useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import SuggestionChips, {
   type SuggestionChip,
 } from '@/components/chat/SuggestionChips'
-import ArtifactCard from '@/components/chat/message-stream/assistant-message/ArtifactCard'
-import ArtifactPreview from '@/components/chat/message-stream/assistant-message/ArtifactPreview'
 import Citations from '@/components/chat/message-stream/assistant-message/Citations'
 import CommandList from '@/components/chat/message-stream/assistant-message/CommandList'
 import ReplyText from '@/components/chat/message-stream/assistant-message/ReplyText'
+import SeeMore from '@/components/chat/message-stream/assistant-message/SeeMore'
 import StepsBlock from '@/components/chat/message-stream/assistant-message/StepsBlock'
 import Avatar from '@/components/workspace/Avatar'
 import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
@@ -15,7 +14,7 @@ import type { AskRequest } from '@/lib/chat/ask'
 import type { SlashCommand } from '@/lib/chat/commands'
 import type { AssistantMessage as AssistantMessageState } from '@/lib/chat/reducer'
 import { parseReply, takeWords } from '@/lib/chat/reply'
-import type { ActiveTab } from '@/lib/chat/tabs'
+import type { ItemNames } from '@/lib/content/anchors'
 import type { ArtifactId } from '@/lib/content/schemas'
 
 type Props = {
@@ -24,9 +23,7 @@ type Props = {
   name: string
   photo: string
   initials: string
-  activeTab: ActiveTab | null
-  // Set only on the latest artifact answer in chat-only view
-  preview?: ReactNode
+  itemNames: ItemNames
   suggestions: SuggestionChip[]
   // Set only on the newest finished answer that still has follow-ups
   followUps?: SuggestionChip[]
@@ -45,8 +42,7 @@ const AssistantMessage = ({
   name,
   photo,
   initials,
-  activeTab,
-  preview,
+  itemNames,
   suggestions,
   followUps,
   commands,
@@ -64,24 +60,11 @@ const AssistantMessage = ({
   )
   const segments = useMemo(() => parseReply(answer.reply), [answer.reply])
   const isDone = phase === 'done'
-  const card = useRef<HTMLButtonElement>(null)
-  const isOpeningFromPreview = useRef(false)
-
-  // The preview unmounts once the canvas shows, so its card takes focus
-  useEffect(() => {
-    if (preview || !isOpeningFromPreview.current) return
-    isOpeningFromPreview.current = false
-    card.current?.focus()
-  }, [preview])
 
   // An answer about one item opens its artifact at that item
   const openAnswer = (artifact: ArtifactId) => {
     if (answer.focus) onCite(artifact, answer.focus)
     else onOpen(artifact)
-  }
-  const openFromPreview = (artifact: ArtifactId) => {
-    isOpeningFromPreview.current = true
-    openAnswer(artifact)
   }
   // A model reply shows every character received; prewritten ones by word
   const shown =
@@ -116,23 +99,16 @@ const AssistantMessage = ({
         {isDone && source.kind === 'fallback' && (
           <SuggestionChips chips={suggestions} isBusy={isBusy} onAsk={onAsk} />
         )}
-        {isDone &&
-          answer.artifact &&
-          (preview ? (
-            <ArtifactPreview
-              artifact={answer.artifact}
-              view={preview}
-              onOpen={openFromPreview}
+        {isDone && answer.artifact && (
+          <div className="flex flex-wrap items-center gap-2">
+            <SeeMore artifact={answer.artifact} onOpen={openAnswer} />
+            <Citations
+              citations={answer.citations}
+              itemNames={itemNames}
+              onCite={onCite}
             />
-          ) : (
-            <ArtifactCard
-              ref={card}
-              artifact={answer.artifact}
-              isShowing={activeTab === answer.artifact}
-              onOpen={openAnswer}
-            />
-          ))}
-        {isDone && <Citations citations={answer.citations} onCite={onCite} />}
+          </div>
+        )}
         {isDone && followUps && (
           <SuggestionChips
             chips={followUps}

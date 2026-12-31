@@ -185,14 +185,22 @@
       "sources": "Kaynaklar",
       "fallbackNotice": "Canlı yapay zekâ yanıtları şu an duraklatıldı, bu yüzden kayıtlı bir yanıt gösteriliyor."
     },
-    "card": {
-      "view": "Görüntüle",
-      "showing": "Gösteriliyor",
-      "open": "Aç",
-      "preview": "önizleme",
-      "openInArtifactView": "Artifact görünümünde aç",
-      "showAll": "<code>{file}</code> dosyasının tamamını göster",
-      "showLess": "Daha az göster"
+    "answer": {
+      "seeMore": "{title} bölümünde daha fazlası"
+    },
+    "anchors": {
+      "hero": "Profil",
+      "about": "Hakkımda",
+      "stack": "Temel teknolojiler",
+      "skills": "Yetenekler",
+      "experience": "İş deneyimi",
+      "certificates": "Sertifikalar",
+      "badges": "Rozetler",
+      "education": "Eğitim",
+      "languages": "Diller",
+      "contact": "İletişim",
+      "email": "E-posta",
+      "cv": "CV"
     },
     "steps": {
       "working": "Çalışıyor…",

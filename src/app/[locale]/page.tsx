@@ -9,6 +9,7 @@ import Summary from '@/components/artifacts/Summary'
 import Header from '@/components/workspace/Header'
 import ResetOnNavigate from '@/components/workspace/ResetOnNavigate'
 import Workspace from '@/components/workspace/Workspace'
+import { getItemNames } from '@/lib/content/anchors'
 import {
   getAvailableArtifacts,
   getCredentialsState,
@@ -63,6 +64,12 @@ const Home = async ({}: Props) => {
           })}
           credentials={getCredentialsState({ certificates, badges })}
           chat={chat}
+          itemNames={getItemNames({
+            projects,
+            experience,
+            certificates,
+            badges,
+          })}
           assistant={{ name: profile.name, photo: chat.avatar }}
           cv={profile.cv}
           views={{

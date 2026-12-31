@@ -185,14 +185,22 @@
       "sources": "Sources",
       "fallbackNotice": "Live AI answers are paused right now, so here's a saved answer."
     },
-    "card": {
-      "view": "View",
-      "showing": "Showing",
-      "open": "Open",
-      "preview": "preview",
-      "openInArtifactView": "Open in artifact view",
-      "showAll": "Show all of <code>{file}</code>",
-      "showLess": "Show less"
+    "answer": {
+      "seeMore": "See more in {title}"
+    },
+    "anchors": {
+      "hero": "Profile",
+      "about": "About",
+      "stack": "Core stack",
+      "skills": "Skills",
+      "experience": "Work experience",
+      "certificates": "Certificates",
+      "badges": "Badges",
+      "education": "Education",
+      "languages": "Languages",
+      "contact": "Contact",
+      "email": "Email",
+      "cv": "CV"
     },
     "steps": {
       "working": "Working…",

@@ -225,7 +225,7 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 - Every animation has a reduced-motion path: agent steps and streaming show their final state at once; transitions become instant.
 - The message stream is an `aria-live="polite"` region; the full reply is announced once, not word by word.
 - Every control is reachable by keyboard with a visible focus state; the slash menu and the sheet handle ↑ ↓ Enter Esc; `/` outside a text field focuses the composer.
-- The bottom sheet traps focus while open and returns focus to the card that opened it.
+- The bottom sheet traps focus while open and returns focus to the control that opened it.
 - Focusable controls transition `color` and `background-color` only (`transition-[color,background-color]`). `transition-colors` also animates `outline-color`, so the focus ring would fade in.
 - Colour is never the only cue.
 

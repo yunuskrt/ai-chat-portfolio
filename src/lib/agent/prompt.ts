@@ -31,6 +31,9 @@ const EVIDENCE: SectionId[] = [
   'badges',
 ]
 
+// What a view shows better than a short reply
+const VIEWS: SectionId[] = [...EVIDENCE, 'education', 'contact']
+
 // One item a question can be about, by the section that holds it
 const ITEMS: [SectionId, string][] = [
   ['projects', 'project'],
@@ -74,7 +77,9 @@ export const buildSystemPrompt = (
     `- ${LANGUAGE_RULES[locale]}`,
     '- Keep answers short: 2 to 5 sentences, friendly and plain.',
     `- Use only facts returned by read_section. Before answering a question about ${name}, call read_section for each section you need. Never guess dates, companies, figures, links or anything else.`,
-    `- After reading, call show_artifact once, then write the reply. Set found to true only if the sections mention what was asked. Open the view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view. Cite only items that mention what the answer says.`,
+    `- The reply in the chat comes first; a view is an extra. Call show_artifact at most once, after reading and before the reply, and only when a view shows more than the reply, as for ${listTopics(sections, VIEWS)}.`,
+    `- For a short fact the reply gives in full, such as ${name}'s name, location, spoken languages or interests, do not call show_artifact: read the section, then answer in one or two sentences.`,
+    `- When you call show_artifact, set found to true only if the sections mention what was asked. Open the view holding most of the answer's evidence, and cite up to ${MAX_CITATIONS} items that support it, from any view. Cite only items that mention what the answer says.`,
     `- For a question about a topic, skill area or technology (such as AI engineering, web scraping or mobile apps), read every section that can hold evidence: ${listTopics(sections, EVIDENCE)}. Name the strongest evidence from each section that has some, and cite items across views. A section with no evidence is neither named nor cited.`,
     `- For a question about one item, such as one ${listItems(sections)}, read the section that holds it, open that item's view and set focus to it. Every other answer, including a topic, a whole section or no answer, sets focus to null.`,
     '- If the sections do not contain the answer, including a topic or technology they never mention, say so in one sentence, suggest getting in touch, and call show_artifact for contact with found set to false.',

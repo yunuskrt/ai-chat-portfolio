@@ -1,28 +1,18 @@
 'use client'
 
-import React, {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import type { SuggestionChip } from '@/components/chat/SuggestionChips'
 import AssistantMessage from '@/components/chat/message-stream/AssistantMessage'
 import ReplyAnnouncer from '@/components/chat/message-stream/ReplyAnnouncer'
 import UserMessage from '@/components/chat/message-stream/UserMessage'
-import {
-  latestArtifactAnswer,
-  resolveAnswer,
-  type AnswerScript,
-} from '@/lib/chat/answers'
+import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
 import type { AskRequest } from '@/lib/chat/ask'
 import { listCommands, type SlashCommand } from '@/lib/chat/commands'
 import type { Message } from '@/lib/chat/reducer'
 import { parseReply, toPlainText } from '@/lib/chat/reply'
 import { listFollowUps } from '@/lib/chat/suggestions'
-import type { ActiveTab } from '@/lib/chat/tabs'
+import type { ItemNames } from '@/lib/content/anchors'
 import { getInitials } from '@/lib/content/derived'
 import type { ResolvedIntent } from '@/lib/content/load'
 import type { ArtifactId } from '@/lib/content/schemas'
@@ -39,9 +29,8 @@ type Props = {
   messages: Message[]
   chat: StreamScript
   assistant: AssistantIdentity
-  activeTab: ActiveTab | null
-  // Artifact views for the chat-only preview; null outside that view
-  previews?: Partial<Record<ArtifactId, ReactNode>> | null
+  // Names the tags under an answer
+  itemNames: ItemNames
   suggestions: SuggestionChip[]
   isBusy: boolean
   onOpen: (artifact: ArtifactId) => void
@@ -83,8 +72,7 @@ const MessageStream = ({
   messages,
   chat,
   assistant,
-  activeTab,
-  previews,
+  itemNames,
   suggestions,
   isBusy,
   onOpen,
@@ -105,7 +93,6 @@ const MessageStream = ({
   )
   const initials = useMemo(() => getInitials(assistant.name), [assistant.name])
   const newestUser = lastUserId(messages)
-  const latest = previews ? latestArtifactAnswer(messages, chat) : null
   const followUps = useMemo(
     () => listFollowUps(messages, chat.intents),
     [messages, chat],
@@ -162,12 +149,7 @@ const MessageStream = ({
             name={assistant.name}
             photo={assistant.photo}
             initials={initials}
-            activeTab={activeTab}
-            preview={
-              latest?.id === message.id
-                ? previews?.[latest.artifact]
-                : undefined
-            }
+            itemNames={itemNames}
             suggestions={suggestions}
             followUps={
               followUps?.messageId === message.id ? followUps.chips : undefined

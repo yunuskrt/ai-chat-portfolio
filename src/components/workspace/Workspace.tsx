@@ -39,6 +39,7 @@ import {
 } from '@/hooks/use-workspace-actions'
 import type { AskRequest } from '@/lib/chat/ask'
 import { fallbackChips, listAskNext, listChips } from '@/lib/chat/suggestions'
+import type { ItemNames } from '@/lib/content/anchors'
 import type { CredentialsState } from '@/lib/content/derived'
 import type { ResolvedChat } from '@/lib/content/load'
 import type { ArtifactId } from '@/lib/content/schemas'
@@ -48,6 +49,7 @@ import { isPaneOn, toggleView } from '@/lib/layout/view'
 type Props = {
   header: ReactNode
   chat: ResolvedChat
+  itemNames: ItemNames
   assistant: AssistantIdentity
   cv: string
   views: CanvasViews
@@ -58,6 +60,7 @@ type Props = {
 const Workspace = ({
   header,
   chat,
+  itemNames,
   assistant,
   cv,
   views,
@@ -221,9 +224,7 @@ const Workspace = ({
                 messages={messages}
                 chat={chat}
                 assistant={assistant}
-                // A collapsed canvas shows nothing, so no card says "Showing"
-                activeTab={split.collapsed === 'canvas' ? null : canvas.active}
-                previews={isSplit && view === 'chat' ? views : null}
+                itemNames={itemNames}
                 suggestions={suggestions}
                 isBusy={isBusy}
                 onOpen={onOpen}

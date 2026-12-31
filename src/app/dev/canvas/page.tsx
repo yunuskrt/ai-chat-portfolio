@@ -9,6 +9,7 @@ import Summary from '@/components/artifacts/Summary'
 import { CanvasPreview } from '@/components/dev/CanvasPreview'
 import { ToastProvider } from '@/components/ui/toast'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
+import { getItemNames } from '@/lib/content/anchors'
 import { getChat, getPortfolio } from '@/lib/content/load'
 
 type Props = {}
@@ -63,6 +64,7 @@ const DevCanvasPage = ({}: Props) => {
     projects,
     education,
     certificates,
+    badges,
     contact,
   } = getPortfolio('en')
   const chat = getChat('en')
@@ -82,6 +84,12 @@ const DevCanvasPage = ({}: Props) => {
       <ToastProvider>
         <CanvasPreview
           chat={chat}
+          itemNames={getItemNames({
+            projects,
+            experience,
+            certificates,
+            badges,
+          })}
           assistant={{ name: profile.name, photo: chat.avatar }}
           views={{
             summary: (

@@ -5,6 +5,52 @@ import {
 } from '@/lib/content/derived'
 import type { ArtifactId } from '@/lib/content/schemas'
 
+// Anchors of a whole section; every other one is a content item's id
+export const SECTION_ANCHORS = [
+  'hero',
+  'about',
+  'stack',
+  'skills',
+  'experience',
+  'certificates',
+  'badges',
+  'education',
+  'languages',
+  'contact',
+  'email',
+  'cv',
+] as const
+
+export type SectionAnchor = (typeof SECTION_ANCHORS)[number]
+
+export const isSectionAnchor = (anchor: string): anchor is SectionAnchor =>
+  SECTION_ANCHORS.some((section) => section === anchor)
+
+export type ItemNames = Partial<Record<ArtifactId, Record<string, string>>>
+
+type NamedContent = {
+  projects: readonly { id: string; title: string }[]
+  experience: readonly { id: string; company: string }[]
+  certificates: readonly { id: string; name: string }[]
+  badges: readonly { id: string; name: string }[]
+}
+
+// Proper nouns, the same in every language
+export const getItemNames = (content: NamedContent): ItemNames => ({
+  projects: Object.fromEntries(
+    content.projects.map(({ id, title }) => [id, title]),
+  ),
+  experience: Object.fromEntries(
+    content.experience.map(({ id, company }) => [id, company]),
+  ),
+  credentials: Object.fromEntries(
+    [...content.certificates, ...content.badges].map(({ id, name }) => [
+      id,
+      name,
+    ]),
+  ),
+})
+
 const when = (condition: boolean, ...anchors: string[]) =>
   condition ? anchors : []
 

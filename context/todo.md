@@ -84,6 +84,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 - [x] **E05 — Topic Answers**: A typed question about a topic cites related projects, roles, skills, certificates and badges across sections.
 - [x] **Fix — CV v2 Content**: New CV, six vibe templates, Lineup Play and API links, LinkedIn, skills
 - [x] **E01 — Project Questions**: "Tell me about X" opens Projects at that project's card and highlights it. → needs 31
+- [x] **Fix — Chat-First Answers**: Answers end with a small See more link and named tags, not a card
 - [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR, E01–E04 (model mocked).
 - [ ] **Phase 33 — Deployment (manual)**: Host, production build, domain switch, model key and limits for E04. → needs D04, E04
 

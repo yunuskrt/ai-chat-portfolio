@@ -1,5 +1,14 @@
 import { describe, expect, test } from 'vitest'
-import { getArtifactAnchors } from '@/lib/content/anchors'
+import en from '@messages/en.json'
+import fr from '@messages/fr.json'
+import tr from '@messages/tr.json'
+import { LOCALES } from '@/i18n/locales'
+import {
+  getArtifactAnchors,
+  getItemNames,
+  isSectionAnchor,
+  SECTION_ANCHORS,
+} from '@/lib/content/anchors'
 import {
   EVERYTHING_GROUPS,
   getEverythingGroups,
@@ -109,4 +118,48 @@ describe('getArtifactAnchors', () => {
       getEverythingGroups(content),
     )
   })
+})
+
+describe('getItemNames', () => {
+  test('names each item by its content, under its own artifact', () => {
+    expect(
+      getItemNames({
+        projects: [{ id: 'alpha', title: 'Alpha' }],
+        experience: [{ id: 'acme', company: 'Acme' }],
+        certificates: [{ id: 'cert', name: 'Cert' }],
+        badges: [{ id: 'badge', name: 'Badge' }],
+      }),
+    ).toEqual({
+      projects: { alpha: 'Alpha' },
+      experience: { acme: 'Acme' },
+      credentials: { cert: 'Cert', badge: 'Badge' },
+    })
+  })
+
+  // Otherwise a tag would show a raw id
+  test.each(LOCALES)('every citable anchor has a label in %s', (locale) => {
+    const portfolio = getPortfolio(locale)
+    const names = getItemNames(portfolio)
+    const { everything, ...cited } = getArtifactAnchors(portfolio)
+    const unnamed = Object.entries(cited).flatMap(([artifact, anchors]) =>
+      anchors.filter(
+        (anchor) =>
+          !names[artifact as keyof typeof cited]?.[anchor] &&
+          !isSectionAnchor(anchor),
+      ),
+    )
+    expect(everything.length).toBeGreaterThan(0)
+    expect(unnamed).toEqual([])
+  })
+})
+
+describe('section anchors', () => {
+  test.each(Object.entries({ en, tr, fr }))(
+    '%s labels exactly the section anchors',
+    (_, messages) => {
+      expect(Object.keys(messages.chat.anchors).sort()).toEqual(
+        [...SECTION_ANCHORS].sort(),
+      )
+    },
+  )
 })

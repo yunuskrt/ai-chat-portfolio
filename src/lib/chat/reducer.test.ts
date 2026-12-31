@@ -391,6 +391,24 @@ describe('model answers', () => {
     expect(next.canvas.active).toBe('projects')
   })
 
+  test('a short fact with no artifact leaves the open canvas alone', () => {
+    const open = run(INITIAL_WORKSPACE, { type: 'openTab', id: 'projects' })
+    const next = run(
+      open,
+      askAction(MODEL, 'What is your name?'),
+      { type: 'modelStep', step: { tool: 'read', arg: 'profile.json' } },
+      { type: 'modelStepDone', durationMs: 5, elapsedMs: 400 },
+      { type: 'modelText', delta: 'I am Yunus.' },
+      { type: 'answerDone' },
+    )
+    expect(lastAnswer(next)).toMatchObject({
+      phase: 'done',
+      generated: { artifact: null, citations: [], focus: null },
+    })
+    expect(next.isBusy).toBe(false)
+    expect(next.canvas).toEqual(open.canvas)
+  })
+
   test('model actions leave a prewritten answer alone', () => {
     const start = run(INITIAL_WORKSPACE, askAction())
     expect(run(start, { type: 'modelText', delta: 'x' })).toBe(start)

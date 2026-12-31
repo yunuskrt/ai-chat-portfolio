@@ -12,6 +12,7 @@ import { useOpenArtifact } from '@/hooks/use-open-artifact'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
 import { askForFallback, askForIntent, type AskRequest } from '@/lib/chat/ask'
 import { fallbackChips } from '@/lib/chat/suggestions'
+import type { ItemNames } from '@/lib/content/anchors'
 import type { ResolvedChat } from '@/lib/content/load'
 import { ARTIFACT_IDS } from '@/lib/content/schemas'
 
@@ -59,12 +60,14 @@ const toAsks = (
 type CanvasPreviewProps = {
   views?: CanvasViews
   chat: ResolvedChat
+  itemNames: ItemNames
   assistant: AssistantIdentity
 }
 
 export const CanvasPreview = ({
   views: realViews,
   chat,
+  itemNames,
   assistant,
 }: CanvasPreviewProps) => {
   const [state, actions] = useCopilot(chat)
@@ -127,7 +130,7 @@ export const CanvasPreview = ({
             messages={state.messages}
             chat={chat}
             assistant={assistant}
-            activeTab={canvas.active}
+            itemNames={itemNames}
             suggestions={suggestions}
             isBusy={state.isBusy}
             onOpen={onOpen}

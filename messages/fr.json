@@ -185,14 +185,22 @@
       "sources": "Sources",
       "fallbackNotice": "Les réponses IA en direct sont en pause pour le moment ; voici une réponse enregistrée."
     },
-    "card": {
-      "view": "Voir",
-      "showing": "Affiché",
-      "open": "Ouvrir",
-      "preview": "aperçu",
-      "openInArtifactView": "Ouvrir dans la vue artefacts",
-      "showAll": "Tout afficher de <code>{file}</code>",
-      "showLess": "Afficher moins"
+    "answer": {
+      "seeMore": "Voir plus dans {title}"
+    },
+    "anchors": {
+      "hero": "Profil",
+      "about": "À propos",
+      "stack": "Stack principal",
+      "skills": "Compétences",
+      "experience": "Expérience",
+      "certificates": "Certificats",
+      "badges": "Badges",
+      "education": "Formation",
+      "languages": "Langues",
+      "contact": "Contact",
+      "email": "E-mail",
+      "cv": "CV"
     },
     "steps": {
       "working": "En cours…",

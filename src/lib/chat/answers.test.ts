@@ -1,18 +1,7 @@
 import { describe, expect, test } from 'vitest'
-import {
-  latestArtifactAnswer,
-  resolveAnswer,
-  type AnswerScript,
-} from '@/lib/chat/answers'
-import { INTRO_ARTIFACT } from '@/lib/chat/artifacts'
+import { resolveAnswer, type AnswerScript } from '@/lib/chat/answers'
 import { INITIAL_CANVAS } from '@/lib/chat/tabs'
-import {
-  EMPTY_GENERATED,
-  type AnswerPhase,
-  type AnswerSource,
-  type GeneratedAnswer,
-  type Message,
-} from '@/lib/chat/reducer'
+import { EMPTY_GENERATED, type GeneratedAnswer } from '@/lib/chat/reducer'
 import { getChat } from '@/lib/content/load'
 
 const PROJECT_STEPS = [
@@ -148,107 +137,6 @@ describe('resolveAnswer', () => {
   })
 })
 
-describe('latestArtifactAnswer', () => {
-  const assistant = (
-    id: string,
-    source: AnswerSource,
-    phase: AnswerPhase = 'done',
-  ): Message => ({
-    kind: 'assistant',
-    id,
-    source,
-    phase,
-    stepsDone: 0,
-    visibleWords: 0,
-  })
-  const user = (id: string): Message => ({ kind: 'user', id, text: 'hi' })
-  const intro = assistant('a0', { kind: 'intro' })
-  const projects = (id: string, phase?: AnswerPhase) =>
-    assistant(
-      id,
-      { kind: 'intent', intentId: 'projects', artifact: 'projects' },
-      phase,
-    )
-
-  test('picks the intro Summary when it is the only answer', () => {
-    expect(latestArtifactAnswer([intro], CHAT)).toEqual({
-      id: 'a0',
-      artifact: INTRO_ARTIFACT,
-    })
-  })
-
-  test('picks the newest answer with an artifact', () => {
-    const messages = [intro, user('u1'), projects('a1')]
-    expect(latestArtifactAnswer(messages, CHAT)).toEqual({
-      id: 'a1',
-      artifact: 'projects',
-    })
-  })
-
-  test('skips a fallback answer at the end', () => {
-    const messages = [
-      intro,
-      user('u1'),
-      projects('a1'),
-      user('u2'),
-      assistant('a2', { kind: 'fallback' }),
-    ]
-    expect(latestArtifactAnswer(messages, CHAT)?.id).toBe('a1')
-  })
-
-  test('keeps the previous answer while a new one is still running', () => {
-    const messages = [intro, user('u1'), projects('a1', 'streaming')]
-    expect(latestArtifactAnswer(messages, CHAT)?.id).toBe('a0')
-  })
-
-  test('skips an intent that no longer resolves', () => {
-    const missing = assistant('a1', {
-      kind: 'intent',
-      intentId: 'gone',
-      artifact: 'projects',
-    })
-    expect(latestArtifactAnswer([intro, user('u1'), missing], CHAT)?.id).toBe(
-      'a0',
-    )
-  })
-
-  test('picks the last of several answers with artifacts', () => {
-    const contact = assistant('a2', {
-      kind: 'intent',
-      intentId: 'contact',
-      artifact: 'contact',
-    })
-    const messages = [intro, user('u1'), projects('a1'), user('u2'), contact]
-    expect(latestArtifactAnswer(messages, CHAT)).toEqual({
-      id: 'a2',
-      artifact: 'contact',
-    })
-  })
-
-  test('previews every real intent answered last, in each locale', () => {
-    ;(['en', 'tr', 'fr'] as const).forEach((locale) => {
-      const chat = getChat(locale)
-      chat.intents.forEach((intent) => {
-        const answer = assistant('a1', {
-          kind: 'intent',
-          intentId: intent.id,
-          artifact: intent.artifact,
-        })
-        expect(latestArtifactAnswer([intro, user('u1'), answer], chat)).toEqual(
-          { id: 'a1', artifact: intent.artifact },
-        )
-      })
-    })
-  })
-
-  test('returns null with no answer that carries an artifact', () => {
-    expect(latestArtifactAnswer([], CHAT)).toBeNull()
-    expect(
-      latestArtifactAnswer([assistant('a1', { kind: 'fallback' })], CHAT),
-    ).toBeNull()
-  })
-})
-
 describe('generated answers', () => {
   const generated: GeneratedAnswer = {
     ...EMPTY_GENERATED,
@@ -260,20 +148,6 @@ describe('generated answers', () => {
     citations: [{ artifact: 'projects', anchor: 'lineup' }],
     focus: 'lineup',
   }
-  const model = (
-    id: string,
-    answer: GeneratedAnswer = generated,
-    phase: AnswerPhase = 'done',
-  ): Message => ({
-    kind: 'assistant',
-    id,
-    source: { kind: 'model' },
-    phase,
-    stepsDone: answer.steps.length,
-    visibleWords: 0,
-    generated: answer,
-  })
-
   test('a model answer resolves to what it received, with its focus', () => {
     expect(
       resolveAnswer({ source: { kind: 'model' }, generated }, CHAT),
@@ -294,25 +168,5 @@ describe('generated answers', () => {
       steps: [],
       focus: null,
     })
-  })
-
-  test('the latest finished model answer with a card is previewed', () => {
-    const intro: Message = {
-      kind: 'assistant',
-      id: 'a0',
-      source: { kind: 'intro' },
-      phase: 'done',
-      stepsDone: 0,
-      visibleWords: 0,
-    }
-    const user: Message = { kind: 'user', id: 'u1', text: 'projects?' }
-    expect(latestArtifactAnswer([intro, user, model('a1')], CHAT)).toEqual({
-      id: 'a1',
-      artifact: 'projects',
-    })
-    const noCard = model('a1', { ...generated, artifact: null })
-    expect(latestArtifactAnswer([intro, user, noCard], CHAT)?.id).toBe('a0')
-    const running = model('a1', generated, 'streaming')
-    expect(latestArtifactAnswer([intro, user, running], CHAT)?.id).toBe('a0')
   })
 })

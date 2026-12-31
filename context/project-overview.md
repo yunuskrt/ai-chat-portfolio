@@ -8,7 +8,7 @@
 
 The personal portfolio of **Yunus Kerestecioglu**, software engineer (AI, full-stack, back-end, mobile), at `yunuskerestecioglu.com`.
 
-Instead of a scrolling page, the site is a **copilot workspace**. Visitors ask questions in a chat; the assistant shows the steps it takes ("searching projects… reading experience… building card"), streams a short answer, and opens the matching section as an **artifact** card. **AI engineering is the primary positioning hook**: the site itself should feel like an AI product.
+Instead of a scrolling page, the site is a **copilot workspace**. Visitors ask questions in a chat; the assistant shows the steps it takes ("searching projects… reading experience… building card"), streams a short answer, and links to the matching section, an **artifact**, when it shows more than the answer. **AI engineering is the primary positioning hook**: the site itself should feel like an AI product.
 
 Typed questions are answered by a **real model** (E04, OpenAI `gpt-6-luna`, D15) through **one endpoint**, `POST /api/chat`. The model reads Yunus's content through tools and answers only from it. Suggestion chips, follow-up chips and slash commands keep their **prewritten answers** from `chat.json`, and when the model fails or a usage limit hits, the prewritten matcher answers instead (D16). Every page stays static; the endpoint is the only runtime backend.
 
@@ -34,8 +34,8 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
           │   agent steps run one by one ─▶ reply streams word by word
           │        │
           │        ▼
-          │   artifact opens (desktop: canvas tab · mobile: "Open ↑" card → bottom sheet)
-          │   citations under the reply jump to a section of that artifact
+          │   "See more in …" row under the reply (desktop: canvas tab · mobile: bottom sheet)
+          │   tags in that row jump to the cited item
           │
           ├─ "Show everything" ─▶ every section on one page
           ├─ CV ─▶ always in the header · Contact ─▶ header, Contact chip or /contact
@@ -48,10 +48,10 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 
 ### A) Chat Stream
 
-- Intro message from the assistant on load, with its Summary card. Nothing opens by itself: on desktop the workspace starts chat only with an empty canvas, and the Summary opens when the visitor asks (card, chip, `/summary`).
-- User messages on one side; assistant messages carry: a collapsible **agent steps** block, the **reply**, an **artifact card** and **citation chips**. The newest finished answer also ends with up to three **follow-up chips** (E02): questions from `chat.json` that ask other intents, skipping any already answered in the conversation; the intro and the fallback have none.
+- Intro message from the assistant on load, with a "See more in Summary" link. Nothing opens by itself: on desktop the workspace starts chat only with an empty canvas, and the Summary opens when the visitor asks (link, chip, `/summary`).
+- User messages on one side; assistant messages carry: a collapsible **agent steps** block, the **reply** and, when the answer has an artifact, one small **See more row**: a "See more in Projects" link that opens the view, then the cited items as **tags** named by item ("Lineup", "Improva", "Skills"). The chat leads; there is no artifact card or inline preview. The newest finished answer also ends with up to three **follow-up chips** (E02): questions from `chat.json` that ask other intents, skipping any already answered in the conversation; the intro, the fallback and a model answer with no artifact (a short fact, small talk) have none.
 - Replies support bold and inline code only (`**text**`, `` `code` ``), parsed into React elements. No other markdown at MVP.
-- Typed questions are answered by the model (E04): its tool calls show as live steps, the reply streams in as it arrives, and the artifact it chose opens with its citations. A question about a topic or technology ("What do you know about AI engineering?") reads every section with evidence and cites up to six items across them; the section with most of the evidence opens, and a question the content can't answer opens Contact with no citations (E05). A question about one item ("Tell me about Lineup", "What did you do at Siemens?") opens its view at that card and rings it, as a citation does (E01). The model sees the last turns of the conversation; help and fallback answers are left out.
+- Typed questions are answered by the model (E04): its tool calls show as live steps, the reply streams in as it arrives, and the artifact it chose, if any, is linked with its citations. The model opens a view only when it shows more than the reply (projects, roles, skills, credentials, contact links); a short fact such as a name or location is just the reply. A question about a topic or technology ("What do you know about AI engineering?") reads every section with evidence and cites up to six items across them; the section with most of the evidence opens, and a question the content can't answer opens Contact with no citations (E05). A question about one item ("Tell me about Lineup", "What did you do at Siemens?") opens its view at that card and rings it, as a citation does (E01). The model sees the last turns of the conversation; help and fallback answers are left out.
 - When the model fails or a limit hits, the running answer becomes the matcher's prewritten answer, starting with one muted line saying live AI answers are paused (`chat.message.fallbackNotice`). Chips, follow-up chips, "Ask next" buttons and slash commands always give the prewritten answers.
 - Unmatched questions get a **fallback** reply that says the assistant only answers from the portfolio and offers the suggestion chips. It never guesses.
 
@@ -76,11 +76,11 @@ Load ─▶ intro message in the chat alone (desktop: chat only, no artifact ope
 - Opened artifacts stay as **tabs** named like files (`summary.tsx`, `projects.tsx`…). Tabs can be switched and closed. Closing the active tab activates the last one; closing all shows an empty state that lists the files already seen, to reopen.
 - While an answer runs, a **"generating…"** tab with a skeleton is shown, replaced by the artifact when the reply finishes.
 - Header shows the artifact title and file name, plus "Show everything".
-- Citation chips scroll to a section and briefly highlight it. They do not expand a case study.
+- Citation tags scroll to a section and briefly highlight it. They do not expand a case study.
 
 ### E) Mobile
 
-- Below the breakpoint the chat fills the screen. Each answer's artifact card says **"Open ↑"** and opens a **bottom sheet** (about 88% height) with the artifact, a row of chips for other opened artifacts, a close button, scrim and Esc to close.
+- Below the breakpoint the chat fills the screen. An answer's **See more** link or tag opens a **bottom sheet** (about 88% height) with the artifact, a row of chips for other opened artifacts, a close button, scrim and Esc to close.
 - The Summary does not auto-open on mobile; the intro answer shows its card.
 - Header keeps the avatar, name, CV and one settings (gear) button; its popover holds Appearance, Language, Show everything and Contact. Contact is also one tap away through the Contact chip and `/contact`.
 
@@ -134,9 +134,9 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
   - While the chat is hidden, **Show chat** sits at the left end of the canvas tab row
   - From chat only, Hide chat swaps straight to artifact only
 - The canvas has no button: `⌘⇧\` and dragging the divider hide it. The canvas never hides when it is the only pane on.
-- Every visit starts **chat only**, and so does the workspace restart after a language switch. The view is not remembered; an explicit open (card, "Open in artifact view", citation, hash, header shortcut) shows the canvas beside the chat.
+- Every visit starts **chat only**, and so does the workspace restart after a language switch. The view is not remembered; an explicit open (See more link, citation tag, hash, header shortcut) shows the canvas beside the chat.
 - The view is the split's collapsed pane (L): dragging a pane closed switches to the other pane's view, and dragging it back returns to both. The button, shortcuts and drag share one state; the width still starts at 40/60 on every visit.
-- **Chat only:** chat takes the full width in a centred 760px column; the latest artifact shows inline as a short preview with "Show all" and "Open in artifact view".
+- **Chat only:** chat takes the full width in a centred 760px column; answers show only their See more row, which opens the canvas beside the chat.
 - **Artifact only:** the canvas takes the full width, its content widens to 1120px in two columns; a floating composer stays at the bottom, and sending from it reopens the chat.
 - A new answer while chat is hidden still runs; the generating tab appears on the canvas. Below 760px there is no chat button.
 - Reference: screens D14–D16 and `context/docs/design-handoff.md` § View toggles. Built in Phase 34, on top of the resizable split (L). The header buttons became the single chat button in Fix — Chat View Button.
@@ -147,7 +147,7 @@ Figures shown on the Summary are **derived from content** (counts of projects, a
 - Limits: the chat is at least **340px** and the canvas at least **420px**, with no maximum. A wide chat keeps its messages and composer in a centred 760px column; artifact cards adapt to the canvas width on their own.
 - Dragging past a pane's minimum snaps that pane closed; dragging back reopens it. Double-click or Enter on the divider resets to 40/60.
 - Keyboard: the divider is focusable; ← → resize (Shift for larger steps), Home and End go to the minimums, an arrow at a minimum collapses that pane.
-- A hidden canvas reopens when an artifact is opened explicitly (artifact card, citation, hash, header shortcuts); a hidden chat reopens with `/`, which focuses the composer.
+- A hidden canvas reopens when an artifact is opened explicitly (See more link, citation tag, hash, header shortcuts); a hidden chat reopens with `/`, which focuses the composer.
 - Below 760px there is no divider. Built in Phase 35.
 
 ---
@@ -316,7 +316,7 @@ public/                CV PDF, profile photo, project artwork
 
 Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). Build order: **E02 → E03 → E04 → Phase 31 (real content) → E05 → E01 → Phases 32–33** (E2E, deployment). E01 comes after Phase 31 because it needs the real projects. Each gets its spec from `/todo spec E<NN>`; the lines below state the intent, not the final design.
 
-- **E01 — Project questions.** Asking about one item by name (a project, role, certificate or badge: "tell me about X") opens its view at that card and highlights it, as a citation does. The model names the item as a focus in `show_artifact`, checked by the server; the canvas lands on it when the answer finishes, and in chat only or on mobile the card opens at it. Model answers only: the prewritten matcher is unchanged, and stack questions are topic answers (E05).
+- **E01 — Project questions.** Asking about one item by name (a project, role, certificate or badge: "tell me about X") opens its view at that card and highlights it, as a citation does. The model names the item as a focus in `show_artifact`, checked by the server; the canvas lands on it when the answer finishes, and in chat only or on mobile the See more link opens at it. Model answers only: the prewritten matcher is unchanged, and stack questions are topic answers (E05).
 - **E02 — Follow-up chips.** After each answer, chips suggest the next questions (e.g. after Projects: Experience, Contact). The follow-ups are localized content in `chat.json`; they are disabled while an answer runs, and chips for hidden empty sections are hidden too.
 - **E03 — More slash commands.** `/help` answers with the list of commands. `/theme system|light|dark` sets the appearance as the settings popover does. `/lang en|tr|fr` switches the language and restarts the workspace, as the dropdown does. Command names stay the same in every language; their descriptions are translated.
 - **E04 — Real LLM mode.** A real model answers visitors' questions about Yunus, grounded only in `src/content/`, through one serverless endpoint; the site becomes a real AI agent about him. Agent steps, streaming and artifacts keep the intent → reply → artifact shape. It changes Hard Constraints 1, 3 and 10, so its spec rewrites them first. Open decisions D15–D18 in `todo.md`.
