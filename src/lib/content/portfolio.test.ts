@@ -15,6 +15,9 @@ const IDENTICAL_ACROSS_LOCALES = [
   'Sainte Pulchérie',
 ]
 
+// Ten digits or more, however they are spaced; a date has at most eight
+const PHONE_NUMBER = /(?:\d[\s().-]*){10,}/
+
 type Entry = { path: string; value: unknown }
 
 const collect = (value: unknown, path = ''): Entry[] => {
@@ -46,6 +49,19 @@ describe('portfolio.json', () => {
       .filter(({ value }) => typeof value === 'string' && /TODO/.test(value))
       .map(({ path }) => path)
     expect(placeholders).toEqual([])
+  })
+
+  // D06: the repository is public. Only the path is shown on a failure
+  test('holds no phone number', () => {
+    const numbers = entries
+      .filter(
+        ({ value }) =>
+          typeof value === 'string' &&
+          !value.startsWith('http') &&
+          PHONE_NUMBER.test(value),
+      )
+      .map(({ path }) => path)
+    expect(numbers).toEqual([])
   })
 
   test('copies English into tr or fr only for allowed names', () => {

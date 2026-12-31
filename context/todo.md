@@ -89,6 +89,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 - [x] **E07 — Site Icon**: Own favicon and Apple touch icon in the site's style, replacing the Next.js default.
 - [x] **E08 — Observability**: Chat outcome log, server error alerts by email (Sentry), Speed Insights; no visitor text or IP.
 - [x] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR, E01–E04 (model mocked).
+- [x] **Fix — Phone Number Removal**: Phone number removed from the public content file; the CV keeps it
 - [ ] **Phase 33 — Deployment (manual)**: Vercel production on `yunuskerestecioglu.ai`, site URL and live link, keys and limits, uptime check, Search Console. → needs D04, D19, E04, E08
 - [ ] **Phase 36 — Old Domain Removal (manual)**: `yunuskerestecioglu.com` and its old site removed once `.ai` is live and checked. → needs 33, D19
 
@@ -112,7 +113,7 @@ Nothing open at the moment.
 | D11 | Project visuals | Generated artwork: line illustrations in the design's style, one per project, decorative  |
 | D13 | Palette and type | Claude Design v1 (`context/docs/design-tokens.css`): paper/graphite, ember accent, Geist + Geist Mono; 12px text floor |
 | D05 | Contact form | Email and links only (copy email, mailto, profile links, CV); no form or send endpoint |
-| D06 | Phone number on the site | Hidden; the number stays in content and is not read |
+| D06 | Phone number on the site | Hidden: no page, chat answer or content file has the number. Only the CV shows it (Fix — Phone Number Removal) |
 | D14 | CV per language | One English CV (`/cv.pdf`) for every language; per-language files can be added later with no code change |
 | D12 | How the site says answers are prewritten | Removed (Phase 23): no disclosure line anywhere, no mention of prewritten answers or models. The context bar ("Knowledge base loaded") was later removed at every width (Fix — Header Texts and Badges). Superseded by D18 for model answers (E04c) |
 | D04 | Hosting | Vercel, with the developer's custom domain; deployment itself in Phase 33 (Phase 28a) |
