@@ -3,10 +3,11 @@ import { VERCEL_PACKAGES, vercelScript } from '@e2e/support/vercel'
 import { LOCALES } from '@/i18n/locales'
 import { absoluteUrl } from '@/lib/seo/site'
 
+// Vercel sends the .ico under its other official type
 const ICONS = {
-  '/favicon.ico': 'image/x-icon',
-  '/icon.svg': 'image/svg+xml',
-  '/apple-icon.png': 'image/png',
+  '/favicon.ico': ['image/x-icon', 'image/vnd.microsoft.icon'],
+  '/icon.svg': ['image/svg+xml'],
+  '/apple-icon.png': ['image/png'],
 }
 
 const DEV_PAGES = ['/dev/theme', '/dev/kit', '/dev/canvas']
@@ -47,9 +48,10 @@ for (const path of ['/en', '/en/missing']) {
       for (const address of linked) {
         const response = await request.get(address)
         expect(response.status(), address).toBe(200)
-        expect(response.headers()['content-type'], address).toBe(
+        expect(
           ICONS[address.split('?')[0] as keyof typeof ICONS],
-        )
+          address,
+        ).toContain(response.headers()['content-type'])
       }
     })
   })

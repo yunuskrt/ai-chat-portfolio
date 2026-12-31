@@ -363,10 +363,10 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 ## 📌 Status
 
-- **Visitor features complete; launch is next.** Every phase through 31 and the extra features E01–E08 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
+- **Live since 2027-01-01** at `https://yunuskerestecioglu.com`, on Vercel, in place of the old portfolio (Phase 33). Every phase and the extra features E01–E08 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
 - The real content is in (Phase 31): CV, projects, skills and certificates in all three languages, with no `TODO` fields left.
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
 - The Playwright suite covers the chat, the workspace, every artifact, the pages and accessibility (Phase 32a, 32b).
 - A separate check asks the real model 12 questions, once, before launch (Phase 32c).
-- Next: Phase 33, the last one: deployment on `yunuskerestecioglu.com`, in place of the old portfolio.
+- Every push to `main` goes live by itself. After a deployment, `npm run e2e:site` checks the live site (Phase 33a).

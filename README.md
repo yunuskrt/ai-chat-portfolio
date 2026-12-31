@@ -115,10 +115,9 @@ src/
 
 Install the test browsers once with `npx playwright install chromium webkit`.
 
-## Roadmap
+## Deployment
 
-- Deploy to production on Vercel.
-- Add an uptime check for the live site.
+The site runs on Vercel, and every push to `main` goes live. Production has its own OpenAI key, and the variables above are set for production only, so preview deployments give prewritten answers. After a release, `npm run e2e:site` checks the live site.
 
 ## License and Author
 

@@ -90,7 +90,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 - [x] **E08 — Observability**: Chat outcome log, server error alerts by email (Sentry), Speed Insights; no visitor text or IP.
 - [x] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR, E01–E04 (model mocked).
 - [x] **Fix — Phone Number Removal**: Phone number removed from the public content file; the CV keeps it
-- [ ] 🟡 **Phase 33 — Deployment (manual)**: Vercel production on `yunuskerestecioglu.com`, taken over from the old portfolio; live link, keys and limits, uptime check, Search Console. → needs D04, D19, E04, E08 — partially done: 33b (deployment) left
+- [x] **Phase 33 — Deployment (manual)**: Vercel production on `yunuskerestecioglu.com`, taken over from the old portfolio; live link, keys and limits, uptime check, Search Console. → needs D04, D19, E04, E08
 
 ---
 
