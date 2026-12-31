@@ -128,8 +128,7 @@
         "OpenAI API",
         "Anthropic",
         "Gemini",
-        "Prompt engineering",
-        "Claude Code"
+        "Prompt engineering"
       ]
     },
     {
@@ -176,12 +175,11 @@
         "Node.js",
         "NestJS",
         "Spring Boot",
-        ".NET Core",
+        ".NET",
         "REST APIs",
         "Socket.IO",
         "PostgreSQL",
         "MySQL",
-        "Prisma",
         "Redis",
         "Web scraping and ETL",
         "Express",
@@ -200,15 +198,16 @@
     },
     {
       "area": {
-        "en": "DevOps and testing",
-        "tr": "DevOps ve test",
-        "fr": "DevOps et tests"
+        "en": "DevOps and tools",
+        "tr": "DevOps ve araçlar",
+        "fr": "DevOps et outils"
       },
       "items": [
         "Git",
         "Docker",
         "CI",
         "Datadog",
+        "Claude Code",
         "Playwright",
         "Vitest",
         "Unit testing"
@@ -534,14 +533,14 @@
       "start": "2026-12",
       "end": "2026-12",
       "summary": {
-        "en": "Three starter templates (Next.js AI agent, Next.js and Spring Boot) where Claude Code skills take each feature from spec to review.",
-        "tr": "Claude Code skill'lerinin her özelliği spec'ten incelemeye taşıdığı üç başlangıç şablonu (Next.js yapay zeka ajanı, Next.js ve Spring Boot).",
-        "fr": "Trois modèles de démarrage (agent IA Next.js, Next.js et Spring Boot) où des skills Claude Code mènent chaque fonctionnalité de la spec à la revue."
+        "en": "Six starter templates (Next.js, Next.js AI agent, NestJS, React Native, Spring Boot and Python web scraping) where Claude Code skills take each feature from spec to review.",
+        "tr": "Claude Code skill'lerinin her özelliği spec'ten incelemeye taşıdığı altı başlangıç şablonu (Next.js, Next.js yapay zeka ajanı, NestJS, React Native, Spring Boot ve Python web scraping).",
+        "fr": "Six modèles de démarrage (Next.js, agent IA Next.js, NestJS, React Native, Spring Boot et web scraping en Python) où des skills Claude Code mènent chaque fonctionnalité de la spec à la revue."
       },
       "overview": {
-        "en": "The AI agent starter ships a streaming /api/chat route with OpenAI, Anthropic and Gemini adapters, Zod-validated tools and a versioned system prompt, tested against a scripted fake model. The Next.js starter runs strict TypeScript, Tailwind CSS, ESLint and Vitest behind one check command. The Spring Boot starter adds Maven, Checkstyle, separate unit and integration tests and Docker Compose. All three share context files, Claude Code skills and read-only review subagents.",
-        "tr": "Yapay zeka ajanı şablonu; OpenAI, Anthropic ve Gemini adaptörlü, akışlı bir /api/chat rotası, Zod ile doğrulanan araçlar ve sürümlü bir sistem promptuyla gelir ve senaryolu sahte bir modele karşı test edilir. Next.js şablonu katı TypeScript, Tailwind CSS, ESLint ve Vitest'i tek bir kontrol komutunda çalıştırır. Spring Boot şablonu Maven, Checkstyle, ayrı birim ve entegrasyon testleri ve Docker Compose ekler. Üçü de bağlam dosyalarını, Claude Code skill'lerini ve salt okunur inceleme alt ajanlarını paylaşır.",
-        "fr": "Le modèle d'agent IA fournit une route /api/chat en streaming avec des adaptateurs OpenAI, Anthropic et Gemini, des outils validés par Zod et un prompt système versionné, testée contre un faux modèle scripté. Le modèle Next.js exécute TypeScript strict, Tailwind CSS, ESLint et Vitest derrière une seule commande de vérification. Le modèle Spring Boot ajoute Maven, Checkstyle, des tests unitaires et d'intégration séparés et Docker Compose. Les trois partagent des fichiers de contexte, des skills Claude Code et des sous-agents de revue en lecture seule."
+        "en": "The AI agent starter ships a streaming /api/chat route with OpenAI, Anthropic and Gemini adapters, Zod-validated tools and a versioned system prompt, tested against a scripted fake model. The Next.js starter runs strict TypeScript, Tailwind CSS, ESLint and Vitest behind one check command. The Spring Boot starter adds Maven, Checkstyle, separate unit and integration tests and Docker Compose. These three share context files, Claude Code skills and read-only review subagents. Three newer starters, for NestJS, React Native and Python web scraping, follow the same spec-to-review workflow.",
+        "tr": "Yapay zeka ajanı şablonu; OpenAI, Anthropic ve Gemini adaptörlü, akışlı bir /api/chat rotası, Zod ile doğrulanan araçlar ve sürümlü bir sistem promptuyla gelir ve senaryolu sahte bir modele karşı test edilir. Next.js şablonu katı TypeScript, Tailwind CSS, ESLint ve Vitest'i tek bir kontrol komutunda çalıştırır. Spring Boot şablonu Maven, Checkstyle, ayrı birim ve entegrasyon testleri ve Docker Compose ekler. Bu üçü bağlam dosyalarını, Claude Code skill'lerini ve salt okunur inceleme alt ajanlarını paylaşır. NestJS, React Native ve Python web scraping için üç yeni şablon da aynı spec'ten incelemeye iş akışını izler.",
+        "fr": "Le modèle d'agent IA fournit une route /api/chat en streaming avec des adaptateurs OpenAI, Anthropic et Gemini, des outils validés par Zod et un prompt système versionné, testée contre un faux modèle scripté. Le modèle Next.js exécute TypeScript strict, Tailwind CSS, ESLint et Vitest derrière une seule commande de vérification. Le modèle Spring Boot ajoute Maven, Checkstyle, des tests unitaires et d'intégration séparés et Docker Compose. Ces trois modèles partagent des fichiers de contexte, des skills Claude Code et des sous-agents de revue en lecture seule. Trois modèles plus récents, pour NestJS, React Native et le web scraping en Python, suivent le même flux de la spec à la revue."
       },
       "stack": [
         "Claude Code",
@@ -551,6 +550,7 @@
         "Anthropic",
         "Gemini",
         "Zod",
+        "Python",
         "Java",
         "Spring Boot",
         "Docker"
@@ -563,30 +563,6 @@
             "fr": "Liste GitHub"
           },
           "url": "https://github.com/stars/yunuskrt/lists/vibe-templates"
-        },
-        {
-          "label": {
-            "en": "AI agent template",
-            "tr": "Yapay zeka ajanı şablonu",
-            "fr": "Modèle d'agent IA"
-          },
-          "url": "https://github.com/yunuskrt/nextjs-ai-agent-vibe-template"
-        },
-        {
-          "label": {
-            "en": "Next.js template",
-            "tr": "Next.js şablonu",
-            "fr": "Modèle Next.js"
-          },
-          "url": "https://github.com/yunuskrt/nextjs-vibe-template"
-        },
-        {
-          "label": {
-            "en": "Spring Boot template",
-            "tr": "Spring Boot şablonu",
-            "fr": "Modèle Spring Boot"
-          },
-          "url": "https://github.com/yunuskrt/spring-boot-vibe-template"
         }
       ]
     },
@@ -666,6 +642,22 @@
             "fr": "Dépôt mobile"
           },
           "url": "https://github.com/yunuskrt/lineup-mobile"
+        },
+        {
+          "label": {
+            "en": "Play",
+            "tr": "Oyna",
+            "fr": "Jouer"
+          },
+          "url": "https://play-lineup.vercel.app/"
+        },
+        {
+          "label": {
+            "en": "API docs",
+            "tr": "API dokümanları",
+            "fr": "Documentation de l'API"
+          },
+          "url": "https://play-lineup-api.onrender.com/docs"
         }
       ]
     },
@@ -986,7 +978,7 @@
     "links": [
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/yunus-kerestecio%C4%9Flu-8b6570249/"
+        "url": "https://www.linkedin.com/in/yunuskerestecioglu"
       },
       {
         "label": "GitHub",
