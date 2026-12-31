@@ -4,7 +4,7 @@ import CoreStack from '@/components/artifacts/summary/CoreStack'
 import { TWO_COLUMNS } from '@/components/artifacts/styles'
 import SummaryAbout from '@/components/artifacts/SummaryAbout'
 import SummaryHero from '@/components/artifacts/SummaryHero'
-import { getCoreStack, getSummaryFigures } from '@/lib/content/derived'
+import { getCoreStack } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
 
 type Props = Pick<
@@ -21,22 +21,17 @@ const Summary = ({
 }: Props) => {
   const about = (
     <SummaryAbout
-      bio={profile.bio}
-      location={profile.location}
-      languages={profile.spokenLanguages.map((language) => language.name)}
-      figures={getSummaryFigures({ projects, skills, certificates, badges })}
+      profile={profile}
+      skills={skills}
+      projects={projects}
+      certificates={certificates}
+      badges={badges}
     />
   )
 
   return (
     <>
-      <SummaryHero
-        name={profile.name}
-        headline={profile.headline}
-        pitch={profile.pitch}
-        photo={profile.photo}
-        cv={profile.cv}
-      />
+      <SummaryHero profile={profile} />
       {skills.length > 0 ? (
         <div className={TWO_COLUMNS}>
           {about}

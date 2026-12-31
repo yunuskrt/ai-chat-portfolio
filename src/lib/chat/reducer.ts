@@ -145,6 +145,18 @@ const firstPhase = (source: AskSource): AnswerPhase => {
   }
 }
 
+const newAnswer = (id: string, source: AskSource): AssistantMessage => ({
+  kind: 'assistant',
+  id,
+  source,
+  phase: firstPhase(source),
+  stepsDone: 0,
+  visibleWords: 0,
+})
+
+const generatingFor = (canvas: CanvasState, source: AskSource): CanvasState =>
+  source.kind === 'intent' ? startGenerating(canvas, source.artifact) : canvas
+
 const ask = (
   state: WorkspaceState,
   text: string,
@@ -158,19 +170,11 @@ const ask = (
       ...state.messages,
       { kind: 'user', id: messageId(count), text: trimmed },
       {
-        kind: 'assistant',
-        id: messageId(count + 1),
-        source,
-        phase: firstPhase(source),
-        stepsDone: 0,
-        visibleWords: 0,
+        ...newAnswer(messageId(count + 1), source),
         ...(source.kind === 'model' && { generated: EMPTY_GENERATED }),
       },
     ],
-    canvas:
-      source.kind === 'intent'
-        ? startGenerating(state.canvas, source.artifact)
-        : state.canvas,
+    canvas: generatingFor(state.canvas, source),
     isBusy: true,
   }
 }
@@ -224,22 +228,13 @@ const failModel = (
 ): WorkspaceState => {
   const running = runningMessage(state.messages)
   if (running?.source.kind !== 'model') return state
-  const canvas = cancelGenerating(state.canvas)
   return {
     ...state,
     messages: replaceLast(state.messages, {
-      kind: 'assistant',
-      id: running.id,
-      source,
-      phase: firstPhase(source),
-      stepsDone: 0,
-      visibleWords: 0,
+      ...newAnswer(running.id, source),
       notice: true,
     }),
-    canvas:
-      source.kind === 'intent'
-        ? startGenerating(canvas, source.artifact)
-        : canvas,
+    canvas: generatingFor(cancelGenerating(state.canvas), source),
   }
 }
 

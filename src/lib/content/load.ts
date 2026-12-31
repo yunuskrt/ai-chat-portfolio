@@ -13,6 +13,7 @@ import {
 } from '@/lib/content/chat-derive'
 import { getAvailableArtifacts } from '@/lib/content/derived'
 import { type Resolved, resolveLocalized } from '@/lib/content/localize'
+import { memoizeByLocale } from '@/lib/content/memoize'
 import {
   chatSchema,
   intentSlashes,
@@ -65,15 +66,9 @@ const PORTFOLIO = parseContent(
   'src/content/portfolio.json',
 )
 
-const RESOLVED_BY_LOCALE = new Map<Locale, ResolvedPortfolio>()
-
-export const getPortfolio = (locale: Locale): ResolvedPortfolio => {
-  const cached = RESOLVED_BY_LOCALE.get(locale)
-  if (cached) return cached
-  const resolved = resolvePortfolio(PORTFOLIO, locale)
-  RESOLVED_BY_LOCALE.set(locale, resolved)
-  return resolved
-}
+export const getPortfolio = memoizeByLocale((locale): ResolvedPortfolio =>
+  resolvePortfolio(PORTFOLIO, locale),
+)
 
 export type ResolvedFollowUp = { intent: string; question: string }
 
@@ -180,12 +175,6 @@ export const resolveChat = (
 const CHAT = parseContent(chatSchema, chatData, CHAT_FILE)
 checkChat(CHAT, PORTFOLIO)
 
-const CHAT_BY_LOCALE = new Map<Locale, ResolvedChat>()
-
-export const getChat = (locale: Locale): ResolvedChat => {
-  const cached = CHAT_BY_LOCALE.get(locale)
-  if (cached) return cached
-  const resolved = resolveChat(CHAT, PORTFOLIO, locale)
-  CHAT_BY_LOCALE.set(locale, resolved)
-  return resolved
-}
+export const getChat = memoizeByLocale((locale): ResolvedChat =>
+  resolveChat(CHAT, PORTFOLIO, locale),
+)

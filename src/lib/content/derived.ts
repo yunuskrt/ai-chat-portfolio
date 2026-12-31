@@ -47,22 +47,25 @@ export type StackRow = {
   hidden: number
 }
 
-const primaryFirst = <T extends { primary?: boolean }>(
-  groups: readonly T[],
+const flaggedFirst = <T>(
+  items: readonly T[],
+  isFlagged: (item: T) => boolean | undefined,
 ): T[] => [
-  ...groups.filter((group) => group.primary),
-  ...groups.filter((group) => !group.primary),
+  ...items.filter((item) => isFlagged(item)),
+  ...items.filter((item) => !isFlagged(item)),
 ]
 
 export const getCoreStack = (
   skills: readonly { area: string; primary?: boolean; items: string[] }[],
   limit: number = CORE_STACK_LIMIT,
 ): StackRow[] =>
-  primaryFirst(skills).map(({ area, primary, items }) => {
-    const isPrimary = primary === true
-    const shown = isPrimary ? items : items.slice(0, limit)
-    return { area, isPrimary, shown, hidden: items.length - shown.length }
-  })
+  flaggedFirst(skills, (group) => group.primary).map(
+    ({ area, primary, items }) => {
+      const isPrimary = primary === true
+      const shown = isPrimary ? items : items.slice(0, limit)
+      return { area, isPrimary, shown, hidden: items.length - shown.length }
+    },
+  )
 
 export const getSkillRows = (
   skills: readonly { area: string; primary?: boolean; items: string[] }[],
@@ -77,17 +80,14 @@ export const sortExperience = <T extends { start: string; end: string | null }>(
       b.start.localeCompare(a.start),
   )
 
-const aiFirst = <T extends { ai?: boolean }>(projects: readonly T[]): T[] => [
-  ...projects.filter((project) => project.ai),
-  ...projects.filter((project) => !project.ai),
-]
-
+// Featured first, then AI first within each half
 export const sortProjects = <T extends { featured?: boolean; ai?: boolean }>(
   projects: readonly T[],
-): T[] => [
-  ...aiFirst(projects.filter((project) => project.featured)),
-  ...aiFirst(projects.filter((project) => !project.featured)),
-]
+): T[] =>
+  flaggedFirst(
+    flaggedFirst(projects, (project) => project.ai),
+    (project) => project.featured,
+  )
 
 export type PairedProject<T> = { project: T; isWide: boolean }
 

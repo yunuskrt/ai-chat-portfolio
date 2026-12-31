@@ -10,7 +10,6 @@ import WorkExperience from '@/components/artifacts/WorkExperience'
 import {
   getCredentialsState,
   getEverythingGroups,
-  getSummaryFigures,
   type EverythingGroup,
 } from '@/lib/content/derived'
 import type { ResolvedPortfolio } from '@/lib/content/load'
@@ -40,23 +39,13 @@ const Everything = ({
   const sections: Record<EverythingGroup, ReactNode> = {
     summary: (
       <>
-        <SummaryHero
-          name={profile.name}
-          headline={profile.headline}
-          pitch={profile.pitch}
-          photo={profile.photo}
-          cv={profile.cv}
-        />
+        <SummaryHero profile={profile} />
         <SummaryAbout
-          bio={profile.bio}
-          location={profile.location}
-          languages={profile.spokenLanguages.map((language) => language.name)}
-          figures={getSummaryFigures({
-            projects,
-            skills,
-            certificates,
-            badges,
-          })}
+          profile={profile}
+          skills={skills}
+          projects={projects}
+          certificates={certificates}
+          badges={badges}
         />
       </>
     ),

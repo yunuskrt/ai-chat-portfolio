@@ -3,13 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { AtSign, Check, Copy } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import {
-  ICON,
-  ICON_BOX,
-  ROW,
-  ROW_BUTTON,
-  ROW_TEXT,
-} from '@/components/artifacts/contact/styles'
+import RowLead from '@/components/artifacts/contact/RowLead'
+import { ROW, ROW_BUTTON } from '@/components/artifacts/contact/styles'
 import { Button, ButtonLabel } from '@/components/ui/button'
 import { TOAST_HOLD_MS, useToastManager } from '@/components/ui/toast'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
@@ -46,20 +41,15 @@ const EmailRow = ({ email }: Props) => {
   return (
     <div className="flex flex-col gap-1.5">
       <div data-anchor="email" className={ROW}>
-        <div className={ROW_TEXT}>
-          <span aria-hidden className={`${ICON_BOX} bg-soft`}>
-            <AtSign className={ICON} strokeWidth={ICON_STROKE_WIDTH} />
-          </span>
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <span className="text-sm text-muted">{t('label')}</span>
-            <a
-              href={`mailto:${email}`}
-              className="text-md font-medium break-all text-ink hover:underline"
-            >
-              {email}
-            </a>
-          </div>
-        </div>
+        <RowLead icon={AtSign} tone="bg-soft">
+          <span className="text-sm text-muted">{t('label')}</span>
+          <a
+            href={`mailto:${email}`}
+            className="text-md font-medium break-all text-ink hover:underline"
+          >
+            {email}
+          </a>
+        </RowLead>
         <Button
           variant="secondary"
           onClick={copy}

@@ -5,17 +5,13 @@ import HeroActions from '@/components/artifacts/summary-hero/HeroActions'
 import SummaryPhoto from '@/components/artifacts/summary-hero/SummaryPhoto'
 import { ButtonLabel, buttonClasses } from '@/components/ui/button'
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
+import type { ResolvedPortfolio } from '@/lib/content/load'
 
-type Props = {
-  name: string
-  headline: string
-  pitch: string
-  photo: string
-  cv: string
-}
+type Props = Pick<ResolvedPortfolio, 'profile'>
 
-const SummaryHero = ({ name, headline, pitch, photo, cv }: Props) => {
+const SummaryHero = ({ profile }: Props) => {
   const t = useTranslations('artifacts.summary.hero')
+  const { name, headline, pitch, photo, cv } = profile
 
   return (
     <section

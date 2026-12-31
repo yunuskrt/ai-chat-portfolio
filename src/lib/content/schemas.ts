@@ -383,14 +383,6 @@ export const chatSchema = z.strictObject({
 })
 
 export type Localized = z.infer<typeof localizedSchema>
-export type Profile = z.infer<typeof profileSchema>
-export type SkillGroup = z.infer<typeof skillGroupSchema>
-export type Experience = z.infer<typeof experienceSchema>
-export type Project = z.infer<typeof projectSchema>
-export type Education = z.infer<typeof educationSchema>
-export type Certificate = z.infer<typeof certificateSchema>
-export type Badge = z.infer<typeof badgeSchema>
-export type Contact = z.infer<typeof contactSchema>
 export type Portfolio = z.infer<typeof portfolioSchema>
 export type ArtifactId = z.infer<typeof artifactIdSchema>
 export type Intent = z.infer<typeof intentSchema>

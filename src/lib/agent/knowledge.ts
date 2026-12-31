@@ -1,8 +1,8 @@
 import 'server-only'
-import type { Locale } from '@/i18n/locales'
 import { getArtifactAnchors } from '@/lib/content/anchors'
 import { getAvailableArtifacts } from '@/lib/content/derived'
 import { getPortfolio, type ResolvedPortfolio } from '@/lib/content/load'
+import { memoizeByLocale } from '@/lib/content/memoize'
 import type { ArtifactId } from '@/lib/content/schemas'
 
 export const SECTION_IDS = [
@@ -71,12 +71,6 @@ export const buildKnowledge = (portfolio: ResolvedPortfolio): Knowledge => {
   }
 }
 
-const KNOWLEDGE_BY_LOCALE = new Map<Locale, Knowledge>()
-
-export const getKnowledge = (locale: Locale): Knowledge => {
-  const cached = KNOWLEDGE_BY_LOCALE.get(locale)
-  if (cached) return cached
-  const knowledge = buildKnowledge(getPortfolio(locale))
-  KNOWLEDGE_BY_LOCALE.set(locale, knowledge)
-  return knowledge
-}
+export const getKnowledge = memoizeByLocale((locale): Knowledge =>
+  buildKnowledge(getPortfolio(locale)),
+)
