@@ -368,4 +368,5 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
 - The Playwright suite covers the chat, the workspace, every artifact, the pages and accessibility (Phase 32a, 32b).
-- Next: Phase 32c (live model check), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).
+- A separate check asks the real model 12 questions, once, before launch (Phase 32c).
+- Next: Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).

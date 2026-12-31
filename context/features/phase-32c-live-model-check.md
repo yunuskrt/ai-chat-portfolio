@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -72,3 +72,28 @@ Each starts in a new page with no history. "Opens" and "Focus" are checked by th
   - Before the first real run, the limits are proven with no model use: against a server with no key, the run stops after question 1; with a mock that never answers, it stops after 30 s
   - One real run, every row passed or explained, and the replies approved by the developer
   - `npm run lint`, `npm test`, `npm run build` and `npm run e2e` pass
+- **Limits proven with no model use**, against a server with no OpenAI key: without a key the run stopped at question 1 (6 s); with an answer that starts and never ends it stopped after 30 s; a second call for the same question was blocked; with 12 scripted answers the one wrong view was marked and the run went on
+- **Real run, once, 2026-12-31**: 12 answered, none failed, limited or late, in 1.9 minutes. 33 model rounds, 77,228 input and 1,425 output tokens
+
+  | # | Language | View | Tags | Focus | Time | Result |
+  | - | -------- | ---- | ---- | ----- | ---- | ------ |
+  | 1 | EN | projects | lineup | lineup | 5.9 s | pass |
+  | 2 | TR | projects | dev-vault | dev-vault | 2.8 s | pass |
+  | 3 | FR | experience | siemens | siemens | 2.8 s | pass |
+  | 4 | EN | credentials | full-stack-agentic-ai | full-stack-agentic-ai | 2.3 s | pass |
+  | 5 | EN | experience | 6 across 4 sections | none | 2.9 s | pass |
+  | 6 | TR | experience | improva, experience | improva | 2.8 s | pass |
+  | 7 | FR | projects | lineup | none | 3.4 s | pass |
+  | 8 | EN | none | none | none | 1.8 s | pass |
+  | 9 | TR | contact | contact, email | email | 2.3 s | marked: a focus was not expected |
+  | 10 | EN | contact | none | none | 2.3 s | pass |
+  | 11 | FR | contact | none | none | 2.3 s | pass |
+  | 12 | EN | none | none | none | 1.3 s | pass |
+
+  - Question 9: the reply, the view and the tags are right. The model also focused the email row, so Contact opens with that row ringed. The prompt keeps a focus for one project, role, certificate or badge (E01), but the server accepts any citable anchor. Harmless, and accepted by the developer: the check no longer looks at the focus of question 9 (§ Questions says none). The model was not asked again
+  - Every claim in the replies was compared with `portfolio.json`: nothing invented, each reply in its question's language, no salary, no Rust project, no poem. **The developer approved the 12 replies**
+- **Deviations recorded during implementation:**
+  - The test server's settings moved to `e2e/support/server.ts`, as both configs use them. The regular config ignores `e2e/live/` and writes to `test-results/e2e`, so a regular run can't delete the live report
+  - One more limit than planned: the browser lets one call through per question and blocks any other
+  - The check reads the view, tags and focus from a copy of the endpoint's answer, then compares them with what the page shows
+  - Each run starts by clearing the report and writes it after every question. The question that stops a run is named in the terminal, not in the report

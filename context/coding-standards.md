@@ -262,6 +262,7 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
   - `e2e/accessibility/` scans every screen with axe in both themes. A new screen or popup gets a state in `axe.spec.ts`; no serious or critical problem is allowed.
   - No retries, no `waitForTimeout`, no loop that waits. For timed moments, use `page.clock`.
   - Reduced motion is on by default; a test of motion uses `WITH_MOTION`.
+  - `e2e/live/` is the one check with the real model (32c). Only `npm run e2e:live` runs it: 12 questions, each once, with its own limits in `playwright.live.config.ts`. The replies land in `test-results/live-model.md` for a person to read.
 
 ## Code Quality
 

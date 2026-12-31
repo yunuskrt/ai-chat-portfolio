@@ -33,3 +33,4 @@ The dev server runs at http://localhost:3000.
 | Test              | `npm test`             |
 | E2E tests         | `npm run e2e`          |
 | E2E without build | `npm run e2e:only`     |
+| Live model check  | `npm run e2e:live`     |

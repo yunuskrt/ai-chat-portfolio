@@ -1,13 +1,13 @@
 import { defineConfig, devices } from '@playwright/test'
 import type { AppOptions } from '@e2e/support/fixtures'
-
-const PORT = 3100
-const SECOND = 1000
+import { BASE_URL, createServer, SECOND } from '@e2e/support/server'
 
 // A retry would hide a flaky test, and every limit below ends the run
 export default defineConfig<AppOptions>({
   testDir: 'e2e',
-  outputDir: 'test-results',
+  // Asks the real model: only npm run e2e:live runs it
+  testIgnore: '**/live/**',
+  outputDir: 'test-results/e2e',
   forbidOnly: true,
   fullyParallel: true,
   retries: 0,
@@ -17,7 +17,7 @@ export default defineConfig<AppOptions>({
   expect: { timeout: 5 * SECOND },
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: BASE_URL,
     locale: 'en-US',
     colorScheme: 'light',
     contextOptions: { reducedMotion: 'reduce' },
@@ -39,18 +39,12 @@ export default defineConfig<AppOptions>({
       use: { ...devices['iPhone 15'] },
     },
   ],
-  webServer: {
-    command: `npx next start --port ${PORT}`,
-    url: `http://localhost:${PORT}/en`,
-    timeout: 60 * SECOND,
-    reuseExistingServer: false,
-    // Empty values win over .env.local: no model, counters or alerts
-    env: {
-      OPENAI_API_KEY: '',
-      OPENAI_MODEL: '',
-      UPSTASH_REDIS_REST_URL: '',
-      UPSTASH_REDIS_REST_TOKEN: '',
-      SENTRY_DSN: '',
-    },
-  },
+  webServer: createServer({
+    // No model, counters or alerts
+    OPENAI_API_KEY: '',
+    OPENAI_MODEL: '',
+    UPSTASH_REDIS_REST_URL: '',
+    UPSTASH_REDIS_REST_TOKEN: '',
+    SENTRY_DSN: '',
+  }),
 })
