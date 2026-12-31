@@ -258,6 +258,8 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
   - `desktop` is Chromium and `mobile` is WebKit at iPhone size. A test runs on desktop; tag it `@both` or `@mobile` for the phone.
   - Take `test` from `@e2e/support/fixtures`. It fails on a page error, a console error or a real call to `/api/chat`; the `model` fixture plays the endpoint. The test server has no OpenAI key, so it can't reach the model.
   - Find controls by role and label, and take every expected text from `createCopy` (messages and content). No `data-testid`.
+  - `workspace.openArtifact(id)` opens a view by its address. A test that visits a missing page names it in `missingPath`.
+  - `e2e/accessibility/` scans every screen with axe in both themes. A new screen or popup gets a state in `axe.spec.ts`; no serious or critical problem is allowed.
   - No retries, no `waitForTimeout`, no loop that waits. For timed moments, use `page.clock`.
   - Reduced motion is on by default; a test of motion uses `WITH_MOTION`.
 

@@ -182,7 +182,7 @@ Leaving the page (a language switch) finishes the running answer at once, so Bac
 
 ### Mobile sheet
 
-- Opens from an answer's See more link or a citation tag. A model answer about one item (E01) opens it at that card, with the ring. Shows title, file name, Close, chips for other opened artifacts. Scrim tap, Close or Esc closes it; focus returns to the link or tag that opened it.
+- Opens from an answer's See more link or a citation tag. A model answer about one item (E01) opens it at that card, with the ring. Shows title, file name, Close, chips for other opened artifacts. Scrim tap, Close or Esc closes it; focus returns to the link or tag that opened it, or to the gear when it was opened from the settings.
 
 ### Show everything
 

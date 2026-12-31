@@ -28,7 +28,11 @@ const Citations = ({ citations, itemNames, onCite }: Props) => {
         >
           <button
             type="button"
-            onClick={() => onCite(citation.artifact, citation.anchor)}
+            onClick={(event) => {
+              // Safari focuses no tapped button, and the sheet returns here
+              event.currentTarget.focus()
+              onCite(citation.artifact, citation.anchor)
+            }}
             className="block h-8 max-w-full truncate rounded-xs border border-line bg-pane px-2.5 text-sm text-muted transition-[color,background-color] duration-(--duration-fast) hover:bg-soft hover:text-ink pointer-coarse:h-11"
           >
             {label(citation)}

@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -82,3 +82,16 @@ Expected names and counts are read from `src/content/`, never typed into a test.
   - `npm run lint`, `npm test`, `npm run build` and `npm run e2e` pass, and the suite passes three times in a row
   - The whole suite's time is recorded here, with the 3 minute target
   - Tests can fail: break the sheet's focus return and one translation on purpose, see the matching tests fail, and put them back
+- **Bugs found and fixed** (small, no visible change):
+  - On iPhone (Safari), closing the sheet put the focus on the message list instead of the See more link or tag: Safari doesn't focus a tapped button. Both now take the focus when tapped
+  - A sheet opened from the settings popover returned the focus to the text field, as its row was gone; it now returns to the gear
+  - The canvas tab strip had its Close buttons inside the `tablist`, which may hold tabs only (axe: critical). The `tablist` now sits beside the strip and owns the tabs through `aria-owns`
+  - "Used N tools" was 28px tall on touch screens; its touch area is now 44px, with the same look
+- **Kept as it is (developer's decision):** in Show everything, the "On this page" links are 29px tall on a phone. That meets WCAG 2.2 AA (24px) but not our 44px rule
+- **Results:** 218 browser tests (154 new) in 28 files. The whole suite took 1.1 to 1.2 minutes in three passing runs in a row (target: 3 minutes). axe found no lesser problem either. Ten faults planted in a temporary copy, among them the sheet's focus return and an English 404 text on every language, were all caught
+- **Deviations recorded during implementation:**
+  - The helpers and the guard of 32a grew: `Workspace` has the panes, settings and `openArtifact`, and `missingPath` lets a test visit one missing address without failing on the browser's own 404 message
+  - A finished reload is not needed to test "before the first paint": the test reads the theme at the moment the page gets its body, as nothing can be drawn earlier
+  - axe skips Base UI's focus guards: they have no name on purpose, so VoiceOver stays inside a popup
+  - The phone number (D06) is searched for in the HTML of the three languages and in every script, not only in Contact
+- **Tightened in the review:** the 44px check also covers links that look like buttons (it skips the "On this page" links and the email address), the sheet's focus test proves that Tab moves, and a new test covers a full tab strip: arrow keys, and the active tab scrolled into view

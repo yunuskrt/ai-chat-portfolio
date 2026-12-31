@@ -367,4 +367,5 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 - The real content is in (Phase 31): CV, projects, skills and certificates in all three languages, with no `TODO` fields left.
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
-- Next: Phase 32 (E2E suite), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).
+- The Playwright suite covers the chat, the workspace, every artifact, the pages and accessibility (Phase 32a, 32b).
+- Next: Phase 32c (live model check), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).

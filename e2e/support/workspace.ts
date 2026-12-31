@@ -1,13 +1,23 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import type { Copy } from '@e2e/support/copy'
+import { CHAT_SLOT_ID } from '@/components/workspace/SplitLayout'
 import { ARTIFACT_FILES } from '@/lib/chat/artifacts'
+import type { Locale } from '@/i18n/locales'
 import type { ArtifactId } from '@/lib/content/schemas'
+import type { ThemePreference } from '@/lib/theme/preference'
 
 // Room the app keeps above a card it jumps to, and a pixel of rounding
 const LANDING_GAP_PX = 17
 
 // The clock can only be stopped at a moment that is still to come
 const CLOCK_JUMP_MS = 60_000
+
+const expectNoOverflow = async (part: string, locator: Locator) => {
+  const overflow = await locator.evaluate(
+    (element) => element.scrollWidth - element.clientWidth,
+  )
+  expect(overflow, `${part} scrolls sideways`).toBeLessThanOrEqual(0)
+}
 
 // The page as a visitor uses it; controls are found by role and label
 export class Workspace {
@@ -19,6 +29,11 @@ export class Workspace {
   readonly followUps: Locator
   readonly menu: Locator
   readonly notice: Locator
+  readonly chat: Locator
+  readonly canvas: Locator
+  readonly header: Locator
+  readonly settingsButton: Locator
+  readonly settings: Locator
 
   constructor(
     readonly page: Page,
@@ -30,6 +45,17 @@ export class Workspace {
       name: t('workspace.panes.chat'),
       exact: true,
     })
+    this.chat = chat
+    this.canvas = page.getByRole('region', {
+      name: t('workspace.panes.canvas'),
+      exact: true,
+    })
+    this.header = page.getByRole('banner')
+    this.settingsButton = page.getByRole('button', {
+      name: t('workspace.settings'),
+      exact: true,
+    })
+    this.settings = page.getByRole('dialog', { name: t('workspace.settings') })
     this.messages = chat.getByRole('region', {
       name: t('workspace.panes.messages'),
     })
@@ -57,6 +83,13 @@ export class Workspace {
     await this.ready()
   }
 
+  // An artifact's own address opens it on every device
+  openArtifact = async (artifact: ArtifactId) => {
+    await this.open(`#${artifact}`)
+    await expect(this.view(artifact)).toBeVisible()
+    return this.view(artifact)
+  }
+
   // Time stands still, so a test can stop inside a running answer
   openStopped = async () => {
     await this.page.clock.install()
@@ -64,15 +97,17 @@ export class Workspace {
     await this.page.clock.pauseAt(Date.now() + CLOCK_JUMP_MS)
   }
 
-  // A click before React has loaded would be lost
-  ready = () =>
-    expect
+  // A click before React has loaded is lost; a sheet may cover the input
+  ready = () => {
+    const input = this.page.locator(`#${CHAT_SLOT_ID} input:visible`)
+    return expect
       .poll(() =>
-        this.input.evaluate((element) =>
+        input.evaluate((element) =>
           Object.keys(element).some((key) => key.startsWith('__reactProps')),
         ),
       )
       .toBe(true)
+  }
 
   // Every answer starts with the speaker's name for screen readers
   answers = () =>
@@ -125,6 +160,24 @@ export class Workspace {
 
   sheet = () => this.page.getByRole('dialog')
 
+  theme = (preference: ThemePreference) =>
+    this.settings.getByRole('button', {
+      name: this.copy.t(`workspace.theme.${preference}`),
+    })
+
+  chooseLanguage = async (locale: Locale) => {
+    await this.settingsButton.click()
+    await this.settings
+      .getByRole('combobox', { name: this.copy.t('workspace.language.label') })
+      .click()
+    await this.page
+      .getByRole('option', {
+        name: this.copy.t(`workspace.language.names.${locale}`),
+      })
+      .click()
+    await expect(this.page).toHaveURL(new RegExp(`/${locale}$`))
+  }
+
   // Where an artifact shows: a canvas tab, or the sheet on mobile
   view = (artifact: ArtifactId) =>
     this.isMobile
@@ -141,9 +194,13 @@ export class Workspace {
     await expect(this.sheet()).toBeHidden()
   }
 
+  card = (artifact: ArtifactId, anchor: string) =>
+    this.view(artifact).locator(`[data-anchor="${anchor}"]`)
+
   // The card is at the top of its view, or the view can't scroll further
   landedOn = async (artifact: ArtifactId, anchor: string) => {
-    const card = this.view(artifact).locator(`[data-anchor="${anchor}"]`)
+    // In Show everything a group and its section can share a name
+    const card = this.card(artifact, anchor).first()
     await expect(card).toBeInViewport()
     await expect
       .poll(() =>
@@ -165,21 +222,23 @@ export class Workspace {
       )
       .toBe(true)
   }
+
   // The app's frame hides what sticks out, so the parts inside are measured
+  chatFitsWidth = async () => {
+    await expectNoOverflow('page', this.page.locator('html'))
+    await expectNoOverflow('frame', this.page.locator('main:visible'))
+    await expectNoOverflow(
+      'messages',
+      this.page.locator(`#${CHAT_SLOT_ID} [role="region"]:visible`),
+    )
+  }
+
   fitsWidth = async (artifact: ArtifactId) => {
-    const parts = {
-      page: this.page.locator('html'),
-      frame: this.page.locator('main:visible'),
-      messages: this.messages,
-      view: this.isMobile
-        ? this.view(artifact).locator('div[tabindex="0"]')
-        : this.view(artifact),
-    }
-    for (const [part, locator] of Object.entries(parts)) {
-      const overflow = await locator.evaluate(
-        (element) => element.scrollWidth - element.clientWidth,
-      )
-      expect(overflow, `${part} scrolls sideways`).toBeLessThanOrEqual(0)
-    }
+    await this.chatFitsWidth()
+    const view = this.view(artifact)
+    await expectNoOverflow(
+      'view',
+      this.isMobile ? view.locator('div[tabindex="0"]') : view,
+    )
   }
 }

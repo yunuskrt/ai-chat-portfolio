@@ -17,7 +17,11 @@ const SeeMore = ({ artifact, onOpen }: Props) => {
   return (
     <button
       type="button"
-      onClick={() => onOpen(artifact)}
+      onClick={(event) => {
+        // Safari focuses no tapped button, and the sheet returns here
+        event.currentTarget.focus()
+        onOpen(artifact)
+      }}
       className="mr-1 inline-flex min-h-8.5 items-center gap-1 rounded-sm text-left text-sm font-medium text-accent-text underline-offset-4 transition-[color,background-color] duration-(--duration-fast) hover:underline pointer-coarse:min-h-11"
     >
       <ArrowUpRight

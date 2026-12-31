@@ -70,7 +70,7 @@ const Canvas = ({
 
   useEffect(() => {
     const tab = active && document.getElementById(`${baseId}-tab-${active}`)
-    const strip = tab && tab.closest('[role="tablist"]')
+    const strip = tab && tab.closest('[data-tab-strip]')
     if (tab && strip && tab.parentElement)
       revealInStrip(tab.parentElement, strip)
   }, [active, baseId])

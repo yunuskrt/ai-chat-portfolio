@@ -25,6 +25,10 @@ const BUTTON_OPEN = 'h-9 px-3'
 const BOX_CLOSING = `${BOX_OPEN} motion-reduce:w-fit motion-reduce:rounded-sm motion-reduce:bg-pane`
 const BUTTON_CLOSING = `${BUTTON_OPEN} motion-reduce:h-7 motion-reduce:px-2.5`
 
+// Reaches the 44px touch target without growing the block
+const TOUCH_AREA =
+  'relative pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-2'
+
 const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
   const t = useTranslations('chat.steps')
   const format = useFormatter()
@@ -85,7 +89,7 @@ const StepsBlock = ({ steps, phase, stepsDone, live }: Props) => {
           aria-expanded={isOpen}
           aria-controls={rowsId}
           onClick={toggle}
-          className={`flex w-full items-center gap-1.5 text-left text-muted transition-[color,background-color] duration-(--duration-fast) hover:text-ink ${buttonSize}`}
+          className={`flex w-full items-center gap-1.5 text-left text-muted transition-[color,background-color] duration-(--duration-fast) hover:text-ink ${TOUCH_AREA} ${buttonSize}`}
         >
           <Chevron
             aria-hidden

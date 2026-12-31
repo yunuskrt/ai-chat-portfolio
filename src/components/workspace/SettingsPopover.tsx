@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useId, useState } from 'react'
+import React, { useId, useRef, useState } from 'react'
 import { Settings } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { buttonClasses } from '@/components/ui/button'
@@ -15,6 +15,7 @@ import LanguageSelect from '@/components/workspace/settings-popover/LanguageSele
 import { ICON_STROKE_WIDTH } from '@/components/workspace/shared'
 import ThemeToggle from '@/components/workspace/ThemeToggle'
 import { useWorkspaceActions } from '@/hooks/use-workspace-actions'
+import type { ArtifactId } from '@/lib/content/schemas'
 
 type Props = {
   variant: 'icon' | 'bordered'
@@ -43,11 +44,19 @@ const SettingsPopover = ({ variant, hasShortcuts = false }: Props) => {
   const workspace = useWorkspaceActions()
   const languageId = useId()
   const [isOpen, setIsOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+
+  // The row goes away with the popover, so the sheet returns to the gear
+  const openArtifact = (artifact: ArtifactId) => {
+    trigger.current?.focus()
+    workspace?.open(artifact)
+  }
 
   return (
     <PopoverRoot open={isOpen} onOpenChange={setIsOpen}>
       <Tooltip label={t('settings')}>
         <PopoverTrigger
+          ref={trigger}
           className={TRIGGERS[variant]}
           aria-label={t('settings')}
         >
@@ -82,7 +91,7 @@ const SettingsPopover = ({ variant, hasShortcuts = false }: Props) => {
             <div className={HAIRLINE} />
             <PopoverClose
               className={ACTION_ROW}
-              onClick={() => workspace?.open('everything')}
+              onClick={() => openArtifact('everything')}
             >
               <span className="truncate">{t('header.showEverything')}</span>
               <span aria-hidden className={COMMAND_HINT}>
@@ -91,7 +100,7 @@ const SettingsPopover = ({ variant, hasShortcuts = false }: Props) => {
             </PopoverClose>
             <PopoverClose
               className={ACTION_ROW}
-              onClick={() => workspace?.open('contact')}
+              onClick={() => openArtifact('contact')}
             >
               <span className="truncate">{t('header.contact')}</span>
               <span aria-hidden className={COMMAND_HINT}>

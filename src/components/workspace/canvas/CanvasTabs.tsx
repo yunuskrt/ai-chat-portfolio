@@ -77,66 +77,78 @@ const CanvasTabs = ({
         <div className="flex shrink-0 items-center pl-3">{leading}</div>
       )}
       {order.length > 0 && (
-        <div
-          role="tablist"
-          aria-label={t('tabs')}
-          className="flex min-w-0 flex-1 [scrollbar-width:none] items-end gap-1 overflow-x-auto px-3 pointer-coarse:pt-1"
-        >
-          {order.map((tab) => {
-            const isSelected = tab === active
-            const isGenerating = tab === GENERATING_TAB
-            return (
-              <div
-                key={tab}
-                className={`${TAB} ${isSelected ? TAB_ON : TAB_OFF}`}
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  id={tabId(tab)}
-                  aria-selected={isSelected}
-                  aria-controls={panelId}
-                  aria-keyshortcuts={isGenerating ? undefined : 'Delete'}
-                  tabIndex={isSelected ? 0 : -1}
-                  onClick={() => onActivate(tab)}
-                  onKeyDown={(event) => handleKeyDown(event, tab)}
-                  className={`${TAB_BUTTON} ${isGenerating ? 'text-accent-text' : ''}`}
+        <>
+          {/* A tablist may hold tabs only, so it owns them from outside */}
+          <div
+            role="tablist"
+            aria-label={t('tabs')}
+            aria-owns={order.map(tabId).join(' ')}
+            className="sr-only"
+          />
+          <div
+            data-tab-strip
+            className="flex min-w-0 flex-1 [scrollbar-width:none] items-end gap-1 overflow-x-auto px-3 pointer-coarse:pt-1"
+          >
+            {order.map((tab) => {
+              const isSelected = tab === active
+              const isGenerating = tab === GENERATING_TAB
+              return (
+                <div
+                  key={tab}
+                  className={`${TAB} ${isSelected ? TAB_ON : TAB_OFF}`}
                 >
-                  {isGenerating ? (
-                    <>
-                      <span
-                        aria-hidden
-                        className="size-3 animate-step-spin rounded-full border-2 border-line border-t-accent"
-                      />
-                      {t('generating')}
-                    </>
-                  ) : (
-                    <>
-                      {isSelected && (
-                        <span
-                          aria-hidden
-                          className="size-1.5 rounded-full bg-ink"
-                        />
-                      )}
-                      {ARTIFACT_FILES[tab]}
-                    </>
-                  )}
-                </button>
-                {!isGenerating && (
                   <button
                     type="button"
-                    tabIndex={-1}
-                    aria-label={t('close', { file: ARTIFACT_FILES[tab] })}
-                    onClick={() => onClose(tab)}
-                    className="mr-1.5 grid size-6 place-items-center rounded-sm text-muted transition-[color,background-color] duration-(--duration-fast) hover:bg-soft hover:text-ink pointer-coarse:size-11"
+                    role="tab"
+                    id={tabId(tab)}
+                    aria-selected={isSelected}
+                    aria-controls={panelId}
+                    aria-keyshortcuts={isGenerating ? undefined : 'Delete'}
+                    tabIndex={isSelected ? 0 : -1}
+                    onClick={() => onActivate(tab)}
+                    onKeyDown={(event) => handleKeyDown(event, tab)}
+                    className={`${TAB_BUTTON} ${isGenerating ? 'text-accent-text' : ''}`}
                   >
-                    <X aria-hidden size={14} strokeWidth={ICON_STROKE_WIDTH} />
+                    {isGenerating ? (
+                      <>
+                        <span
+                          aria-hidden
+                          className="size-3 animate-step-spin rounded-full border-2 border-line border-t-accent"
+                        />
+                        {t('generating')}
+                      </>
+                    ) : (
+                      <>
+                        {isSelected && (
+                          <span
+                            aria-hidden
+                            className="size-1.5 rounded-full bg-ink"
+                          />
+                        )}
+                        {ARTIFACT_FILES[tab]}
+                      </>
+                    )}
                   </button>
-                )}
-              </div>
-            )
-          })}
-        </div>
+                  {!isGenerating && (
+                    <button
+                      type="button"
+                      tabIndex={-1}
+                      aria-label={t('close', { file: ARTIFACT_FILES[tab] })}
+                      onClick={() => onClose(tab)}
+                      className="mr-1.5 grid size-6 place-items-center rounded-sm text-muted transition-[color,background-color] duration-(--duration-fast) hover:bg-soft hover:text-ink pointer-coarse:size-11"
+                    >
+                      <X
+                        aria-hidden
+                        size={14}
+                        strokeWidth={ICON_STROKE_WIDTH}
+                      />
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </>
       )}
       {trailing && (
         <div className="ml-auto flex shrink-0 items-center pr-3">

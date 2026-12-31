@@ -9,6 +9,8 @@ export type AppOptions = {
   appLocale: Locale
   // Only the test of the real endpoint turns this on
   allowEndpoint: boolean
+  // An address meant to be missing: the browser logs its 404 as an error
+  missingPath: string | null
 }
 
 type AppFixtures = {
@@ -21,6 +23,7 @@ type AppFixtures = {
 export const test = base.extend<AppOptions & AppFixtures>({
   appLocale: ['en', { option: true }],
   allowEndpoint: [false, { option: true }],
+  missingPath: [null, { option: true }],
 
   copy: async ({ appLocale }, provide) => {
     await provide(createCopy(appLocale))
@@ -28,12 +31,14 @@ export const test = base.extend<AppOptions & AppFixtures>({
 
   // Fails any test whose page breaks, or that calls the endpoint for real
   guard: [
-    async ({ page, allowEndpoint }, provide) => {
+    async ({ page, allowEndpoint, missingPath }, provide) => {
       const problems: string[] = []
       page.on('pageerror', (error) => problems.push(`Page: ${error.message}`))
       page.on('console', (message) => {
-        if (message.type() === 'error')
-          problems.push(`Console: ${message.text()}`)
+        if (message.type() !== 'error') return
+        const { url } = message.location()
+        const isMissing = url !== '' && new URL(url).pathname === missingPath
+        if (!isMissing) problems.push(`Console: ${message.text()}`)
       })
       page.on('request', (request) => {
         const isEndpoint = new URL(request.url()).pathname === CHAT_ENDPOINT
