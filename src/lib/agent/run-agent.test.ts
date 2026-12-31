@@ -1,12 +1,14 @@
 import OpenAI from 'openai'
 import type { ResponseStreamEvent } from 'openai/resources/responses/responses'
 import { describe, expect, it, vi } from 'vitest'
+import { AgentError } from '@/lib/agent/errors'
 import { buildKnowledge } from '@/lib/agent/knowledge'
 import type { StreamEvent } from '@/lib/agent/protocol'
 import {
   MAX_AGENT_STEPS,
   describeError,
   runAgent,
+  type AgentRun,
   type ModelClient,
   type ModelRequest,
 } from '@/lib/agent/run-agent'
@@ -48,7 +50,9 @@ const fakeClient = (rounds: ResponseStreamEvent[][]) => {
 
 const collect = async (
   client: ModelClient,
-  options: { signal?: AbortSignal; onError?: (error: unknown) => void } = {},
+  options: Partial<
+    Pick<AgentRun, 'signal' | 'timeoutMs' | 'onError' | 'onUsage'>
+  > = {},
 ) => {
   const events: StreamEvent[] = []
   for await (const event of runAgent({
@@ -58,7 +62,9 @@ const collect = async (
     messages: [{ role: 'user', content: 'What have you built?' }],
     knowledge,
     signal: options.signal ?? new AbortController().signal,
+    timeoutMs: options.timeoutMs,
     onError: options.onError,
+    onUsage: options.onUsage,
   })) {
     events.push(event)
   }
@@ -110,6 +116,32 @@ describe('runAgent', () => {
     )
     const outputs = input.filter((item) => item.type === 'function_call_output')
     expect(outputs.map((item) => item.call_id)).toEqual(['a', 'b'])
+  })
+
+  it('reports the tokens of every round', async () => {
+    const read = functionCall('read_section', { section: 'projects' })
+    const round = (output: unknown[], input: number, cached: number) =>
+      ({
+        type: 'response.completed',
+        response: {
+          output,
+          usage: {
+            input_tokens: input,
+            input_tokens_details: { cached_tokens: cached },
+            output_tokens: 20,
+          },
+        },
+      }) as ResponseStreamEvent
+    const { client } = fakeClient([
+      [round([read], 100, 0)],
+      [delta('Done.'), round([], 300, 80)],
+    ])
+    const onUsage = vi.fn()
+    await collect(client, { onUsage })
+    expect(onUsage.mock.calls).toEqual([
+      [{ inputTokens: 100, cachedTokens: 0, outputTokens: 20 }],
+      [{ inputTokens: 300, cachedTokens: 80, outputTokens: 20 }],
+    ])
   })
 
   it('stops calling tools after MAX_AGENT_STEPS rounds', async () => {
@@ -170,6 +202,20 @@ describe('runAgent', () => {
     expect(onError).not.toHaveBeenCalled()
   })
 
+  it('fails an answer that outlives its time limit', async () => {
+    const onError = vi.fn()
+    const client: ModelClient = {
+      stream: (_request, signal) =>
+        new Promise((_resolve, reject) => {
+          signal.addEventListener('abort', () => reject(new Error('aborted')))
+        }),
+    }
+    expect(await collect(client, { timeoutMs: 10, onError })).toEqual([
+      { type: 'error', reason: 'failed' },
+    ])
+    expect(describeError(onError.mock.calls[0][0])).toBe('answer timeout')
+  })
+
   it('keeps the streamed text of an answer cut by the token limit', async () => {
     const incomplete = {
       type: 'response.incomplete',
@@ -220,10 +266,15 @@ describe('describeError', () => {
     expect(text).not.toContain('sk-')
   })
 
-  it('describes other errors by their message', () => {
-    expect(describeError(new Error('Model stream ended early'))).toBe(
+  it('describes our own errors by their message', () => {
+    expect(describeError(new AgentError('Model stream ended early'))).toBe(
       'Model stream ended early',
     )
+  })
+
+  it('describes any other error by its name only', () => {
+    const secret = new TypeError('fetch failed: https://user:pw@example.com')
+    expect(describeError(secret)).toBe('TypeError')
     expect(describeError('boom')).toBe('unknown error')
   })
 })

@@ -9,7 +9,9 @@ import type {
   ResponseStreamEvent,
 } from 'openai/resources/responses/responses'
 import type { Locale } from '@/i18n/locales'
+import { AgentError } from '@/lib/agent/errors'
 import type { Knowledge } from '@/lib/agent/knowledge'
+import { REASON_UNKNOWN, type TokenUsage } from '@/lib/agent/outcome'
 import { buildSystemPrompt } from '@/lib/agent/prompt'
 import type { ChatTurn, StreamEvent } from '@/lib/agent/protocol'
 import { buildTools, runTool } from '@/lib/agent/tools'
@@ -18,6 +20,8 @@ export const MAX_AGENT_STEPS = 4
 export const MAX_OUTPUT_TOKENS = 800
 export const MODEL_TIMEOUT_MS = 20_000
 export const MODEL_MAX_RETRIES = 1
+// Ends before the route's maxDuration, so the outcome is still reported
+export const ANSWER_TIMEOUT_MS = 24_000
 
 export type ModelRequest = Omit<ResponseCreateParamsStreaming, 'stream'>
 
@@ -40,13 +44,14 @@ export const createModelClient = (apiKey: string): ModelClient => {
   }
 }
 
-// API messages can quote part of the key: log status and code only
+// Other messages can quote a key, an address or a store command
 export const describeError = (error: unknown): string => {
   if (error instanceof OpenAI.APIError) {
     return `OpenAI ${error.status ?? 'network'} ${error.code ?? error.type ?? ''}`.trim()
   }
-  if (error instanceof Error) return error.message
-  return 'unknown error'
+  if (error instanceof AgentError) return error.message
+  if (error instanceof Error) return error.name
+  return REASON_UNKNOWN
 }
 
 export type AgentRun = {
@@ -56,7 +61,9 @@ export type AgentRun = {
   messages: ChatTurn[]
   knowledge: Knowledge
   signal: AbortSignal
+  timeoutMs?: number
   onError?: (error: unknown) => void
+  onUsage?: (usage: TokenUsage) => void
 }
 
 type Round = { response: ModelResponse | null }
@@ -75,12 +82,20 @@ async function* streamRound(
         round.response = event.response
         break
       case 'response.failed':
-        throw new Error(`Model response failed: ${event.response.error?.code}`)
+        throw new AgentError(
+          `Model response failed: ${event.response.error?.code}`,
+        )
       case 'error':
-        throw new Error(`Model stream error: ${event.code ?? event.message}`)
+        throw new AgentError(`Model stream error: ${event.code ?? 'no code'}`)
     }
   }
 }
+
+const toUsage = ({ usage }: ModelResponse): TokenUsage => ({
+  inputTokens: usage?.input_tokens ?? 0,
+  cachedTokens: usage?.input_tokens_details?.cached_tokens ?? 0,
+  outputTokens: usage?.output_tokens ?? 0,
+})
 
 const isFunctionCall = (
   item: ModelResponse['output'][number],
@@ -130,7 +145,8 @@ async function* loop(run: AgentRun): AsyncGenerator<StreamEvent> {
     )
     const state: Round = { response: null }
     yield* streamRound(events, state)
-    if (!state.response) throw new Error('Model stream ended early')
+    if (!state.response) throw new AgentError('Model stream ended early')
+    run.onUsage?.(toUsage(state.response))
     const calls = state.response.output.filter(isFunctionCall)
     if (calls.length === 0) return
     input.push(...toResponseInputItems(state.response.output))
@@ -139,12 +155,14 @@ async function* loop(run: AgentRun): AsyncGenerator<StreamEvent> {
 }
 
 export async function* runAgent(run: AgentRun): AsyncGenerator<StreamEvent> {
+  const timeout = AbortSignal.timeout(run.timeoutMs ?? ANSWER_TIMEOUT_MS)
+  const signal = AbortSignal.any([run.signal, timeout])
   try {
-    yield* loop(run)
+    yield* loop({ ...run, signal })
     yield { type: 'done' }
   } catch (error) {
     if (run.signal.aborted) return
-    run.onError?.(error)
+    run.onError?.(timeout.aborted ? new AgentError('answer timeout') : error)
     yield { type: 'error', reason: 'failed' }
   }
 }

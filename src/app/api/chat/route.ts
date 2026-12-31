@@ -1,6 +1,9 @@
+import { after } from 'next/server'
+import { outcomeAlert, sendAlert } from '@/lib/agent/alerts'
 import { getAgentEnv } from '@/lib/agent/env'
 import { getKnowledge } from '@/lib/agent/knowledge'
 import { checkLimits, getLimitStore } from '@/lib/agent/limits'
+import { trackOutcome, type OutcomeRecord } from '@/lib/agent/outcome'
 import {
   chatRequestSchema,
   encodeEvent,
@@ -25,8 +28,11 @@ const STREAM_HEADERS = {
 const FAILED: StreamEvent = { type: 'error', reason: 'failed' }
 const LIMIT: StreamEvent = { type: 'error', reason: 'limit' }
 
-const logError = (error: unknown) => {
-  console.error(`[api/chat] ${describeError(error)}`)
+// One line per question; runs after the response, so nobody waits
+const report = async (record: OutcomeRecord) => {
+  console.info(`[api/chat] ${JSON.stringify(record)}`)
+  const alert = outcomeAlert(record)
+  if (alert) await sendAlert(alert)
 }
 
 let client: ModelClient | null = null
@@ -65,21 +71,24 @@ const readBody = async (request: Request): Promise<unknown> => {
 export const POST = async (request: Request) => {
   const parsed = chatRequestSchema.safeParse(await readBody(request))
   if (!parsed.success) return Response.json(FAILED, { status: 400 })
+  const { locale, messages } = parsed.data
+  const tracker = trackOutcome(locale)
   const env = getAgentEnv()
   if (!env) {
-    logError(new Error('OPENAI_API_KEY or OPENAI_MODEL is missing'))
+    const record = tracker.refuse('failed', 'OpenAI settings missing')
+    after(() => report(record))
     return new Response(toStream(failed()), { headers: STREAM_HEADERS })
   }
   const limits = await checkLimits(
     getVisitorId(request.headers),
     getLimitStore(),
-    logError,
+    (error) => tracker.setReason(describeError(error)),
   )
   if (!limits.ok) {
-    if (limits.scope === 'store') logError(new Error('Counter store refused'))
+    const record = tracker.refuse('limited', limits.scope)
+    after(() => report(record))
     return Response.json(LIMIT, { status: 429 })
   }
-  const { locale, messages } = parsed.data
   const events = runAgent({
     client: getClient(env.OPENAI_API_KEY),
     model: env.OPENAI_MODEL,
@@ -87,7 +96,12 @@ export const POST = async (request: Request) => {
     messages,
     knowledge: getKnowledge(locale),
     signal: request.signal,
-    onError: logError,
+    onError: (error) => tracker.setReason(describeError(error)),
+    onUsage: tracker.addUsage,
   })
-  return new Response(toStream(events), { headers: STREAM_HEADERS })
+  const ended = Promise.withResolvers<OutcomeRecord>()
+  after(async () => report(await ended.promise))
+  return new Response(toStream(tracker.watch(events, ended.resolve)), {
+    headers: STREAM_HEADERS,
+  })
 }

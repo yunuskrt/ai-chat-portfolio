@@ -87,7 +87,7 @@ Build order: E02 → E03 → E04, then Phase 31, then E01 (it sits in Part 6 aft
 - [x] **Fix — Chat-First Answers**: Answers end with a small See more link and named tags, not a card
 - [x] **Fix — Scanner Bugs**: Frozen chat on Back, steps block, Shift+Tab and Upstash address fixed
 - [x] **E07 — Site Icon**: Own favicon and Apple touch icon in the site's style, replacing the Next.js default.
-- [ ] **E08 — Observability**: Chat outcome log, server error alerts by email (Sentry), Speed Insights; no visitor text or IP.
+- [x] **E08 — Observability**: Chat outcome log, server error alerts by email (Sentry), Speed Insights; no visitor text or IP.
 - [ ] **Phase 32 — E2E Suite**: Playwright flows: desktop and mobile, light and dark, EN, TR and FR, E01–E04 (model mocked).
 - [ ] **Phase 33 — Deployment (manual)**: Vercel production on `yunuskerestecioglu.ai`, site URL and live link, keys and limits, uptime check, Search Console. → needs D04, D19, E04, E08
 - [ ] **Phase 36 — Old Domain Removal (manual)**: `yunuskerestecioglu.com` and its old site removed once `.ai` is live and checked. → needs 33, D19

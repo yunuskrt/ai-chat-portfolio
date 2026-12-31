@@ -16,7 +16,7 @@ src/components/  presentation: renders what lib/ and content/ provide
 - **No visible text in components.** Fixed UI copy (button labels, empty states, aria-labels) comes from `messages/{en,tr,fr}.json` through next-intl. Only proper nouns, tech names and identifiers may be literal.
 - **Only `src/lib/content/` reads `src/content/`.** Components receive typed content through props from the page, never by importing JSON.
 - **The chat engine is pure.** `src/lib/chat/` has no React, no DOM, no timers that decide state; hooks drive it. Timing values (step delay, word interval) are named constants there.
-- **One runtime network call: the chat endpoint** (E04). The server side lives in `src/lib/agent/` (`server-only`) behind `src/app/api/chat/route.ts`; the client calls it from one module (`src/lib/agent/client.ts`, E04c), never inside a component. Content is never fetched at runtime.
+- **One runtime network call: the chat endpoint** (E04). The server side lives in `src/lib/agent/` (`server-only`) behind `src/app/api/chat/route.ts`; the client calls it from one module (`src/lib/agent/client.ts`, E04c), never inside a component. Content is never fetched at runtime. The server itself calls only OpenAI, the counter store and Sentry (alerts, E08).
 
 ## Structure
 
@@ -34,13 +34,14 @@ src/
   hooks/                        custom hooks (use-copilot.ts …)
   lib/content/                  schemas.ts, load.ts, derived figures
   lib/chat/                     reducer.ts, matcher.ts, timing.ts
-  lib/agent/                    server-only model layer (env, prompt, tools, loop); protocol.ts shared; client.ts and stream-answer.ts run in the browser
+  lib/agent/                    server-only model layer (env, prompt, tools, loop, outcome, alerts); protocol.ts shared; client.ts and stream-answer.ts run in the browser
   lib/layout/                   split and view rules
   lib/seo/                      site URL, metadata, hreflang, JSON-LD
   lib/theme/                    theme preference, contrast helpers
   app/api/chat/route.ts         the chat endpoint
   types/[feature].ts            non-content types
   app/globals.css               Tailwind v4 and @theme
+  instrumentation.ts            reports uncaught server errors (E08)
 ```
 
 ## TypeScript
@@ -267,8 +268,8 @@ CSS module filenames must use `<component-name>.module.css` with kebab-case.
 
 ## Security
 
-- No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. Server-only variables: `OPENAI_API_KEY`, `OPENAI_MODEL` (E04a) and the counter store's `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (E04b), in `.env.local` (git-ignored) and on Vercel; `.env.example` lists their names, with no secret values (only the model name is filled in). Only `server-only` modules in `src/lib/agent/` read them, validated with Zod.
-- Server logs (`console.error` in the endpoint) never include the key, a token, the visitor's text or IP. Visitors are counted by a SHA-256 hash of their IP only.
+- No secrets in the repo or the client bundle. Anything `NEXT_PUBLIC_` is public. Server-only variables: `OPENAI_API_KEY`, `OPENAI_MODEL` (E04a) and the counter store's `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (E04b) and the optional alert address `SENTRY_DSN` (E08), in `.env.local` (git-ignored) and on Vercel; `.env.example` lists their names, with no secret values (only the model name is filled in). Only `server-only` modules in `src/lib/agent/` read them, validated with Zod.
+- The endpoint logs one outcome line per question (`console.info`, E08). Logs and alerts hold only fixed texts and codes: never a key, a token, an address, the visitor's text or IP. An error we didn't write is reported by its name only (`describeError`), as its message can quote any of these. Visitors are counted by a SHA-256 hash of their IP only.
 - External links open with `rel="noopener noreferrer"`.
 - `dangerouslySetInnerHTML` only for JSON-LD built from content, serialized with `JSON.stringify`, and for the static pre-paint `THEME_SCRIPT`, a constant with no content or user data.
 - Personal data shown (email, phone) is only what the content file explicitly contains (phone: D06).

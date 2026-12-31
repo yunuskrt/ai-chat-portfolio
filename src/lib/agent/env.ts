@@ -35,6 +35,18 @@ export const readStoreEnv = (): StoreEnv | null => {
 
 export const isProduction = (): boolean => process.env.NODE_ENV === 'production'
 
+// Vercel names each deployment; a local server has no name
+export const getDeployment = (): string =>
+  process.env.VERCEL_ENV || 'development'
+
 // Keys of the shared database are split by deployment, not by build mode
 export const getKeyPrefix = (): 'prod' | 'dev' =>
-  process.env.VERCEL_ENV === 'production' ? 'prod' : 'dev'
+  getDeployment() === 'production' ? 'prod' : 'dev'
+
+const alertDsnSchema = z.url({ protocol: /^https$/ })
+
+// null when alerts are not set up: nothing is sent
+export const readAlertDsn = (): string | null => {
+  const parsed = alertDsnSchema.safeParse(process.env.SENTRY_DSN)
+  return parsed.success ? parsed.data : null
+}

@@ -162,10 +162,11 @@ describe('fromRatelimit', () => {
     expect(await fromRatelimit(ratelimit(false)).allow('a')).toBe(false)
   })
 
-  it('refuses when the library let a request pass on timeout', async () => {
-    expect(await fromRatelimit(ratelimit(true, 'timeout')).allow('a')).toBe(
-      false,
-    )
+  it('counts a timeout the library let pass as a store failure', async () => {
+    const slow = fromRatelimit(ratelimit(true, 'timeout'))
+    await expect(slow.allow('a')).rejects.toThrow('timeout')
+    const store = { minute: slow, day: slow, site: slow }
+    expect(await checkLimits('a', store)).toEqual({ ok: false, scope: 'store' })
   })
 })
 

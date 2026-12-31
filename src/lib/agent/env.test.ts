@@ -78,6 +78,16 @@ describe('counter store env', () => {
     expect((await load()).readStoreEnv()).toBeNull()
   })
 
+  it('accepts only an https address for alerts', async () => {
+    const { readAlertDsn } = await load()
+    vi.stubEnv('SENTRY_DSN', '')
+    expect(readAlertDsn()).toBeNull()
+    vi.stubEnv('SENTRY_DSN', 'http://key@example.com/1')
+    expect(readAlertDsn()).toBeNull()
+    vi.stubEnv('SENTRY_DSN', 'https://key@example.com/1')
+    expect(readAlertDsn()).toBe('https://key@example.com/1')
+  })
+
   it('uses the prod key prefix only on the production deployment', async () => {
     const { getKeyPrefix } = await load()
     vi.stubEnv('VERCEL_ENV', 'production')

@@ -2,6 +2,7 @@ import 'server-only'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 import { getKeyPrefix, isProduction, readStoreEnv } from '@/lib/agent/env'
+import { AgentError } from '@/lib/agent/errors'
 
 export const VISITOR_PER_MINUTE = 10
 export const VISITOR_PER_DAY = 40
@@ -29,7 +30,8 @@ export const fromRatelimit = (ratelimit: Ratelimit): Limiter => ({
   allow: async (key) => {
     const { success, reason } = await ratelimit.limit(key)
     // The library lets requests pass on timeout; we refuse instead
-    return success && reason !== 'timeout'
+    if (reason === 'timeout') throw new AgentError('timeout')
+    return success
   },
 })
 

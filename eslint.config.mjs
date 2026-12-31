@@ -36,9 +36,9 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // The chat endpoint logs failures server-side (never the key or text)
+    // The chat endpoint logs one outcome line (never the key or text)
     files: ['src/app/api/**/*.ts'],
-    rules: { 'no-console': ['error', { allow: ['error'] }] },
+    rules: { 'no-console': ['error', { allow: ['info'] }] },
   },
   prettier,
   globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),

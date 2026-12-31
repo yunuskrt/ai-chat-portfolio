@@ -263,7 +263,8 @@ Driven by one pure reducer and a `useCopilot` hook. Nothing is stored between vi
 | Testing         | **Vitest** for the reducer, matcher, content schemas and helpers; **Playwright** for flows; Playwright MCP for UI review |
 | Tooling         | ESLint, Prettier, npm                                                                       |
 | Hosting         | **Vercel** with the custom domain (D04)                                                     |
-| Analytics       | **Vercel Web Analytics**: cookieless, no consent banner (D10)                               |
+| Analytics       | **Vercel Web Analytics**: cookieless, no consent banner (D10); **Speed Insights** for real page speed (E08) |
+| Error alerts    | **Sentry**, by one plain HTTPS request from the server (no SDK, E08): failed, late or paused live answers and uncaught server errors; no visitor text or IP |
 
 ---
 
@@ -276,6 +277,7 @@ src/
   app/api/chat/        the chat endpoint (POST, streams NDJSON), the only runtime backend
   app/dev/             dev-only routes (English only)
   i18n/                next-intl routing and request config
+  instrumentation.ts   reports uncaught server errors (E08)
   (request proxy)      locale detection + redirect, file named per the bundled Next.js docs
   components/
     workspace/         header, split layout, canvas, tabs, mobile sheet
@@ -290,7 +292,7 @@ src/
   lib/
     content/           schemas, loader, derived figures — the only reader of src/content
     chat/              reducer, matcher, timing helpers (pure, unit tested)
-    agent/             server-only: env, prompt, tools, model loop; protocol.ts is shared;
+    agent/             server-only: env, prompt, tools, model loop, outcome log, alerts; protocol.ts is shared;
                        client.ts (the one fetch) and stream-answer.ts run in the browser
     layout/            split and view rules
     seo/               site URL, metadata, hreflang and JSON-LD builders
@@ -319,7 +321,7 @@ public/                CV PDF, profile photo, project artwork
 
 ## ➕ Extra Features
 
-Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). E01–E07 are built, finished in this order: **E02 → E03 → E04 → E06 → Phase 31 (real content) → E05 → E01 → E07**. E08 comes next, before Phase 32. The lines below state the intent; the specs in `context/features/` record what was built.
+Work beyond the original plan, tracked in `todo.md` § Extra Features with their own ids (`E01`…). All are built, finished in this order: **E02 → E03 → E04 → E06 → Phase 31 (real content) → E05 → E01 → E07 → E08**. The lines below state the intent; the specs in `context/features/` record what was built.
 
 - **E01 — Project questions.** Asking about one item by name (a project, role, certificate or badge: "tell me about X") opens its view at that card and highlights it, as a citation does. The model names the item as a focus in `show_artifact`, checked by the server; the canvas lands on it when the answer finishes, and in chat only or on mobile the See more link opens at it. Model answers only: the prewritten matcher is unchanged, and stack questions are topic answers (E05).
 - **E02 — Follow-up chips.** After each answer, chips suggest the next questions (e.g. after Projects: Experience, Contact). The follow-ups are localized content in `chat.json`; they are disabled while an answer runs, and chips for hidden empty sections are hidden too.
@@ -343,7 +345,7 @@ Work beyond the original plan, tracked in `todo.md` § Extra Features with their
 7. **Agent steps and streaming are presentation only.** They never block reading: reduced motion shows the result at once.
 8. **Content is validated at build.** Invalid or missing required content fails the build, never the visitor's page.
 9. **User-typed text is treated as text,** never rendered as HTML.
-10. **No secrets in the repo or the client bundle.** The model key and store credentials live only in server environment variables (`.env.local`, Vercel), never `NEXT_PUBLIC_`; the modules that read them import `server-only`.
+10. **No secrets in the repo or the client bundle.** The model key, store credentials and alert address (`SENTRY_DSN`) live only in server environment variables (`.env.local`, Vercel), never `NEXT_PUBLIC_`; the modules that read them import `server-only`.
 11. **Every visible text exists in EN, TR and FR.** UI copy, content and chat replies; a missing translation fails the build. English is the default and the fallback for keyword matching only, never for displayed text.
 12. **Every route is locale-prefixed** (`/en`, `/tr`, `/fr`); `/` only redirects.
 13. **Light and dark are equal.** Every screen and state is checked in both; the stored theme is applied before first paint.
@@ -360,8 +362,8 @@ Tracked with their phases in `todo.md` (§ Open Decisions). Do not implement a c
 
 ## 📌 Status
 
-- **Visitor features complete; launch is next.** Every phase through 31 and the extra features E01–E07 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
+- **Visitor features complete; launch is next.** Every phase through 31 and the extra features E01–E08 are built. The design is Claude Design v1 (`context/docs/design-handoff.md`, `design-tokens.css`, `context/screenshots/claude-design/`), with the Phase 06 decisions in `context/screenshots/notes.md`. It replaces mockup v2.
 - The real content is in (Phase 31): CV, projects, skills and certificates in all three languages, with no `TODO` fields left.
 - Settled: three languages with prefixed URLs and detection; light and dark with a toggle; palette and type, motion, UI kit, project visuals (Phase 06). There is no blog or Writing section (removed).
 - The UI is built against the real content files from the first artifact phase, so updating content later needs no code change.
-- Next: E08 (observability), Phase 32 (E2E suite), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).
+- Next: Phase 32 (E2E suite), Phase 33 (deployment on `yunuskerestecioglu.ai`), then Phase 36 (the old `yunuskerestecioglu.com` is removed).

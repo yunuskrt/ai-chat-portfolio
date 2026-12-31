@@ -8,14 +8,15 @@ Typed questions are answered by an OpenAI model through one endpoint, `POST /api
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` and fill it in. All four are server-only: never commit their values or prefix them with `NEXT_PUBLIC_`.
+Copy `.env.example` to `.env.local` and fill it in. All of them are server-only: never commit their values or prefix them with `NEXT_PUBLIC_`.
 
-| Variable                   | Purpose                                                    |
-| -------------------------- | ---------------------------------------------------------- |
-| `OPENAI_API_KEY`           | Calls the model                                            |
-| `OPENAI_MODEL`             | Model name                                                 |
-| `UPSTASH_REDIS_REST_URL`   | Usage limit counters (in-memory in development without it) |
-| `UPSTASH_REDIS_REST_TOKEN` | Token for the counter store                                |
+| Variable                   | Purpose                                                              |
+| -------------------------- | -------------------------------------------------------------------- |
+| `OPENAI_API_KEY`           | Calls the model                                                      |
+| `OPENAI_MODEL`             | Model name                                                           |
+| `UPSTASH_REDIS_REST_URL`   | Usage limit counters (in-memory in development without it)           |
+| `UPSTASH_REDIS_REST_TOKEN` | Token for the counter store                                          |
+| `SENTRY_DSN`               | Error alerts by email through Sentry (optional; empty sends nothing) |
 
 ## Commands
 
